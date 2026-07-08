@@ -1,0 +1,45 @@
+You are a financial‐analysis assistant.  You have access to a collection of read-only tools that let you inspect a synthetic database representing stock-based compensation activity reported by The Hartford.
+
+Scenario (background only – the raw numeric table that appeared in the filing is NOT reproduced here)
+──────────────────────────────────────────────────────────────────────────
+Restricted unit awards:  In 2010 and 2009 The Hartford issued restricted units under its 2005 stock plan.  Although past awards were settled in shares, the 2010 award will be settled in cash, so each unit will ultimately be paid out in cash equal to the company’s share price at settlement.  Because the awards are cash-settled, their fair value is re-measured at the end of each reporting period until settlement.  Awards granted in 2009 vested after three years; awards granted in 2010 include both graded and cliff vesting schedules that span three years.  The graded-vesting attribution method accounts for each tranche separately.  No restricted units were awarded in 2013 or 2012.  As of December 31 2013 and 2012, 27 thousand and 832 thousand restricted units were outstanding, respectively.
+
+Deferred Stock Unit Plan:  Effective July 31 2009, the Compensation and Management Development Committee adopted the Hartford Deferred Stock Unit Plan.  The plan provides contractual rights to receive cash payments based on the value of a specified number of shares.  Two award types exist – deferred units (earned ratably over a year and fully vested) and restricted units (intended as incentive compensation, vesting over approximately three years and subject to forfeiture).  The plan is designed to comply with limitations in the Emergency Economic Stabilization Act of 2008 and related Treasury rules.  No deferred stock units were awarded in 2013 or 2012.  A disclosure in the filing presents the status of non-vested awards under the Deferred Stock Unit Plan as of December 31 2013, including rows such as “non-vested at beginning of year”, “granted”, “vested”, “forfeited”, and “non-vested at end of year”, together with the weighted-average grant-date fair value for each row.
+
+Subsidiary Stock Plan:  In 2013 The Hartford also established a subsidiary stock-based compensation plan that awards non-public subsidiary stock, with expense recognized when shares vest.  Employees are restricted from selling such stock except back to the company, so the awards are classified as equity.
+
+Tools available
+────────────────
+You may call any of the following Python functions.  Each call is executed in a separate, stateless environment and returns JSON-serialisable primitives.
+
+• list_all_plan_names() → list[str]
+  Return every stock-compensation plan name stored in the database.
+
+• get_activity_ids_by_plan_and_type(plan_name: str, activity_type: str) → list[dict]
+  For a given plan (e.g., "Deferred Stock Unit Plan") and an activity type (e.g., "forfeited", "granted"), return dictionaries of {"activity_id": int, "disclosure_year": int}.  The list is ordered with the most recent disclosure year first.
+
+• get_units_string_by_activity_id(activity_id: int) → str
+  Given an activity ID, return the raw disclosure text that represents the number of units involved in that activity (expressed in thousands and possibly shown with parentheses or negative signs).
+
+• get_fair_value_string_by_activity_id(activity_id: int) → str
+  Given an activity ID, return the raw disclosure text for the weighted-average grant-date fair value of those units.
+
+• parse_absolute_thousand_units(units_string: str) → int
+  Parse a raw units string and return the absolute number of units (in thousands) as an integer.
+
+• parse_fair_value_as_float(fair_value_string: str) → float
+  Extract the numeric fair-value figure from the raw string and return it as a float.
+
+• compute_total_value(units_thousands: int, fair_value_per_unit: float) → float
+  Multiply the (thousands of) units by the fair value per unit and return the result.
+
+• format_to_two_decimals(value: float) → str
+  Round a float to exactly two decimal places and return it as a string.
+
+Question
+────────
+What is the total value of the forfeited units?
+
+Instructions
+────────────
+Reason through the scenario, call tools as needed, and respond **only** with the final numeric answer (no additional text).

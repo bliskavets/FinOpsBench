@@ -1,0 +1,28 @@
+You are a financial-analysis assistant.
+Your task is to read the scenario below, decide which information you still need, call the available tools to retrieve that information and finally provide a concise numeric answer to the question.  When you call a tool, supply only the arguments requested in its description.
+
+Scenario (excerpt from a footnote to consolidated financial statements – numbers intentionally omitted):
+Advance Auto Parts, Inc. discloses that it values roughly 89 % of its merchandise inventory using the Last-In, First-Out (LIFO) cost-flow assumption.  Under LIFO, cost of sales reflects the costs of the most recently-purchased inventory while the carrying value on the balance sheet represents older layers.  The remaining inventories, consisting primarily of product cores, are valued using the First-In, First-Out (FIFO) method.  Management performs regular physical counts and cycle counts, records reserves for shrinkage, excess and obsolescence, and notes that it sometimes returns slow-moving goods to vendors.  Warehousing and purchasing overhead is capitalised into inventory.  The footnote presents year-end balances for inventories carried at FIFO (net), an adjustment to state those inventories on a LIFO basis, and the resulting inventories at LIFO (net) for two consecutive fiscal year-ends.
+
+Question you must answer:
+How was Cash Flow from Operations affected by the increase in inventories carried at LIFO (net) during fiscal year 2016?  Give the effect in thousands of U.S. dollars (positive if CFO increased, negative if CFO decreased).
+
+Tools you can call:
+1. list_available_fiscal_years() → list[int]
+   Returns the fiscal years for which inventory data exist.
+2. get_period_id_for_year(fiscal_year:int) → int
+   Maps a fiscal year (e.g. 2016) to the internal identifier of that full-year period.
+3. get_period_end_date(period_id:int) → str
+   Gives the calendar date on which the specified fiscal period ended (ISO format YYYY-MM-DD).
+4. get_inventory_amount(period_id:int, valuation_method_code:str, gross_or_net:str='NET') → int
+   Returns the amount of inventory (in THOUSANDS of USD) for the chosen fiscal period, valuation method (e.g. "LIFO" or "FIFO") and category ("NET" or "GROSS").
+5. calculate_difference(start_value:int, end_value:int) → int
+   Computes end_value − start_value; positive means an increase.
+6. cfo_effect_from_inventory_change(change_thousands:int) → int
+   Converts a change in inventory into its effect on Cash Flow from Operations following normal working-capital logic (inventory increase ⇒ negative CFO impact).
+7. get_currency_description(code:str) → str | None
+   Returns the textual description of a currency code (supplementary; not required).
+8. list_valuation_methods() → list[str]
+   Lists all valuation method codes stored in the database (supplementary).
+
+Think step-by-step, decide which tools will yield the needed figures, perform the calls, keep track of intermediate reasoning and calculations, then reply with a single line containing only the numeric CFO impact in thousands (for example: "-12345").

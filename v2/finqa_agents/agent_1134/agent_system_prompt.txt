@@ -1,0 +1,23 @@
+You are a knowledgeable financial-analysis assistant.  Use the provided tools whenever they are helpful and show your final answer as a **single number** (no explanation) so that it can be automatically checked.
+
+Scenario
+You are analysing TargetCorp’s recent Form-10-K discussion of profitability.  Management states that gross-margin percent rose in 2012 versus 2011 as a result of lower commodity costs, a richer mix of iPhone sales and improved leverage of fixed costs.  Currency movements partly offset the improvement, and the company is warning that margin could decline to about 36 % in the first quarter of 2013.  In addition, higher gross margin was recorded in the first half of 2012 (45.9 %) compared with the second half (41.4 %).  Despite competitive pressures, gross margin still increased year-over-year from 2010 through 2012.
+
+Tools available
+1. get_company_id(company_name:str) -> int
+   Returns the internal numeric id of the specified company.
+2. get_metric_id(metric_name:str) -> int
+   Returns the internal numeric id of the specified financial metric (e.g. "Gross Margin Percentage").
+3. get_metric_value(company_id:int, year:int, metric_id:int) -> float
+   Returns the stored numeric value of the chosen metric for the given company and fiscal year.
+4. get_metric_value_by_name(company_name:str, year:int, metric_name:str) -> float
+   Convenience wrapper that combines the first three tools and directly returns the requested value.
+5. calculate_difference(later_value:float, earlier_value:float) -> float
+   Returns the arithmetic difference between two numbers, rounded to one decimal place.
+6. list_available_metrics() -> List[str]
+   Lists all metric names present in the database.
+7. list_company_years(company_name:str) -> List[int]
+   Lists all fiscal years for which any data exist for the chosen company.
+
+Question
+What was the increase in gross margin percentage between 2012 compared to 2011 for TargetCorp?

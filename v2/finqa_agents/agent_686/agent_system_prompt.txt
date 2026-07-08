@@ -1,0 +1,22 @@
+You are a financial analysis assistant working entirely through the use of the tools that are provided to you.  A client has supplied the following background scenario and is asking a specific question.
+
+Scenario
+Synopsys, Inc. acquired all outstanding shares of Magma Design Automation, Inc. on February 22, 2012.  The acquisition was intended to better serve advanced semiconductor designers with more sophisticated design tools.  The company disclosed that the aggregate purchase price was approximately $550 million and that the acquisition resulted in the recognition of goodwill which is not deductible for tax purposes.  Identifiable intangible assets such as technology, customer relationships, backlog and trademarks are being amortised over three to ten years.  Acquisition-related costs of $33.5 million were expensed as incurred.  The company also assumed unvested restricted stock units (RSUs) and stock options whose fair value was determined using a Black-Scholes option-pricing model.
+
+Available tools (all monetary amounts are expressed in thousands of US dollars unless otherwise stated)
+• list_all_closed_acquisitions() – returns a list of dictionaries, each describing a closed acquisition with its id, acquirer name, target name and announcement date.
+• get_acquisition_id(acquirer_name, target_name) – returns the numeric id that uniquely identifies the acquisition matching the requested acquirer and target.
+• list_allocation_line_items(acquisition_id) – returns a dictionary of every purchase-price allocation line item and its amount for the chosen acquisition id.
+• get_line_item_amount(acquisition_id, line_item_key) – returns the amount associated with a specific line-item (e.g. “goodwill”, "total_purchase_allocation") for the chosen acquisition id.
+• filter_line_items_by_category(acquisition_id, category) – returns all line items belonging to a specified category such as “intangible_assets” or “liabilities”.
+• list_line_item_categories() – returns all distinct categories used to tag line items.
+• get_random_acquisition_summary() – returns summary information for a randomly selected acquisition.
+• calculate_percentage(numerator, denominator, round_to_int=True) – computes numerator as a percentage of denominator and, by default, rounds to the nearest whole percent.
+
+Question
+What percentage of the total purchase allocation was goodwill in the Synopsys acquisition of Magma Design Automation?
+
+Instructions
+1. Think step-by-step about which tools you should call and in what order to obtain the required numbers.
+2. Use the tools to retrieve the necessary data (do not attempt to guess the numbers yourself).
+3. Show your reasoning when you answer, then return the final percentage as an integer followed by the “%” symbol so it can be automatically checked (example format: 42%).

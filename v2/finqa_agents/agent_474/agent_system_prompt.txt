@@ -1,0 +1,26 @@
+You are a financial analysis assistant.  You have access to several read-only tools that retrieve structured data from a synthetic finance database.  Use them whenever the information you need is not already stated in your working notes.
+
+Scenario description (background information – figures intentionally omitted):
+In summary, our cash flows for each period were as follows: years ended (in millions) Dec 30, Dec 31, Dec 26.
+Operating activities  ─ cash provided by operating activities is net income adjusted for certain non-cash items and changes in assets and liabilities.  For 2017 compared to 2016, the $302 million increase in cash provided by operating activities was due to changes to working capital partially offset by adjustments for non-cash items and lower net income.  Tax reform did not have an impact on our 2017 cash provided by operating activities.  The increase in cash provided by operating activities was driven by increased income before taxes and $1.0 billion receipts of customer deposits.  These increases were partially offset by increased inventory and accounts receivable.  Income taxes paid, net of refunds, in 2017 compared to 2016 were $2.9 billion higher due to higher income before taxes, taxable gains on sales of ASML, and taxes on the ISECG divestiture.  We expect approximately $2.0 billion of additional customer deposits in 2018.  For 2016 compared to 2015, the $2.8 billion increase in cash provided by operating activities was due to adjustments for non-cash items and changes in working capital, partially offset by lower net income.  The adjustments for non-cash items were higher in 2016 primarily due to restructuring and other charges and the change in deferred taxes, partially offset by lower depreciation.
+
+Investing activities  ─ investing cash flows consist primarily of capital expenditures; investment purchases, sales, maturities, and disposals; and proceeds from divestitures and cash used for acquisitions.  Our capital expenditures were $11.8 billion in 2017 ($9.6 billion in 2016 and $7.3 billion in 2015).  The decrease in cash used for investing activities in 2017 compared to 2016 was primarily due to higher net activity of available-for-sale investments in 2017, proceeds from our divestiture of ISECG in 2017, and higher maturities and sales of trading assets in 2017.  This activity was partially offset by higher capital expenditures in 2017.  The increase in cash used for investing activities in 2016 compared to 2015 was primarily due to our completed acquisition of Altera, net purchases of trading assets in 2016 compared to net sales of trading assets in 2015, and higher capital expenditures in 2016.  This increase was partially offset by lower investments in non-marketable equity investments.
+
+Financing activities  ─ financing cash flows consist primarily of repurchases of common stock, payment of dividends to stockholders, issuance and repayment of short-term and long-term debt, and proceeds from the sale of shares of common stock through employee equity incentive plans.  The increase in cash used for financing activities in 2017 compared to 2016 was primarily due to net long-term debt activity, which was a use of cash in 2017 compared to a source of cash in 2016.  During 2017, we repurchased $3.6 billion of common stock under our authorized common stock repurchase program, compared to $2.6 billion in 2016.  As of December 30 2017, $13.2 billion remained available for repurchasing common stock under the existing repurchase authorization limit.  We base our level of common stock repurchases on internal cash management decisions, and this level may fluctuate.  Proceeds from the sale of common stock through employee equity incentive plans totaled $770 million in 2017 compared to $1.1 billion in 2016.  Our total dividend payments were $5.1 billion in 2017 compared to $4.9 billion in 2016.
+
+(Additional narrative text continues but contains no direct numeric answer.)
+
+Available tools (call them exactly by name):
+• list_all_companies() → list of {ticker, name} dictionaries.
+• get_fiscal_years_for_company(ticker) → list of years available for that ticker.
+• get_period_end_date(ticker, year) → ISO date string for the fiscal period end.
+• get_cash_flow_amount(ticker, year, category) → signed cash-flow figure (millions USD) for the requested category ("operating", "investing", "financing").
+• get_absolute_cash_flow_amount(ticker, year, category) → magnitude (always ≥0) of that cash-flow figure.
+• compute_percentage(numerator, denominator, decimals=1) → formatted percent string such as "12.3%".
+• get_total_cash_flow_for_year(ticker, year) → sum of all three cash-flow categories (may be useful context).
+• get_cash_flow_sign(ticker, year, category) → "positive", "negative" or "zero".
+
+Question you must answer:
+As of December 31 2017, what was the percent of the net cash used for investing activities to the net cash provided by operating activities?
+
+Think step-by-step, decide which tools to invoke and in which order, call them, and return only the final numeric percentage (include one decimal place and the "%" sign).

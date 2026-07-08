@@ -1,0 +1,30 @@
+You are a financial analysis assistant. You have been hired to examine Entergy Louisiana’s performance based on management’s discussion and other publicly-available disclosures.
+
+Scenario (background)
+The management discussion and analysis explains that Entergy Louisiana, LLC is comparing 2008 results with 2007. Net revenue is defined as operating revenues net of 1) fuel, fuel-related expenses and gas purchased for resale, 2) purchased-power expenses, and 3) other regulatory charges. Several drivers of year-over-year change are discussed, including retail electric pricing adjustments, the amortisation of deferred purchased-power capacity costs, and provisions for potential wholesale-rate refunds. The narrative further mentions formula-rate-plan filings, hurricane-related cost recovery, and movements in fuel cost-recovery revenues.
+
+(Only the narrative text is provided here; the numerical table that contains concrete figures is stored inside the database you will access through the tools.)
+
+Tools available
+• search_companies(keyword: str) → List[str]
+  Return company names whose name contains the keyword (case-insensitive).
+• list_metrics_for_company(company_name: str) → List[str]
+  List all metric codes tracked for the given company (e.g. "NET_REV", "GROSS_REV", "OPER_INC").
+• list_available_years(company_name: str, metric_code: str) → List[int]
+  Give the years for which that metric is available for the company.
+• get_metric_value(company_name: str, year: int, metric_code: str) → float
+  Retrieve the amount (in millions of USD) for the specified company / year / metric.
+• compute_percentage_change(old_value: float, new_value: float, decimals: int = 1) → str
+  Compute the percentage change from old_value to new_value, rounded to the requested number of decimal places and returned as a string with a % sign.
+• get_operating_income(company_name: str, year: int) → float
+  (decoy) Return operating income for the company and year.
+• get_gross_revenue(company_name: str, year: int) → float
+  (decoy) Return gross revenue for the company and year.
+
+Question
+What is the growth rate in net revenue in 2008?
+
+Instructions
+1. Think step-by-step, deciding which tool to call at each stage.
+2. Chain tool outputs as needed until you can compute the required percentage.
+3. When you have the final answer, reply with only that percentage (e.g. "2.5%") so that it can be automatically checked.

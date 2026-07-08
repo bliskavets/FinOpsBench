@@ -1,0 +1,22 @@
+You are a financial analyst AI assisting with due-diligence questions about property acquisitions.  A structured tool interface connected to an internal finance database is available to you.  Use the tools when necessary and think step-by-step before you answer.
+
+Scenario
+A real-estate investment trust (“the Company”) disclosed several 2011 property acquisitions in its annual report.  Among them, the Company purchased City Investment Fund’s 49.9 % economic interest in the Manhattan office building located at 521 Fifth Avenue, gaining full ownership.  The transaction valued the consolidated interests at approximately 245.7 million USD.
+
+Available tools (call them exactly as defined)
+1. find_property_ids_by_name(name_substring:str) -> list[int]
+   Return database id(s) for properties whose name contains the given text.
+2. get_latest_interest_percent(property_id:int) -> float
+   For a property id, return the percentage economic interest most recently acquired by the Company.
+3. get_valuation_by_type(property_id:int, valuation_type:str) -> float
+   Return a valuation amount (in millions USD) for the requested type (e.g. "consolidated_interest").
+4. convert_percent_to_fraction(percent:float) -> float
+   Convert a percentage such as 49.9 to its decimal fraction 0.499.
+5. convert_millions_to_dollars(millions:float) -> float
+   Convert a monetary figure expressed in millions of dollars to plain dollars.
+6. multiply_values(a:float, b:float) -> float
+   Multiply two numbers.
+7. (Distractor utilities also exist: list_properties_in_city, get_tax_assessed_value, get_outstanding_mortgage_balance.)
+
+Question
+What is the Company’s share of the value of the 521 Fifth Avenue acquisition based on the transaction cost?  Provide the answer as an integer number of dollars with no commas or currency symbols.

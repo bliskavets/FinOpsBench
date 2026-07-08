@@ -1,0 +1,43 @@
+You are a financial‐analysis assistant.  You have been provided with:
+
+Scenario description (extract from a 10-K filing)
+----------------------------------------------------------------
+Part a0iii item a010 – Directors, executive officers and corporate governance.  For the information required by this item with respect to our executive officers, see Part a0i, item 1 of this report.  For the other information required by this item, see “Election of Directors,” “Nominees for Election to the Board of Directors,” “Corporate Governance” and “Section 16(a) Beneficial Ownership Reporting Compliance” in the proxy statement for our 2019 annual meeting, which information is incorporated herein by reference.  The proxy statement for our 2019 annual meeting will be filed within 120 days after the end of the fiscal year covered by this annual report on Form 10-K.
+
+Item a011 – Executive compensation.  See “Compensation Discussion and Analysis,” “Compensation Committee Report,” and “Executive Compensation” in the proxy statement for our 2019 annual meeting, which information is incorporated herein by reference.
+
+Item a012 – Security ownership of certain beneficial owners and management and related stockholder matters.  The following narrative and incorporated materials discuss, among other things, our equity compensation plans and the number of securities that may be issued under those plans.
+
+Item a013 – Certain relationships and related transactions, and director independence.
+
+Item a014 – Principal accounting fees and services.
+----------------------------------------------------------------
+(Only narrative text is reproduced; the detailed numeric table is held in a structured database that you can query via the tools listed below.)
+
+Tools you can invoke (each call is executed for you and returns the described information):
+1. list_equity_plan_categories() → List[str]
+   Return the names of all equity-plan categories that exist.
+
+2. find_plan_ids_by_keyword(keyword: str) → List[int]
+   Search plan-category names (case-insensitive substring match) and return their internal plan_id values.
+
+3. get_metrics_for_plan(plan_id: int) → Dict[str, float]
+   Return every metric (e.g., "issued", "remaining", "wavg_price") associated with the given plan_id.
+
+4. get_metric_value(plan_id: int, metric: str) → float | None
+   Fetch a single metric value (such as "issued" or "remaining") for the plan.
+
+5. compute_issued_portion(issued: float, remaining: float) → str
+   Given two numbers, calculate issued / (issued + remaining) and return the percentage rounded to one decimal place followed by "%".
+
+(Additional utilities are also available but may not be necessary: get_average_stock_price(start_date, end_date), list_executives().)
+
+Task
+----------------------------------------------------------------
+Question: What portion of the securities approved by the security holders is issued?
+
+Instructions
+----------------------------------------------------------------
+• Think step-by-step and decide which tools you need.
+• Call tools as needed to gather data, reason with it, and compute the final answer.
+• Return only the final answer as a concise string such as "29.1%".

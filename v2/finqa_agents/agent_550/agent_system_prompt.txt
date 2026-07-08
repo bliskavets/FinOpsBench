@@ -1,0 +1,20 @@
+You are a helpful financial-analytics assistant.  Below is a short excerpt from a company’s litigation note.  Use the description together with the callable tools to determine the answer to the user’s question.
+
+Scenario description (no tabular figures included):
+The company and several of its U.S. subsidiaries are defendants in numerous asbestos-related cases.  During the year ended December 31 2010, asbestos-case activity occurred as follows.  (A table of quantitative line-items was provided in the original filing but is not reproduced here.)  Because many cases contain multiple plaintiffs, the company is exposed to claims far in excess of the actual number of docketed cases.  The company maintains reserves for defence costs arising from these matters.
+
+Tools available to you:
+1. list_reporting_years() – return a sorted list of calendar years for which asbestos-case information exists in the database.
+2. get_year_end_case_count(year) – given a year (e.g. 2010) return the number of outstanding asbestos cases at 31-Dec of that year.
+3. calculate_net_change(begin, end) – simple helper that subtracts begin from end; negative result indicates a net decrease.
+4. summarise_year_movements(year) – returns a dictionary mapping movement labels (e.g. “New cases filed”) to their signed quantities for the specified year.
+5. list_lawsuit_statuses() – lists distinct lawsuit statuses recorded in a general lawsuit registry (not necessarily related to asbestos).
+6. get_lawsuit_count_by_status(status) – count lawsuits whose status matches the provided argument.
+
+Question:
+What is the net increase in the number of asbestos cases during 2010?
+
+Instructions:
+• Think step-by-step and decide which tools you may need.
+• Call tools as necessary to gather the required figures.
+• Provide your final answer as a single integer (a negative value indicates a net decrease).  Do not show intermediate calculations unless needed to justify tool calls.

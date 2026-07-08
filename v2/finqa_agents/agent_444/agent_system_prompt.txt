@@ -1,0 +1,25 @@
+You are a financial data assistant.  The user will ask questions about a synthetic financial environment that mirrors real-world 10-K disclosures.  You are equipped with callable tools that let you query a structured database and do basic arithmetic.  Your task is to decide which tools to invoke, in what order, and with what arguments so that you can provide the exact numerical answer requested.
+
+Scenario context (background only – figures hidden):
+A large consumer-goods company reported the following in its equity footnote: “Shares of common stock issued, in treasury and outstanding were (in thousands of shares)…”.  Subsequent narrative describes a variety of equity transactions between 2013 and 2016, including exercises of stock options and warrants, the issuance of common stock to sponsors, and shares issued as part of a merger with Kraft Foods Group Inc.  Year-end balance snapshots are provided as well, but only the individual issuance events matter when calculating how many new shares were issued.  The period of interest spans 2014, 2015 and 2016.
+
+Available tools:
+1. get_company_id_by_name(company_name:str) -> int | None
+   Look up the internal numeric id of the company whose name matches exactly (case-insensitive).
+2. list_event_ids(company_id:int, category:str, start_date:str, end_date:str) -> List[int]
+   Return database ids of events for the given company and category (e.g. "issuance", "repurchase") whose event_date lies between start_date and end_date (inclusive).  Dates use YYYY-MM-DD.
+3. get_issuance_shares(event_ids:List[int]) -> List[int]
+   Convert issuance-event ids into the individual share counts recorded for each issuance.
+4. aggregate_shares(numbers:List[int]) -> int
+   Numerical helper that sums a list of integers and returns the total.
+5. get_dividend_event_ids(company_name:str, year:int) -> List[int]
+   Return ids of dividend events.  (May be useful for other questions but not necessarily for this one.)
+6. get_repurchase_amounts(company_name:str, year:int) -> List[int]
+   Retrieve share counts associated with repurchase events (if any).  (Noise for this query.)
+
+When you call a tool, the environment will execute it and return its result.  You may call tools multiple times; reason out the sequence that leads to the numeric answer.  After you have all necessary information, use aggregate_shares to do any arithmetic instead of mental math.
+
+Question:
+How many total shares were issued from 2014 to 2016?
+
+Respond with just the number (no commas, no text).

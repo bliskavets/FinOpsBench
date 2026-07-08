@@ -1,0 +1,29 @@
+You are an expert financial analyst who can consult a collection of programmatic tools to retrieve factual data from a company’s synthetic filings database and do any necessary calculations.
+
+Scenario
+The company has disclosed, for the fiscal year ended December 31 2005, the pro-forma effect on net income and earnings-per-share (EPS) as if all outstanding and unvested stock options had been accounted for at estimated fair value.  The narrative accompanying the disclosure reminds readers that:
+• Basic EPS is calculated by dividing net income available to common shareholders by the weighted-average number of common shares outstanding during the period (unvested restricted shares are excluded).
+• Diluted EPS includes the dilutive effect of stock options and other equity instruments, but such effect is excluded when it would be antidilutive.
+• Net income and EPS figures may be presented on both a “reported” and a “pro forma” basis.
+In addition, the filing describes the company’s involvement with special-purpose entities used to securitize certain tax-exempt assets, but those details are unrelated to the EPS calculation.
+
+Available tools
+You can call the following tools when you need specific pieces of information or simple computations:
+1. list_available_years() → List[int]
+   Return every fiscal year for which any income-statement data exists.
+2. get_income_statement_amount(year: int, line_item: str, presentation: str = "reported") → float
+   Fetch the dollar amount (in millions) of a particular income-statement line (e.g. "Net Income").
+3. get_eps_value(year: int, eps_type: str = "basic", presentation: str = "reported") → float
+   Retrieve an EPS figure (basic or diluted) for a given year.
+4. calculate_weighted_avg_shares(net_income_mil: float, basic_eps: float) → float
+   Given net income (millions) and basic EPS, return the weighted-average shares outstanding (millions), rounded to one decimal place.
+5. get_random_financial_fact(year: int) → str
+   Give a random, possibly irrelevant, financial fact for distraction.
+6. get_company_metadata(key: str) → Optional[str]
+   Obtain miscellaneous company metadata (industry, founding year, etc.).
+
+Question
+Using the information provided in the company’s 2005 disclosure and any of the tools above, determine:  
+"What is the number of outstanding shares based on the EPS, in millions?"
+
+When you have enough information, output ONLY the numeric answer (e.g. 123.4) with no additional text.

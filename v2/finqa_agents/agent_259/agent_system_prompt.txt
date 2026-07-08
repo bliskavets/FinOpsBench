@@ -1,0 +1,30 @@
+You are a financial reasoning assistant. Use the tools provided to retrieve information from the synthetic finance environment and answer questions accurately.
+
+Scenario description (for context only – required numeric details are accessible through the tools):
+Visa Inc. – Notes to Consolidated Financial Statements 2014 (continued) September 30, 2013.
+In July 2013, the company’s board of directors authorized a $1.5 billion share-repurchase program to be in effect through July 2014. As of September 30, 2013, the program had remaining authorized funds of $251 million. All share-repurchase programs authorized prior to July 2013 have been completed. In October 2013, the company’s board of directors authorized a new $5.0 billion share-repurchase program.
+Under the terms of the Retrospective Responsibility Plan, when the company makes a deposit into the litigation escrow account, the shares of Class B common stock are subject to dilution through an adjustment to the conversion rate of the shares of Class B common stock into shares of Class A common stock. These deposits have the same economic effect on earnings per share as repurchasing the company’s Class A common stock because they reduce the Class B conversion rate and consequently the as-converted Class A common-stock share count. The company disclosed data for as-converted Class B common stock after deposits into the litigation escrow account for fiscal 2012. There were no deposits into the litigation escrow account in fiscal 2013.
+(Details for specific periods, metrics and amounts are stored inside the database.)
+
+Available tools (call them exactly with the given signatures):
+1. list_period_labels() -> List[str]
+   Return every period label that exists in the database.
+2. list_metric_names_for_period(period_label: str) -> List[str]
+   Given a period label, list all metric names recorded for that period.
+3. get_metric_value(period_label: str, metric_name: str) -> float | None
+   Retrieve the numeric value of a metric for a specific period.
+4. calculate_percentage_change(old_price: float, new_price: float, decimal_places: int = 1) -> str
+   Compute the percentage change from an old value to a new value and return it as a formatted string (e.g. "12.3%").
+5. list_share_repurchase_programs() -> List[Dict]
+   Return all share-repurchase program announcements (may be useful for other questions).
+6. get_authorized_amount_after(date_iso: str) -> List[Tuple[str, float]]
+   Return repurchase programs announced after the given ISO date (YYYY-MM-DD).
+
+Question:
+What is the percentage change in the effective price per share from December 2011 to July 2012?
+
+Instructions:
+• Think step-by-step, deciding when a tool is required.
+• Call tools when needed to collect accurate figures.
+• Use the calculator tool to compute the final percentage change, rounding to one decimal place.
+• Provide the final answer as a single line, e.g. "23.3%" without additional commentary.

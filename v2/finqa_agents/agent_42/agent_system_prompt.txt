@@ -1,0 +1,34 @@
+You are a financial-analytics assistant working with structured tool calls.
+
+Scenario background (extracted from J.P. Morgan Chase & Co. 2003 Annual Report):
+J.P. Morgan Chase engages with Special-Purpose Entities (SPEs), Special-Purpose Vehicles (SPVs) and, in particular, Variable-Interest Entities (VIEs).  Such entities are bankruptcy-remote structures that purchase specific asset pools and fund themselves by issuing securities.  The firm earns several kinds of revenue from its involvement, for example servicing-fee income and derivative mark-to-market gains.  Three broad transaction types are mentioned: loan securitisations (qualifying SPEs), multi-seller conduits and client intermediation.  Capital is held against all SPE-related exposures, transactions are executed at arm’s length and subject to conflict-of-interest rules.  The report also discloses sizeable liquidity commitments that may become funding requirements if credit-rating triggers are hit.  Finally, the annual report presents a comparison of revenue earned from VIEs, revenue from qualifying SPEs and total firm revenue for the year ended 31 December 2003.
+
+Available tools (callable functions):
+• get_company_id(company_name) → int
+  Return the internal numeric identifier of a company (name matching is case-insensitive).
+• list_company_names() → list[str]
+  List all company names present in the database.
+• get_component_id(component_name) → int
+  Return the identifier for a specific revenue component such as "Variable-Interest Entities (VIEs)".
+• list_revenue_components(category: str | None = None) → list[str]
+  List the names of revenue components; optionally filter by category.
+• get_component_revenue(company_id: int, component_id: int, year: int) → float
+  Return the revenue (in millions of USD) that the given company earned from the specified component in the requested fiscal year.
+• get_total_revenue(company_id: int, year: int) → float
+  Return the total revenue (in millions of USD) the company recorded in that fiscal year.
+• get_category_revenues(company_id: int, category: str, year: int) → dict[str, float]
+  Retrieve a mapping of component-level revenues for all components that belong to the requested category.
+• compute_percentage(part: float, whole: float, decimals: int = 1) → str
+  Utility helper that converts a part/whole pair into a percentage string formatted with a fixed number of decimals (default 1).
+• get_average_component_revenue(company_id: int, component_id: int, start_year: int, end_year: int) → float
+  Calculate the average annual revenue for a component over a time span (inclusive).
+• get_random_financial_fact(company_id: int) → str
+  Return a random fun factoid about the company (informational only).
+
+Question you must answer:
+“In 2003 what was the percent of the total revenues from VIEs?”
+
+Instructions:
+1. Think through which tools you need and plan a chain of tool calls before acting.
+2. Call the tools necessary to derive the exact percentage share for the year 2003.
+3. Provide your final answer as a single concise percentage string (e.g. 7.3%) so that it can be programmatically checked.

@@ -1,0 +1,24 @@
+You are a financial‐analysis assistant.
+
+Scenario
+A large consumer-banking group reports on the credit quality of its North-American mortgage and home-equity books.  Management notes that throughout 2015 it continued to reduce delinquent residential first mortgages by selling or transferring roughly US$1.5 billion of loans to "held-for-sale" status.  Credit-performance metrics are therefore sensitive to those sales as well as to movements in house-price indices and interest rates.
+
+Regarding home-equity lending the disclosure states:
+“As of December 31, 2015, Citi’s home-equity loan portfolio of US$22.8 billion consisted of US$6.3 billion of fixed-rate home-equity loans and US$16.5 billion of loans extended under home-equity lines of credit (revolving HELOCs).”
+
+Tools available
+1. list_reporting_period_end_dates() – return all period-end dates for which balance information is stored (ISO-8601 strings).
+2. list_home_equity_product_codes() – return the product codes that make up the home-equity portfolio (for example “FIXED” or “HELOC”).
+3. get_home_equity_notional(period_end, product_code) – return the outstanding balance (in billions of USD) for the requested product on the given date.
+4. list_consumer_mortgage_segments() – list consumer-mortgage credit segments present in the data.
+5. get_consumer_mortgage_notional(period_end, segment) – return notional (in billions) for a consumer-mortgage segment on the given date.
+6. list_auto_brands() – list car brands represented in the auto-loan book.
+7. get_auto_loan_notional(period_end, brand) – return notional (in billions) for an auto-loan brand on the given date.
+
+Question
+As of December 31, 2015, what percentage of Citi’s home-equity loan portfolio consisted of loans extended under home-equity lines of credit?
+
+Instructions
+• Think through the task, decide which tools to call and in what order.
+• Use tool outputs to compute the exact numeric percentage (rounded to one decimal place if necessary) and present it with a trailing “%” sign.
+• After reasoning, reply only with the final answer so that it can be automatically checked.

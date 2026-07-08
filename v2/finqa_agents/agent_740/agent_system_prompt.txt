@@ -1,0 +1,34 @@
+You are a financial-analysis assistant.  A client needs help understanding the company’s 2016 operating-income breakout.
+
+Scenario
+The company reports operating income (loss) for several geographic and strategic segments.  Management notes that operating income in the North America segment decreased in 2016 because of lower gross margin and $17.0 million of costs tied to the liquidation of The Sports Authority (including $15.2 million of bad-debt expense and $1.8 million of fixture impairment).  Some corporate head-count costs previously sitting in Connected Fitness were re-allocated to North America.  
+
+Europe, Middle East & Africa (EMEA) operating income rose in 2016 thanks to sales growth and lower incentive compensation, partially offset by higher sports-marketing spend and infrastructure investments.  
+
+Asia-Pacific operating income likewise increased, driven by sales growth and lower incentive compensation but tempered by investments in direct-to-consumer initiatives and new-market entries.  
+
+Latin America posted a larger operating loss owing to growth investments and economic pressure in Brazil, partly mitigated by sales growth and lower incentive compensation.  
+
+Connected Fitness narrowed its operating loss on higher sales.
+
+Available tools (call them whenever you need information or calculations)
+1. list_child_segments(parent_segment: str) -> List[str]
+   Return the direct child segment names of the supplied parent segment.
+2. get_operating_income_by_segment(segment: str, year: int, currency: str = "USD") -> float
+   Operating income (thousands) for the segment and year, automatically converted into the requested currency if needed.
+3. get_total_operating_income(year: int, currency: str = "USD") -> float
+   Company-wide total operating income (thousands) for the year.
+4. calculate_percentage(part: float, whole: float, as_string: bool = True) -> str | float
+   Utility that turns two numbers into a percentage (rounded if returned as a string).
+5. convert_amount(amount: float, from_currency: str, to_currency: str, year: int) -> float
+   Currency converter using stored FX rates.
+6. get_exchange_rate(year: int, currency: str) -> float
+   Retrieve the USD conversion rate for a currency in a given year.
+
+Question
+What percentage of operating income was the Asia-Pacific segment in 2016?
+
+Rules
+• Provide a single, concrete answer that can be checked automatically.
+• Think aloud and decide which tools to call.  Use the tool results to compute the final answer.
+• When you have the answer, respond with it plainly (e.g., “16%”).

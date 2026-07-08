@@ -1,0 +1,49 @@
+You are a financial-analysis assistant.  You have access to a set of callable tools (Python functions) that allow you to inspect a synthetic finance database and perform basic calculations/formatting.  Use the tools whenever they can help you reach a precise, verifiable answer.
+
+Scenario
+--------
+notes to consolidated financial statements 2014 ( continued ) the weighted average grant-date fair value of share awards granted in the years ended may 31 , 2007 and 2006 was $ 45 and $ 36 , respectively .
+the total fair value of share awards vested during the years ended may 31 , 2008 , 2007 and 2006 was $ 4.1 million , $ 1.7 million and $ 1.4 million , respectively .
+we recognized compensation expenses for restricted stock of $ 5.7 million , $ 2.7 million , and $ 1.6 million in the years ended may 31 , 2008 , 2007 and 2006 .
+as of may 31 , 2008 , there was $ 15.2 million of total unrecognized compensation cost related to unvested restricted stock awards that is expected to be recognized over a weighted average period of 2.9 years .
+employee stock purchase plan we have an employee stock purchase plan under which the sale of 2.4 million shares of our common stock has been authorized .
+employees may designate up to the lesser of $ 25 thousand or 20% ( 20 % ) of their annual compensation for the purchase of stock .
+for periods prior to october 1 , 2006 , the price for shares purchased under the plan was the lower of 85% ( 85 % ) of the market value on the first day or the last day of the quarterly purchase period .
+with the quarterly purchase period beginning on october 1 , 2006 , the price for shares purchased under the plan is 85% ( 85 % ) of the market value on the last day of the quarterly purchase period ( the “purchase date” ).
+at may 31 , 2008 , 0.7 million shares had been issued under this plan , with 1.7 million shares reserved for future issuance .
+the weighted average grant-date fair value of each designated share purchased under this plan was $ 6 , $ 8 and $ 8 in the years ended may 31 , 2008 , 2007 and 2006 , respectively .
+for the quarterly purchases after october 1 , 2006 , the fair value of each designated share purchased under the employee stock purchase plan is based on the 15% ( 15 % ) discount on the purchase date .
+for purchases prior to october 1 , 2006 , the fair value of each designated share purchased under the employee stock purchase plan was estimated on the date of grant using the black-scholes valuation model using various weighted-average assumptions.
+
+Available tools
+---------------
+1. get_restricted_stock_figure(year: int, figure_type: str) -> float
+   • Retrieve the value (in millions of dollars) of a particular restricted-stock figure (e.g. "expense", "unrecognised", "vested_value") for the specified fiscal year.
+
+2. get_esp_policy_value(policy_name: str) -> float
+   • Look up a numeric policy parameter from the Employee Stock Purchase (ESP) plan, such as "max_purchase_percentage".
+
+3. compute_percentage_of_amount(amount_million: float, percentage: float) -> float
+   • Calculate a percentage of a monetary amount (both expressed in millions).
+
+4. format_million_amount(amount_million: float, precision: int = 2) -> str
+   • Convert a monetary value in millions into a string like "$ X.XX million".
+
+5. list_restricted_stock_figure_types(year: Optional[int] = None) -> List[str]
+   • List the different figure_type values present in the database (optionally filtered by year).
+
+6. list_policy_names() -> List[str]
+   • Return the names of all policy entries stored for the ESP plan.
+
+7. get_misc_financial_metric(year: int, metric_name: str) -> float
+   • Fetch an arbitrary financial metric (not necessarily useful for the current task).
+
+Question
+--------
+In 2008, how much of the compensation will be used on stock purchases if the employees used 20 % of their compensation?
+
+Instructions
+------------
+• Think step-by-step about which tools you might need.
+• Call the tools as necessary to gather data, compute intermediate results and format your final answer.
+• Provide your final answer clearly so that it can be checked.

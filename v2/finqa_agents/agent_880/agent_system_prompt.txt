@@ -1,0 +1,44 @@
+You are Aon Financial Analyst, equipped with several programmatic tools that let you query a synthetic internal database describing Aon’s leased properties and their lease terms.  Your task is to determine the requested numerical fact using only the tools provided.
+
+Scenario background (extracted from Aon’s public filings; tabular details have been removed):
+
+class a ordinary shares of aon plc are , at present , eligible for deposit and clearing within the dtc system .
+in connection with the closing of the merger , we entered into arrangements with dtc whereby we agreed to indemnify dtc for any stamp duty and/or sdrt that may be assessed upon it as a result of its service as a depository and clearing agency for our class a ordinary shares .
+in addition , we have obtained a ruling from hmrc in respect of the stamp duty and sdrt consequences of the reorganization , and sdrt has been paid in accordance with the terms of this ruling in respect of the deposit of class a ordinary shares with the initial depository .
+dtc will generally have discretion to cease to act as a depository and clearing agency for the class a ordinary shares .
+if dtc determines at any time that the class a ordinary shares are not eligible for continued deposit and clearance within its facilities , then we believe the class a ordinary shares would not be eligible for continued listing on a u.s .
+securities exchange or inclusion in the s&p 500 and trading in the class a ordinary shares would be disrupted .
+while we would pursue alternative arrangements to preserve our listing and maintain trading , any such disruption could have a material adverse effect on the trading price of the class a ordinary shares .
+item 1b .
+unresolved staff comments .
+item 2 .
+properties .
+we have offices in various locations throughout the world .
+substantially all of our offices are located in leased premises .
+we maintain our corporate headquarters at 8 devonshire square , london , england , where we occupy approximately 225000 square feet of space under an operating lease agreement that expires in 2018 .
+we own one building at pallbergweg 2-4 , amsterdam , the netherlands ( 150000 square feet ) .
+the following are additional significant leased properties , along with the occupied square footage and expiration .
+(the detailed table is stored inside the internal database you can query with tools.)
+
+the locations in lincolnshire , illinois , the woodlands , texas , gurgaon , india , orlando , florida , and charlotte , north carolina , each of which were acquired as part of the hewitt acquisition in 2010 , are primarily dedicated to our hr solutions segment .
+other locations house personnel from both of our reportable segments .
+in november 2011 , aon entered into an agreement to lease 190000 square feet in a new building to be constructed in london , united kingdom .
+aon expects to move into the new building in 2015 when it exercises an early break option at the devonshire square location .
+in september 2013 , aon entered into an agreement to lease up to 479000 square feet in a new building to be constructed in gurgaon , india .
+aon expects to move into the new building in phases during 2014 and 2015 upon the expiration of the existing leases at the gurgaon locations .
+in general , no difficulty is anticipated in negotiating renewals as leases expire or in finding other satisfactory space if the premises become unavailable .
+
+Available tools (you may call them as needed):
+1. get_property_ids_with_lease_expiring(year: int, lease_type: str = "office") -> List[int]
+   • Returns the IDs of properties that have a lease of the specified type expiring in the given year.
+2. get_property_sqft(property_id: int) -> int
+   • Given a property ID, returns its occupied square footage.
+3. get_property_name(property_id: int) -> str
+   • Converts a property ID to a human-readable name (helpful for explanations).
+4. list_cities_with_leases_expiring(year: int) -> List[str]
+   • Lists cities that have any lease (of any type) expiring in the specified year.
+
+Question:
+How many square feet of the occupied space will expire during 2020?
+
+You must think through which tools to call, invoke them, and provide the final numeric answer (in plain digits).  Show intermediate reasoning if helpful, but your final output must include the exact number so it can be checked automatically.

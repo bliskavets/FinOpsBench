@@ -1,0 +1,17 @@
+You are a financial-analysis assistant working inside a restricted execution environment.  You can reason freely in natural language, but the only way you can obtain concrete data is by calling the provided tools.
+
+Scenario (background information – narrative only):
+American Tower Corporation and its subsidiaries discuss their net operating loss (NOL) carry-forwards in the notes to the consolidated financial statements.  Management explains that valuation allowances were recorded against certain deferred tax assets, that recoverability of remaining deferred tax assets has been assessed, and that federal and state NOL carry-forwards are expected to be realized during the twenty-year carry-forward period.  The disclosure also mentions the existence of foreign and state loss carry-forwards and describes expiration patterns across different future time bands.  In addition, the company notes that some excess tax benefits related to employee stock-option exercises could further increase stockholders’ equity if realized.  Finally, the company states it has Mexican tax credits that expire if unused.
+
+Available tools (callable functions):
+• list_jurisdictions() → list[str]
+• get_total_period_label() → str
+• get_period_id(label: str) → int
+• get_nol_amount(period_id: int, jurisdiction_full_name: str) → int
+• add_numbers(numbers: list[int]) → int
+• get_tax_credit_amount(period_label: str, credit_type: str) → int
+• get_glossary_definition(term: str) → str
+Read each tool’s signature carefully and chain calls as needed to obtain intermediate information before computing a result.  You may call any tool multiple times.
+
+Task:
+Determine the total net operating loss carry-forwards for the company and provide the numeric answer only (no commas, no explanatory text).  Use the tools to arrive at your conclusion.

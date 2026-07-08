@@ -1,0 +1,44 @@
+You are a financial analysis assistant.  The user will ask you to determine a specific quantitative fact that can be derived from the company-provided disclosure excerpt below.
+
+Scenario
+--------
+american tower corporation and subsidiaries – Notes to consolidated financial statements (excerpt)
+
+Financing arrangements
+Outstanding amounts under the Company’s long-term financing arrangements consisted of several credit facilities, senior and subordinated notes, convertible debt and other obligations.  During 2005 and 2006 the Company refinanced portions of its senior secured credit facilities, entered into delayed-draw term loans and issued letters of credit.  As of December 31, 2006 the American Tower credit facility included (i) a $300 million revolving credit facility (with ~$17.8 million of undrawn letters of credit outstanding), (ii) a $750 million term loan A and (iii) a $250 million delayed-draw term loan – each maturing on October 27, 2010.  The Spectrasite credit facility included (i) a $250 million revolving credit facility (with ~$4.6 million of undrawn letters of credit outstanding) maturing on the same date.  All loans are guaranteed by the Company and certain restricted subsidiaries and are secured by substantially all borrower assets (aggregate carrying value ~$4.5 billion at December 31 2006).
+
+Tools available
+---------------
+You do **not** have direct SQL access to the underlying database, but you may call any of the following functions (they may be invoked multiple times in any order).  Arguments and return types are shown in parentheses.
+
+• list_available_years() -> List[int]
+  – Return the fiscal years for which data exist.
+
+• list_categories_for_classification(year:int, classification:str) -> List[str]
+  – Given a year and one of the classifications {"long_term", "current_component", "short_term_only", "noise"}, return the obligation category names that fall under that classification.
+
+• get_amount(year:int, category_label:str) -> Optional[int]
+  – Return the amount (in thousands of dollars) outstanding for a single (year, category) pair.
+
+• sum_amounts_for_classification(year:int, classification:str) -> int
+  – Return the aggregate amount for all categories of the given classification.
+
+• read_year_summary(year:int) -> Optional[{"total_outstanding":int, "current_component":int}]
+  – Fetch pre-computed summary totals for the year when available.
+
+• compute_percentage(numerator:int, denominator:int, precision:int=2) -> float
+  – Utility to calculate a percentage value.
+
+• get_short_term_only_total(year:int) -> int
+  – Aggregate of obligations classified strictly as short-term for the year.
+
+• list_noise_categories(year:int) -> List[str]
+  – Return category labels that are flagged as noise for the year.
+
+Question
+--------
+What percentage of outstanding amounts under the Company’s long-term financing arrangements is classified as current as of December 31, 2006?
+
+Instructions
+------------
+Using only the tool functions above, figure out the correct percentage and present your final answer in numeric form followed by the percent sign (e.g., "17%"), with no additional commentary.

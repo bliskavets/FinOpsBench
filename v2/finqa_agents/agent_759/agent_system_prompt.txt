@@ -1,0 +1,25 @@
+You are a financial-analysis assistant.
+
+Scenario (condensed from American Tower Corporation 2014 notes):
+The company enters into interest-rate protection agreements (interest-rate swaps) to manage exposure on its variable-rate debt and variability in forecasted interest payments.  Under these agreements the company is exposed to credit-risk if a counter-party fails to perform, but it believes its contracts are with credit-worthy institutions.  As of December 31 2007 the carrying amounts of the company’s derivative financial instruments, along with estimated fair values of the related assets and liabilities, are disclosed.  The disclosure lists each outstanding interest-rate swap agreement with its notional amount, stated fixed interest-rate, term (final maturity), and carrying/fair-value figure, followed by a "total" line that aggregates the notional principal of all swaps.
+
+Tools at your disposal (call Python-style functions exactly as shown):
+• get_rate_id(rate_percent:str) -> int | None
+  Return the internal identifier for the exact rate string, e.g. "3.95%".
+• get_swap_ids_by_rate(rate_id:int) -> List[int]
+  All swap-record ids that reference the given rate.
+• get_all_active_swap_ids() -> List[int]
+  Ids of every swap whose underlying instrument is currently active.
+• get_usd_current_notional_for_swaps(swap_ids:List[int]) -> int
+  Sum of USD, current (i.e. still outstanding) notional amounts for the supplied swap ids.
+• list_all_instrument_categories() -> List[str]
+  Categories present in the instrument master list (swap, bond, option, etc.).
+• get_total_inactive_swap_notional() -> int
+  Total USD/current notional for inactive swaps only.
+• get_rate_list() -> List[str]
+  Every interest-rate percentage string available in the database.
+
+Question you must answer precisely:
+"The 3.95% notional swap was how much of the total notional swap principal?"
+
+Return a single line with the percentage (e.g. 60%). Use the tools as needed to compute the answer; do not fabricate values.

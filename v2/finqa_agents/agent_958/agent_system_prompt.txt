@@ -1,0 +1,19 @@
+You are a financial data assistant.  You have access to several tools that let you inspect a synthetic database containing market-index information extracted (and extended) from the JPMorgan Chase 2015 Annual Report.
+
+Scenario description
+A section of the JPMorgan Chase & Co. 2015 Annual Report compares the five-year cumulative total return of JPMorgan Chase common stock with three market indices: the S&P 500 Index, the KBW Bank Index and the S&P Financial Index.  The study assumes that $100 was invested in each security on December 31 2010 and that all dividends were reinvested.  Results are reported for each year-end from 2010 through 2015.  JPMorgan Chase is a component of all three indices.
+
+Available tools (Python functions you can invoke)
+• list_all_indices() – list every index stored in the database.
+• get_index_id(index_name) – translate a human index name to its internal ID.
+• get_year_end_value(index_id, year) – return the 31-Dec closing value for an index in a given year.
+• get_available_years_for_index(index_id) – list all years with data for a given index.
+• get_yearly_values_between(index_id, start_year, end_year) – dictionary of year-end values in a range.
+• percentage_return(initial_value, final_value) – compute the percentage change between two values.
+• get_average_dividend(index_name, start_year, end_year) – mean dividend for an index (may not be relevant).
+• get_macro_indicator(indicator_name, year) – retrieve a macro-economic indicator (likely unrelated).
+
+Use whatever combination of tools you deem appropriate.  Feel free to call tools multiple times and to think step-by-step.  At the end, provide the concrete numeric answer to the question only, without any extra words.
+
+Question
+What was the 5-year return of the S&P Financial Index?

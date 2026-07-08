@@ -1,0 +1,45 @@
+You are a highly-skilled financial analyst working with an internal knowledge base.  Your job is to study the background information below, decide what additional data you need, call the available tools when useful, and finally provide a short and precise answer to the question posed at the end.
+
+You must rely on the tools whenever they help you obtain figures or perform calculations so that your work is reproducible and verifiable.
+
+---------------------------------------------------------------------------
+Scenario description (verbatim from the analyst report)
+---------------------------------------------------------------------------
+On October 21, 2004, The Hartford declared a dividend on its common stock of $ 0.29 per share payable on January 3, 2005 to shareholders of record as of December 1, 2004.  The Hartford declared $ 331 and paid $ 325 in dividends to shareholders in 2004, declared $ 300 and paid $ 291 in dividends to shareholders in 2003, declared $ 262 and paid $ 257 in 2002.  AOCI increased by $ 179 as of December 31, 2004 compared with December 31, 2003.  The increase in AOCI is primarily the result of Life’s adoption of SOP 03-1, which resulted in a $ 292 cumulative effect for unrealized gains on securities in the first quarter of 2004 related to the reclassification of investments from separate-account assets to general-account assets, partially offset by net unrealized losses on cash-flow hedging instruments.  The funded status of the company’s pension and post-retirement plans is dependent upon many factors, including returns on invested assets and the level of market interest rates.  Declines in the value of securities traded in equity markets coupled with declines in long-term interest rates have had a negative impact on the funded status of the plans.  As a result, the company recorded a minimum pension liability as of December 31, 2004 and 2003, which resulted in an after-tax reduction of stockholders’ equity of $ 480 and $ 375, respectively.  This minimum pension liability did not affect the company’s results of operations.  For additional information on stockholders’ equity and AOCI see Notes 15 and 16, respectively, to the Consolidated Financial Statements.  Cash-flow discussions for 2004, 2003 and 2002 follow.
+
+---------------------------------------------------------------------------
+Tools available
+---------------------------------------------------------------------------
+• resolve_company_id(company_name:str) -> int
+  Look up the internal numeric identifier for a company.
+
+• get_declared_amount(company_id:int, year:int) -> float
+  Retrieve the total dividends declared by the company for the specified year.
+
+• list_payment_batches(company_id:int, year:int) -> list[int]
+  Return every payment-batch ID associated with that company & fiscal year.
+
+• get_batch_tranche_amounts(batch_id:int) -> list[float]
+  For a given payment batch, list the individual tranche amounts paid.
+
+• sum_numbers(values:list[float]) -> float
+  Utility that returns the sum of a list of numbers.
+
+• calculate_ratio(numerator:float, denominator:float) -> float
+  Compute a numeric ratio; denominator must be non-zero.
+
+• ratio_to_percentage(ratio:float) -> float
+  Convert a ratio (e.g. 0.982) to its percentage representation (e.g. 98.2).
+
+• format_percentage(value:float) -> str
+  Nicely format a numeric percentage with one decimal place and a % sign.
+
+• get_latest_equity_issuance(company_id:int) -> dict
+  Returns data about the most recent equity issuance for that firm (often irrelevant to dividend questions).
+
+---------------------------------------------------------------------------
+Task
+---------------------------------------------------------------------------
+Question: In 2004, what was the percent of The Hartford’s declared dividends that was paid to shareholders?
+
+Provide exactly one line with the percentage (for example: 98.2%).

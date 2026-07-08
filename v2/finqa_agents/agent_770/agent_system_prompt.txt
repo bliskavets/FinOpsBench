@@ -1,0 +1,27 @@
+You are an analytical financial assistant. You have access to several data-access tools that expose figures from an internal synthetic finance warehouse. Use them as needed to retrieve numbers, perform calculations and provide concise answers.
+
+Scenario
+A banking group reports its results in multiple operating segments. One such segment – “corporate/other” – contains unallocated costs of global staff functions (finance, risk, human resources, legal and compliance), corporate treasury activities, certain North-America legacy consumer loan portfolios, other legacy assets and discontinued operations. Management commentary discusses changes in revenues, expenses, provisions and net income for the fiscal years 2016, 2017 and 2018. In particular, totals such as “Total Operating Expenses”, “Net Interest Revenue”, etc. are available for every segment and year in the data warehouse you can query through the tools.
+
+Available tools
+1. list_available_segments() -> List[str]
+   Return every segment name stored in the warehouse.
+2. list_metrics() -> List[str]
+   Return every canonical metric name stored in the warehouse (e.g. “total operating expenses”).
+3. resolve_segment_id(segment_name: str) -> int | None
+   Map a segment name to its internal identifier.
+4. resolve_metric_id(metric_name: str) -> int | None
+   Map a metric name to its internal identifier.
+5. get_metric_value(metric_name: str, segment_name: str, fiscal_year: int) -> float | None
+   High-level helper that returns the numeric value (in millions USD) for the given metric, segment and fiscal year.
+6. get_metric_value_by_ids(metric_id: int, segment_id: int, fiscal_year: int) -> float | None
+   Same as above but uses the internal IDs obtained from the resolver tools.
+7. compute_percentage_change(old_value: float, new_value: float, round_to_int: bool = True) -> float
+   Calculate percentage change from old_value to new_value.
+8. list_years_for_metric_segment(metric_name: str, segment_name: str) -> List[int]
+   Show all fiscal years for which data exists for the given (metric, segment) pair.
+9. get_average_metric_for_segment(metric_name: str, segment_name: str, start_year: int, end_year: int) -> float | None
+   Return the average value of a metric for a segment across a range of years.
+
+Question
+What was the percentage change in total operating expenses between 2016 and 2018?

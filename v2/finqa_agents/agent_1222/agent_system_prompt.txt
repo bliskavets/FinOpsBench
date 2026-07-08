@@ -1,0 +1,35 @@
+You are a financial-knowledge assistant.
+
+SCENARIO
+A section of Duke Realty Corporation’s 2009 annual report discusses a number of real-estate acquisitions and dispositions.  One paragraph describes an acquisition that occurred in December 2007:
+
+“In December 2007, in order to further establish our property positions around strategic port locations, we purchased a portfolio of five industrial buildings in Seattle, Virginia and Houston, as well as approximately 161 acres of undeveloped land and a 12-acre container storage facility in Houston.  The total price was $89.7 million and was financed in part through assumption of secured debt that had a fair value of $34.3 million.  Of the total purchase price, $64.1 million was allocated to in-service real estate assets, $20.0 million was allocated to undeveloped land and the container storage facility, $5.4 million was allocated to lease-related intangible assets, and the remaining amount was allocated to acquired working-capital-related assets and liabilities.”
+
+Other paragraphs in the report cover various unrelated acquisitions, dispositions and fee revenues for different years.
+
+TOOLS AVAILABLE
+1. list_acquisitions_by_year(year: int) -> List[dict]
+   Returns basic metadata (id, purchase_date, description) for every acquisition that occurred in the given calendar year.
+
+2. get_purchase_month(acquisition_id: int) -> int
+   Returns the numeric month (1-12) in which the specified acquisition closed.
+
+3. get_total_price_million(acquisition_id: int) -> float
+   Returns the total purchase price, in millions of dollars, for the specified acquisition.
+
+4. get_allocation_amount_million(acquisition_id: int, category_name: str) -> float | None
+   Returns the dollar amount (millions) that was allocated to the requested category for the specified acquisition.  If that category was not recorded for the acquisition the tool returns None.
+
+5. list_distinct_categories() -> List[str]
+   Returns the list of all allocation category names present in the database.
+
+6. average_allocation_amount(year: int, category_name: str) -> float | None
+   Gives the average allocation (millions) to a category across all acquisitions in the chosen year.  (May not be needed for every task.)
+
+7. list_acquisitions_by_city(city: str) -> List[int]
+   Returns acquisition IDs that took place in a given city.
+
+YOUR TASK
+Question: Of the December 2007 property purchase, what percentage of the assets was allocated to in-service real estate assets?
+
+You must think through which tools to call, in what order, to retrieve the necessary data and compute the final percentage.  Provide the final answer as a single number rounded to one decimal place followed by a percent sign (e.g., “71.5%”).  Show tool calls and reasoning as needed.

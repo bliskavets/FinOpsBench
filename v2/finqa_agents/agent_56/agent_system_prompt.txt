@@ -1,0 +1,31 @@
+You are a financial data-analyst LLM asked to answer a question about PNC’s customer-related trading disclosure.  You do NOT have direct access to the raw filing table that contains the figures – instead you can query a synthetic financial database through the callable tools listed below.
+
+Scenario overview (extracted narrative – numerical table removed):
+Simulations assume that as assets and liabilities mature, they are replaced or repriced at then-current market rates.  Forward projections of purchase-accounting accretion are considered when forecasting net interest income.  The LIBOR/swap yield curves for the base-rate scenario and alternate scenarios one year forward are monitored.  Fourth-quarter 2013 interest-sensitivity analyses indicate that the consolidated balance-sheet position benefits from an increase in interest rates and an upward-sloping yield curve.  Management believes that the deposit-funding base and balance-sheet flexibility allow adjustment to changing interest-rate and market conditions.
+
+Within market-risk management, customer-related trading risk arises from fixed-income securities, derivatives and foreign-exchange transactions executed to support customers’ investing and hedging activity.  These transactions, their hedges and the credit-valuation adjustment related to the customer-derivatives portfolio are marked to market daily and reported as customer-related trading activity.  Value-at-Risk (VaR) with a 95 percent confidence interval is the primary metric used to measure and monitor this market risk.  A diversified VaR reflects empirical correlations across asset classes.  During 2013 the diversified 95 percent VaR ranged between 1.7 and 5.5 million dollars, averaging 3.5 million; during 2012 it ranged between 1.1 and 5.3 million, averaging 3.2 million.  Back-testing compares daily gains or losses to the prior-day VaR using a 500-day look-back period.
+
+A table (not shown here) summarises customer-related trading revenue for several categories, including the line item “noninterest income” for each of the years 2013 and 2012.
+
+Question to answer:
+For 2013 and 2012, what was total noninterest income (in millions of dollars)?  Provide the combined total for those two years as an integer representing millions.
+
+You have access to the following tools that query the synthetic database or perform helper calculations.  Use them as needed to discover the required figures and compute the final answer.
+
+1. list_subcategories_for_category(category: str) -> List[str]
+   Return the available sub-categories for the supplied high-level income category.
+
+2. get_income_category_id(category: str, subcategory: str) -> int
+   Resolve the database identifier (category_id) for a given category/sub-category pair.
+
+3. get_income_amount(category_id: int, fiscal_year: int) -> int
+   Retrieve the amount (in millions) for the specified category identifier and fiscal year.
+
+4. sum_numbers(numbers: List[int]) -> int
+   Utility that returns the sum of the provided integers.
+
+Additional (potentially irrelevant) tools:
+5. list_risk_metrics() -> List[str]
+6. get_risk_metric_value(metric_name: str, fiscal_year: int) -> float
+
+When you answer, supply ONLY the numeric total (no explanation).  Think step-by-step, decide which tools to call, collect the necessary values for 2013 and 2012, add them, and output the result.

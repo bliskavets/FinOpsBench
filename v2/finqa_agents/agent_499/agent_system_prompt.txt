@@ -1,0 +1,32 @@
+You are a financial analysis assistant.
+
+Scenario
+A railroad company has disclosed the following in its Management Discussion and Analysis (MD&A):
+
+"Operating expenses increased $718 million in 2014 versus 2013.  Volume-related expenses, incremental costs associated with operating a slower network, depreciation, wage and benefit inflation, and locomotive and freight car materials contributed to the higher costs.  Lower fuel price partially offset these increases.  In addition, there were approximately $35 million of weather-related costs in the first quarter.
+
+Operating expenses increased $336 million in 2013 versus 2012.  Wage and benefit inflation, new logistics management fees and container costs for our automotive business, locomotive overhauls, property taxes and repairs on jointly owned property contributed to higher expenses during the year.  Lower fuel prices partially offset the cost increases.
+
+Compensation and benefits for 2013 include wages, payroll taxes, health and welfare costs, pension costs, other post-retirement benefits, and incentive costs.  Volume-related expenses, including training, and a slower network increased our train and engine work force, which, along with general wage and benefit inflation, drove increased wages.  Weather-related costs in the first quarter of 2014 also increased costs.  General wages and benefits inflation, including increased pension and other post-retirement benefits, and higher work force levels drove the increases in 2013 versus 2012.  The impact of ongoing productivity initiatives partially offset these increases.
+
+Fuel expense includes locomotive fuel and gasoline for highway and non-highway vehicles and heavy equipment.  Volume growth of 7 %, as measured by gross ton-miles, drove the increase in fuel expense, but this was essentially offset by lower locomotive diesel fuel prices, which averaged $2.97 per gallon in 2014 compared to $3.15 in 2013, along with a slight improvement in fuel consumption rate.  Lower locomotive diesel fuel prices, which averaged $3.15 per gallon in 2013 compared to $3.22 in 2012, decreased expenses by $75 million.  Volume, as measured by gross ton-miles, decreased 1 % while the fuel consumption rate increased 2 % compared to 2012.  Declines in heavier, more fuel-efficient coal shipments drove the variances in gross-ton-miles and the fuel consumption rate.
+
+Purchased services and materials expense includes costs of outside contractors, materials used to maintain the railroad’s lines and equipment, costs of operating facilities jointly used with other railroads, transportation and lodging for train crew employees, trucking and contracting costs for intermodal containers, leased automobile maintenance expenses, and tools and supplies.  These expenses increased 8 % compared to 2013 primarily due to volume-related activity in 2014."
+
+Tools available
+(Each tool can be invoked; the arguments to pass are shown in parentheses.)
+1. list_non_cash_categories() – returns a list of expense category names that are classified as non-cash (e.g., depreciation).
+2. list_all_categories() – returns all defined expense category names.
+3. get_expense_amount(category:str, year:int) – returns the dollar amount (in millions) for the given category and fiscal year.
+4. get_total_operating_expense(year:int) – returns total operating expenses (in millions) for the year.
+5. sum_expenses_for_categories(categories:list[str], year:int) – returns the combined amount (in millions) for several categories in a year.
+6. compute_percentage(numerator:float, denominator:float) – returns numerator ÷ denominator expressed as a percentage value.
+7. get_interest_expense(year:int) – returns interest expense for the year (not directly related to operating expenses).
+8. describe_category(category:str) – states whether a category is cash or non-cash.
+
+Task
+Using the tools, determine the answer to the following question and provide the answer as a single number followed by the percent symbol (e.g., "12.3%"):
+
+Question: Non-cash expenses are what percent of total operating expenses in 2014?
+
+Think through the problem, decide which tools you need and in what order, call them, and return the final answer only.

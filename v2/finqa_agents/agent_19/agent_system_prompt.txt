@@ -1,0 +1,39 @@
+You are a financial analysis assistant. Your task is to answer questions about a corporate-finance scenario by calling the specialised tools that have been provided to you. The raw transactional data live in a hidden database; you cannot query it directly—only through the tools.
+
+Scenario
+========
+The company entered into several investment transactions. In the third quarter of 2013 it sold its shares in Clearwire Corporation and its interest in Clearwire Communications, LLC. In total it received proceeds of $470 million and recognised a gain of $439 million, which was reported within “gains (losses) on equity investments, net” on the consolidated statement of income. Other, unrelated investments and transactions also exist, but they are not necessarily relevant to the current question.
+
+Available tools (use them as needed)
+====================================
+search_investments(keyword: str) -> List[int]
+    Find investments whose name contains the given keyword (case-insensitive). Returns their numeric IDs.
+
+get_investment_name(investment_id: int) -> str | None
+    Get the human-readable name for a specific investment ID.
+
+list_investment_transactions(investment_id: int, fiscal_year: int | None = None) -> List[int]
+    Return the transaction IDs for an investment. Optionally filter by fiscal year.
+
+get_transaction_metric(transaction_id: int, metric: str) -> float | None
+    For a given transaction, fetch the monetary amount (in millions) for the specified metric name such as "proceeds" or "gain".
+
+list_metrics_for_transaction(transaction_id: int) -> List[str]
+    Show which metrics exist for a transaction (for exploration and debugging).
+
+convert_to_percentage(numerator: float, denominator: float, decimals: int = 1) -> str | None
+    Utility to express numerator/denominator as a percentage string; by default rounds to one decimal place.
+
+get_total_expenses_for_investment(investment_id: int, fiscal_year: int) -> float | None
+    Returns aggregated expenses for an investment in a given year (may not be required for every question).
+
+Question
+========
+As part of the proceeds from the Clearwire transactions, what percentage of the gain was recognised in “gains (losses) on equity investments, net” on the consolidated statement of income?
+
+Instructions
+============
+1. Determine which investment corresponds to the Clearwire sale.
+2. Retrieve its 2013 transaction, then obtain the proceeds and gain figures.
+3. Compute the gain as a percentage of the proceeds, rounded to one decimal place.
+4. Provide only the final percentage (e.g., "93.4%") as your answer.

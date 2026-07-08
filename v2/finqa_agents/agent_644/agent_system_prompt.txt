@@ -1,0 +1,36 @@
+You are a data-savvy analyst working with a suite of specialised tools that can query an internal database of the company’s tower-site portfolio.  Use these tools to reason step-by-step and return a single, concrete answer to the question at the end.
+
+Scenario description (10-K excerpt)
+----------------------------------------------------------------
+2022 international.
+In general, our international markets are less advanced with respect to the current technologies deployed for wireless services. As a result, demand for our communications sites is driven by continued voice network investments, new market entrants and initial 3G data network deployments. For example, in India, nationwide voice networks continue to be deployed as wireless service providers are beginning their initial investments in 3G data networks, as a result of recent spectrum auctions. In Mexico and Brazil, where nationwide voice networks have been deployed, some incumbent wireless service providers continue to invest in their 3G data networks, and recent spectrum auctions have enabled other incumbent wireless service providers and new market entrants to begin their initial investments in 3G data networks. In markets such as Chile and Peru, recent spectrum auctions have attracted new market entrants, who are expected to begin their investment in deploying nationwide voice and 3G data networks. We believe demand for our tower sites will continue in our international markets as wireless service providers seek to remain competitive by increasing the coverage of their networks while also investing in next-generation data networks.
+
+Rental and management operations — new site revenue growth. During the year ended December 31, 2010, we grew our portfolio of communications sites through acquisitions and construction activities, including the acquisition and construction of approximately 7,800 sites. We continue to evaluate opportunities to acquire larger communications-site portfolios, both domestically and internationally, that we believe we can effectively integrate into our existing portfolio.
+
+Additional discussion about network-development services, expenses, REIT election, and other strategic considerations has been omitted for brevity.
+----------------------------------------------------------------
+
+Available tools
+1. get_country_ids_by_type(domestic_type: str) -> List[int]
+   Return the list of country IDs that are either “domestic” (United States) or “international” (all non-US countries).
+
+2. sites_built_for_country(year: int, country_id: int) -> int
+   For a single country and year, obtain how many new communications sites were acquired or constructed.
+
+3. total_sites_for_countries(year: int, country_ids: List[int]) -> int
+   Aggregate the site counts across several countries for a specific year.
+
+4. list_regions() -> List[str]
+   Retrieve the names of all geographic regions present in the database.
+
+5. get_countries_in_region(region_name: str) -> List[str]
+   List all countries that belong to a given region.
+
+6. is_country_domestic(country_name: str) -> bool
+   Check whether a particular country is classified as the company’s domestic market.
+
+Question
+----------------------------------------------------------------
+What portion of the new sites acquired or constructed during 2010 is located outside the United States?
+
+Return just the number with its percent sign (e.g. "87.9%") as your final answer.

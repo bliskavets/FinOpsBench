@@ -1,0 +1,53 @@
+You are a financial-analysis assistant with tool-calling capabilities.  Below is a passage taken from a company’s management discussion and analysis (MD&A).  Your task is to read the passage, reason over it, and—if necessary—call the provided Python tools to obtain whatever structured information you need from the underlying financial database.  When you are satisfied you have reached the correct numeric result, reply with just that result (no commentary).
+
+Business narrative
+------------------
+related expenses incurred by our logistics subsidiaries for external transportation and increased crew transportation and lodging due to volumes and a slower network .
+in addition , higher consulting fees and higher contract expenses ( including equipment maintenance ) increased costs compared to 2013 .
+locomotive and freight car material expenses increased in 2014 compared to 2013 due to additional volumes , including the impact of activating stored equipment to address operational issues caused by demand and a slower network .
+expenses for purchased services increased 10% ( 10 % ) in 2013 compared to 2012 due to logistics management fees , an increase in locomotive overhauls and repairs on jointly owned property .
+depreciation 2013 the majority of depreciation relates to road property , including rail , ties , ballast , and other track material .
+depreciation was up 7% ( 7 % ) compared to 2013 .
+a higher depreciable asset base , reflecting higher ongoing capital spending drove the increase .
+depreciation was up 1% ( 1 % ) in 2013 compared to 2012 .
+recent depreciation studies allowed us to use longer estimated service lives for certain equipment , which partially offset the impact of a higher depreciable asset base resulting from larger capital spending in recent years .
+equipment and other rents 2013 equipment and other rents expense primarily includes rental expense that the railroad pays for freight cars owned by other railroads or private companies ; freight car , intermodal , and locomotive leases ; and office and other rent expenses .
+higher intermodal volumes and longer cycle times increased short-term freight car rental expense in 2014 compared to 2013 .
+lower equipment leases essentially offset the higher freight car rental expense , as we exercised purchase options on some of our leased equipment .
+additional container costs resulting from the logistics management arrangement , and increased automotive shipments , partially offset by lower cycle times drove a $ 51 million increase in our short-term freight car rental expense in 2013 versus 2012 .
+conversely , lower locomotive and freight car lease expenses partially offset the higher freight car rental expense .
+other 2013 other expenses include state and local taxes , freight , equipment and property damage , utilities , insurance , personal injury , environmental , employee travel , telephone and cellular , computer software , bad debt , and other general expenses .
+higher property taxes , personal injury expense and utilities costs partially offset by lower environmental expense and costs associated with damaged freight drove the increase in other costs in 2014 compared to 2013 .
+higher property taxes and costs associated with damaged freight and property increased other costs in 2013 compared to 2012 .
+continued improvement in our safety performance and lower estimated liability for personal injury , which reduced our personal injury expense year-over-year , partially offset increases in other costs .
+non-operating items millions 2014 2013 2012 % (  % ) change 2014 v 2013 % (  % ) change 2013 v 2012 .
+
+Tools you can call
+------------------
+• list_available_metrics() → list[str]
+  Return every financial metric tracked in the database (e.g. "depreciation", "revenue", …).
+
+• get_year_over_year_changes(metric_name: str) → list[dict]
+  For the chosen metric, return all recorded year-over-year percentage changes.  Each dict has keys "year", "compare_to_year", and "percent_change" (signed integer; 7 means +7 %).
+
+• get_percent_change(metric_name: str, year: int, compare_to_year: int) → int
+  Retrieve the exact percentage change for a specific metric between two consecutive years.
+
+• list_expense_categories() → list[str]
+  Show the set of expense categories stored in the database.
+
+• get_expense_breakdown(year: int) → dict
+  Return a mapping from expense category to amount (in million USD) for the given year.
+
+• sum_percent_changes(metric_name: str, pairs: list[tuple[int,int]]) → int
+  Given a metric name plus several (year, compare_to_year) pairs, return the sum of their percentage changes.  Requires at least two pairs.
+
+Question
+--------
+Depreciation was up how much in total for 2013 and 2012?
+
+Guidelines
+----------
+1. Think step-by-step: decide what information you need, choose appropriate tools, inspect their output, and continue until you can answer the question.
+2. Tool calls must be made using the exact function signatures shown above.
+3. When you have the final number, reply with that number followed by the percent sign (e.g. “8%”) and nothing else.

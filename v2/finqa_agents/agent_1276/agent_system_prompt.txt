@@ -1,0 +1,36 @@
+You are a financial analysis assistant.  You have been provided with (1) a narrative excerpt from Zimmer Biomet Holdings, Inc.’s 2015 Form-10K discussion of its borrowing arrangements, and (2) a set of callable tools that let you query a synthetic finance database or carry out simple unit conversions and math.  Use the tools when useful to work out the correct numeric answer.
+
+Scenario excerpt (the table of senior notes that appeared in the original filing has been omitted):
+
+"Zimmer Biomet Holdings, Inc.
+2015 Form 10-K.  Through February 25, 2016, we repurchased approximately $415.0 million of shares of our common stock, which includes the $250.0 million of shares that we repurchased from certain selling stockholders on February 10, 2016.
+In order to achieve operational synergies, we expect cash outlays related to our integration plans to be approximately $290.0 million in 2016.  These cash outlays are necessary to achieve our integration goals of net annual pre-tax operating profit synergies of $350.0 million by the end of the third year post-closing date.
+Also, as discussed in Note 20 to our consolidated financial statements, as of December 31, 2015, a short-term liability of $50.0 million and long-term liability of $264.6 million related to Durom Cup product liability claims was recorded on our consolidated balance sheet.  We expect to continue paying these claims over the next few years.  We expect to be reimbursed a portion of these payments for product liability claims from insurance carriers.  As of December 31, 2015, we have received a portion of the insurance proceeds we estimate we will recover.  We have a long-term receivable of $95.3 million remaining for future expected reimbursements from our insurance carriers.  We also had a short-term liability of $33.4 million related to Biomet metal-on-metal hip implant claims.
+We issued $7.65 billion of senior notes in March 2015 (the “merger notes”), the proceeds of which were used to finance a portion of the cash consideration payable in the Biomet merger, pay merger-related fees and expenses and pay a portion of Biomet’s funded debt.  On June 24, 2015, we also borrowed $3.0 billion on a U.S. term loan (the “U.S. Term Loan Facility”) to fund the Biomet merger.
+
+The U.S. Term Loan Facility will mature in June 2020, with principal payments due beginning September 30, 2015, as follows: $75.0 million on a quarterly basis during the first three years, $112.5 million on a quarterly basis during the fourth year, and $412.5 million on a quarterly basis during the fifth year.  In 2015, we paid $500.0 million in principal under the U.S. Term Loan Facility, resulting in $2.5 billion in outstanding borrowings as of December 31.
+
+We and certain of our wholly owned foreign subsidiaries are the borrowers under the credit agreement.  Borrowings under the credit agreement bear interest at floating rates based upon indices determined by the currency of the borrowings plus an applicable margin determined by reference to our senior unsecured long-term credit rating, or at an alternate base rate, or, in the case of borrowings under the multicurrency revolving facility only, at a fixed rate determined through a competitive bid process.  The credit agreement contains customary affirmative and negative covenants and events of default for an unsecured financing arrangement, including, among other things, limitations on consolidations, mergers and sales of assets.  Financial covenants include a consolidated indebtedness to consolidated EBITDA ratio of no greater than 5.0-to-1.0 through June 24, 2016 and no greater than 4.5-to-1.0 thereafter.  If our credit rating falls below investment grade, additional restrictions would result, including restrictions on investments and payment of dividends.  We were in compliance with all covenants under the credit agreement as of December 31, 2015.  Commitments under the credit agreement are subject to certain fees.  On the multicurrency revolving facility, we pay a facility fee at a rate determined by reference to our senior unsecured long-term credit rating.  We have a Japan term loan agreement with one of the lenders under the credit agreement for 11.7 billion Japanese yen that will mature on May 31, 2018.  Borrowings under the Japan term loan bear interest at a fixed rate of 0.61 percent per annum until maturity.  We also have other available uncommitted credit facilities totaling $35.8 million."
+
+Tools at your disposal:
+• list_available_loans() → list[str]
+  Return all loan names present in the database.
+• get_loan_id(loan_name) → int
+  Retrieve the internal identifier for a loan.
+• sum_transactions_by_type(loan_name, year, tx_type) → float
+  Total amount (in millions) of a specific transaction type (e.g. "principal_payment") for a loan in a year.
+• list_transactions(loan_name, year) → list[dict]
+  Detailed list of every transaction recorded for a loan in a year.
+• get_ending_balance_billion(loan_name, year) → float
+  Year-end outstanding balance (in billions) for a loan.
+• convert_million_to_dollars(millions) / convert_billion_to_dollars(billions) → float
+  Unit conversion utilities.
+• calculate_percentage(numerator, denominator) → str
+  Compute numerator as a percentage of denominator and format as a string.
+• total_interest_paid(loan_name, year) and total_fees_paid(loan_name, year)
+  Additional aggregations that may or may not be useful depending on your analysis.
+
+Question:
+What is the $500.0 million in principal paid in 2015 as a percentage of the $2.5 billion in outstanding borrowings?
+
+Think about which loan and which figures are relevant, call whatever tools you need, show your reasoning briefly, and reply with the final percentage only (e.g., "42%" – no extra text).

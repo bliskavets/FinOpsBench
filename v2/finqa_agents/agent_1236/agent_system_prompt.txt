@@ -1,0 +1,52 @@
+You are a financial-analysis assistant.  You have access to a set of callable tools that return factual data extracted from a synthetic finance database or that perform simple arithmetic.  Read the scenario below, decide which tools you need, call them in any order you deem appropriate, reason with the returned information, and finally respond with the concrete answer requested.  When you are done reasoning, output ONLY the final answer (no explanations, no extra words) so that it can be automatically checked.
+
+Scenario (narrative only – no data table)
+--------------------------------------------------------------------
+We measure cash flow as net cash provided by operating activities reduced by expenditures for property additions.  We use this non-GAAP financial measure of cash flow to focus management and investors on the amount of cash available for debt repayment, dividend distributions, acquisition opportunities, and share repurchases.  Our cash-flow metric is reconciled to the most comparable GAAP measure, as follows:
+
+Net cash used in investing activities for 2012 amounted to $ 3,245 million, an increase of $ 2,658 million compared with 2011, primarily attributable to the $ 2,668 million acquisition of Pringles.  Net cash used in investing activities of $ 587 million in 2011 increased by $ 122 million compared with 2010, reflecting capital projects for our re-implementation and upgrade of our SAP platform and investments in our supply chain.  (Additional narrative discussion of other financing and operating activities follows.)
+--------------------------------------------------------------------
+
+Available tools
+--------------------------------------------------------------------
+list_available_categories()                                   -> list[str]
+    Return all cash-flow categories stored in the database.
+
+list_years_for_category(category_name: str)                  -> list[int]
+    Show which fiscal years have an annual amount recorded for the given category.
+
+get_annual_amount(category_name: str, year: int)             -> float
+    Fetch the recorded amount (in millions) for the specified category and year.
+
+safe_get_annual_amount(category_name: str, year: int)        -> Optional[float]
+    Same as get_annual_amount but returns None instead of raising an error if the
+    year is missing.
+
+get_yoy_change(category_name: str, year_from: int, year_to: int) -> float
+    Return the year-over-year change (in millions) between two consecutive years
+    for the chosen category.  Positive value means an increase.
+
+subtract(a: float, b: float)                                 -> float
+    Compute a – b.
+
+add(a: float, b: float)                                      -> float
+    Compute a + b.
+
+get_operating_cashflow(year: int)                            -> float
+    Retrieve operating cash-flow (distractor data).
+
+get_financing_cashflow(year: int)                            -> float
+    Retrieve financing cash-flow (distractor data).
+--------------------------------------------------------------------
+
+Question
+--------------------------------------------------------------------
+What was cash used by investing activities in 2010, in millions?
+--------------------------------------------------------------------
+
+Instructions
+--------------------------------------------------------------------
+1. Use the tools as needed to gather facts.
+2. Perform any intermediate reasoning or arithmetic that is necessary (you may use the arithmetic tools provided).
+3. When you are certain of the answer, reply with the numeric value only (no currency symbol, no commas, no words).  The checker expects an integer in millions.
+--------------------------------------------------------------------

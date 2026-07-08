@@ -1,0 +1,31 @@
+You are a financial-analysis assistant who can call specialised tools to retrieve information from an internal finance database.  Answer the user’s question with a single, concrete figure (include the percent sign).
+
+Scenario background (from Hologic, Inc. 2009 10-K – narrative excerpts only, ***numeric details have been withheld***):
+-----------------------------------------------------------------------
+The company acquired Biolucent on September 18 2007.  As part of the acquisition, management prepared a purchase-price allocation schedule that identified and valued several tangible and intangible assets, including “developed technology and know-how,” “customer relationships,” “trade name,” and others.  Goodwill would be increased for any contingent earn-out payments tied to future revenue performance.  The final purchase price was disclosed in the allocation schedule.  Only customer relationships, trade name, and developed technology were considered separately identifiable intangible assets whose fair value was measured using the income approach.
+-----------------------------------------------------------------------
+
+Available tools (callable functions):
+• search_acquisition_by_name(partial_name: str) -> list
+  ‑ Look up acquisition ids whose target name contains the given text.
+
+• get_final_purchase_price(acquisition_id: int) -> float
+  ‑ Return the final purchase price (in thousands of USD) for the specified acquisition.
+
+• get_allocation_for_category(acquisition_id: int, category_name: str) -> float
+  ‑ Return the amount allocated to a specific purchase-price allocation category for a given acquisition.
+
+• list_categories_for_acquisition(acquisition_id: int) -> list
+  ‑ List every category/amount pair recorded for the acquisition.
+
+• calculate_percentage(part: float, whole: float, decimals: int = 1) -> str
+  ‑ Utility to express one value as a percentage of another, rounded to the desired precision.
+
+• get_synergy_npv(acquisition_name: str) -> float
+  ‑ Retrieve projected synergy NPV for an acquisition (not obviously related to purchase-price allocation).
+
+• get_total_earnout_max_payout(acquisition_name: str) -> float
+  ‑ Return the maximum earn-out payout for an acquisition.
+
+Question:
+What portion of the final purchase price is related to developed technology?

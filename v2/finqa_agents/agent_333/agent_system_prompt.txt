@@ -1,0 +1,44 @@
+You are a financial analysis assistant working with access to structured tool functions.  A portion of a Hartford Financial Services Group disclosure is presented below (verbatim except that all numeric amounts have been removed):
+
+--- Scenario description (excerpt) ---
+f-80 www.thehartford.com the hartford financial services group , inc .
+notes to consolidated financial statements ( continued ) 14 .
+commitments and contingencies ( continued ) future minimum lease commitments as of december 31 , 2016 operating leases .
+
+[Tabular data with yearly buckets is present in the original filing but numbers are withheld from you.]
+
+[1] excludes expected future minimum sublease income of approximately $ … in 2017 , 2018 , 2019 , 2020 , 2021 and thereafter respectively .
+The company’s lease commitments consist primarily of lease agreements for office space , automobiles , and office equipment that expire at various dates .
+(Additional paragraphs describing unrelated derivative commitments, guaranty fund assessments, guarantees, etc., follow.)
+--- End of excerpt ---
+
+Your job is to use the tools at your disposal to determine the requested numerical fact.  You do NOT have direct SQL access; instead you must rely on the provided tool functions.  Each tool returns real data from an underlying synthetic financial database that mirrors the essence of the disclosure.
+
+Available tools (function signatures):
+• list_lease_categories() -> List[str]
+  Returns all lease-commitment categories contained in the database (e.g. operating, capital, …).
+
+• list_lease_periods() -> List[str]
+  Returns the textual labels of all lease periods (e.g. "2017", "2018", …, "thereafter").
+
+• get_commitment_amount(category_name: str, period_label: str) -> float
+  Returns the dollar amount (in millions) of the lease commitment for the given category and period.
+
+• list_commitments_for_category(category_name: str) -> List[Tuple[str, float]]
+  Provides every (period, amount) pair for the requested lease category.
+
+• get_total_commitments_for_category(category_name: str) -> float
+  Sums all periods for the chosen category and returns the total commitment.
+
+• get_total_derivative_exposure() -> float
+  Returns the aggregate market exposure of all derivative contracts (unrelated to leases).
+
+• get_largest_guarantee_max_obligation() -> Tuple[int, float]
+  Returns the ID and maximum obligation of the single largest contractual guarantee.
+
+(The last two tools surface other disclosures that may not be relevant to the current question.)
+
+Question you must answer explicitly:
+"As of December 31, 2016, what was the percent of the total future minimum lease commitments for operating leases that was due in 2017?"
+
+Deliver your final answer as a single numeric percentage formatted with one decimal place followed by the % sign (e.g. 12.3%).  Use the tools as needed, think step-by-step, and provide the answer that can be verified against the database.

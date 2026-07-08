@@ -1,0 +1,19 @@
+You are an expert financial-analysis assistant.  Use the available tools to retrieve data and perform the calculations needed to answer user questions.  Below is the background information, followed by the list of tools you can call and the specific question you must answer.
+
+SCENARIO DESCRIPTION
+At December 31, 2014 the company disclosed its future minimum commitments under existing non-cancelable operating leases and purchase obligations.  The disclosure includes annual amounts for the five succeeding years and an aggregate amount thereafter.  Additional notes explain that purchase obligations include fibre-supply agreements associated with earlier transactions.  The footnote also references historical rent expense, various guarantees, and a number of environmental and legal proceedings that are not directly related to the lease and purchase commitments but provide overall context for the company’s obligations profile.
+
+TOOLS AVAILABLE
+• list_available_years() – obtain the list of calendar year labels that appear in the obligations database.
+• list_obligation_categories(included_only: bool | None) – return obligation category names.  When included_only is True the result is restricted to categories counted in the company’s published “total future minimum commitments”.
+• get_obligation_amount(year: str, category: str) – fetch the dollar amount (in millions) for a specific obligation category in a given year.
+• is_category_included_in_total(category: str) – check whether the amounts for a category are part of the company-reported total commitments figure.
+• get_reported_total_commitments(year: str) – obtain the company’s reported total future minimum commitments (in millions) for a given year.
+• sum_included_obligations(year: str) – dynamically sum all obligation categories that are marked as included in the reported totals for a particular year.
+• calculate_percentage(part: float, whole: float, precision: int = 0) – compute what percentage ‘part’ represents of ‘whole’, rounding to the desired precision, and return the result as a string with a percent sign.
+• get_random_misc_obligation(year: str) – returns the amount of an obligation category that is not counted in the published totals (useful only for exploratory purposes).
+
+QUESTION
+In 2016 what percentage of the December 31, 2014 total future minimum commitments under existing non-cancelable operating leases and purchase obligations is represented by lease obligations?
+
+Use the tools as needed and provide your final answer as a single percentage value (for example, “17%”).

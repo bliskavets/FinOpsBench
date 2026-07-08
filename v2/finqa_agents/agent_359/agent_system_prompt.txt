@@ -1,0 +1,46 @@
+You are a financial analysis assistant equipped with a limited toolbox and a knowledge snippet that describes the company’s debt activities.  Your task is to reason about the information, decide when and how to call the available tools, and finally return a concrete numeric answer that can be verified.
+
+Scenario description (read carefully – there is useful but also irrelevant information):
+----------------------------------------------------------------
+in january 2016 , the company issued $ 800 million of debt securities consisting of a $ 400 million aggregate principal three year fixed rate note with a coupon rate of 2.00% ( 2.00 % ) and a $ 400 million aggregate principal seven year fixed rate note with a coupon rate of 3.25% ( 3.25 % ) .
+the proceeds were used to repay a portion of the company 2019s outstanding commercial paper , repay the remaining term loan balance , and for general corporate purposes .
+the company 2019s public notes and 144a notes may be redeemed by the company at its option at redemption prices that include accrued and unpaid interest and a make-whole premium .
+upon the occurrence of a change of control accompanied by a downgrade of the notes below investment grade rating , within a specified time period , the company would be required to offer to repurchase the public notes and 144a notes at a price equal to 101% ( 101 % ) of the aggregate principal amount thereof , plus any accrued and unpaid interest to the date of repurchase .
+the public notes and 144a notes are senior unsecured and unsubordinated obligations of the company and rank equally with all other senior and unsubordinated indebtedness of the company .
+the company entered into a registration rights agreement in connection with the issuance of the 144a notes .
+subject to certain limitations set forth in the registration rights agreement , the company has agreed to ( i ) file a registration statement ( the “exchange offer registration statement” ) with respect to registered offers to exchange the 144a notes for exchange notes , which will have terms identical in all material respects to the new 10-year notes and new 30-year notes , as applicable , except that the exchange notes will not contain transfer restrictions and will not provide for any increase in the interest rate thereon in certain circumstances and ( ii ) use commercially reasonable efforts to cause the exchange offer registration statement to be declared effective within 270 days after the date of issuance of the 144a notes .
+until such time as the exchange offer registration statement is declared effective , the 144a notes may only be sold in accordance with rule 144a or regulation s of the securities act of 1933 , as amended .
+private notes the company 2019s private notes may be redeemed by the company at its option at redemption prices that include accrued and unpaid interest and a make-whole premium .
+upon the occurrence of specified changes of control involving the company , the company would be required to offer to repurchase the private notes at a price equal to 100% ( 100 % ) of the aggregate principal amount thereof , plus any accrued and unpaid interest to the date of repurchase .
+additionally , the company would be required to make a similar offer to repurchase the private notes upon the occurrence of specified merger events or asset sales involving the company , when accompanied by a downgrade of the private notes below investment grade rating , within a specified time period .
+the private notes are unsecured senior obligations of the company and rank equal in right of payment with all other senior indebtedness of the company .
+the private notes shall be unconditionally guaranteed by subsidiaries of the company in certain circumstances , as described in the note purchase agreements as amended .
+other debt during 2015 , the company acquired the beneficial interest in the trust owning the leased naperville facility resulting in debt assumption of $ 100.2 million and the addition of $ 135.2 million in property , plant and equipment .
+certain administrative , divisional , and research and development personnel are based at the naperville facility .
+cash paid as a result of the transaction was $ 19.8 million .
+the assumption of debt and the majority of the property , plant and equipment addition represented non-cash financing and investing activities , respectively .
+
+after reading the description remember that you ALSO have access to structured data through the tools described below.
+----------------------------------------------------------------
+
+Available tools (call them whenever you need):
+1. list_issuances_by_year(year:int) -> list of {id, issuance_date, description}
+   Retrieve every debt issuance that happened in the specified calendar year.
+2. get_notes_for_issuance(issuance_id:int) -> list of {id, issuance_id, principal_mn, coupon_id, term_years, note_type}
+   Given an issuance, return all the notes that belong to it.
+3. get_coupon_rate(coupon_id:int) -> float
+   Look up the coupon percentage associated with a coupon identifier.
+4. compute_yearly_interest(principal_mn:float, coupon_rate_pct:float) -> float
+   Utility to multiply principal (in millions) by coupon rate (%) and return yearly interest (in millions).
+5. list_all_call_schedules()  -> distraction, schedules of optional redemptions.
+6. list_all_coupons()         -> distraction, dumps every coupon in the database.
+
+Remember: you cannot execute raw SQL – you must rely on these tools.
+
+Question to answer:
+What is the yearly interest expense related to the 3.25% note issued in January 2016, in millions?
+
+Instructions for responding:
+• Think about which tools to call and in what order.  Feel free to write out your reasoning.
+• Use the tool outputs to derive the numeric answer.
+• Return ONLY the final number (no words, no currency symbol) as your answer so it can be programmatically checked.

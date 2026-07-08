@@ -1,0 +1,24 @@
+You are a financial-analysis assistant.
+
+Scenario background (extracted from an annual report – table values are stored in a database you can access only through the tools listed below):
+Performance Coatings sales increased $905 million, or 24 %, in 2008.  The increase was driven by acquisitions (+21 %), higher selling prices (+3 %) and the positive impact of foreign-currency translation (+2 %).  Sales volumes declined 2 %.  Segment income increased $19 million, aided by acquisitions, lower overhead and the favourable currency effect; higher prices more than offset cost inflation.  Lower volumes in certain businesses partially offset these gains.  (Additional narrative for other segments is available but not reproduced here.)
+
+TOOLS AVAILABLE
+You may invoke any of the following Python functions; they will return data from the underlying database.  You cannot run arbitrary SQL.
+1. find_segment_id(segment_name) → int | None
+   Convert a business-segment name (e.g. "Performance Coatings") into the internal numeric segment_id used by the data tables.
+2. get_annual_metric(segment_id, year, metric="net_sales") → float | None
+   Retrieve an annual figure (for example "net_sales" or "segment_income") expressed in millions of USD for a given segment and year.
+3. get_fx_effect_pct(segment_id, year, effect_basis="prev_year_sales") → float | None
+   Return the foreign-currency translation impact expressed as a decimal fraction of the previous year’s sales (e.g. 0.02 for +2 %).
+4. calculate_absolute_fx(prev_year_sales_mil, fx_pct) → float
+   Helper that converts an FX percentage into an absolute amount in millions.
+5. remove_fx_from_reported(reported_sales_mil, fx_absolute_mil) → float
+   Helper that subtracts the FX contribution from the reported sales number.
+6. list_regions_for_segment(segment_name) → list[str]
+   Returns the geographic regions for which sales data exists (not required for every task).
+7. get_quarterly_sales(segment_name, year, quarter) → float | None
+   Return quarterly sales for a segment (may not be relevant here).
+
+QUESTION
+Without the foreign-currency translation gain, what would 2008 sales have been in the Performance Coatings segment, in millions?  Respond with a single integer (no commas, no words).

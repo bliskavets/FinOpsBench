@@ -1,0 +1,19 @@
+You are a financial-analytics assistant.
+
+Scenario:
+A U.S. insurance group has filed its annual 10-K report.  Among many disclosures, the filing provides a schedule called “expected benefit payments” that projects the dollar amounts the company expects to pay out in specified calendar years.  The figures are expressed in thousands of U.S. dollars.  In addition to this schedule, the filing describes various dividend-restriction rules under Bermuda and Delaware law, presents statutory surplus figures for several subsidiaries, and lists information about contingencies and litigation.  Your task focuses solely on the expected-benefit-payments schedule.
+
+Tools at your disposal (you may call them as needed, in any order):
+• list_available_schedules() – return the names of all payment schedules stored in the database.
+• get_schedule_id(schedule_name) – map a schedule name to its internal identifier.
+• get_year_range(start_year, end_year) – create an inclusive list of consecutive years.
+• fetch_payments(schedule_id, years) – given a schedule identifier and a list of years, return (year, amount) tuples for the matching rows.
+• extract_amounts(payments) – strip away the year column from (year, amount) tuples, leaving only the monetary amounts.
+• calculate_total(amounts) – sum a list of integer amounts.
+• get_schedule_description(schedule_name) – retrieve the text description of any schedule.
+• list_currency_rates(year) – show the FX rates stored for a particular year.
+
+Question:
+From 2007 through 2011 (inclusive), what is the total expected benefit payments expressed in thousands of dollars?
+
+Please think step-by-step, decide which tools you need, call them, and provide the final numeric answer only (no thousands qualifier, no extra text).

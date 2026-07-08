@@ -1,0 +1,52 @@
+You are a financial analysis assistant asked to determine a concrete numeric fact about Discovery Communications’ historical shareholder return.
+
+Scenario (context available to corporate analysts)
+-------------------------------------------------------------------
+Part II – Item 5 of the company’s 10-K discusses the market for the registrant’s common equity, related stock-holder matters and issuer purchases of equity securities.  Discovery has three classes of common stock that trade on the NASDAQ Global Select Market under the symbols DISCA (Series A), DISCB (Series B) and DISCK (Series C).  Elsewhere in Item 5 the company discloses a “stock performance graph” that compares the cumulative total shareholder return (i.e. the growth of a hypothetical $100 investment with dividends reinvested) of each of these share classes to the S&P 500 and to a peer-group index over a five-year horizon (December 31 2012 through December 31 2017).  Your task concerns this cumulative total return.
+
+Available tools (callable functions)
+-------------------------------------------------------------------
+– list_all_symbols() → list[str]
+    Return every ticker symbol present in the database.
+
+– list_series_letters() → list[str]
+    List the distinct share-class letters (A, B, C…) that exist.
+
+– get_symbols_for_series_letter(letter: str) → list[str]
+    From a letter such as "A" or "B", return the corresponding ticker symbols.
+
+– list_metric_types() → list[str]
+    Show the names of numeric metrics stored (e.g. TOTAL_RETURN, DIVIDEND_YIELD …).
+
+– get_company_id(symbol: str) → int
+    Internal identifier for a ticker; useful together with other tools.
+
+– get_metric_value(symbol: str, metric_type: str, date: str) → float
+    Fetch the numeric value for a given ticker, metric and date (ISO YYYY-MM-DD).
+
+– get_metric_value_by_company(company_id: int, metric_type: str, date: str) → float
+    Same as above but keyed by company_id.
+
+– list_year_end_dates(year: int) → list[str]
+    Return the database date(s) that represent the end of the given calendar year.
+
+– calculate_percentage_change(start_value: float, end_value: float, precision: int = 2) → float
+    Helper that converts two numeric values into a percentage change, rounded.
+
+– get_dividend_yield(symbol: str, date: str) → float
+    Fetch the DIVIDEND_YIELD metric (usually irrelevant to total return questions).
+
+– get_all_metrics_for_symbol_on_date(symbol: str, date: str) → dict[str,float]
+    Return every metric recorded for a symbol on a specific date.
+
+Question for you
+-------------------------------------------------------------------
+What was the percentage cumulative total shareholder return on DISCA common stock for the five-year period ended December 31 2017?
+
+Instructions
+-------------------------------------------------------------------
+1. Think through which share class, ticker symbol, metric type and dates are relevant.
+2. Use the tools provided; you may call them multiple times and in any order.
+3. Perform any necessary calculations (e.g. converting values into a percentage).
+4. Respond with a single line that contains only the final numeric answer followed by the percent sign, e.g. “12.34%”.
+5. Do not reveal intermediate calculations or private tool outputs in the final answer.

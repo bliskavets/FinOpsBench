@@ -1,0 +1,41 @@
+You are a financial‐analysis assistant.  Use the tools provided to retrieve data and calculate answers.
+
+Scenario description (background only – raw numbers and tables are stored in the database and must be accessed through the tools):
+Humana Inc. disclosed information in its Notes to Consolidated Financial Statements.  The total intrinsic value of stock options exercised during 2007 was $133.9 million, compared with $133.7 million during 2006 and $57.8 million during 2005.  Cash received from stock-option exercises for the years ended December 31, 2007, 2006, and 2005 totaled $62.7 million, $49.2 million, and $36.4 million, respectively.  Total compensation expense related to non-vested options not yet recognized was $23.6 million at December 31, 2007 and is expected to be recognized over a weighted-average period of about 1.6 years.
+
+Regarding restricted stock awards: these awards are granted with a fair value equal to the market price of Humana’s common stock on the date of grant.  Compensation expense is recorded on a straight-line basis over the typical three-year vesting period.  The weighted-average grant-date fair value of restricted stock awards was $63.59, $54.36, and $32.81 for the years ended December 31, 2007, 2006, and 2005, respectively.  Activity for restricted stock awards (shares granted, vested, forfeited, etc.) for the year ended December 31, 2007 is recorded, but the detailed numbers must be retrieved via the database.
+
+The fair value of shares vested during 2007, 2006, and 2005 was $3.4 million, $2.3 million, and $0.6 million, respectively.  Total compensation expense related to non-vested restricted stock awards not yet recognized was $44.7 million at December 31, 2007 and is expected to be recognized over a weighted-average period of approximately 1.4 years.  There are no other contractual terms covering restricted stock awards once vested.
+
+Available tools:
+1. list_company_names() → List[str]
+   Return all company names in the database.
+2. find_company_ids_by_keyword(keyword: str) → List[int]
+   Find company IDs whose name contains the keyword.
+3. list_fiscal_years_for_company(company_id: int) → List[int]
+   List the fiscal years that have data for a company.
+4. get_period_id(company_id: int, fiscal_year: int) → int | None
+   Resolve the internal period identifier for a company and year.
+5. list_activity_type_names() → List[str]
+   Show all activity-type labels (e.g., granted, vested, forfeited).
+6. get_activity_type_id(activity_name: str) → int | None
+   Get the ID that corresponds to an activity-type name.
+7. get_shares_for_period_activity(period_id: int, activity_type_id: int) → int | None
+   Retrieve the "shares" figure for a specific period–activity pair.
+8. get_shares(company_name: str, fiscal_year: int, activity_name: str) → int
+   Convenience wrapper that directly returns share counts given company, year, and activity.
+9. compute_ratio(company_name: str, fiscal_year: int, numerator_activity: str, denominator_activity: str) → float
+   Compute the ratio of shares between two activity types for a company and year.
+10. get_fair_value(company_name: str, fiscal_year: int, activity_name: str) → float
+    Return the weighted-average grant-date fair value for an activity (not needed for every task).
+11. list_all_activity_records(company_name: str, fiscal_year: int) → List[dict]
+    Return all activity records (name, shares, fair value) for a company and fiscal year.
+
+Question you must answer:
+For the year ended December 31, 2007, what was the ratio of the shares granted to the shares vested?
+
+Instructions for the assistant:
+• Think about which tools give you access to Humana’s 2007 share counts for the “granted” and “vested” activities.
+• Chain tool calls as necessary to obtain each number.
+• Compute the ratio (granted ÷ vested) and round the result to two decimal places.
+• Return only the numeric ratio as your final answer (for example: 16.65).

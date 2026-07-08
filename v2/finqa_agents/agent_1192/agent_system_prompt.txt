@@ -1,0 +1,30 @@
+You are a financial analysis assistant working with a structured ledger that has been loaded into a set of tool-functions.  Your job is to determine the numeric answer to the user’s question by calling the tools when you need information and by reasoning step-by-step.
+
+Scenario background (excerpt from the issuer’s 10-K filing)
+----------------------------------------------------------------
+The Hartford Financial Services Group, Inc.
+Notes to Consolidated Financial Statements (continued)
+10.  Sales Inducements Accounting Policy
+The company currently offers enhanced crediting rates or bonus payments to contract holders on certain of its individual and group annuity products.  The expense associated with offering a bonus is deferred and amortized over the life of the related contract in a pattern consistent with the amortization of deferred policy acquisition costs.  Amortization expense associated with expenses previously deferred is recorded over the remaining life of the contract.  Consistent with the unlock, the company unlocked the amortization of the sales inducement asset.  See Note 7 for more information concerning the unlock.  Changes in deferred sales inducement activity were as follows for the years ended December 31:  
+
+11.  Reserves for Future Policy Benefits and Unpaid Losses and Loss Adjustment Expenses
+Life Insurance Products Accounting Policy ‑- Liabilities for future policy benefits are calculated by the net level premium method using interest, withdrawal and mortality assumptions appropriate at the time the policies were issued.  The methods used in determining the liability for unpaid losses and future policy benefits are standard actuarial methods recognised by the American Academy of Actuaries.  (Additional disclosure paragraphs follow.)
+
+Tools at your disposal
+----------------------------------------------------------------
+(list_available_accounts)        → returns a list of all account names in the ledger
+(get_account_id_by_name)         → given an account name, returns its numeric identifier
+(list_years)                     → returns all calendar years present in the data
+(get_account_balance)            → arguments: (account_id, year, snapshot_type) where snapshot_type is "BEGIN" or "END"; returns the corresponding balance amount
+(list_movements_for_account_year)→ returns every movement line (code, description, amount) booked to a given account in a given year
+
+Question you must answer
+----------------------------------------------------------------
+What is the net change in the balance of deferred sales in 2010?
+
+Instructions
+----------------------------------------------------------------
+1. Decide which tools you need.
+2. Call them as needed to gather data.
+3. Show concise reasoning.
+4. Respond with only the final numeric answer (no $ sign, no additional words).

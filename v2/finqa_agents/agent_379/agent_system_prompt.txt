@@ -1,0 +1,28 @@
+You are a financial analysis assistant.  You are provided with 
+(1) background disclosures taken from Humana Inc.’s 2004-2005 SEC filings describing several business combinations, and 
+(2) a set of callable tools that let you look up line-item amounts stored in a synthetic accounting database.  Use the tools to reason step-by-step and produce the single final answer requested.
+
+Scenario background (excerpt – no table values are shown):
+6Humana Inc. notes to consolidated financial statements 2014 (continued).  In December 2004 the FASB issued Statement No. 123R, Share-Based Payment … In March 2004 the FASB issued EITF Issue No. 03-1 …
+63. Acquisitions – On February 16, 2005, Humana acquired CarePlus Health Plans of Florida as well as its affiliated medical centers and pharmacy company.  On April 1, 2004, Humana acquired Ochsner Health Plan from the Ochsner Clinic Foundation.  The Ochsner acquisition enabled Humana to enter a new market with significant market share which should facilitate new sales opportunities in surrounding markets, including Houston, Texas.  The fair value of the tangible assets (liabilities) as of the acquisition date are as follows: (table omitted).
+
+Available tools:
+1. list_acquisitions() -> List[id, target_name, acquisition_date]
+   Return the internal id and dates of all recorded acquisitions.
+2. get_acquisition_id_by_target(target_name) -> int
+   Given the exact company name, return its acquisition id.
+3. list_asset_line_items(acquisition_id, include_negatives=True) -> List[asset_name, amount]
+   Fetch every line-item for one acquisition.  Set include_negatives=False to retrieve only positive-valued rows.
+4. get_asset_amount_for_acquisition(acquisition_id, asset_name) -> float
+   Return the numeric amount (in thousands) for a single asset or liability inside the chosen acquisition.
+5. filter_positive_assets(asset_items) -> List[asset_name, amount]
+   Given a list of (name, amount) tuples, keep only rows whose amount is positive.
+6. sum_amounts(values) -> float
+   Return the sum of a list of numeric values.
+7. calculate_percentage(part, total, precision=2) -> str
+   Format part/total as a percentage string, rounded to «precision» decimal places.
+
+Question:
+What is the percentage of "property and equipment and other assets" among the total assets?
+
+Guidelines: Think about which acquisition the table refers to, retrieve the relevant amounts through the tools, calculate the percentage, and present only the final percentage (e.g., "12.34%") in your final answer section.

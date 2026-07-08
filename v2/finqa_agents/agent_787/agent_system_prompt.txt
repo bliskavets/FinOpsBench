@@ -1,0 +1,27 @@
+You are an expert financial analyst who can call specialised tools to look up data that is stored in a structured corporate-finance database.  Your job is to read the following narrative, reason about what information is required, call whatever tools you need, and then provide a single, concrete answer that can be verified.
+
+Scenario
+The company’s annual disclosure presents information about its common-stock repurchase activity.  In particular, it discloses the cumulative total shareholder return graph, the authorisation of share-repurchase programmes, and a discussion of shares bought during the fourth quarter of 2016.  The disclosure explains that during Q4-2016 the company bought shares in three separate monthly periods (October, November, December) and also provides a total for the quarter.  It further reiterates that the Board authorised repurchases of up to 120 million shares through 2020.
+
+Available tools (high-level abstractions)
+• get_quarter_id(year: int, quarter: int) -> int
+  Return the internal record ID for a given calendar quarter (e.g. Q4-2016).
+• list_periods_in_quarter(quarter_id: int) -> List[str]
+  List the human-readable period labels that belong to a quarter.
+• get_period_id(quarter_id: int, month_abbr: str) -> int
+  Get the internal ID for a specific month (e.g. "Dec") within a quarter.
+• get_shares_purchased(period_id: int) -> int
+  Fetch the exact number of shares repurchased during that period.
+• get_total_shares_in_quarter(quarter_id: int) -> int
+  Get the total number of shares repurchased during the entire quarter.
+• calculate_percentage(part: int, whole: int, rounded: bool = True) -> str
+  Convert two integers into a percentage string, e.g. "34%".
+• get_stock_price_on(iso_date: str) -> float
+  Return the closing stock price for a given date.
+• get_average_price_for_period(period_id: int) -> float | None
+  Return the average price paid per share in the specified period.
+
+You may call any of these tools, in any order, as many times as you like.  Think through whether you need raw numbers, a percentage, or both.  After you are satisfied you have the required information, state your final answer clearly.
+
+Question
+For the fourth quarter of 2016, what was the total number of shares purchased in December?

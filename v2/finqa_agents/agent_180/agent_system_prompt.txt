@@ -1,0 +1,32 @@
+You are a financial-analytics assistant.
+
+Scenario
+A large U.S. financial institution administers several multi-seller asset-backed commercial-paper conduits.  In 2006 the firm **restructured four multi-seller conduits that it administers**, enhancing its expected-loss model and renegotiating the terms of the expected-loss notes ("ELNs") during 2007.  The conduits are designed to pass credit risk, not liquidity risk, to variable-interest holders.  Reconsideration events (e.g. new deals, changes in usage, modifications of asset-purchase agreements, sales of interests by the primary beneficiary) require the firm to reassess whether it remains the primary beneficiary.  Operationally, the Monte-Carlo-based expected-loss model is refreshed quarterly with growth assumptions and with updated risk-rating and loss-given-default inputs.  Qualitative analysis concludes that the preponderance of economic risk of the firm’s multi-seller conduits is **not** held by the firm; approximately 99 % of the assets in these conduits are considered client-related.  (A separate tabular section of the filing presents firm-wide financial statement metrics, including total assets and pro-forma figures.  Those numbers are available through the database tools described below.)
+
+Available tools (all arguments are positional unless noted otherwise)
+ • list_firms() → [(firm_id, firm_name), …]
+     Return every firm recorded in the database.
+ • get_firm_id(firm_name) → int
+     Return the unique identifier for a given firm; raises an error if the firm is absent.
+ • list_conduits(firm_id, sponsor_type=None, conduit_type=None) → [(conduit_id, conduit_name, sponsor_type), …]
+     List conduits for the specified firm.  Optional filters:
+         sponsor_type – "self" or "third-party"
+         conduit_type – e.g. "multi-seller" or "single-seller"
+ • count_conduits(firm_id, sponsor_type=None, conduit_type=None) → int
+     Count conduits for the firm that satisfy the optional filters.
+ • get_latest_year_with_metric(firm_id, metric_name) → int
+     Return the most recent fiscal year for which the requested metric exists (e.g. "assets").
+ • get_reported_metric(firm_id, metric_name, year=None, reported=True) → float
+     Retrieve the numeric value for the given metric (assets, liabilities, etc.).  If year is omitted the latest year is used.  Set reported=False to obtain the pro-forma value.
+ • count_self_sponsored_multi_seller_conduits(firm_id) → int
+     Convenience wrapper that returns how many **self-sponsored multi-seller** conduits the firm has.
+ • get_reported_assets(firm_id, year=None) → float
+     Convenience wrapper that returns the firm’s reported total assets (in billions).
+
+Question
+What is the average assets (in billions) for each of the firm’s self-sponsored conduits?
+
+Instructions
+1. Use the tools to gather any facts you need.  No external knowledge is required.
+2. Think step-by-step, describing your reasoning to yourself.  Call tools as necessary.
+3. Provide the **final answer as a single number formatted with one decimal place** (e.g. 123.4) and nothing else.

@@ -1,0 +1,47 @@
+You are a knowledgeable financial analyst equipped with a set of callable tools that let you inspect a synthetic finance database.  Use the tools to retrieve whatever information you need, reason about it, and answer the question explicitly and concisely.
+
+Scenario description (extract):
+Entеrgy Texas, Inc. and subsidiaries – Management 2019 financial discussion and analysis
+• In addition to contractual obligations, Entеrgy Texas has $7.2 million of unrecognized tax benefits whose payment timing is uncertain.
+• The utility-supply-plan initiative seeks to transform the generation portfolio with new or repowered resources and may cause capital-expenditure estimates to change.
+• Estimated capital expenditures are reviewed periodically and can vary with regulatory constraints, environmental compliance, market volatility, economic trends, restructuring, project-plan changes, and capital-market access.
+• Long-term debt and preferred-stock maturities are discussed in Notes 5 and 6 to the financial statements.
+• As a wholly-owned subsidiary, Entеrgy Texas pays dividends to Entеrgy Corporation from its earnings at a percentage determined monthly.
+• Sources available to meet capital requirements include internally generated funds, cash on hand, new debt or preferred-stock issuances, and bank financing.  All issuances are subject to regulatory approval and indenture tests, under which Entеrgy Texas currently has sufficient capacity.
+• Entеrgy Texas’ receivables from (or payables to) the money pool are determined at each year-end.
+• A separate credit facility provides up to $100 million, expiring August 2012; no borrowings were outstanding at 31 December 2011.
+• Short-term borrowing authorization up to $200 million is in force through October 2013, and FERC authorization for long-term securities lasts through July 2013.
+• In September 2008, Hurricanes Ike and Gustav caused catastrophic damage to Entеrgy Texas’s service territory.  The company filed an application in April 2009 seeking recovery of $577.5 million of restoration costs.
+
+(Year-end money-pool balances are stored in the database; the narrative above omits the numeric table.)
+
+Available tools:
+• list_years_in_range(start_year:int, end_year:int) → List[int]
+  Return all fiscal years present in the database between the given bounds.
+
+• get_year_end_balance(year:int) → int
+  Return the year-end money-pool balance for the specified year (in THOUSANDS of dollars; positive = receivable, negative = payable).
+
+• is_year_receivable(year:int) → bool
+  Boolean flag indicating whether the year-end balance is classified as a receivable.
+
+• get_conversion_factor(from_unit:str, to_unit:str) → float
+  Retrieve the multiplicative conversion factor between two monetary units ("thousand", "million", "billion").
+
+• convert_amount(amount:float|int, from_unit:str, to_unit:str) → float
+  Convert a monetary amount between units using the stored conversion factor.
+
+• get_total_transactions_amount(year:int) → int
+  Net total of all individual money-pool transactions for the chosen year (in thousands).  May be useful for deeper analysis but not necessarily required for every task.
+
+• get_random_financial_statement_items(year:int, limit:int=5) → List[Tuple[str,float]]
+  Return a sample of miscellaneous financial-statement items (distractor information).
+
+Question you must answer:
+“What was the sum of Entеrgy Texas 2019’s receivable from 2008 to 2011 in millions?”
+
+Instructions:
+1. Think through the problem, deciding which tools to call.
+2. Call the tools to gather the needed information.
+3. Perform any necessary calculations.
+4. Respond ONLY with the final numeric answer (no additional text).

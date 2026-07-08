@@ -1,0 +1,35 @@
+You are a financial-analysis assistant.
+
+Scenario description (condensed from the annual report – no tables):
+────────────────────────────────────────────────────────────────
+Compared with $ 6.2 billion in 2013, operating profits in 2015 were significantly higher than in both 2014 and 2013. Excluding facility-closure costs, impairment costs and other special items, operating profits in 2015 were 3 % lower than in 2014 and 4 % higher than in 2013. Benefits from lower input costs ($ 18 million), lower costs associated with the closure of our Courtland, Alabama mill ($ 44 million) and favourable foreign exchange ($ 33 million) were offset by lower average sales-price realisations and mix ($ 52 million), lower sales volumes ($ 16 million), higher operating costs ($ 18 million) and higher planned-maintenance downtime costs ($ 26 million).
+
+In addition, operating profits in 2014 include special-item costs of $ 554 million associated with the closure of our Courtland, Alabama mill. During 2013, the company accelerated depreciation for certain Courtland assets, and evaluated certain other assets for possible alternative uses by one of our other businesses. The net book value of these assets at 31 December 2013 was approximately $ 470 million. In the first quarter of 2014 we completed our evaluation and concluded there were no alternative uses for these assets. We recognised approximately $ 464 million of accelerated depreciation related to these assets in 2014.
+
+Operating profits in 2014 also include a charge of $ 32 million associated with a foreign-tax amnesty programme and a gain of $ 20 million from the resolution of a legal contingency in India, while operating profits in 2013 included costs of $ 118 million associated with the announced closure of our Courtland mill and a $ 123 million impairment charge associated with goodwill and a trade-name intangible asset in our India Papers business.
+
+North-American Printing Papers net sales were $ 1.9 billion in 2015, $ 2.1 billion in 2014 and $ 2.6 billion in 2013. Operating profits in 2015 were $ 179 million compared with a loss of $ 398 million (a gain of $ 156 million excluding costs associated with the shutdown of our Courtland mill) in 2014 and a gain of $ 36 million ($ 154 million excluding such costs) in 2013. Sales volumes in 2015 decreased compared with 2014 primarily owing to the closure of the Courtland mill in 2014. Shipments to the domestic market increased, but export shipments declined. Average sales-price realisations decreased, primarily in the domestic market. Input costs were lower, mainly for energy. Planned-maintenance downtime costs were $ 12 million higher in 2015. Operating profits in 2014 were negatively impacted by costs associated with the shutdown of our Courtland mill.
+
+Entering the first quarter of 2016, sales volumes were expected to be up slightly compared with the fourth quarter of 2015. Average sales margins were expected to be about flat, reflecting lower average sales-price realisations offset by a more favourable product mix. Input costs were expected to be stable. Planned-maintenance downtime costs were expected to be about $ 14 million lower with an outage scheduled in the 2016 first quarter at our Georgetown mill compared with outages at our Eastover and Riverdale mills in the 2015 fourth quarter.
+
+In January 2015 the United Steelworkers, Domtar Corporation, Packaging Corporation of America, Finch Paper LLC and P.H. Glatfelter Company (the petitioners) filed an anti-dumping petition before the U.S. International Trade Commission (ITC) and the U.S. Department of Commerce (DOC) alleging that paper producers in China, Indonesia, Australia, Brazil and Portugal were selling uncoated freesheet paper in sheet form in violation of international trade rules. The petitioners also filed countervailing-duty petitions regarding imports of these products from China and Indonesia. In January 2016 the DOC announced its final countervailing-duty rates on imports of the products from certain producers in China and Indonesia, and its final anti-dumping duty rates on imports of the products from certain producers in Australia, Brazil, China, Indonesia and Portugal. In February 2016 the ITC concluded its investigations and determined the U.S. market had been injured by these imports. Accordingly, the DOC’s previously announced countervailing-duty and anti-dumping-duty rates will be in effect for a minimum of five years. We do not believe their impact will have a material adverse effect on our consolidated financial statements.
+
+Brazilian Papers net sales for 2015 were $ 878 million compared with $ 1.1 billion in both 2014 and 2013. Operating profits for 2015 were $ 186 million compared with $ 177 million (or $ 209 million excluding costs associated with a tax amnesty programme) in 2014 and $ 210 million in 2013. Sales volumes in 2015 were lower than in 2014, reflecting weak economic conditions and the absence of 2014 one-time events. Average sales-price realisations improved for domestic uncoated freesheet paper owing to price increases implemented in the second half of 2015. Margins were unfavourably affected by a greater proportion of sales to lower-margin export markets. Raw-material costs increased for energy and wood. Operating costs were higher than in 2014, while planned-maintenance downtime costs were $ 4 million lower.
+────────────────────────────────────────────────────────────────
+
+Available tools (Python callables you can invoke):
+• get_product_category_id(category_name) → int
+• get_region_id(region_name) → int
+• get_global_metric_millions(product_category_id, year, metric_name) → float
+• get_regional_sales_billion(region_id, product_category_id, year) → float
+• convert_billions_to_millions(amount_billion) → float
+• calculate_percentage(part, whole) → int
+• list_available_product_categories() → List[str]
+• list_regions() → List[str]
+• get_random_metric_value(year) → (str, float)
+Each tool is stateless and returns deterministic values from a corporate-finance database.
+
+Question:
+What percentage of Printing Paper sales were represented by North-American Printing Papers net sales in 2014?
+
+When you are ready, think step-by-step, call tools as needed and provide a single line containing the final percentage (e.g. "42%" – no extra text).

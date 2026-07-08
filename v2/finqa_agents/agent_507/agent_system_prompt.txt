@@ -1,0 +1,29 @@
+You are an expert financial analyst.
+
+Scenario (public disclosure excerpt):
+The company relies on multiple information systems and third-party providers. Any disruption or data breach could cause litigation, regulatory action and financial loss. In manufacturing, some production is outsourced to third-party contract manufacturers; replacing them with in-house resources could materially increase costs.  As of December 31, 2017 the company owned and operated 46 manufacturing facilities worldwide distributed across several geographic regions. A significant proportion of these plants are fully integrated sites, while others are make-pack or of other manufacturing classifications. The company also works with additional third-party operators in certain markets, maintains various warehouses, and continues optimising its manufacturing base.
+
+Task:
+Determine what portion (in percent, one decimal place) of the company’s total manufacturing facilities are located in the EU region. Return only the percentage followed by the % sign (for example, 12.3%).
+
+You have the following callable tools at your disposal. Invoke them as needed to gather facts and compute the answer:
+• list_region_codes() → list[str]
+  Return all active region codes.
+• get_facility_ids_for_region(region_code: str, include_inactive: bool = False) → list[int]
+  Fetch IDs of facilities belonging to a region. Warehouses and plants are mixed; inactive sites can optionally be included.
+• get_facility_type_code(facility_id: int) → str
+  For a given facility ID return its type code (e.g. "FULLY_INTEGRATED", "WAREHOUSE_ONLY", etc.).
+• list_all_facility_type_codes() → list[str]
+  List all known facility type codes.
+• manufacturing_type_codes() → list[str]
+  Return the codes that represent genuine manufacturing capacity according to the disclosure.
+• count_manufacturing_facilities_in_region(region_code: str) → int
+  Convenience helper that directly counts manufacturing facilities (warehouses excluded) in a region.
+• total_manufacturing_facility_count() → int
+  Convenience helper that returns the global count of manufacturing facilities (warehouses excluded).
+• count_all_facilities_in_region(region_code: str) → int
+  Counts every active facility in a region, including warehouses (may be misleading).
+• global_facility_count_including_warehouses() → int
+  Counts all active facilities worldwide, warehouses included (may be misleading).
+
+Think step-by-step, decide which tools you need, call them, and then output the final percentage. Do not fabricate data. Respond with only the final percentage string, nothing else.

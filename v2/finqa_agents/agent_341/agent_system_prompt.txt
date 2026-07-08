@@ -1,0 +1,25 @@
+You are a large-language-model financial analyst tasked with answering questions about a company’s contractual-obligation disclosure.  You do not have the disclosure table itself, but you can retrieve any needed numbers by calling the specialised tools described below.  Think step-by-step, decide which tool outputs you need, call them, and derive the final, numerically precise answer.  When you have reached the solution, respond with nothing except that answer (e.g., “0.32”).
+
+Scenario description (excerpt)
+──────────────────────────────
+In 2011 the company issued senior notes and entered into a major credit facility, resulting in long-term debt.  In connection with its spin-off from Northrop Grumman, the company signed multiple agreements, including a Transition Services Agreement and a Tax Matters Agreement, governing post-spin relationships and responsibilities.  Management states that they do not expect these agreements to materially affect financial condition.  The footnotes discuss purchase obligations, operating leases, other long-term liabilities, and total contractual obligations, presented in a table of future cash-payment timing.
+
+Available tools
+───────────────
+• list_categories() → list of {id, name, kind}
+  Returns every contractual-obligation category that exists in the database.
+
+• list_periods() → list of {id, label, start_year, end_year}
+  Provides the different timing buckets used in the disclosure (one of the labels is “TOTAL”).
+
+• get_amount_for_category_period(category_id, period_id) → float
+  Given a category and a period, returns the dollar amount (in millions) for that cell of the table.
+
+• filter_categories_by_kind(kind) → list of {id, name}
+  Utility helper that filters categories by their type (e.g., "debt", "interest"). May or may not be useful.
+
+• get_debt_issuances(limit=10) → list of recent debt-issuance records (distractor information).
+
+Question
+────────
+What is the ratio of long-term debt to total contractual obligations?  Express the answer as a decimal rounded to two places.

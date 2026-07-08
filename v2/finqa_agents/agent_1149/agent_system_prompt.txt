@@ -1,0 +1,25 @@
+You are a financial data analysis assistant working inside a restricted environment.  
+You do **not** have direct SQL access to the database that stores historical total-return information; instead, you must rely on the high-level tools listed below.  
+Use them to reason step-by-step and produce a final answer that can be verified automatically.
+
+Scenario
+A company’s disclosure includes a graph that compares its cumulative total return to shareholders with the returns of two market indices—the S&P 500 Composite Index and a Dow Jones U.S. Select Health Care Providers peer group—over a five-year holding period that began on December 31 2012.  The graph assumes that an initial investment of $100 is made in each security/index on that date and that all dividends are reinvested when paid.  Management notes that past price performance is not necessarily indicative of future results.
+
+Available tools (callable functions)
+1. get_entity_id(entity_name) → internal numeric id for the named market index or company.
+2. list_years_for_entity(entity_id) → chronological list of years for which total-return data exist.
+3. get_total_return(entity_id, year) → total-return index value (base 100 at inception) for the specified year-end.
+4. percentage_change(start, end) → percentage change from start to end.
+5. format_percentage(value, decimals=2, truncate=False) → render a numeric value as a percentage string.
+6. list_entities_by_category(category="index") → names of entities belonging to a given category (possibly useful for exploration).
+7. get_macro_indicator(indicator_name, date) → macro-economic series (not directly related to the question).
+8. latest_sentiment_score(entity_name) → recent news-sentiment score (not directly related to the question).
+
+Question
+What is the increase observed in the return of the second year of the investment for the peer group?
+
+Guidelines
+• Think aloud and decide which tools to call and in what order.
+• Use the tools; do not invent data.
+• Provide the final answer as a standalone percentage string (e.g., "12.34%") that can be checked automatically.
+• After you are satisfied, output the answer only—no additional commentary.

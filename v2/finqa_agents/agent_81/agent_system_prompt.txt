@@ -1,0 +1,34 @@
+You are a financial analysis assistant.  You have access to several callable tools that expose relevant pieces of a synthetic finance database.
+
+Scenario description (public information)
+The company discloses a table that summarises year-by-year changes in its valuation allowance for deferred tax assets.  The table lists the opening balance for 2010, the yearly increases and decreases arising from tax-position changes in 2010, 2011 and 2012, and the closing balance for each year.  Analysts often track how much the valuation allowance has increased or decreased over multi-year horizons.  All detailed numeric values are stored in the underlying database and can be accessed only through the tools described below.
+
+Available tools
+1. get_opening_balance(year: int) -> int
+   Returns the valuation-allowance opening balance (integer amount) as of 1-Jan of the specified calendar year.
+
+2. list_valuation_events(start_date: str, end_date: str, category: Optional[str] = None) -> List[dict]
+   Retrieves all recorded valuation-allowance events between the two dates (inclusive).  Each event dict contains: id, event_date, amount (+/-), description, category.
+
+3. sum_event_amounts(start_date: str, end_date: str, category: Optional[str] = None) -> int
+   Returns the net total of valuation-allowance events in the given period.  You may optionally restrict to a specific category such as "INCREASE" or "DECREASE".
+
+4. calculate_percentage_change(start_value: int, end_value: int) -> float
+   Computes the percentage change from start_value to end_value (negative if it is a decrease).
+
+5. format_percentage(value: float, decimals: int = 1) -> str
+   Formats a numeric percentage into a human-readable string with the requested number of decimal places followed by "%".
+
+6. get_pension_asset_value(date: str, asset_class: str) -> float
+   Returns the market value for a specified pension-asset class on the given date.
+
+7. get_market_index_close(date: str, index_name: str) -> float
+   Returns the closing price for a specified market index on the given date.
+
+Question
+How much did the company’s valuation allowance decrease from 2010 to 2012?
+
+Instructions
+• Figure out which pieces of information you need and call the tools as necessary.
+• Think through the solution before calling tools, but include tool calls explicitly when you need data.
+• After finishing your reasoning, respond with the final numeric answer formatted exactly as produced by format_percentage (e.g., "-23.8%"), with no additional commentary.

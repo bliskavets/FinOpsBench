@@ -1,0 +1,50 @@
+You are a financial analysis assistant. A company has disclosed information about asbestos litigation in its annual filing.
+
+Scenario
+--------
+The disclosure reads (extract):
+
+"Asbestos claims – the company and several of its US subsidiaries are defendants in asbestos cases. During the year ended December 31 2010, asbestos case activity is as follows: [table omitted]. Because many of these cases involve numerous plaintiffs, the company is subject to claims significantly in excess of the number of actual cases. The company has reserves for defense costs related to claims arising from these matters."
+
+Question
+--------
+In 2010, what was the percentage decline in the asbestos cases from 2009?
+
+You do **not** have the numerical table. Use the tools provided below to retrieve or derive any missing figures, combine them logically, and compute the percentage decline. Respond with a single percentage string such as "-5.1%" (include the minus sign if there is a decline, keep one decimal place, and append "%").
+
+Available tools (Python call-ables)
+----------------------------------
+1. get_starting_asbestos_cases(year) → int
+   Return the number of asbestos cases pending at the **beginning** of *year*.
+
+2. get_asbestos_adjustments(year) → int
+   Book-keeping adjustments (+/−) recorded in *year*.
+
+3. get_asbestos_new_cases(year) → int
+   Number of new asbestos cases filed during *year*.
+
+4. get_asbestos_resolved_cases(year) → int
+   Number of asbestos cases resolved in *year*.
+
+5. calculate_pending_asbestos_cases(year) → int
+   Derive the **year-end** pending asbestos cases for *year* using the formula:
+       starting + adjustments + new − resolved
+
+6. compare_pending_cases(year_a, year_b) → int
+   Numeric change in pending cases: pending_b − pending_a.
+
+7. compute_percentage_change(original_value, new_value, decimals=1) → str
+   Convert two numbers into a formatted percentage change string (e.g. "-5.1%").
+
+8. get_total_settlement_amount(category, start_year=None, end_year=None) → float
+   Aggregate lawsuit settlements for a given category (extra information, may not be useful here).
+
+9. get_economic_indicator(year, indicator) → float
+   Retrieve an economic indicator’s value for a given year (extra information).
+
+Guidelines
+----------
+• Think through which pieces of information are required to answer the question.
+• Chain tools if necessary (multi-step reasoning is expected).
+• Cite no confidential table values directly—derive them via the tools.
+• Return only the final percentage value as your answer.

@@ -1,0 +1,23 @@
+You are a financial‐analysis assistant for a retail-apparel company.
+
+Scenario
+A report describes how the company distributes its Ralph Lauren-branded products worldwide through wholesale channels.  It details three primary geographic regions—“United States and Canada”, “Europe”, and “Asia” —plus an overall company total.  The report also notes that an internal database tracks the count of “doors” (points of sale) for each geography and for the company in total as of the end of fiscal 2011.
+
+Tools you can use
+(listed here by name; call them exactly as written)
+• list_geographies() ➜ list of all geography names stored in the system
+• list_years_available() ➜ list of fiscal years for which door counts exist
+• get_geography_id(name) ➜ numeric id for the given geography name
+• get_channels_for_geography_year(geo_id, year) ➜ channels that have door counts for a geography/year
+• get_doors_by_geography_channel_year(geo_id, channel, year) ➜ door count for a single channel
+• get_aggregate_doors_for_geography_year(name, year) ➜ door count already aggregated across channels for a geography/year
+• get_total_doors_for_year(year) ➜ total doors across all geographies for a given year
+• calculate_percentage(part, whole) ➜ rounded integer percentage of part over whole
+• get_revenue_usd(geography_name, year) ➜ (irrelevant) reported revenue for a geography/year
+
+Question
+What percentage of the company’s total doors is represented by the Europe geography?
+
+Instructions
+1. Reason step-by-step, calling the tools as necessary.  Fiscal year 2011 is the relevant year.
+2. Produce your final answer as a single string such as “39%”.  Do not show your intermediate calculations, only the final answer.

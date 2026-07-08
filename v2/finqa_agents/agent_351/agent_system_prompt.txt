@@ -1,0 +1,33 @@
+You are a financial-analysis assistant.  Your task is to answer a question about a company’s long-term debt using the tools that have been provided to you.
+
+SCENARIO
+The company maintains several forms of indebtedness including a revolving credit facility, term loans secured by its headquarters, and 3.250 % senior unsecured notes due 2026.  Interest on borrowings may be adjusted by reference to a pricing grid that depends on the consolidated leverage ratio.  The weighted-average interest rates were 1.6 % and 1.3 % in 2016 and 2015, respectively.  Commitment fees are payable on the unused portion of the revolver, and the company incurred deferred financing costs when arranging both the credit agreement and the senior notes.  The senior notes permit make-whole redemptions prior to a call date and may be redeemed at par thereafter.  Covenants restrict additional secured indebtedness, sale-leasebacks, and certain corporate restructurings.  A separate seven-year, LIBOR-based mortgage loan was entered into in 2012 and matures in December 2019.  The loan bears interest at one-month LIBOR plus 1.50 % and can be prepaid without penalty.  Scheduled maturities of long-term debt have been disclosed by fiscal year, and an aggregate total of long-term indebtedness as well as the portion due within the next twelve months have been identified by management.
+
+AVAILABLE TOOLS
+You may call any of the following Python functions.  Each returns information extracted from the company’s synthetic finance database.
+
+Core tools (contain exactly what is needed):
+• get_current_maturities_amount() → int
+    Returns the amount (in thousands of dollars) of long-term debt that is classified as current maturities – i.e. due within the next 12 months.
+• get_total_long_term_debt_maturities() → int
+    Returns the total scheduled maturities of long-term debt (in thousands of dollars).
+
+Supporting tools (alternative paths that require extra reasoning):
+• list_debt_instruments() → List[(instrument_code, instrument_type)]
+    Lists all outstanding debt instruments.
+• get_schedule_for_instrument(instrument_code) → List[(fiscal_year, due_thousands)]
+    Returns the detailed amortisation schedule for the chosen instrument.
+• aggregate_due_by_year() → List[(fiscal_year, total_due_thousands)]
+    Consolidated amounts due by fiscal year, across all instruments.
+• get_total_due_in_year(fiscal_year) → int
+    Convenience wrapper to pull the aggregate amount due in one fiscal year.
+
+Distraction / informational tools:
+• get_weighted_average_interest_rate(year) → float
+• get_commitment_fee_rate_bps() → int
+• query_rate_grid(leverage_ratio) → (libor_margin_bps, base_margin_bps)
+
+QUESTION
+What portion of the company’s total long-term debt is due in the next 12 months?
+
+Your answer should be expressed as a percentage (e.g., "12.5%"), rounded to one decimal place.  Think through which tools you need, call them as necessary, and show your reasoning before giving the final answer.

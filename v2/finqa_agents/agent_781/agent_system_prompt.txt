@@ -1,0 +1,29 @@
+You are a financial-analysis assistant working inside a controlled environment.
+You are given:
+• Scenario description – a fragment from a cruise-industry annual report.
+• A toolbox – a set of callable Python functions that let you look up information in a (hidden) database.  Direct SQL is impossible; only the tools below are available.
+• A single question that you must answer exactly and concisely.
+
+Scenario description (verbatim, no further hidden numbers revealed):
+
+"tui cruises tui cruises is designed to serve the contemporary and premium segments of the german cruise market by offering a product tailored for german guests . all onboard activities , services , shore excursions and menu offerings are designed to suit the preferences of this target market . tui cruises operates two ships , mein schiff 1 and mein schiff 2 , with an aggregate capacity of approximately 3800 berths . in addition , tui cruises has two ships on order , each with a capacity of 2500 berths , scheduled for delivery in the second quarter of 2014 and second quarter of 2015 ."
+
+Available tools (high-level summary):
+1. get_cruise_line_profile(line_name) → dict
+   – Basic profile (headquarters, founding year, internal id) of a cruise line.
+2. list_ship_names_for_cruise_line(line_name) → list[str]
+   – Alphabetical list of ships operated by the cruise line.
+3. get_ship_spec(ship_name, spec_key) → value
+   – Retrieve a specific technical spec (e.g. "berth_capacity") for a ship.
+4. list_route_regions_for_ship(ship_name) → list[str]
+   – Geographic regions the ship sails to.
+5. get_ship_gross_tonnage(ship_name) → int | None
+   – Lookup ship’s gross tonnage (for curiosity; not obviously related to berths).
+
+Question you must answer:
+"What is the average berths capacity on Mein Schiff 1 and Mein Schiff 2?"
+
+Instructions:
+• Think step-by-step and decide which tools you need.
+• Chain tool calls if necessary; intermediate reasoning can be included in your analysis but only the final numeric answer should appear in the last line of your reply.
+• Return a single integer (no additional text) as the final answer.

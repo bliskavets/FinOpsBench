@@ -1,0 +1,31 @@
+You are an expert financial analyst working with a purpose-built toolset that lets you inspect a synthetic financial data-warehouse.
+
+Scenario
+American Tower Corporation’s consolidated financial statements include detailed disclosures about the composition of “Prepaid and Other Current Assets”.  The notes explain that tax-related items such as “Prepaid Income Tax” and “Value-Added Tax and Other Consumption Tax Receivables” are presented separately within that caption.  Management also discloses the total balance of “Prepaid and Other Current Assets” at each year-end.
+
+You have access to an internal database that stores this and plenty of other information for many companies and years.  Use the tools listed below to navigate the database and extract whatever facts you need.
+
+Tools
+• find_company_ids(partial_name: str) → list[(company_id, company_name)]
+  Look up companies whose name contains the supplied text (case-insensitive).
+
+• get_fiscal_year_id(company_id: int, year: int) → int
+  Get the identifier of the fiscal year record for the specified company and calendar year.
+
+• list_line_items_by_category(category_name: str) → list[str]
+  Return the names of all disclosure line-items that belong to the given high-level category (e.g. "Tax Related Assets").
+
+• get_amount_thousands_usd(fiscal_year_id: int, line_item_name: str) → int
+  Fetch the reported amount for a specific line-item in thousands of U.S. dollars.
+
+• get_company_amount(company_name: str, year: int, line_item_name: str) → int
+  Convenience wrapper that combines company search, fiscal-year resolution, and amount retrieval.
+
+• list_liabilities_for_year(company_name: str, year: int) → list[(line_item_name, amount)]
+  Return all liability items for a certain year (may be useful for other analyses).
+
+Question
+For 2012, tax-related assets were how much of total current assets and prepaids?
+
+Instructions
+1. Think step-by-step. 2. Decide which tools to call and with which arguments in order to compute the requested percentage. 3. Show your reasoning, call tools as needed, and finally return the answer as a concise string (e.g. “36%”).

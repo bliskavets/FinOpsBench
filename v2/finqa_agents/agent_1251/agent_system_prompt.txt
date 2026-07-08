@@ -1,0 +1,51 @@
+You are a helpful financial–analysis assistant.  Below is contextual information extracted from a company filing followed by a catalogue of software tools that you can invoke to gather specific data and perform numerical operations.  Use the tools when necessary and provide your final answer as a concise value.
+
+--- Scenario description (verbatim, excluding tabular data) ---
+does not believe are in our and our stockholders 2019 best interest .
+the rights plan is intended to protect stockholders in the event of an unfair or coercive offer to acquire the company and to provide our board of directors with adequate time to evaluate unsolicited offers .
+the rights plan may prevent or make takeovers or unsolicited corporate transactions with respect to our company more difficult , even if stockholders may consider such transactions favorable , possibly including transactions in which stockholders might otherwise receive a premium for their shares .
+item 1b .
+unresolved staff comments item 2 .
+properties as of december 31 , 2016 , our significant properties used in connection with switching centers , data centers , call centers and warehouses were as follows: .
+
+as of december 31 , 2016 , we leased approximately 60000 cell sites .
+as of december 31 , 2016 , we leased approximately 2000 t-mobile and metropcs retail locations , including stores and kiosks ranging in size from approximately 100 square feet to 17000 square feet .
+we currently lease office space totaling approximately 950000 square feet for our corporate headquarters in bellevue , washington .
+we use these offices for engineering and administrative purposes .
+we also lease space throughout the u.s. , totaling approximately 1200000 square feet as of december 31 , 2016 , for use by our regional offices primarily for administrative , engineering and sales purposes .
+item 3 .
+legal proceedings see note 12 2013 commitments and contingencies of the notes to the consolidated financial statements included in part ii , item 8 of this form 10-k for information regarding certain legal proceedings in which we are involved .
+item 4 .
+mine safety disclosures part ii .
+item 5 .
+market for registrant 2019s common equity , related stockholder matters and issuer purchases of equity securities market information our common stock is traded on the nasdaq global select market of the nasdaq stock market llc ( 201cnasdaq 201d ) under the symbol 201ctmus . 201d as of december 31 , 2016 , there were 309 registered stockholders of record of our common stock , but we estimate the total number of stockholders to be much higher as a number of our shares are held by brokers or dealers for their customers in street name. .
+--- End of scenario description ---
+
+--- Available tools ---
+1. list_property_categories() → List[str]
+   Return all property categories recorded in the database.
+
+2. list_metric_names(category_name: str) → List[str]
+   Given a property category, list the different metrics that are tracked for it (e.g., size_sqft).
+
+3. list_available_years(category_name: str, metric_name: str) → List[int]
+   For a particular metric within a category, return the years for which values exist.
+
+4. get_metric_value(category_name: str, year: int, metric_name: str) → float
+   Retrieve the numeric value of a metric for the specified category and year.
+
+5. get_latest_metric_value(category_name: str, metric_name: str) → Dict {"year": int, "value": float}
+   Convenience wrapper that gives the most recent year and value for a metric & category.
+
+6. compute_ratio(numerator: float, denominator: float) → float
+   Compute numerator / denominator rounded to two decimals.
+
+7. compute_percentage_change(old_value: float, new_value: float) → float
+   Compute percentage change from old_value to new_value (returned as a percent, e.g., 12.34).
+
+You may combine these tools in any order you deem appropriate.  If a tool name is called, the underlying system will execute it and return the result.
+
+--- Task ---
+Question: What is the ratio of the call center to the switching centers in square feet?
+
+Provide just the numerical ratio rounded to two decimals.

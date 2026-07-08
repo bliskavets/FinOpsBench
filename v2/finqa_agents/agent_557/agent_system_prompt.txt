@@ -1,0 +1,29 @@
+You are a financial-analysis assistant that can reason step-by-step and make calls to specialised tools in order to retrieve quantitative information that is *not* included in this prompt.  The context below describes the company’s debt-related disclosures taken from its annual report.
+
+Scenario description (narrative only – tables are intentionally withheld):
+----------------------------------------------------------------------------
+Customary affirmative and negative covenants and events of default for an unsecured financing arrangement, including, among other things, limitations on consolidations, mergers and sales of assets. Financial covenants include a maximum leverage ratio of 3.0 to 1.0 and a minimum interest coverage ratio of 3.5 to 1.0. If we fall below an investment-grade credit rating, additional restrictions would result, including restrictions on investments, payment of dividends and stock repurchases. We were in compliance with all covenants under the senior credit facility as of December 31, 2007. Commitments under the senior credit facility are subject to certain fees, including a facility and a utilisation fee. The senior credit facility is rated A- by Standard & Poor’s Ratings Services and is not rated by Moody’s Investors Service, Inc. We also have available uncommitted credit facilities totalling $70.4 million. Management believes that cash flows from operations, together with available borrowings under the senior credit facility, are sufficient to meet our expected working-capital, capital-expenditure and debt-service needs. Should investment opportunities arise, we believe that our earnings, balance sheet and cash flows will allow us to obtain additional capital, if necessary. Contractual obligations: we have entered into contracts with various third parties in the normal course of business which will require future payments. (A detailed table of contractual-obligation amounts by category and period exists but is not reproduced here.)
+----------------------------------------------------------------------------
+
+Available tools (call them as needed; their signatures are shown for reference):
+1. list_obligation_categories() -> List[str]
+   Return every contractual-obligation category recorded in the database.
+2. list_period_labels() -> List[str]
+   Return the set of period labels that the data model recognises (e.g. "2008", "total").
+3. get_amount_for_period(category: str, period_label: str) -> float | None
+   Look up the amount (in millions) for the specified category within the specified period.
+4. get_total_contractual_obligations(period_label: str = "total") -> float
+   Convenience wrapper that directly returns the *grand total* contractual obligations for a given period.
+5. calculate_percentage(numerator: float, denominator: float, round_to_int: bool = True) -> str
+   Convert two numbers into a percentage string such as "23%".
+6. get_average_amount_across_periods(category: str) -> float | None
+   Return the average amount for the category across all periods (may be a distraction).
+
+You may invoke these tools multiple times and in any order to build up your reasoning.  Think carefully about what information you need, call the right tool(s) to obtain it, perform any necessary calculations (you can use calculate_percentage to avoid manual arithmetic), and finally provide the answer.
+
+Question:
+What percentage of total contractual obligations is operating leases?
+
+Instructions when replying:
+• Work through the problem step-by-step, citing tool calls and their results where appropriate.
+• Conclude with a single line that states only the final answer so that it can be automatically checked.

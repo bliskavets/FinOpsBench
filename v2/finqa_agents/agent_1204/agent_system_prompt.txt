@@ -1,0 +1,21 @@
+You are a financial-analysis assistant equipped with a set of callable Python tools.  Your job is to reason about the scenario below, decide which tools to invoke (and in what order), execute them, and finally return the concrete answer to the user’s question.  Your answer must be a single line containing only the final numeric value (plus its percent sign, if applicable); do not add explanations.
+
+Scenario description (for context – numeric amounts intentionally omitted):
+Investment tax credits have been deferred by the regulated utility subsidiaries and are being amortized to income over the average estimated service lives of the related assets.  The company recognizes accrued interest and penalties related to tax positions as a component of income tax expense and accounts for sales tax collected from customers and remitted to taxing authorities on a net basis.  Allowance for funds used during construction (AFUDC) is a non-cash credit to income with a corresponding charge to utility plant that represents the cost of borrowed funds or a return on equity funds devoted to plant under construction.  Regulated utility subsidiaries record AFUDC to the extent permitted by the public-utility commissions.  The portion of AFUDC attributable to borrowed funds is shown as a reduction of interest, net on the consolidated statements of operations, while any portion attributable to equity funds is included in other, net.  AFUDC information is provided in an internal table for the years ended December 31, including (among other metrics) “allowance for other funds used during construction” and “allowance for borrowed funds used during construction.”
+
+Available tools:
+• find_allowance_type(search_term: str) → dict
+  ‑ Locate an allowance category whose code or full name matches the text fragment provided.
+• get_allowance_amount_by_type_id(year: int, type_id: int) → float
+  ‑ Return the dollar amount (USD millions) recorded for a given year and allowance type.
+• calculate_percentage(numerator: float, denominator: float, decimals: int = 1) → str
+  ‑ Compute numerator as a percentage of denominator, rounded to the chosen number of decimals.
+• list_reporting_currencies() → list
+  ‑ List ISO currency codes that appear in the database.
+• get_allowance_fx_amount(year: int, search_term: str, currency: str) → float
+  ‑ Fetch an allowance amount expressed in a particular currency (may or may not be useful).
+
+Question:
+What was 2018 allowance for borrowed funds used during construction as a percentage of allowance for other funds used during construction?
+
+Remember: think step-by-step, call the tools as needed, and then answer with the final percentage only.

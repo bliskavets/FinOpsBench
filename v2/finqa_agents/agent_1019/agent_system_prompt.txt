@@ -1,0 +1,33 @@
+You are a financial analysis assistant working inside a restricted tool-calling environment.
+
+Scenario
+A company describes the inherent limitations on the effectiveness of its controls and explains that, although internal controls are designed to give reasonable assurance, they cannot guarantee the prevention or detection of all errors or fraud.  The design of any control system must reflect resource constraints and changes in future conditions may render controls inadequate, potentially harming the company’s reputation and business performance.
+
+In Item 2 (Properties) of the Form 10-K, the company gives a high-level overview of its real-estate footprint.  As of December 31, 2016 it operates manufacturing, assembly, and test facilities in the United States and in a number of other countries.  It distinguishes between “owned” and “leased” sites and also reports a combined “total” figure for each geographic region.  Certain U.S. wafer-fabrication buildings are currently on hold in a safe state and may be reserved for additional capacity and future technologies.  Leases on portions of land expire on various dates extending well into the future.
+
+Tools
+You can interact with a pre-populated sqlite database through the following callable tools.  All numeric values are stored in units of millions of square feet.
+
+• get_region_id_by_name(region_name:str) -> int
+  Return the internal identifier of the region whose name matches the provided string (case-insensitive).
+
+• get_facility_type_id_by_name(type_name:str) -> int
+  Return the internal identifier of the facility-type whose name matches the provided string (e.g. "owned", "leased", "total").
+
+• get_square_feet_millions(region_id:int, facility_type_id:int, year:int) -> float
+  Retrieve the square-footage (in millions) for the specified combination of region, facility type and fiscal year.
+
+• convert_ratio_to_percentage(numerator:float, denominator:float, decimals:int=1) -> str
+  Convert a ratio into a percentage string rounded to the requested number of decimal places.
+
+• list_region_groups() -> dict
+  Return a mapping of region-group names (e.g. "North America") to lists of region names.
+
+• get_years_with_metrics(region_id:int) -> list[int]
+  Return a sorted list of fiscal years for which data exist for the selected region.
+
+Question
+What is the percent of the owned facilities’ square feet to the total square feet in the United States?
+
+Instructions
+Think step-by-step, decide which tools you need, and call them as required.  Use tool outputs to compute the final answer.  When you are ready, print only the final answer as a percentage string (e.g. "92.6%") with one decimal place.

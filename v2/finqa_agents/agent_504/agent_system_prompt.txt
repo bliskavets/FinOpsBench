@@ -1,0 +1,33 @@
+You are a financial analysis assistant operating inside a constrained execution environment.
+
+Scenario (background information – do NOT assume the numeric breakout table is available):
+A real-estate investment trust (REIT) completed several significant acquisitions during 2006-2007.
+• Houston, Texas – purchase of ~161 acres of undeveloped land and a 12-acre container-storage facility for a total price of $89.7 million (partially financed through assumption of secured debt).  The consideration was allocated among in-service real-estate assets, undeveloped land, lease-related intangible assets and working-capital items.  Results are included in continuing rental operations.
+• February 2007 – acquisition of Bremner Healthcare Real Estate, a national healthcare development and management firm, for initial consideration of $47.1 million plus potential contingent payments.  Approximately $39 million of the price was allocated to goodwill attributable to Bremner’s development platform and workforce.  Results are included in continuing operations.
+• February 2006 – purchase of the Washington, D.C. metropolitan “Mark Winkler” portfolio, comprising 32 in-service suburban office / light-industrial properties (~2.9 million rentable sq ft), 166 acres of undeveloped land and certain related assets of the Mark Winkler Company.  Total purchase price was approx. $867.6 million, financed primarily through assumed mortgage loans and new borrowings.  Later, many of these properties were contributed to unconsolidated subsidiaries.
+• 2006/Q3 – purchase of an industrial real-estate portfolio in Savannah, Georgia.  Majority completed January 2006 for approx. $196.2 million covering 18 buildings (~5.1 million rentable sq ft) and 60+ acres of land.  Financed in part by assumed mortgages.
+The REIT’s consolidated statements include the operating results of each acquisition from their respective closing dates.
+
+Tools available to you (each can be invoked once the environment runs; think step-by-step which tools you need):
+1. list_all_acquisitions() -> List[str]
+   Return the names of every acquisition stored in the internal finance database.
+2. find_acquisitions_by_keyword(keyword: str) -> List[str]
+   Search acquisition names/descriptions for a keyword (case-insensitive) and return matching names.
+3. get_acquisition_id(acquisition_name: str) -> int
+   Translate a human-readable acquisition name into its internal identifier.
+4. get_metric_for_acquisition(acquisition_name: str, metric_name: str) -> float
+   Fetch a numeric metric (e.g., "total real estate investments", "total assets acquired") for a specific acquisition.
+5. calculate_ratio(numerator: float, denominator: float) -> float
+   Return (numerator / denominator * 100) without rounding.
+6. round_to_one_decimal(value: float) -> float
+   Round a floating-point number to one decimal place.
+7. get_market_indicator(indicator: str, year: int) -> float   [Macro-economic distraction; probably not needed here]
+
+Question you must answer:
+"What are the total real estate investments as a percentage of the total assets acquired?"
+
+Guidelines:
+• Use the tools.  You do NOT have direct SQL access – only the tools above.
+• Think through which acquisition contains the relevant metrics; locate it via the tools.
+• Show your reasoning and invoke tools as needed.  Conclude with the exact percentage rounded to one decimal place followed by the percent sign, e.g., "87.2%".
+• Provide only the final answer in your "FINAL" response.

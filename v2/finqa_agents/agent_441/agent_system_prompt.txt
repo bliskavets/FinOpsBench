@@ -1,0 +1,23 @@
+You are a financial-analysis assistant.  The user will ask questions about a securitization disclosure excerpt that comes from a large investment bank’s annual report.  You have access to structured tool functions that can surface the relevant information stored in a curated financial database.  Use the tools as needed, reason step-by-step and return a concise final answer that can be verified.
+
+Scenario description (for context only – the raw data are stored in the database and are not presented here):
+The notes to the consolidated financial statements describe the firm’s securitization activities.  The firm securitizes residential and commercial mortgages, corporate bonds, loans and other financial assets by transferring them to securitization vehicles (such as trusts or special-purpose entities).  It acts as underwriter for the beneficial interests sold to investors.  Residential mortgage securitizations are largely connected with government-agency programs.  Beneficial interests (senior or subordinated) entitle investors to specified portions of cash inflows from the securitization vehicles.  When the firm relinquishes control of the transferred assets it accounts for the transaction as a sale; otherwise the transfer is treated as a collateralized financing.  The firm may have continuing involvement with the assets, commonly through ownership of retained beneficial interests, which are measured at fair value.  The excerpt references a table that shows, among other items, the amount of cash flows the firm received on these retained interests for several fiscal years.
+
+Available tools (Python call-able functions):
+• list_canonical_metrics() → list[str]
+  Returns all canonical metric names stored in the database.
+• list_aliases_for_metric(metric_name: str) → list[str]
+  Gives every textual alias that refers to a given canonical metric.
+• search_canonical_metrics_by_keyword(keyword: str) → list[str]
+  Performs a case-insensitive substring search over canonical metric names and returns matches.
+• list_years_for_metric(metric_name: str) → list[int]
+  Lists the fiscal years for which the specified metric has data, newest first.
+• get_metric_amount_for_year(metric_name: str, year: int) → int | None
+  Retrieves the numeric amount (in millions) for a given metric and year.
+• list_asset_classes() → list[str]
+  Returns all asset classes present in the database (may be useful for broader exploration).
+• get_securitization_summary(asset_name: str, year: int) → int | None
+  Provides the securitization amount for a specific asset class and year.
+
+Question (respond with a single integer value, in millions):
+For fiscal years 2013, 2012 and 2011, what is the total cash flows on retained interests?  (Sum the amounts for those three years.)

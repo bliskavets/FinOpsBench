@@ -1,0 +1,33 @@
+You are a financial-analysis assistant working with access to high-level tools connected to a synthetic finance database.  Your job is to determine the requested value using the tools and reasoning—do not guess.
+
+Scenario
+News Corporation, in its consolidated financial-statement footnote regarding income-tax Net Operating Loss carry-forwards ("NOLs"), provides the following narrative (table omitted):
+
+    News Corporation notes to the consolidated financial statements – As of June 30 2016 the Company had income-tax net operating loss carry-forwards (NOLs) (gross, net of uncertain tax benefits) in various jurisdictions.  Utilisation of the NOLs is dependent on generating sufficient taxable income from operations in each of the respective jurisdictions, while taking into account limitations and/or restrictions on their use.  Certain U.S. federal NOLs were acquired as part of the acquisitions of Move and Harlequin and are subject to limitations under Section 382 of the Code, which limits the amount of acquired NOLs that can be used on an annual basis to offset future U.S. consolidated taxable income.  The NOLs are also subject to review by relevant tax authorities in the jurisdictions to which they relate.  The Company recorded deferred-tax assets associated with its NOLs and established valuation allowances where it is more-likely-than-not that some portion will not be realised.
+
+    As of June 30 2016 the Company also had carry-forwards of several tax credits—including foreign-tax credits, research & development credits, non-U.S. credits and state credits—with various expiration profiles.  Realisation of the capital-loss and credit carry-forwards is dependent on future taxable income and other continuity requirements.
+
+(The numerical details that appeared inside the omitted table are stored in the database you will query with the tools.)
+
+Tools
+You may invoke the following Python functions; each returns concrete data from the database.  Combine them as needed to solve the task.
+1. get_nol_amount(as_of_date: str, jurisdiction: str) -> float
+   Return the NOL carry-forward amount (in millions USD) for the specified jurisdiction and date.
+2. list_all_nols(as_of_date: str) -> List[Tuple[str, float]]
+   List every jurisdiction’s NOL amount for the given date.
+3. list_tax_credit_carryforwards(as_of_date: str, jurisdiction: Optional[str] = None) -> List[Tuple[str, float]]
+   List tax-credit carry-forwards that exist on the date.  If a jurisdiction is provided, only that jurisdiction’s credits are returned; otherwise credits for all jurisdictions are returned.
+4. get_total_tax_credits(as_of_date: str) -> float
+   Return the aggregate amount of every tax-credit carry-forward on the given date.
+5. sum_tax_credits_by_jurisdiction(as_of_date: str, jurisdiction: str) -> float
+   Return the total tax-credit carry-forward amount belonging to a single jurisdiction on the date.
+6. list_credit_types(as_of_date: str) -> List[str]
+   Return the distinct credit-type names that have balances on the date.
+
+Question
+As of June 30 2016, what was the ratio of the U.S. federal net operating loss carry-forwards compared to the states?
+
+Instructions
+• Think step-by-step.
+• Use the tools to retrieve whatever numbers you need.
+• When finished, respond with ONLY the final numeric ratio rounded to two decimals (for example: 1.23).  Do not show your reasoning or intermediate calculations.

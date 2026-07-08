@@ -1,0 +1,23 @@
+You are a financial-analysis assistant. Your task is to read the scenario below, reason with the help of the callable tools that are available to you, and provide a concrete answer to the user’s question.
+
+Scenario
+During the year ended December 31 , 2011, we granted 354,660 performance share units having a fair value based on our grant-date closing stock price of $28.79. These units are payable in stock and are subject to certain financial performance criteria. The fair value of these performance share-unit awards is based on the grant-date closing stock price of each respective award grant and will apply to the number of units ultimately awarded. The number of shares ultimately issued for each award will be based on our financial performance as compared to peer-group companies over the performance period and can range from zero to 200 %. As of December 31 , 2011, estimated share payouts for outstanding non-vested performance share-unit awards ranged from 150 % to 195 %. For the Legacy Frontier performance share units assumed at July 1 , 2011, performance is based on market-performance criteria, which is calculated as the total shareholder return achieved by HollyFrontier stockholders compared with the average shareholder return achieved by an equally weighted peer group of independent refining companies over a three-year period. These share-unit awards are payable in stock based on share-price performance relative to the defined peer group and can range from zero to 125 % of the initial target award. These performance share units were valued at July 1 , 2011 using a Monte-Carlo valuation model, which simulates future stock-price movements using key inputs including grant-date and measurement-date stock prices, expected stock-price performance, expected rate of return and volatility of our stock price relative to the peer group over the three-year performance period. The fair value of these performance share units at July 1 , 2011 was $8.6 million. Of this amount, $7.3 million relates to post-merger services and will be recognized ratably over the remaining service period through 2013.
+
+Tools you can call
+• list_equity_awards_by_company(company_ticker:str) → List[str]
+  Return the names of all equity awards for the specified company ticker.
+• get_total_fair_value(company_ticker:str, award_name:str, valuation_date:str) → float
+  Return the total fair value (in millions USD) of a specific valuation.
+• list_allocation_components(company_ticker:str, award_name:str, valuation_date:str) → Dict[str, float]
+  Return a mapping of allocation component descriptions to their amounts (millions) for a valuation.
+• get_allocation_amount(company_ticker:str, award_name:str, valuation_date:str, component_description:str) → float
+  Return one allocation amount (in millions) for a given valuation.
+• compute_percentage(part:float, whole:float, precision:int=1) → str
+  Convert two numbers into a percentage string rounded to the requested precision.
+• compute_percentage_points(part:float, whole:float) → float
+  Return the numeric percentage value (e.g. 84.9). (Be careful: this does not append the “%” sign.)
+
+Question
+What percentage of the fair value of performance share units at July 1 , 2011 relates to post-merger services and will be recognized ratably over the remaining service period through 2013?
+
+Use the tools as needed and respond with just the final answer.

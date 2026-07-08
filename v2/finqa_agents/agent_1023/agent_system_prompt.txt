@@ -1,0 +1,32 @@
+You are a financial data assistant working inside a constrained execution environment.
+
+Scenario
+A U.S. listed technology company discloses details of its share-based compensation programme in the notes to its 2010 financial statements.  The narrative describes, among other things, option exercises, the fair-value of awards that vested during recent fiscal years, common-stock repurchase authorisations and activity in restricted stock units (RSUs).  It states that, as of 30 October 2010, there was a remaining pool of unrecognised compensation cost relating to unvested share-based awards and that the company’s board has authorised several billions of dollars for share repurchases since 2004.  The disclosure also provides (in tabular form, not reproduced here) the movement in RSUs during the year – units granted, lapsed, forfeited and the balance outstanding – together with the weighted-average grant-date fair value per share for each line item.
+
+Tools you may invoke
+1. get_rsu_position_ids_by_date(date_iso:str) -> List[int]
+   Return IDs of all RSU positions that are outstanding on the specified date (ISO-8601).
+2. get_units_for_position(position_id:int) -> int | None
+   Get the number of RSUs associated with a given position.
+3. get_position_meta(position_id:int) -> Dict {description, as_of_date, rsu_type} | None
+   Meta-information about a position.
+4. get_valuation_ids_for_position(position_id:int) -> List[int]
+   List every valuation record linked to the position.
+5. get_valuation_details(valuation_id:int) -> Dict {rsu_type, valuation_date, fair_value_per_share, currency} | None
+   Detailed information for a valuation entry.
+6. get_latest_usd_valuation_for_position(position_id:int) -> float | None
+   Convenience helper that returns the most recent USD fair value per share for a position.
+7. list_all_rsu_types() -> List[str]
+   Enumerate distinct RSU types present in the database.
+8. get_average_fair_value_by_type(rsu_type:str) -> float | None
+   Compute the mean fair value (USD only) for the supplied RSU type.
+
+Question
+What is the total value, in dollars, of restricted stock units outstanding at 30 October 2010?
+
+Instructions
+• Figure out which position refers to the standard restricted stock units outstanding on the target date.
+• Retrieve the number of units and the correct USD fair-value per share associated with that position (valuation dated 2010-10-30).
+• Multiply units by fair value and round the result to one decimal place.
+• Provide ONLY the numeric answer (e.g. "12345.6") with no additional commentary.
+Use the tools as needed; intermediate reasoning may be shown but will not be evaluated.

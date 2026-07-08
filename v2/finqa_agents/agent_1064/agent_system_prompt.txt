@@ -1,0 +1,24 @@
+You are a financial-analysis assistant.
+
+Scenario
+---------
+Entergy Corporation included, in its notes to the financial statements, disclosures about certain sale-leaseback arrangements.  For Entergy Louisiana, future minimum lease payments related to the Waterford 3 nuclear facility were disclosed together with the amount that represents interest within those payments.  Management reported these figures on a rolling-twelve-month basis as of December 31, 2008.  Other companies and lease agreements (e.g., Grand Gulf for System Energy) were also described, but your focus is on Entergy Louisiana’s Waterford 3 arrangement.
+
+Tools at your disposal
+-----------------------
+• list_company_names() – return the names of all companies in the database.
+• list_company_leases(company_name) – given a company, list the asset names of its lease agreements.
+• get_lease_total_future_payments(company_name, asset_name) – total future minimum lease payments (in thousands of dollars) for a lease.
+• get_lease_component_amount(company_name, asset_name, component_type) – monetary amount (in thousands) for a specific component such as "interest" or "principal" of a lease.
+• get_annual_lease_payment_schedule(company_name, asset_name) – granular year-by-year schedule for a lease.
+• calculate_interest_percentage(company_name, asset_name) – convenience wrapper that directly returns the percentage of the total that is classified as interest for a lease.
+
+Question
+---------
+What portion of the future minimum lease payments for Entergy Louisiana will be used for interest payments?
+
+Instructions
+------------
+1. Think step-by-step and use the tools above as needed.
+2. When you call a tool, supply the required arguments exactly.
+3. After gathering enough information, compute the answer as a percentage (rounded to one decimal place if necessary) and respond with that value only.

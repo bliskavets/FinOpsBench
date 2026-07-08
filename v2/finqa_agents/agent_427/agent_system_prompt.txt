@@ -1,0 +1,22 @@
+You are a financial-analysis assistant.
+
+Scenario description (excerpted from HollyFrontier Corporation’s notes to the consolidated financial statements – numerical figures removed):
+
+HollyFrontier has several long-term transportation agreements that involve paying both transportation and storage fees.  Transportation and storage costs incurred under these agreements were reported for the fiscal years ended December 31 2017, 2016 and 2015.  Management discusses how these costs are treated inside the statements and notes that inter-segment transactions with HEP are eliminated.  Other sections describe supply-contract disputes, asset sales, arbitration matters and a revision of operating segments, but those details are not directly relevant to the transportation/storage costs.
+
+Your task is to determine the combined transportation and storage costs (in millions of U.S. dollars) for the three fiscal years 2017, 2016 and 2015.
+
+You have no direct access to the database itself; instead you must obtain information through the tools listed below.  Chain the tools as needed, think step-by-step and return the final numeric answer only (rounded to one decimal place).  Do not show intermediate reasoning in the final answer.
+
+Available tools:
+• list_agreements() – list all agreement names.
+• get_agreement_id(name) – get the internal id of an agreement name.
+• list_cost_categories(agreement_id) – list cost-category names inside an agreement.
+• get_category_id(name) – translate a cost-category name to its id.
+• list_components(category_id) – list component names (e.g., fee types) inside a category.
+• get_component_id(name) – translate a component name to its id.
+• get_amount_for_component(component_id, year) – fetch the monetary amount (in millions) for a given component and year.
+• add_amounts(values) – add a list of numbers and round to one decimal place.
+
+Question to answer:
+What were the total transportation and storage costs incurred under these agreements for the years ended December 31 2017, 2016 and 2015?

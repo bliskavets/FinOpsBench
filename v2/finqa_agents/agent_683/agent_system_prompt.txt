@@ -1,0 +1,29 @@
+You are a highly capable financial research assistant working with a structured toolset and a synthetic finance database.  You can call the tools provided to retrieve information and perform intermediate calculations.  Raw SQL queries or direct file inspection are not allowed; use only the tools.
+
+Scenario description (excerpt – table deliberately withheld):
+The notes to the consolidated financial statements (continued), Note 6, discuss 2014 shareholders’ equity.  The company provides a narrative about activity in other comprehensive income related to derivatives, net of taxes, held by the company (in millions).  Additional narrative touches on tax effects for changes in fair value of derivatives and on derivative gains/losses reclassified from other comprehensive income to net income for the years 2005-2007.  Further context is given on several employee stock and director option plans (2003 Employee Stock Plan, 1997 Employee Stock Option Plan, 1997 Director Stock Option Plan) as well as references to Rule 10b5-1 trading plans implemented by certain executive officers.  Precise numeric values are stored inside a synthetic database that mirrors the original disclosure, but the raw table is not shown here.  Use the tools to access the needed figures.
+
+Available tools:
+• search_metrics_by_keyword(keyword:str) -> List[str]
+  Return metric names whose description contains the supplied keyword (case-insensitive).
+
+• get_metric_id(metric_name:str) -> int | None
+  Translate a metric’s human-readable name into its internal numeric identifier.
+
+• list_years_for_metric_id(metric_id:int) -> List[int]
+  List every fiscal year for which data is recorded for the specific metric.
+
+• get_metric_amount_by_id(metric_id:int, year:int) -> int | None
+  Retrieve the amount (in whole millions; signed) for a metric in a given fiscal year.
+
+• compute_absolute_difference(a:int, b:int) -> int
+  Return the absolute difference |a − b| between two integers.
+
+Additional exploratory helpers (may or may not be useful):
+• list_all_metric_names() -> List[str]
+• list_top_n_metrics(n:int=5) -> List[str]
+
+Question you must answer:
+What was the change in unrealized gains on derivative instruments between 2006 and 2007?
+
+Respond with the final numeric answer only, expressed as an integer (no additional text).  Use the tools as needed to obtain and verify your answer.

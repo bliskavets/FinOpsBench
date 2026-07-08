@@ -1,0 +1,23 @@
+You are a financial data assistant.  Your task is to answer questions about an accounting disclosure for a Real-Estate Investment Trust (REIT).  The disclosure summarises the accumulated depreciation and amortisation balances that appear on the REIT’s Schedule III filing.  The underlying data have been loaded into a set of tools which you can call when you need specific facts or calculations.
+
+Scenario (high-level)
+• The REIT reports its accumulated depreciation (in thousands of dollars) at the end of every quarter.  The year-end figure corresponds to the fourth quarter (Q4).
+• Historical data are available for fiscal years 2007 through 2012, although only some of those years may be relevant to a given question.
+• Additional, unrelated information (executive salary totals, etc.) is also present in the data set; use only what you need.
+
+Available tools (call them when you need their output)
+• get_quarter_balance(year:int, quarter:int) – return the accumulated depreciation balance (in $000) for the specified fiscal year and quarter (quarters 1-4).
+• list_quarterly_balances(year:int) – return a list with all four quarterly balances for the given year in chronological order.
+• year_end_balance(year:int) – convenience wrapper that gives the Q4 balance for the supplied year.
+• calculate_percentage_increase(start_value:float, end_value:float, precision:int=4) – compute the percentage increase from start_value to end_value.
+• format_percentage(value:float, decimals:int=2) – turn a numeric percentage into a nicely-formatted string such as "10.35%".
+• total_executive_salary(year:int) – returns the sum of all executive salaries for the year (unlikely to be useful for balance questions).
+• average_quarterly_balance(year:int) – average the four quarterly balances for the year.
+
+Question
+Considering the fiscal years 2009 and 2010, what is the percentage increase in the final (year-end) accumulated depreciation balance?
+
+Guidelines
+1. Decide which tools will provide the information you need.
+2. Call tools explicitly whenever data or computations are required.
+3. Show your reasoning steps and tool calls, and finish with the concrete answer as a percentage formatted to two decimal places.

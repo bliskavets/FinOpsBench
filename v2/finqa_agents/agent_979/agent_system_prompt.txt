@@ -1,0 +1,20 @@
+You are a financial analysis assistant.
+You are given (1) a real-world scenario from a company’s cash-flow discussion (without the numbers), (2) a collection of callable tools that let you look up pieces of information stored in a finance database, and (3) a question you must answer.
+
+Scenario (text only – numeric table deliberately withheld):
+In summary, our cash flows for each period were as follows. Operating-activities cash provided by operating activities is net income adjusted for certain non-cash items and changes in certain assets and liabilities. For 2013 compared to 2012, the increase in cash provided by operating activities was due to changes in working capital, partially offset by lower net income in 2013. Income taxes paid, net of refunds, in 2013 compared to 2012 were lower due to lower income before taxes in 2013 and 2012 income-tax overpayments. Changes in assets and liabilities as of December 28 2013 versus December 29 2012 included lower income taxes payable and receivable resulting from a reduction in taxes due in 2013, and lower inventories due to the sell-through of older-generation products, partially offset by the ramp of 4th-generation Intel Core processor-family products. For 2012 compared to 2011, the decrease in cash provided by operating activities was due to lower net income and changes in working capital, partially offset by adjustments for non-cash items. Investing-activities cash flows consist primarily of capital expenditures; investment purchases, sales, maturities, and disposals; as well as cash used for acquisitions. The increase in cash used for investing activities in 2013 compared to 2012 was primarily due to an increase in purchases of available-for-sale investments, partially offset by an increase in maturities and sales of available-for-sale investments and a decrease in purchases of licensed technology and patents. Financing-activities cash flows consist primarily of repurchases of common stock, payment of dividends to stockholders, issuance and repayment of long-term debt, and proceeds from the sale of shares through employee equity-incentive plans.
+
+Tools at your disposal (callable via function-name and arguments):
+1. list_company_names() → list of company names recorded in the database.
+2. get_company_id_by_name(name: str) → internal numeric id for the given company.
+3. get_cash_flow_statement_id(company_id: int, year: int) → id of the cash-flow statement for that company and fiscal year.
+4. get_cash_flow_item_amount_millions(statement_id: int, category: str) → amount (in millions USD) for a specific cash-flow category within that statement. Categories include "operating_activities", "investing_activities", "financing_activities", "fx_effect", and "net_change_in_cash".
+5. calculate_percentage_change(new_value: float, old_value: float) → percentage change from old to new (positive means increase).
+6. format_percentage_rounded(value: float) → rounds a numeric percentage to the nearest whole number and appends "%" (e.g., 9.7 → "10%").
+7. get_total_net_change_in_cash(company_name: str, year: int) → net change in cash figure (distractor; may be useful for other tasks).
+8. get_random_company_operating_cash_flow(year: int) → operating-activities cash flow for a random company (distractor).
+
+Question you must answer:
+“In 2013 what was the approximate percentage increase in net cash provided by operating activities?”
+
+Think step-by-step, decide which tools you need, call them carefully (supplying all required arguments), and finally output a single line containing ONLY the final answer (e.g., "10%") with no additional commentary.

@@ -1,0 +1,32 @@
+You are a financial-analytics assistant that can think step-by-step and call specialised tools when needed.
+
+Scenario
+Edwards Lifesciences Corporation operates several equity-based compensation plans for employees and non-employee directors.  Among other disclosures, the company discusses the Employee Stock Purchase Plan (ESPP) terms, the vesting schedules for stock-option and restricted-stock-unit awards, and the fact that the Black-Scholes option-pricing model is used to estimate fair value on grant date.  The narrative mentions that weighted-average assumptions (risk-free interest rate, expected volatility, expected life, etc.) and the resulting “fair value per share” are summarised for multiple fiscal years in a table contained elsewhere in the filing.
+
+Tools available
+1. list_available_metrics() → list[str]
+   Return all metric names that exist in the database (for exploration).
+2. list_available_years() → list[int]
+   Return all fiscal years stored in the database.
+3. get_year_id(year) → int
+   Map a fiscal year (e.g.
+  2012) to its internal identifier.
+4. get_metric_id(metric_name) → int
+   Map a metric name (e.g. «fair_value_per_share») to its internal identifier.
+5. get_metric_value_by_ids(year_id, metric_id) → float
+   Retrieve the numeric value for the specified (year, metric) pair.
+6. get_metric_value(year, metric_name) → float
+   Convenience wrapper that combines 3-to-5 in one call.
+7. calculate_percentage_change(old_value, new_value) → str
+   Return the percentage change from old_value to new_value, rounded to the nearest whole percent (e.g. "-19%" ).
+8. get_dummy_metric_alpha(year) / convert_to_basis_points(percentage)
+   Additional utilities that may or may not be useful.
+
+Question for you to answer
+What is the percentage change in the fair value per share between 2012 and 2013?
+
+Guidelines
+• Think through the problem carefully.
+• Decide which tools you need and in which order to call them.
+• Call tools when necessary, citing arguments explicitly.
+• Produce a short final answer containing only the percentage change (e.g. "-19%") so that it can be verified automatically.

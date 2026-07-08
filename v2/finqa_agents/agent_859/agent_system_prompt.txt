@@ -1,0 +1,50 @@
+You are a financial analysis assistant. Use the callable tools provided to reason about the problem and produce the concrete numeric answer asked for at the end.
+
+Scenario
+---------
+other expense , net , decreased $ 6.2 million , or 50.0% ( 50.0 % ) , for the year ended december 31 , 2004 compared to the year ended december 31 , 2003 .
+interest expense and income taxes interest expense decreased in 2004 by $ 92.2 million , or 75.7% ( 75.7 % ) , from 2003 .
+this decrease included $ 73.3 million of expenses related to the company 2019s debt refinancing , which was completed in july 2003 .
+excluding the $ 73.3 million charge , interest expense was $ 18.9 million lower than in 2003 as a result of lower interest rates attributable to the company 2019s july 2003 refinancing and lower debt levels .
+pca 2019s effective tax rate was 38.0% ( 38.0 % ) for the year ended december 31 , 2004 and 42.3% ( 42.3 % ) for the year ended december 31 , 2003 .
+the higher tax rate in 2003 is due to stable permanent items over lower book income ( loss ) .
+for both years 2004 and 2003 tax rates are higher than the federal statutory rate of 35.0% ( 35.0 % ) due to state income taxes .
+year ended december 31 , 2003 compared to year ended december 31 , 2002 the historical results of operations of pca for the years ended december 31 , 2003 and 2002 are set forth below .
+net sales net sales decreased by $ 0.4 million , or 0.0% ( 0.0 % ) , for the year ended december 31 , 2003 from the year ended december 31 , 2002 .
+net sales increased due to improved sales volumes compared to 2002 , however , this increase was entirely offset by lower sales prices .
+total corrugated products volume sold increased 2.1% ( 2.1 % ) to 28.1 billion square feet in 2003 compared to 27.5 billion square feet in 2002 .
+on a comparable shipment-per-workday basis , corrugated products sales volume increased 1.7% ( 1.7 % ) in 2003 from 2002 .
+shipments-per-workday is calculated by dividing our total corrugated products volume during the year by the number of workdays within the year .
+containerboard sales volume to external domestic and export customers decreased 6.7% ( 6.7 % ) to 445000 tons for the year ended december 31 , 2003 from 477000 tons in the comparable period of 2002 .
+
+Tools you can call
+-------------------
+list_customer_segments() -> List[str]
+    Returns the names of all customer segments present in the database.
+
+get_segment_id(segment_name: str) -> int
+    Given a segment name, fetches its internal identifier.
+
+list_available_years() -> List[int]
+    Lists fiscal years for which any data exists.
+
+get_year_id(year: int) -> int
+    Converts a fiscal year like 2003 into its surrogate key in the database.
+
+get_containerboard_volume(year_id: int, segment_id: int) -> int
+    Returns containerboard sales volume (in tons) for the specific year/segment combination.
+
+calculate_absolute_difference(a: int|float, b: int|float) -> int|float
+    Pure-python helper that returns |a − b|.
+
+Additional distractor tools also exist but may not be necessary for this problem.
+
+Question
+---------
+Containerboard sales volume to external domestic and export customers decreased by how many tons in the year ended December 31, 2003 from 2002?
+
+Instructions
+-------------
+1. Think step-by-step about what data you need and which tool can provide it.
+2. Call tools as required. You may call a tool multiple times.
+3. Provide the final numeric answer (tons), nothing else.

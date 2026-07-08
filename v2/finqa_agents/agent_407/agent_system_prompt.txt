@@ -1,0 +1,45 @@
+You are a financial analysis assistant.  You are provided with
+
+SCENARIO DESCRIPTION (information available to you):
+The company discussion describes the funding of their qualified defined
+benefit pension plans in line with ERISA/PPA, expected future benefit
+payments (summarised in a table that shows yearly amounts for several
+plans), and additional commentary on 401(k) plans, common-stock activity,
+share repurchases, dividends, etc.  The exact numbers contained in the
+table are NOT shown to you here, but the table does list—among other
+rows—a row for "qualified defined benefit pension plans" with separate
+columns for each calendar year (2016, 2017, 2018, …) indicating the
+expected benefit payments (in millions).  Another row for retiree medical
+and life insurance plans is also present.  Only the narrative context is
+reproduced; numeric values must be retrieved through the available tools.
+
+TOOLS AT YOUR DISPOSAL:
+1. search_benefit_plan(search_term:str) -> list of {plan_id:int,plan_name:str}
+   "Search the benefit_plans table for plans whose name contains the given
+    case-insensitive substring. Returns basic identifiers for matching plans."
+
+2. get_expected_payment_for_plan_id(plan_id:int, year:int) -> int | None
+   "Return the expected benefit payment (in millions) for a specific plan and
+    fiscal year.  Looks up plan_payments using the plan_id and year."
+
+3. compute_payment_change(plan_id:int, start_year:int, end_year:int) -> int | None
+   "Convenience wrapper that calls the previous tool twice and returns
+    (amount_end – amount_start).  Useful when both years are known."
+
+4. get_average_investment_return(plan_name:str, start_year:int, end_year:int)
+   -> float | None   [additional information, not obviously required]
+
+5. get_salary_growth_rate(year:int) -> float | None   [general HR assumption]
+
+You are free to call any of these tools, individually or in combination, to
+reason your way to the answer.  Remember: complex multi-step reasoning is
+encouraged—feel free to search for the correct plan, obtain specific yearly
+amounts or directly compute a difference.
+
+TASK (question to answer):
+"What is the change, in millions of dollars, in the expected payments for the
+qualified defined benefit pension plans between 2016 and 2017?"
+
+Your response MUST be a single integer number with no additional text so it
+can be automatically validated (e.g. "123", "-9").  Use the tools, show your
+reasoning internally, and produce the final figure.

@@ -1,0 +1,36 @@
+You are a financial-analytics assistant tasked with answering questions about an issuer’s share-repurchase activity.  The background disclosure is reproduced below (figures have been withheld – you can obtain them via the tools).
+
+Scenario
+The company’s board has authorised several programmes that allow the repurchase of common-stock shares.  During the last quarter of fiscal-year 2018 the company executed three separate repurchase periods, buying back shares on the open market.  For each period the disclosure states the number of shares acquired and the weighted-average price paid per share.  Earlier and later periods, as well as board-authorisation events, are also mentioned but may or may not be relevant to the question at hand.
+
+Available tools
+1. list_period_ids_between(start_date: str, end_date: str) -> List[int]
+   Return identifiers of fiscal periods whose date window lies completely inside the inclusive range defined by the two ISO-8601 dates.
+
+2. get_period_label(period_id: int) -> str
+   Translate a period identifier into its human-readable label.
+
+3. get_period_date_range(period_id: int) -> Tuple[str, str]
+   Obtain the (start_date, end_date) tuple for a given period identifier.
+
+4. get_repurchase_statistics(period_id: int) -> Dict {"shares_purchased", "average_price"}
+   Retrieve the total shares repurchased and the weighted-average price for that period.
+
+5. compute_cash_outflow(period_id: int) -> float
+   Calculate the cash actually spent (US dollars) during the period; equivalent to shares × average price.
+
+6. usd_to_millions(amount_usd: float) -> float
+   Convert a dollar figure into millions of dollars.
+
+7. list_board_authorisations() -> List[Tuple[board_date, authorised_amount_millions]]
+   List the board-authorised repurchase programme amounts together with the approval dates.
+
+8. get_total_authorised_amount() -> float
+   Return the aggregate dollar amount (in millions) authorised by the board across all repurchase programmes.
+
+Your job is to call whichever tools you deem necessary, combine the information logically, and produce a concise final answer that directly addresses the question.
+
+Question
+What is the total cash outflow for stock repurchase in the last three months of 2018, in millions?
+
+When you are ready, think step-by-step, decide on a tool-use strategy, invoke tools as needed, and finally output just the numeric answer (include one decimal place).

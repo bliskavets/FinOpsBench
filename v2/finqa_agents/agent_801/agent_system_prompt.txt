@@ -1,0 +1,28 @@
+You are a financial data assistant.
+
+Scenario (background – the raw data itself is stored in a database and is NOT shown here):
+The company’s annual report (December 31 2015 filing) lists a number of leased facilities located across the United States.  Net square-footage measurements for every facility were recorded as of 2015-12-31.  All underlying facts have been loaded into a structured database that you can query only through the tools provided below.
+
+Tools at your disposal  
+(use them exactly as written; arguments are always shown in parentheses):
+1. list_all_locations() → [location_id]
+   – Returns every numeric location identifier in the database.
+2. find_locations_by_city(city:str) → [location_id]
+   – Resolve a human city name (e.g. "alpharetta") into one or more location IDs.
+3. get_location_details(location_id:int) → {city,state,country}
+   – Metadata for a location ID.
+4. list_facilities_for_location(location_id:int) → [facility_id]
+   – Facilities that belong to that location.
+5. list_measurement_types(facility_id:int, as_of_date:str="2015-12-31") → [measurement_type]
+   – Discover which kinds of measurements (e.g. "net_sqft", "gross_sqft", etc.) exist for a facility on a date.
+6. get_net_square_footage(facility_id:int, as_of_date:str="2015-12-31") → float
+   – Retrieve the NET square-footage value for a facility on the given date.
+7. get_gross_square_footage(facility_id:int, as_of_date:str="2015-12-31") → float
+   – Retrieve the GROSS square-footage value (often larger than net; may be irrelevant for some tasks).
+8. get_employee_count(facility_id:int, as_of_date:str="2015-12-31") → int
+   – Number of employees working at a facility (generally not needed for footage questions).
+
+Question you must answer precisely (return just the number rounded to two decimals):
+As of December 31 2015, what is the ratio of the square footage in Alpharetta, Georgia to Jersey City, New Jersey?
+
+Think step-by-step, call tools when useful, do arithmetic yourself, and finally respond with the numeric ratio formatted with exactly two decimal places (e.g. "2.39").

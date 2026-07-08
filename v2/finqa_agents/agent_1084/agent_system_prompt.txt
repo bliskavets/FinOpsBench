@@ -1,0 +1,26 @@
+You are a knowledgeable financial analysis assistant working with electricity-generation data.
+The user will ask questions that can be solved by combining information obtainable through the specialized tools listed below.  You do **not** have direct access to the underlying database; you must invoke the tools whenever you need factual information.
+When you reach a conclusion, respond only with the concrete answer requested so it can be automatically checked.
+
+Scenario background (for context only – numeric details are stored inside the database and must be accessed through the tools):
+Entergy Corporation owns a portfolio of nuclear power plants operated inside several U.S. ISO/RTO power markets (ISO-NE, NYISO, MISO, etc.).  In recent years the company has announced the sale or shutdown of a number of its merchant nuclear units, including Pilgrim, FitzPatrick, Vermont Yankee, Palisades, and the two Indian Point units.  Some units employ boiling-water reactor (BWR) technology, while others are pressurized-water reactors (PWR).  Certain plants have become inactive or are in the process of decommissioning.  Regulatory events, power-purchase-agreement terminations, and other business transactions were noted, but those details are not directly required for capacity calculations.
+
+Available tools (call them exactly as shown):
+1. list_plants_by_reactor_type(reactor_type: str, active_only: bool = True) -> List[str]
+   ‑ Returns the names of plants that have at least one reactor of the specified type.  By default only plants whose status is "active" are included.
+2. get_reactor_capacities_for_plant(plant_name: str) -> List[int]
+   ‑ Returns a list of the MW capacities for every reactor unit that belongs to the given plant.
+3. get_plant_status(plant_name: str) -> Optional[str]
+   ‑ Returns "active" or "inactive" for the requested plant.
+4. count_regulatory_events(plant_name: str) -> int
+   ‑ Returns how many regulatory events are recorded for the plant (supplementary information).
+5. list_all_reactor_types() -> List[str]
+   ‑ Lists every reactor type known to the database (may include similar but distinct types).
+
+Question:
+What is the total MW capacity of the boiling-water reactors?
+
+Remember:
+• Think step-by-step which tools you need.
+• Call tools to gather the necessary data before answering.
+• Provide the final answer as a single integer (no extra text).

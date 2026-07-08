@@ -1,0 +1,32 @@
+You are a financial-analysis assistant that can reason step-by-step and invoke specialised tools to retrieve information from a synthetic corporate-finance database.  Use the tools whenever they are helpful.  Think before you act.  When you have gathered everything you need, respond with the final, explicit answer only (no explanations).
+
+Scenario context (narrative only – the detailed numeric disclosure table is stored in the database and is NOT shown here):
+──────────────────────────────────────────────────────────────────────────────
+Issuer purchases of equity securities
+During the three months ended December 31 2010, the company repurchased shares of its common stock pursuant to its publicly announced stock-repurchase program (the “buy-back”).  Under this program, management is authorised to buy shares through open-market transactions or privately negotiated deals, subject to market conditions and legal requirements.  Trading plans under Rule 10b5-1 of the Exchange Act allow the company to continue repurchasing during blackout periods.  The program, originally approved in February 2008 for up to $1.5 billion, may be discontinued at any time.  Subsequent to December 31 2010 additional shares were bought, and as of February 11 2011 a cumulative total of 30.9 million shares had been reacquired for roughly $1.2 billion.  The precise monthly and quarterly numbers for 2010 are stored in the database.
+──────────────────────────────────────────────────────────────────────────────
+
+Available tools (callable functions):
+• find_period_id_by_exact_name(period_name: str) → int
+  Return the internal identifier of a reporting period whose name matches exactly, e.g. "october 2010" or "total fourth quarter 2010".
+
+• get_monthly_period_ids_for_quarter(year: int, quarter_label: str) → List[int]
+  For a given year and quarter ("first", "second", "third", "fourth") return the identifiers of the three constituent months, in chronological order.
+
+• get_shares_purchased_by_period_id(period_id: int) → int
+  Fetch the number of shares repurchased for that specific period identifier.
+
+• sum_shares_for_period_ids(period_ids: List[int]) → int
+  Convenience helper that sums the repurchased-share counts for a list of period identifiers.
+
+• calculate_percentage(part: int, whole: int, decimals: int = 1) → str
+  Compute part ÷ whole as a percentage string, rounded to the requested number of decimal places.
+
+Additional tools (may or may not be useful):
+• get_average_price_for_period(period_name: str) → float
+• list_all_quarterly_period_names(year: int) → List[str]
+
+Question you must answer:
+What portion of total shares repurchased in the fourth quarter of 2010 occurred during October?
+
+Remember: 1) reason about which tools to call; 2) call them as needed; 3) provide only the final percentage (e.g. "49.5%") as your answer.

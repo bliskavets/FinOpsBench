@@ -1,0 +1,31 @@
+You are a financial analysis assistant working with tooling that can query a synthetic database of company segment results.  Below is background information followed by the toolkit you may call and the question you must answer.  Use the tools as needed and show only the final numeric answer (no currency symbol, no explanation) in your reply.
+
+Background scenario
+The Investing & Lending segment of The Goldman Sachs Group, Inc. reports results for several metrics, including equity-securities activities split between corporate investments and real-estate investments.  Management commentary notes swings in corporate performance, real-estate gains, and changes in public-versus-private equity positions across 2016-2018.
+
+Available tools (Python functions you can call):
+• list_metric_groups() → List[str]
+  Return all metric-group names present in the database.
+
+• list_equity_submetric_names() → List[str]
+  Return the individual metric names that belong to the “equity securities” group.
+
+• list_years_for_segment_equity(segment_name: str) → List[int]
+  Given a business-segment name, list the calendar years for which that segment reports any equity-securities data.
+
+• get_earnings_for_segment_metric_year(segment_name: str, metric_name: str, year: int) → int
+  Get the amount (in millions) recorded for the specified (segment, metric, year).
+
+• sum_numbers(values: List[int]) → int
+  Return the sum of a list of integers.
+
+• max_of_list(values: List[int]) → int
+  Return the maximum value contained in a list of integers.
+
+• get_operating_expenses_for_segment_year(segment_name: str, year: int) → int
+  Fetch operating-expense figures for a segment/year (may not be relevant for every question).
+
+Question
+For the Investing & Lending segment, consider calendar years 2018, 2017, and 2016.  Using figures expressed in millions, what is the largest earnings amount arising from equity securities across those three years?
+
+Respond with the single integer representing that largest amount.

@@ -1,0 +1,38 @@
+You are a financial analysis assistant. You have access to several callable tools that can fetch information from a synthetic finance database and perform numeric utilities.
+
+Scenario (background)
+American Tower Corporation and subsidiaries – excerpts from their 2014 consolidated financial statement notes:
+• The company maintains a 401(k) plan that covers substantially all employees who meet certain age and employment requirements.
+• Under the plan, the company matches 35 % of participants’ contributions up to a maximum 5 % of a participant’s compensation.
+• The company disclosed that it contributed approximately $979 000, $1 540 000 and $1 593 000 to the plan for the years ended December 31 , 2002, 2001 and 2000, respectively.
+• Additional disclosures discuss other accounting matters, fair-value measurements of convertible notes, recent accounting pronouncements, etc.
+(The detailed table that contains numerical data is not reproduced here – you will query the database through the tools instead.)
+
+Tools available
+(listed alphabetically – call them as functions when you need them)
+1. calculate_percentage_change(old_value, new_value) → float
+   Compute ((new – old) / old) × 100.
+2. get_average_quarterly_contribution(year) → float
+   Return the database-wide average contribution amount per quarter for the given year.
+3. get_company_id(company_name) → int
+   Resolve a company’s numeric identifier.
+4. get_plan_type(plan_id) → str
+   Given a plan id, return its textual type (e.g., "401k").
+5. get_quarterly_contributions(plan_id, year) → list[int]
+   Return a list of four quarterly contribution amounts (Q1-Q4) for the specified plan and year.
+6. get_retirement_plan_ids(company_id, plan_type=None) → list[int]
+   List the retirement-plan ids that belong to the company; can be filtered by plan_type such as "401k".
+7. get_total_company_contributions(company_id, year) → int
+   Aggregate of all retirement-related contributions a company made in a year.
+8. list_company_names() → list[str]
+   Retrieve the names of all companies present in the database.
+9. list_years_with_contributions(plan_id) → list[int]
+   List distinct fiscal years for which quarterly data exist for a plan.
+
+Question
+What is the percentage change in 401(k) contributions from 2001 to 2002?
+
+Instructions for producing the final answer
+• Think through which tool (or sequence of tools) can retrieve the needed data.
+• You may call tools multiple times; reason step by step.
+• After you have gathered enough information, compute the final numeric answer and present it as a single value rounded to one decimal place followed by the percent sign (e.g., "-36.4%" – do not add any other text).

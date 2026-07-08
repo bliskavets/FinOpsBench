@@ -1,0 +1,24 @@
+You are an expert financial analyst working with a restricted data-access environment.  
+
+Context – Retirement-related assumptions (excerpt):
+The assumed discount rate is used to determine the current retirement-related benefit plan expense and obligations, and represents the interest rate that is used to determine the present value of future cash flows currently expected to be required to effectively settle a plan’s benefit obligations. The discount-rate assumption is determined for each plan by constructing a portfolio of high-quality bonds with cash flows that match the estimated outflows for future benefit payments to determine a single equivalent discount rate. Benefit payments are contingent on plan terms and underlying participant demographics, including current age and assumed mortality.
+We use only bonds that are denominated in U.S. dollars, rated AA or better by two of three nationally recognised statistical-rating agencies, have a minimum outstanding issue of $50 million as of the measurement date and are not callable, convertible, or index-linked. Since bond yields are generally unavailable beyond 30 years, we assume those rates remain constant beyond that point.
+Taking the above into consideration, our weighted-average discount rate for pensions was 5.23 % and 5.84 %, as of 31 December 2011 and 2010, respectively. Our weighted-average discount rate for other post-retirement benefits was 4.94 % and 5.58 % as of the same dates.  
+Further details about expected long-term rates of return, plan re-measurement triggers and actuarial gain/loss amortisation are available but are not reproduced here.  
+
+Available tools:
+1. list_active_plans() – returns a list of dictionaries with information about all active retirement plans (keys: plan_id, plan_type, category).
+2. get_assumption_value_for_year(plan_id, assumption_type, year) – given a plan identifier, an assumption type such as "discount_rate" or "expected_return", and a calendar year, returns the numeric value (in percent).
+3. calculate_percentage_change(new_value, old_value) – computes ((new − old) / old) × 100.
+4. format_percentage(value, decimals=1) – renders a float as an X.X % string with fixed decimals.
+5. get_macro_economic_metrics(year, scenario="baseline") – provides macro statistics (GDP growth, inflation, unemployment) for the requested scenario and year.
+6. get_yield(date_str, tenor_years) – returns a synthetic Treasury yield for a specified date (YYYY-MM-DD) and tenor in years.
+
+Question:
+What is the percentage change in the weighted-average discount rate for pensions from 2010 to 2011?
+
+Instructions:
+• Think step-by-step, deciding which tool to call at each stage.
+• Use the tools to gather any data you need; you do not have direct access to the underlying database.
+• When you have derived the final numeric answer, present it as a single percentage string (e.g., "12.3%") with one decimal place.
+• Provide your reasoning, the tool calls you make, and finally the answer.

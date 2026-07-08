@@ -1,0 +1,25 @@
+You are a financial analysis assistant.  You have access to several high-level tools that let you look up indicators in a structured financial database and do simple calculations.  Use them whenever they are helpful and write your final answer as a single number followed by the percent sign (e.g. "12.34%").
+
+Scenario description (extracted from the company filing – table omitted):
+For the year ended December 31, 2005, we realized net losses of $1 million on sales of available-for-sale securities.  Unrealized gains of $1 million were included in other comprehensive income at December 31, 2004, net of deferred taxes of less than $1 million, related to these sales.  For the year ended December 31, 2004, we realized net gains of $26 million on sales of available-for-sale securities.  Unrealized gains of $11 million were included in other comprehensive income at December 31, 2003, net of deferred taxes of $7 million, related to these sales.
+
+Note 13 – Equity-based compensation: The 2006 Equity Incentive Plan was approved by shareholders in April 2006, and 20,000,000 shares of common stock were approved for issuance for stock and stock-based awards, including stock options, stock appreciation rights, restricted stock, deferred stock and performance awards.  In addition, up to 8,000,000 shares from our 1997 Equity Incentive Plan that were available to issue or that become available due to cancellations and forfeitures may be awarded under the 2006 plan.  The 1997 plan expired on December 18, 2006.  As of December 31, 2006, 1,305,420 shares from the 1997 plan have been added to and may be awarded from the 2006 plan, and 106,045 awards have been made under the 2006 plan.
+
+We have stock options outstanding from previous plans, including the 1997 plan, under which no further grants can be made.  The exercise price of non-qualified and incentive stock options and stock appreciation rights may not be less than the fair value of such shares at the date of grant.  Stock options and stock appreciation rights issued under the 2006 plan and the prior 1997 plan generally vest over four years and expire no later than ten years from the date of grant.  For restricted stock awards issued under the 2006 plan and the prior 1997 plan, stock certificates are issued at the time of grant and recipients have dividend and voting rights; in general these grants vest over three years.  For deferred stock awards issued under the 2006 plan and the prior 1997 plan, no stock is issued at the time of grant; generally these grants vest over two-, three- or four-year periods.  Performance awards granted under the 2006 equity incentive plan and the prior 1997 plan are earned over a performance period based on achievement of goals, generally over two- to three-year periods.  Payment for performance awards is made in shares of our common stock or in cash equal to the fair market value of our common stock, based on certain financial ratios after the conclusion of each performance period.
+
+We record compensation expense, equal to the estimated fair value of the options on the grant date, on a straight-line basis over the options’ vesting period.  We use a Black-Scholes option-pricing model to estimate the fair value of the options granted.  The weighted-average assumptions used in connection with the option-pricing model are disclosed in the omitted table (including the company’s risk-free interest rate assumption taken for each year).
+
+Available tools:
+1. find_indicator_id(name_or_alias: str) -> int | None
+   Retrieve the internal identifier of a financial indicator given its canonical name or one of its aliases.
+2. list_known_sources() -> list[{source_id: int, description: str}]
+   Return the catalogue of data providers recorded in the database.
+3. get_indicator_value(indicator_id: int, year: int, source_id: int = 1) -> float
+   Fetch the numeric value for a given indicator and year from a specific data source.  Source 1 corresponds to the company’s annual report table.
+4. compute_percent_change(start_value: float, end_value: float) -> float
+   Compute ((end_value − start_value) / start_value) × 100, expressed as a percentage.
+
+Question:
+By what percent did the risk-free interest rate increase between 2004 and 2006?
+
+Think step-by-step, call the tools as needed, then give the final answer only.

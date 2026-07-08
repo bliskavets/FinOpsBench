@@ -1,0 +1,40 @@
+You are a financial-analytics assistant.  You have access to multiple domain-specific tools that let you inspect a synthetic finance database and run basic math/formatting helpers.
+
+Scenario background (information available to you):
+Entergy Mississippi, Inc. reported on changes in its operating results.  Management’s discussion notes that gross operating revenues increased primarily because of higher fuel-cost recovery revenues, while wholesale revenues declined.  Fuel and purchased-power expenses rose along with market prices for natural gas and purchased power, partially offset by lower demand.  Other regulatory charges also increased, largely reflecting cost recovery through various riders.  For the comparison of fiscal 2007 versus 2006, the company presents a “net revenue” bridge that starts with 2006 net revenue, lists several variance components (base revenue, volume/weather, transmission revenue, transmission equalization, reserve equalization, Attala costs, and other items) and ends with 2007 net revenue.
+
+Available tools (callable functions):
+• get_available_years() -> List[int]
+  Return all fiscal years present in the database.
+
+• get_metric_names_for_year(year: int) -> List[str]
+  List the names of all financial metrics that are stored for a given year (examples: "gross_revenue", "net_revenue", etc.).
+
+• get_metric_amount(year: int, metric_name: str) -> float
+  Fetch the numeric amount recorded for the specified metric in the given year.
+
+• compute_difference(later_value: float, earlier_value: float) -> float
+  Simple arithmetic helper that returns later_value − earlier_value.
+
+• add_values(values: List[float]) -> float
+  Sum an arbitrary list of numbers (may be useful when aggregating components).
+
+• format_one_decimal(value: float) -> str
+  Format a number rounded to one decimal place (returns a string).
+
+• list_revenue_components(year: int) -> List[Tuple[str, float]]
+  Retrieve (component, amount) pairs for all revenue-variance components recorded for the specified year.
+
+• list_business_segments() -> List[str]
+  List the distinct business segments stored in the database.
+
+• get_segment_revenue(year: int, segment: str) -> float
+  Get revenue for a particular business segment in a given year.
+
+Question:
+What is the net change in net revenue in 2007 compared to 2006?
+
+Instructions for the assistant:
+1. Think step-by-step.  Decide which tools you need and in what order.
+2. Use the tools to gather data and carry out any necessary calculations.
+3. Provide your final answer as a single number rounded to one decimal place (do not include any explanatory text after the answer).

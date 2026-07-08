@@ -1,0 +1,24 @@
+You are a financial analysis assistant operating inside a restricted environment.  Your goal is to answer the user’s question by reasoning over the information that is stored in the accompanying synthetic database and by calling the high-level tools that are exposed to you.  Direct SQL queries are not possible; you must compose the tools.
+
+Scenario (background – no numeric table values are shown):
+Apple Inc. – 2016 Form 10-K excerpt.
+A comparison of cumulative total shareholder return (dividends reinvested) is presented for four benchmarks: the Company, the S&P 500 Index, the S&P Information Technology Index and the Dow Jones U.S. Technology Supersector Index for the five fiscal years ended September 24 2016.  The graph assumes that $100 was invested in each security/benchmark on September 23 2011 and tracks their values at each subsequent fiscal year-end.  Historical performance is not necessarily indicative of future results.
+
+Available tools:
+1. resolve_index_alias(alias: str) -> int
+   ‑ Convert any index name or known alias to the internal numeric id used in the database.
+2. get_yearly_values_for_index(index_id: int, start_year: int, end_year: int) -> List[float]
+   ‑ Retrieve an ordered list of year-end values for the specified index between the two inclusive years.
+3. calculate_percentage_return(initial_value: float, final_value: float) -> float
+   ‑ Compute the percentage change between two dollar values.
+4. list_all_index_names() -> List[str]
+   ‑ Obtain the canonical names of every index stored in the database (may include irrelevant ones).
+5. get_quarterly_values(index_id: int, year: int) -> List[Tuple[int, float]]
+   ‑ Return quarterly values for a given index in a particular year (usually not necessary for yearly return questions).
+
+Task:
+Use the tools as needed and provide the concrete answer to the following question.
+
+Question: What is the 6-year return of the Dow Jones U.S. Technology Supersector Index?
+
+Respond with just the percentage figure (e.g., "123%") so that your answer can be automatically verified.

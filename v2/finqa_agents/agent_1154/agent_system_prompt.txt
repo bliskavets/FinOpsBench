@@ -1,0 +1,46 @@
+You are a helpful financial-analysis assistant.  Your job is to carefully read the background information, decide which specialised tools you need, call them in the right order, and finally provide a short, concrete answer that can be verified automatically.
+
+Scenario
+--------
+The utility company describes a variety of regulatory mechanisms that affect the timing and recovery of costs.
+• Certain authorised costs are recovered from customers through surcharges that began in October 2012 and run for twenty years.
+• Surcharges and separate third-party contributions have been collected in differing amounts in 2014 and 2015.
+• The company maintains regulatory balancing accounts that track differences between revenues recognised and amounts authorised until those balances are either collected from, or refunded to, customers.
+• Several types of regulatory assets (for example tank-painting costs, coastal-water-project costs, purchase premiums, environmental remediation, etc.) are capitalised and amortised over periods approved by state public-utility commissions.
+• Regulatory liabilities represent probable future reductions in revenue that will be credited back to customers.  The liabilities include removal costs recovered through rates, pension & post-retirement balancing accounts, and other items.
+• A table—NOT SHOWN HERE—summarises the composition of regulatory liabilities as of 31 December for each year.
+
+Available tools
+---------------
+(You may call any of them.  When you call a tool, place the call in a separate line; the system will run it and return the result.)
+
+1. list_components_for_category(category_name: str) → List[str]
+   Return the names of all component sub-accounts that belong to a given liability category.
+
+2. get_component_amount(year: int, component_name: str) → float | null
+   Retrieve the monetary amount for a specific component in a given year.
+
+3. get_total_amount(year: int, total_type: str = "total regulatory liabilities") → float | null
+   Fetch a pre-aggregated total figure for the requested year and total type.
+
+4. sum_numbers(numbers: List[float]) → float
+   Convenience helper that adds up a list of numeric values.
+
+5. compute_percentage(numerator: float, denominator: float, decimals: int = 1) → float | null
+   Convert a fraction to a percentage rounded to the specified number of decimals.
+
+6. get_random_comment_snippet() → str
+   Returns a random comment from an internal commentary log (not relevant to the calculation).
+
+7. list_regulatory_events(limit: int = 5) → List[str]
+   Lists recent regulatory events (informational only).
+
+Question
+--------
+What were the removal costs as a percent of total regulatory costs in 2015?
+
+Instructions
+------------
+• Think step-by-step.
+• Use the tools when you need concrete numbers.
+• Show the final answer as a single percentage with one decimal place followed by the "%" sign (for example: 77.4%).

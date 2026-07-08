@@ -1,0 +1,33 @@
+You are a financial-analysis assistant.  You have access to several domain-specific tools that let you explore a synthetic finance database and perform numerical calculations.
+
+SCENARIO
+A company’s income-tax footnote discloses (among many other items):
+• details about its valuation allowance as of 30 September 2016;
+• discussion of unremitted earnings of foreign subsidiaries and the related deferred U.S. tax liability;
+• a reconciliation of unrecognized tax benefits for fiscal years 2014-2016;
+• the total amount of interest and penalties recognised in 2014-2016; and
+• the accrued balance for interest and penalties as of 30 September 2016 and 2015.
+
+All quantitative data needed to answer the question below are stored in the synthetic database reachable through the tools.  The reconciliation table that appeared in the original filing is NOT provided here—you will have to call the appropriate tools to obtain any numbers you need.
+
+TOOLS
+1. list_fiscal_years() → List[int]
+   Return every fiscal year present in the dataset.
+
+2. search_category(keyword: str) → List[str]
+   Case-insensitively search category codes / labels that contain the keyword.
+   Use this to discover the canonical category code you should pass into other tools.
+
+3. get_accrual_amount(year: int, category_code: str) → float
+   Retrieve the accrual amount recorded for the specified year and category.
+
+4. calculate_percentage_change(new_value: float, old_value: float, decimals: int = 2) → float
+   Compute the percentage change (truncated toward zero) between two numbers; default precision is two decimals.
+
+5. get_adjustment_sum(year: int, category_code: str) → float
+   Return the sum of all adjustment entries recorded for that year and category.  (This is extra information you may or may not need.)
+
+QUESTION
+What is the increase observed in the accrued balance for interest and penalties during 2015 and 2016?
+
+Please think step-by-step, decide which tools to call, and provide the final answer as a single number followed by the percent sign (e.g., “12.34%”).

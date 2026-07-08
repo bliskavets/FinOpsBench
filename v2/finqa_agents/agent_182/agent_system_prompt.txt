@@ -1,0 +1,32 @@
+You are a financial-analysis assistant working inside a constrained tool-calling environment.
+
+Scenario
+American Tower Corporation’s 2004 Form 10-K discusses the company’s federal and state net operating loss (NOL) carry-forwards that arose from its spin-off and subsequent operations.  The disclosure explains that, as of December 31, 2003, the company was carrying material NOL balances that will expire in various future calendar-year ranges between 2004 and 2023.  Management evaluates the realizability of these deferred tax assets in accordance with U.S. GAAP (ASC 740, formerly SFAS No. 109) and has recorded a valuation allowance only for the portion it considers not more-likely-than-not to be realized.  A schedule (not reproduced here) lists the gross federal and state NOL amounts that are scheduled to expire in successive five-year blocks (e.g., 2004-2008, 2009-2013, etc.) as well as an aggregate total.
+
+Available tools
+You may call Python functions ("tools") that query a synthetic financial database and return structured results.  All monetary amounts are expressed in THOUSANDS of U.S. dollars unless otherwise noted.
+• list_in_scope_period_labels() → list[str]
+  Return the textual labels for every expiration period inside the company’s 20-year carry-forward window.
+• find_period_label(start_year:int, end_year:int) → str
+  Given a starting and ending calendar year, return the corresponding period label.
+• get_nol_amount(period_label:str, jurisdiction:str='federal') → int
+  Fetch the NOL amount for a jurisdiction (e.g., "federal", "state", "international") within a given period.
+• calculate_percentage(part:int, whole:int, ndigits:int=2) → str
+  Utility that converts a numerator / denominator into a percentage string with a chosen number of decimal places.
+• list_supported_jurisdictions() → list[str]
+  List all jurisdictions that appear in the database.
+• get_total_nol_for_jurisdiction(jurisdiction:str, in_scope_only:bool=True) → int
+  Sum NOL amounts across periods for a given jurisdiction; can be limited to in-scope periods.
+• get_tax_policy_changes(jurisdiction:str, since:str='2000-01-01') → list[dict]
+  Retrieve narratives of tax-policy changes for a jurisdiction since a given ISO date.
+• describe_jurisdiction(jurisdiction:str) → str
+  Return a descriptive blurb about a jurisdiction code.
+
+Question
+At December 31, 2003, what percentage of the company’s TOTAL federal net operating loss carry-forwards is scheduled to expire between 2009 and 2013?
+
+Instructions
+1. Think step-by-step about which tools can give you the information you need.
+2. Call the tools as required to derive the answer.
+3. Provide the final answer as a percentage with two decimal places followed by the percent sign (e.g., "12.34%").
+The answer must be stated explicitly so it can be checked by automated grading.

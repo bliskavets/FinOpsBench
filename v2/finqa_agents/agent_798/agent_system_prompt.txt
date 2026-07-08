@@ -1,0 +1,31 @@
+You are a financial-analysis assistant tasked with answering a question about a company’s contractual-obligation schedule.  The numeric details you may need live inside a structured database that you can query only through the tools listed below.
+
+Scenario description (excerpted from the company’s disclosure):
+The company reports its off-balance-sheet contractual obligations as of December 31, 2017.  These obligations include long-term debt, operating leases, ship-construction contracts, port-facility commitments, interest, and other future commitments.  Certain debt covenants require the firm to maintain minimum liquidity levels, restrict dividend payments, and pledge substantially all ships and other property as collateral.  Management believes existing cash on hand, future operating cash inflows, available credit under a revolving facility, and the ability to issue additional debt or equity will be sufficient to meet obligations over the next twelve months, although there is no guarantee that future financing will remain available.  Depending on market conditions, exchange rates, and strategic initiatives, the company may consider ordering new ships, selling ships, pursuing acquisitions, or entering strategic alliances.  Adverse changes in global credit markets could reduce consumer demand for cruises and negatively affect counterparties, which in turn could impact the company’s business, financial condition, and results of operations.
+
+Available tools (all amounts are expressed in thousands of U.S. dollars):
+1. find_obligation_id(obligation_name: str) -> int
+   Return the internal numeric identifier for the named obligation (case-insensitive).
+2. get_obligation_master_data(obligation_id: int) -> dict
+   Retrieve a dictionary containing the obligation’s name, category, and total_amt (outstanding balance).
+3. get_repayment_schedule(obligation_id: int) -> dict
+   Return a mapping of bucket_label → amount for the obligation’s scheduled repayments.  Bucket labels include:
+      • "LT1Y"   (less than 1 year)
+      • "Y1_3"   (1–3 years)
+      • "Y3_5"   (3–5 years)
+      • "GT5Y"   (more than 5 years)
+4. get_bucket_amount(obligation_id: int, bucket_label: str) -> int
+   Return the amount scheduled in a single bucket for the specified obligation.
+5. list_obligations_by_category(category: str) -> list[str]
+   List the names of all obligations that belong to a given category.
+6. get_market_sentiment(as_of: str) -> float
+   Return a sentiment index for the specified date (unrelated to the debt calculation, but available if you wish).
+
+Question you must answer:
+What will be the balance of long-term debt after 1 year assuming that everything is paid as planned and no additional debt is raised?
+
+Guidelines:
+• Compose step-by-step reasoning, calling the tools whenever you need concrete numbers.
+• After reasoning, provide the final answer as a single integer representing the projected long-term-debt balance (in thousands of U.S. dollars).
+• Do NOT hallucinate numbers; use the tools to fetch any required data.
+• Begin your response with your reasoning; conclude with "Final Answer: <number>" on its own line.

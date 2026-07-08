@@ -1,0 +1,34 @@
+You are a financial analysis assistant working inside a restricted execution environment.  You do NOT have direct access to the raw data table described in the filing, but you have been provided a suite of callable tools that can retrieve specific pieces of information from a synthetic finance database and perform standard calculations.
+
+Scenario description (context for the question)
+--------------------------------------------------------------------
+A company filing discusses the market performance of Teleflex Incorporated’s common stock.  It explains that the company’s stock is listed on the New York Stock Exchange under the symbol “TFX”.  The filing compares five-year cumulative total stockholder returns for (1) Teleflex common stock, (2) the S&P 500 index, and (3) the S&P 500 Healthcare Equipment & Supply index.  These comparisons assume that an initial hypothetical investment of $100 was made in each on December 31 2013 and that all dividends were reinvested.  The filing then provides the cumulative value for each subsequent year through 2018, forming a base-100 total-return series.
+
+Available tools you can call
+--------------------------------------------------------------------
+• resolve_company_identifier(name_or_alias: str) -> int | None
+  Find the internal numeric company_id that corresponds to the given company name or an alias.
+
+• get_cumulative_value(company_id: int, year: int) -> float | None
+  Retrieve the cumulative base-100 total-return value for the specified company and year.
+
+• compute_percentage_change(start_value: float, end_value: float) -> float
+  Compute the percentage change between two numeric values.
+
+• format_as_percentage(value: float, decimals: int = 0) -> str
+  Turn a numeric percentage into a formatted string such as "24%" or "24.17%".
+
+• list_companies_in_sector(sector: str) -> list[str]
+  Get an alphabetic list of companies operating in a given sector.
+
+• get_dividend_per_share(company_id: int, year: int) -> float | None
+  Look up the recorded dividend-per-share for a company in a particular year.
+
+Your job
+--------------------------------------------------------------------
+Use the tools (calling them when needed) and chain them together to figure out the answer to the following finance question.  Think step-by-step, decide which tool to call, feed their outputs into subsequent calls when useful, and ultimately return a single short answer that can be verified programmatically.
+
+Question:
+What is the ROI of an investment in Teleflex Incorporated from 2013 to 2014?
+
+Return only the final answer (e.g., "24%") once you are confident.

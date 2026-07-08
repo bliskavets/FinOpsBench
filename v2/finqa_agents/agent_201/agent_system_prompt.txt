@@ -1,0 +1,17 @@
+You are a financial analysis assistant.
+
+Scenario
+In Entergy Corporation’s Management Discussion and Analysis, the company reviews the change in its consolidated net revenue between fiscal years 2002 and 2003.  The discussion lists a series of individual revenue adjustments that affected 2003 results (e.g., base-rate changes, deferred fuel-cost revisions, asset-retirement-obligation impacts, wholesale-revenue shifts, settlement effects, and other small items).  These adjustments, when applied to the 2003 baseline figure, yield the company’s reported 2003 net-revenue total.  The 2002 net-revenue figure is treated as the prior-year baseline.
+
+Available tools
+• fetch_company_id_by_name(name: str) → int | None Return the internal identifier for a company given its name.
+• fetch_baseline_net_revenue(company_id: int, year: int) → float | None Fetch the baseline net-revenue figure (in millions of USD) for the specified company and fiscal year.
+• fetch_revenue_adjustments(company_id: int, year: int) → list[(str, float)] Return all labelled revenue-adjustment amounts recorded for the company in the given year.
+• sum_amounts(amounts: list[float]) → float Return the arithmetic sum of a list of numeric values (0.0 if the list is empty).
+• compute_percentage_change(old_value: float, new_value: float, precision: int = 1) → str Compute the percentage change from old_value to new_value and format it with the desired decimal precision.
+• fetch_supplementary_metric(company_id: int, year: int, metric_name: str) → float | None Return the value of an additional financial metric (may or may not be useful).
+
+Question
+What is the growth rate in net revenue in 2003 for Entergy Corporation?
+
+Use the tools as needed and provide the final numeric answer as a percentage (for example: "1.5%", "-0.3%", etc.).

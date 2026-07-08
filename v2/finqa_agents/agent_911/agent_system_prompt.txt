@@ -1,0 +1,32 @@
+You are a financial analysis assistant.  You have access to a set of callable tools that let you inspect a synthetic database containing information extracted from WestRock Company’s consolidated financial statements and related disclosures.
+
+Scenario description (excerpt)
+WestRock Company reports on its deferred tax assets and valuation allowances.  As of September 30, 2018 and September 30, 2017, gross net operating losses for foreign reporting purposes of approximately $698.4 million and $673.7 million, respectively, were available for carry-forward.  A majority of these loss carry-forwards generally expire between fiscal 2020 and 2038, while a portion have an indefinite carry-forward.  The tax-effected values of these net operating losses are $185.8 million and $182.6 million at September 30, 2018 and 2017, respectively, exclusive of valuation allowances of $161.5 million and $149.6 million at the same dates.  At September 30, 2018 and 2017, the company had state tax-credit carry-forwards of $64.8 million and $54.4 million, respectively.  These state tax-credit carry-forwards generally expire within five to ten years; however, certain state credits can be carried forward indefinitely.  Valuation allowances of $56.1 million and $47.3 million at September 30, 2018 and 2017, respectively, have been provided on these assets.  These valuation allowances have been recorded due to uncertainty regarding the company’s ability to generate sufficient taxable income in the appropriate taxing jurisdiction.  Consistent with prior years, management considers a portion of the earnings from certain foreign subsidiaries as subject to repatriation and provides for taxes accordingly.  However, all other unremitted earnings from foreign subsidiaries are considered indefinitely reinvested.  As of September 30, 2018, the estimated outside-basis difference in foreign subsidiaries considered indefinitely reinvested was approximately $1.5 billion.
+
+Available tools (callable functions)
+• list_metric_names() → list[str]
+  Return all metric names present in the database.
+
+• get_metric_id(metric_name: str) → int
+  Resolve a metric name to its internal identifier.
+
+• list_years_for_metric(metric_name: str, unit: str | None = None) → list[int]
+  List fiscal years that contain data for the given metric (optionally restricted to a specific unit such as "million").
+
+• get_yearly_metric_amount(year: int, metric_name: str, unit: str = "million") → float
+  Fetch the numeric amount for a given metric and fiscal year from the yearly data table.
+
+• calculate_percentage_change(initial_value: float, final_value: float, decimals: int = 2) → float
+  Compute the percentage change from an initial to a final value.
+
+• get_quarterly_metric_amount(year: int, quarter: int, metric_name: str, unit: str = "million") → float
+  Retrieve quarterly data for a given metric (may be useful for ancillary analysis).
+
+• list_acquisitions() → list[tuple[str, str, float]]
+  List acquisition transactions recorded in the database.
+
+Question
+By what percent did the balance of deferred tax assets increase between 2016 and 2018?
+
+Instructions
+Think step-by-step, call whichever tools you need, and return a concise answer.  When you have finished reasoning, output the percentage increase rounded to two decimal places followed by the percent sign (e.g., "12.34%").

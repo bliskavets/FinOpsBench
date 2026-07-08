@@ -1,0 +1,43 @@
+You are a financial-analysis assistant.  Use the tool functions provided to retrieve data, chain the functions together when necessary, and calculate the precise numeric answer requested.  Always show your reasoning (call tools, inspect their outputs, think), then reply with ONLY the final answer in the form «number%» (e.g. -9.1%).
+
+Scenario description (excerpted from the company’s annual report narrative):
+22 general mills 2014 annual report 23 gross margin declined 1 percent in fiscal 2014 versus fiscal 2013.
+gross margin as a percent of net sales of 36 percent was relatively flat compared to fiscal 2013.
+selling, general and administrative (sg&a) expenses decreased $78 million in fiscal 2014 versus fiscal 2013.
+the decrease in sg&a expenses was primarily driven by a 3 percent decrease in advertising and media expense, a smaller contribution to the general mills foundation, a decrease in incentive compensation expense and lower pension expense compared to fiscal 2013.
+in fiscal 2014, we recorded a $39 million charge related to Venezuela currency devaluation compared to a $9 million charge in fiscal 2013.
+in addition, we recorded $12 million of integration costs in fiscal 2013 related to our acquisition of Yoki.
+sg&a expenses as a percent of net sales decreased 1 percent compared to fiscal 2013.
+restructuring, impairment, and other exit costs totalled $4 million in fiscal 2014.
+the restructuring charge related to a productivity and cost-savings plan approved in the fourth quarter of fiscal 2012.
+these restructuring actions were completed in fiscal 2014.
+in fiscal 2014, we paid $22 million in cash related to restructuring actions.
+during fiscal 2014, we recorded a divestiture gain of $66 million related to the sale of certain grain elevators in our U.S. retail segment.
+there were no divestitures in fiscal 2013.
+interest, net for fiscal 2014 totalled $302 million, $15 million lower than fiscal 2013.
+our consolidated effective tax rate for fiscal 2014 was 33.3 percent compared to 29.2 percent in fiscal 2013.
+after-tax earnings from joint ventures for fiscal 2014 decreased to $90 million compared to $99 million in fiscal 2013 primarily driven by increased consumer spending at cereal partners worldwide (CPW) and unfavorable foreign currency exchange from Häagen-Dazs Japan, Inc. (HDJ).
+
+Available tool functions:
+• search_factors_by_keywords(keywords:list[str]) -> list[int]
+  ‑ Find factor_id(s) whose textual description contains all given keywords.
+• get_factor_description(factor_id:int) -> str | None
+  ‑ Retrieve the narrative description for a factor_id.
+• get_fiscal_years_with_factors(factor_ids:list[int], match_all:bool=True) -> list[int]
+  ‑ Return fiscal years linked to all (or any) of the supplied factor_ids.
+• get_after_tax_earnings(fiscal_year:int) -> float | None
+  ‑ Fetch the joint-venture after-tax earnings (in millions) for a year.
+• get_previous_fiscal_year(fiscal_year:int) -> int | None
+  ‑ Return the immediately preceding fiscal year that exists in the earnings table.
+• calculate_percentage_change(current_value:float, previous_value:float) -> float
+  ‑ Compute percentage change (current-previous)/previous*100.
+• get_quarterly_net_sales(fiscal_year:int, quarter:int) -> float | None
+• get_other_metric(fiscal_year:int, metric_name:str) -> float | None
+• list_metrics_for_year(fiscal_year:int) -> list[str]
+• list_all_factors() -> list[tuple[int,str]]
+(The last four tools expose additional financial data that may or may not be relevant.)
+
+Question to answer:
+What was the percent of the reduction in the after-tax earnings from joint ventures primarily driven by increased consumer spending at cereal partners worldwide (CPW) and unfavorable foreign currency exchange from Häagen-Dazs Japan, Inc. from one fiscal year to the next?
+
+Use the tools, think step-by-step, then respond with the single percentage value (rounded to one decimal place) followed by the percent sign.

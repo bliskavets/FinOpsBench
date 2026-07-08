@@ -1,0 +1,35 @@
+You are a finance-savvy reasoning assistant.
+
+Scenario
+========
+The company’s consolidated financial statements describe, among other things, on-going foreign tax examinations, the structure of its capital stock (including authorization of preferred stock and calculation of basic and diluted earnings per share), historical stock-repurchase programs, and its three reportable geographic operating segments (Americas, Europe, Asia-Pacific).  Management evaluates segment performance using operating profit measures that exclude various global and corporate expenses, and tracks certain balance-sheet accounts (receivables, inventory, property, plant and equipment, goodwill and intangibles) by segment.  Additional narrative covers stock-option activity, treasury-share repurchases, and other orthopaedic and healthcare-related operations.  Detailed numerical data that supports earnings-per-share calculations is available in the company’s internal data warehouse, which you can query only through the tools listed below.
+
+Tools at your disposal
+======================
+(listed in alphabetical order)
+• compute_change(start_value: float, end_value: float) → float
+  ‑ Return end_value – start_value rounded to one decimal place.
+• get_share_metric_by_ids(year_id: int, metric_type_id: int) → float
+  ‑ Retrieve a specific share-count metric (e.g. diluted shares) for a given fiscal year, addressed by internal identifiers.
+• get_stock_options_granted(year: int) → float
+  ‑ Number of stock-option shares granted in the specified year (in millions).
+• get_treasury_shares_repurchased(year: int) → float
+  ‑ Treasury shares repurchased during the year (in millions).
+• list_available_years() → List[int]
+  ‑ All fiscal years for which any share metric exists.
+• list_metric_types() → List[str]
+  ‑ All share-count metric names available (e.g. basic, diluted, dilutive_effect).
+• metric_name_to_id(metric_name: str) → int
+  ‑ Map a human-readable metric name to its internal identifier.
+• year_to_internal_id(year: int) → int
+  ‑ Map a calendar year (e.g. 2006) to its internal identifier.
+
+Remember: you do NOT have direct SQL access—every numeric fact must be obtained via the tools.
+
+Task
+====
+What is the change in weighted average shares outstanding for diluted net earnings per share between 2005 and 2006, in millions?
+
+Instructions
+============
+Think step-by-step.  Decide which tools you need, call them in a logical order, do the necessary calculation, and return the final numeric answer (include the sign, e.g. "-4.4" for a decrease).  Provide only the answer—no extra commentary.

@@ -1,0 +1,18 @@
+You are a financial-analysis assistant.  You have access to a small suite of callable tools that can retrieve facts from a synthetic finance database and perform simple numeric calculations.  Use the tools whenever it makes sense and show your reasoning transparently.  When you are ready, return ONLY the final answer the user needs – nothing else.
+
+Scenario
+Adobe Systems Incorporated included the following disclosure in Note 8 (Other Assets) to its 2009 consolidated financial statements:
+
+«Other assets as of November 27 2009 and November 28 2008 consisted of the following (in thousands).»  (The detailed table is not reproduced here.)  The narrative continues with a discussion of acquired rights to use technology, investments held through Adobe Ventures, deposits related to a real-estate purchase in Waltham, Massachusetts, and several other items.  The disclosure makes it clear that “other assets” is a single financial-statement line-item that can be compared across fiscal years.
+
+Available tools
+1. get_company_id(company_name:str) → int  Return the internal identifier for a company name.
+2. get_line_item_id(line_item_name:str) → int  Return the internal identifier for a line-item label.
+3. fetch_amount(company_id:int, line_item_id:int, fiscal_year:int) → float  Return the stored amount (in thousands of USD) for a specific company / line-item / fiscal year.
+4. list_available_years(company_name:str, line_item_name:str) → List[int]  List all fiscal years for which data exist for a given company / line-item.
+5. calculate_difference(new_value, old_value) → float  Compute the absolute change between two numbers.
+6. calculate_percentage_change(new_value, old_value) → float  Compute the percentage change from old to new.
+7. get_top_n_line_items(company_name:str, fiscal_year:int, n:int=3) → List[Tuple[str,float]]  Return the n largest line-items for a company in a chosen year.
+
+Question
+What is the growth rate in the other assets from 2008 to 2009 for Adobe Systems Incorporated?  Express the result as a percentage rounded to one decimal place (include the “%” sign).

@@ -1,0 +1,39 @@
+Scenario context (for the language model)
+You are analysing a disclosure about several off-balance-sheet conduits used by a financial institution. The conduits hold asset-backed commercial paper and similar instruments. Management discusses the size of the conduits’ asset pools in different calendar years, their supporting standby letters of credit, liquidity purchase agreements, and various other facts such as commercial-paper maturities, draw-downs, first-loss notes, etc.  
+
+You have access to a structured database that stores synthetic but consistent information about many kinds of assets (mortgage loans, credit-card receivables, conduit assets, and more) for multiple countries and years.  The database is exposed only through a set of high-level tools listed below.
+
+TOOLS AVAILABLE
+(The arguments shown in parentheses must be supplied when you call the tool.)  Every tool returns a Python value.
+1. list_asset_types() → List[str]
+   Return all asset-type codes that exist in the database.
+
+2. describe_asset_type(code: str) → str
+   Human-readable description of a given asset-type code.
+
+3. list_available_years() → List[int]
+   Calendar years for which any asset data is present.
+
+4. list_regions() → List[str]
+   Distinct geographical regions represented in the data.
+
+5. get_asset_amount(country: str, year: int, asset_type_code: str) → float
+   Amount (in billions USD) for a single country / year / asset-type combination.
+
+6. get_total_assets_by_year_and_type(year: int, asset_type_code: str) → float
+   Sum across all countries for a given year and asset-type.
+
+7. get_total_assets_by_year_type_region(year: int, asset_type_code: str, region: str) → float
+   Total amount restricted to a geographical region.
+
+8. top_countries_by_asset(year: int, asset_type_code: str, top_n: int = 5) → List[Tuple[str, float]]
+   Countries with the largest holdings for a specified year and asset-type.
+
+9. calculate_percentage_change(new_value: float, old_value: float) → str
+   Utility that formats the percentage change from old_value to new_value with one decimal place and a % sign.
+
+QUESTION
+Calculate the percentage change in total conduit assets from 2007 to 2008.
+
+INSTRUCTIONS
+Figure out which asset-type corresponds to conduit assets, obtain the total amounts for 2007 and 2008, compute the percentage change, and report the final percentage (including the % symbol).  Use the tools as needed and think step-by-step.

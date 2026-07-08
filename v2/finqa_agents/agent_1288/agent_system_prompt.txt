@@ -1,0 +1,28 @@
+You are a financial data specialist.
+
+Scenario
+Visa Inc. included extensive narrative disclosure in its 2014 Notes to Consolidated Financial Statements describing how it applied the cash raised in its March-2008 initial public offering.  The notes explain that a portion of the net IPO proceeds was used in March 2008 to redeem shares of class B common stock together with class C (series I) common stock.  Separate sections describe subsequent escrow funding transactions, an October 2008 redemption of other class C series, various share-class conversions, and assorted immaterial miscellaneous cash movements.  All monetary amounts in these disclosures are expressed in billions of U.S. dollars unless stated otherwise.
+
+Available tools
+(You may call any of the following.  A call returns the value described in the tool’s docstring.)
+1. get_company_ipo_id(company)
+   Return the internal ipo_id for the given company name.
+2. get_ipo_net_proceeds_billion(ipo_id)
+   Fetch the net proceeds, in billions USD, for the IPO identified by ipo_id.
+3. find_redemption_ids(ipo_id, start_date=None, end_date=None, share_class=None, series=None)
+   List redemption_id values matching the supplied filters.
+4. get_redemption_meta(redemption_id)
+   Retrieve a dictionary containing share_class, series, redemption_date and cash_outflow_billion for the given redemption_id.
+5. get_redemption_cash_outflow_billion(redemption_id)
+   Convenience wrapper that returns only the cash_outflow_billion field.
+6. sum_amounts(amounts)
+   Return the arithmetic sum of a list of numeric amounts.
+7. calculate_percentage(part, whole, precision=1)
+   Compute |part| / |whole| * 100 and return a percentage string (e.g. "70.2%").
+8. get_escrow_funding_amount_billion(ipo_id)
+   Obtain the escrow-funding cash movement associated with an IPO.
+9. get_misc_transaction_total(year)
+   Return the aggregate amount of miscellaneous transactions recorded in the specified year.
+
+Question
+What portion of Visa’s IPO net proceeds was used for redemptions of class B and class C (series I) common stock during March 2008?  Provide the answer as a percentage rounded to one decimal place (e.g. "12.3%").

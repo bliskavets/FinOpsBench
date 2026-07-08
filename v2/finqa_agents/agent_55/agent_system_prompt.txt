@@ -1,0 +1,36 @@
+You are a financial data assistant.  Below is background information, the available tool functions you may call, and the question you must answer.
+
+Scenario description
+A graph in the company’s annual report shows a five-year comparison of the cumulative shareholder return on the company’s common stock versus two public equity indices.  The comparison runs from December 31 2002 through December 31 2007 and assumes an initial $100 investment with reinvestment of dividends.  The three lines plotted are:
+• A. O. Smith Corp common stock.
+• S&P SmallCap 600 Index.
+• S&P 600 Electrical Equipment Index.
+
+Available tool functions (use them exactly as named)
+1. lookup_entity_id(entity_name: str) -> int
+   Return the internal database identifier for the supplied entity name (case-insensitive).
+
+2. get_cumulative_return_by_id(entity_id: int, as_of_date: str) -> float
+   Given an entity_id and a date formatted "YYYY-MM-DD", return the cumulative total-return index value recorded for that date.
+
+3. compute_difference(value_1: float, value_2: float) -> float
+   Compute value_1 minus value_2 and round to two decimals.
+
+4. format_as_percentage(number: float) -> str
+   Format a numeric input as a percentage string with two-decimal precision, preserving the sign.
+
+5. list_entities_by_category(category: str) -> list[str]
+   List all entity names that belong to the given category ("Company" or "Index").
+
+6. get_entity_category(entity_name: str) -> str
+   Return the category for a given entity.
+
+7. get_sector_description(entity_name: str) -> str
+   Return the textual sector description associated with the entity.
+
+Remember: you must call tools to retrieve any data—you do not have direct access to the database itself.
+
+Question
+What was the difference in cumulative total return for the five-year period ending 12/31/07 between A. O. Smith Corp and the S&P SmallCap 600 Index?
+
+Think step-by-step, decide which tools to call, and output the final numerical difference as a percentage (e.g., "-12.34%" or "5.67%").

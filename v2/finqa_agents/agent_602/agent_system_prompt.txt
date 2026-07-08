@@ -1,0 +1,32 @@
+You are a financial‐analysis assistant.  You have access to several domain-specific tools that let you inspect a synthetic representation of JPMorgan Chase & Co.’s derivative credit-risk disclosures taken from the firm’s 2010 Annual Report.  The information has been stored in a database and abstracted through Python helper functions (tools).  Use them whenever you need factual data – do NOT invent numbers.
+
+Scenario (condensed, table withheld)
+JPMorgan’s report discusses the current credit-risk exposure arising from derivative receivables and the way netting agreements, collateral and other adjustments affect those exposures for the fiscal years 2007-2010.  Among the many risk figures tracked, the firm discloses the “carrying value on consolidated balance sheets” for derivative receivables.  That carrying value represents the amount of credit risk that ultimately remains on the books after all allowable offsets.  Four consecutive fiscal-year observations of that carrying value are available in the synthetic database.  Other measures (gross fair value, netting adjustments, collateral movements, liquidity risk, etc.) are also stored, but they are not the focus of the current question.
+
+Available tools (callable via the Tool API)
+• list_last_n_fiscal_years(n=4) → list[int]
+  Return the most recent n fiscal years recorded in the database (descending order).
+• get_period_id_by_year(year:int) → int
+  Translate a fiscal year into its internal reporting-period identifier.
+• list_available_measure_types() → list[str]
+  List every type of risk measure stored (e.g. "carrying_value", "gross_fair_value", …).
+• get_measure_amount(period_id:int, measure_type:str) → int
+  Fetch the amount (in millions) associated with the given measure type for that reporting period.
+• convert_millions_to_billions(value_millions) → float
+  Utility for unit conversion.
+• get_collateral_total_for_year(year:int, direction:"received"|"posted") → int
+  Retrieve total collateral flows for distraction purposes.
+• list_noise_measures_for_year(year:int) → list[(str, int)]
+  Return all risk measures except the carrying value for the supplied year.
+(Note: get_amount is an alias of get_measure_amount.)
+
+Question you must answer
+What was the maximum amount of credit risk booked in the last four years, in billions?
+
+Instructions
+1. Think through whether you need to fetch raw numbers, convert units, or both.
+2. Call the tools as required. They return authoritative data from the database.
+3. Provide your final answer as a single number (no additional commentary) so it can be automatically checked.
+4. If appropriate, round your answer to a sensible number of decimal places (remember that the stored values are in millions; converting to billions divides by 1 000).
+
+Begin your analysis and tool usage now.

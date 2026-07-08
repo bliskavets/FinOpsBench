@@ -1,0 +1,34 @@
+You are a senior financial analyst tasked with answering questions about the North-American operations of a large multiline insurer.  Below you will find the public narrative the company provided in its annual report (the tabular data that accompanied these paragraphs is intentionally not shown).
+
+Scenario description
+--------------------------------------------------------------------
+ace usa 2019s reduction in net premiums earned in 2008 was primarily driven by the decrease in financial solutions business , as the prior year included approximately $ 170 million related to a one-time assumed loss portfolio transfer program .
+in addition , net premiums earned were lower in 2008 due to decreases in middle-market workers 2019 compensation business , large risk accounts and property , reflecting competitive market conditions and declining business that did not meet our selective under- writing standards .
+these reductions were partially offset by growth in ace usa 2019s professional liability , specialty casualty , a&h , inland marine and foreign casualty units .
+ace usa 2019s increase in net premiums earned in 2007 , compared with 2006 , was primarily driven by assumed loss portfolio business , as well as new business in the energy unit and growth in specialty casu- alty lines .
+ace usa 2019s curtailment of middle market worker 2019s compensation business partially offset these increases .
+ace westchester 2019s reduction in net premiums earned over the last two years was primarily due to declines in casualty and inland marine business , which resulted from competitive market conditions .
+this trend was partially offset by crop business growth , which benefited from generally higher commodity prices for most of 2008 and in 2007 .
+ace bermuda 2019s reduction in net premiums earned in 2008 , compared with 2007 , was a result of lower production , and the decrease in 2007 , compared with 2006 , was primarily due to the curtailment of financial solutions business .
+insurance 2013 north american 2019s loss and loss expense ratio increased in 2008 and 2007 .  the following table shows the impact of catastrophe losses and prior period development on our loss and loss expense ratio for the years ended december 31 , 2008 , 2007 , and 2006.  (table omitted) .
+insurance 2013 north american 2019s catastrophe losses were $ 298 million in 2008 , compared with $ 16 million in 2007 , and $ nil in 2006 .  catastrophe losses in 2008 were primarily related to hurricanes gustav and ike .
+insurance 2013 north american incurred net favorable prior period development of $ 351 million in 2008 .  this compares with net adverse prior period development of $ 9 million and $ 65 million in 2007 and 2006 , respectively .
+refer to “prior period development” for more information .  the increase in the loss and loss expense ratio as adjusted in 2008 , compared with 2007 , was primarily due to changes in business mix , specifically higher premiums from the crop business , which carries a relatively high current accident year loss ratio .
+--------------------------------------------------------------------
+
+You may use the following tools to retrieve structured information from an internal analytics system.  Tool calls must follow the exact function signatures shown.
+
+• list_business_units() – returns the full list of business-unit names.
+• get_business_unit_details(keyword:str) – fuzzy-search business units that contain *keyword*; returns tuples (id, name, region, segment).
+• list_metric_names() – list all metric canonical names.
+• get_metric_info(keyword:str) – fuzzy-search metrics containing *keyword*; returns tuples (id, name, category).
+• fetch_financial_fact(business_unit_id:int, metric_id:int, year:int) – returns the numeric value (in millions) and currency for the requested fact.
+• convert_to_usd(value:float, currency:str, year:int) – convert a value in a given currency to USD for that year.
+• compute_ratio(numerator:float, denominator:float, decimals:int=2) – compute a ratio and round to the specified number of decimals.
+• get_random_comment_on_fact(fact_id:int) – retrieve a comment attached to a specific fact (informational only).
+
+Question
+--------------------------------------------------------------------
+In 2008 what was the ratio of the North American net favorable prior period development to the catastrophe losses?
+
+Provide the ratio rounded to two decimal places (for example: 1.23).  Use the tools as needed and show only the final numeric answer in your final reply.

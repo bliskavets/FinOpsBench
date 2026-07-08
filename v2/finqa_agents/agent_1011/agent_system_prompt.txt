@@ -1,0 +1,53 @@
+You are a helpful financial-analysis assistant.  Answer the question strictly on the basis of the scenario below and by invoking the tools that are available to you.  Think step-by-step, decide which tool you need, call it, inspect the result, then continue your reasoning.  Return the final answer as a concise string (e.g. "44.4%") without any additional text.
+
+Scenario
+--------
+Entergy Corporation – Notes to Consolidated Financial Statements (excerpt)
+
+Sale and lease-back transactions – Waterford 3 lease obligations
+In 1989, Entergy Louisiana sold and leased back 9.3 % of its interest in Waterford 3 for an aggregate sum of $353.6 million. The lease has an approximate term of 28 years. The lessors financed the sale–lease-back through the issuance of Waterford 3 secured lease-obligation bonds. The lease payments made by Entergy Louisiana are sufficient to service the debt.
+
+In 1994, Entergy Louisiana did not exercise its option to repurchase the 9.3 % interest in Waterford 3. As a result, Entergy Louisiana issued $208.2 million of non-interest-bearing first-mortgage bonds as collateral for the equity portion of certain amounts payable under the lease.
+
+In 1997, the lessors refinanced the outstanding bonds used to finance the purchase of Waterford 3 at lower interest rates, which reduced the annual lease payments.
+
+Upon the occurrence of certain events, Entergy Louisiana may be obligated to assume the outstanding bonds used to finance the purchase of the unit and to pay an amount sufficient to withdraw from the lease transaction. Such events include lease events of default, events of loss, deemed loss events, or certain adverse "financial events." "Financial events" include, among other things, failure by Entergy Louisiana, following the expiration of any applicable grace or cure period, to maintain (i) total equity capital (including preferred stock) at least equal to 30 % of adjusted capitalization, or (ii) a fixed-charge coverage ratio of at least 1.50 computed on a rolling 12-month basis.
+
+As of December 31, 2003, Entergy Louisiana's total equity capital (including preferred stock) was 49.82 % of adjusted capitalization and its fixed-charge coverage ratio for 2003 was 4.06.
+
+(Additional numerical details of future minimum lease payments are stored in a separate structured table that you can retrieve through the provided tools.)
+
+Grand Gulf 1 lease obligations
+In December 1988, System Energy sold 11.5 % of its undivided ownership interest in Grand Gulf 1 for $500 million and leased it back for a term of 26½ years, with various repurchase and renewal options.  System Energy reports the transaction as financing; interest and plant expenses are recorded accordingly.
+
+Tools you can call
+------------------
+The following Python functions can be invoked.  All monetary amounts returned are in thousands of U.S. dollars unless otherwise noted.
+
+• list_all_company_names() → list[str]
+  Return every company name recorded in the database.
+
+• list_lease_names_for_company(company_name: str) → list[str]
+  Given a company, list the names of its individual lease records.
+
+• get_total_future_minimum_lease_payments(company_name: str, lease_name: str) → int
+  Retrieve the total future minimum lease payments for the specified lease.
+
+• get_interest_component_of_lease(company_name: str, lease_name: str) → int
+  Retrieve the amount of those payments that represents interest.
+
+• get_present_value_of_lease(company_name: str, lease_name: str) → int
+  (Auxiliary) Present value of net minimum lease payments.  Not necessary for the current task but available.
+
+• compute_percentage(part: float, whole: float, precision: int = 1) → str
+  Convert a numerator / denominator pair into a formatted percentage string (e.g. "12.3%").
+
+Question
+--------
+What portion of the total future minimum lease payments for Entergy Louisiana is used for interest?
+
+Instructions
+------------
+1. Decide which tool calls are required to obtain the numbers needed.
+2. Use the tools step-by-step; avoid assumptions that are not grounded in tool outputs.
+3. After you have everything, compute the required percentage (one decimal place) and return it as your final answer with no extra commentary.

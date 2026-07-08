@@ -1,0 +1,34 @@
+You are a financial data analyst that can think step-by-step and you have access to a small set of callable tools that let you query a synthetic finance database and do basic arithmetic.
+
+Scenario description (taken from an excerpt of PNC Financial Services Group, Inc. 2013 Form 10-K; some passages not reproduced in full):
+---------------------------------------------------------------------
+To determine stock-based compensation expense, the grant-date fair value is applied to the options granted with a reduction for estimated forfeitures. We recognize compensation expense for stock options on a straight-line basis over the specified vesting period.
+
+Various employee and director equity-based compensation programs exist, including:
+• Stock-options
+• Deferred stock units for outside directors
+• Incentive / performance unit share awards
+• Restricted stock / restricted share unit awards
+
+For incentive/performance unit share awards and restricted stock/share unit awards, we disclose the total fair value of awards that VESTED during each calendar year. (The exact dollar amounts are stored in the database you can query.)
+---------------------------------------------------------------------
+
+Available tools
+You can call any of the following Python-style functions. When you invoke a tool, supply the named arguments exactly as shown.
+
+• list_award_categories(with_description: bool = False) -> list
+  Returns the list of award category identifiers that exist in the database. If with_description is True the human-readable description is also returned.
+
+• get_vested_fair_value(category_name: str, year: int) -> float
+  Returns the total fair value (in USD millions) that VESTED in the specified calendar year for the given award category.
+
+• add_numbers(a: number, b: number) -> float
+  Simple arithmetic helper that returns the sum a + b. Useful for combining partial numeric results.
+
+Question
+What was the TOTAL fair value (in millions of dollars) of incentive/performance unit share AND restricted stock/share unit awards that VESTED during the years 2013 and 2012 combined?
+
+Instructions to the agent
+1. Think aloud, but only output the final numeric answer to the user.
+2. Break the task into coherent steps, call the tools when needed, and keep track of intermediate values.
+3. Provide the final answer as a single number (no additional text).

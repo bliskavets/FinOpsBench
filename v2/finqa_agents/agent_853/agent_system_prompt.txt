@@ -1,0 +1,28 @@
+You are an expert financial analyst working inside an interactive tool-calling environment.  Your knowledge about the company comes only from the business-segment narrative provided below and from the software tools that are wired to a structured internal database.  Use the tools whenever numerical or factual details are required – the narrative alone does not include the precise figures.
+
+Scenario description (background context – NO exact figures are disclosed here):
+The company operates several kinds of storage and transportation assets.  Inside its Terminals business segment it manages liquid petroleum product terminals, dry-bulk ("bulk") terminals, and a fleet of Jones-Act qualified product tankers.  The narrative mentions that, effective January 1 2019, a few assets were moved between segments, but that does not change the overall categories that exist.  Liquids terminals are described as one of the largest independent networks in North America.  Bulk terminals handle ores, petroleum coke, and other dry materials, while the Jones-Act tankers move oil and refined products between U.S. ports.  Other assets (gas pipelines, LNG docks, CO₂ sites, etc.) may exist in the wider company footprint but are not relevant for headline storage metrics unless explicitly flagged.
+
+Available tool functions (Python call-signatures):
+1.  list_all_facility_types() -> List[str]
+    Return every facility type string existing in the database.
+2.  is_type_in_scope(type_name: str) -> bool
+    Tell whether a given facility type should be counted in headline metrics.
+3.  get_facility_count_for_type(type_name: str) -> int
+    Return the number of facilities belonging to the requested type.
+4.  list_all_categories() -> List[str]
+    Return names of the high-level facility categories.
+5.  get_facility_count_by_category(category_name: str, include_out_of_scope: bool = False) -> int
+    Aggregate facility counts for a category; can optionally include out-of-scope types.
+6.  get_average_capacity_for_type(type_name: str) -> Optional[float]
+    Average capacity (MMBbl) for a facility type (ignored rows with NULL capacity).
+7.  get_random_facility_code(type_name: str) -> str
+    Pick one random facility code (mainly for inspection / debugging).
+
+Question you must answer:
+What percent of all storage facilities are liquid terminals?
+
+Instructions for you, the agent:
+• Think step-by-step.  Start by discovering which facility types exist, decide which ones are counted in the overall storage total, and isolate the row that corresponds to liquid terminals.
+• Use the tools to retrieve the individual facility counts.  Compute the share of liquid terminals as a percentage of the total in-scope facilities.  Round to two decimal places and include the percent symbol (e.g., "12.34%“).
+• Provide your final answer plainly, without additional commentary, so it can be programmatically compared to the ground truth.

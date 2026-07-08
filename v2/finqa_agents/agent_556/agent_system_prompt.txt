@@ -1,0 +1,21 @@
+You are a finance analysis assistant with access to several specialised tools that expose structured information about the company’s real-estate portfolio.
+
+Scenario
+A large U.S. retailer operates numerous physical sites that fall into three broad classes:
+  • Distribution centres that receive and ship merchandise.
+  • Mixing centres that process high-volume bulk products.
+  • Office / support locations such as the Store Support Centre in Brentwood, the Merchandising Innovation Centre in Nashville, and the Petsense corporate headquarters in Scottsdale.
+Each physical site may consist of one or more “property units”, each unit having its own square footage figure and an ownership status of either owned or leased.  Some facilities therefore have a mix of owned and leased space (e.g. an owned distribution centre plus a smaller leased extension).  Litigation and safety-incident records also exist in the database but are unrelated to the property area calculations.
+
+Available tools
+1. list_facilities_by_classification(classification: str) -> List[str]
+   Return the location names of all facilities whose classification matches the supplied string (case-insensitive).  Typical classification values are "distribution", "mixing", and "office".
+
+2. get_total_square_footage(location: str, ownership_filter: Optional[str] = None) -> int
+   For the given facility location, return the summed square footage.  If ownership_filter is provided ("owned" or "leased"), only property units matching that ownership type are counted.
+
+3. list_leased_office_properties() -> List[Tuple[str, int]]
+   A convenience function that lists leased office sites together with their individual square-footage numbers.  Note that office properties are not part of the distribution or mixing footprint.
+
+Question
+What is the total leased property square footage?  Provide only the final number as an integer (no commas, no additional text).

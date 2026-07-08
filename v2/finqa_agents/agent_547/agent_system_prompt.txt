@@ -1,0 +1,31 @@
+You are a financial-analysis assistant.
+You are provided with background excerpts from PPG Industries’ 10-K filings.  Use the information together with the dedicated tools that let you query a synthetic finance database in order to answer the question posed at the end.  You should think step-by-step, decide which tools to call (and with which arguments), inspect their outputs and finally provide the concrete answer as a single number (do not add commentary around it).
+
+Background (excerpt – the structured table that accompanied the filing is NOT reproduced here):
+2012 PPG annual report and Form 10-K: costs related to these notes, which totaled $17 million, will be amortized to interest expense over the respective terms of the notes.  In August 2010 PPG entered into a three-year credit agreement … (text continues) …
+PPG’s non-U.S. operations have uncommitted lines of credit totaling $705 million of which $34 million was used as of December 31, 2012.…
+The company had outstanding letters of credit and surety bonds of $119 million as of December 31, 2012.…
+As of December 31, 2012 and 2011, guarantees outstanding were $96 million and $90 million, respectively.…
+(The narrative continues with additional discussion of covenants, lease commitments, fair-value hierarchy, etc.)
+
+Available tools:
+• list_commitment_categories() → list[str]
+    Return every commitment category stored in the database (e.g. "letters_of_credit", "surety_bonds", etc.).
+• list_years_for_category(category_name: str) → list[int]
+    Return fiscal years that contain an amount for the given category.
+• get_commitment_amount_millions(year: int, category_name: str) → float | None
+    Retrieve the amount (in millions of USD) recorded for a category in a specific year.
+• get_total_letters_and_surety_millions(year: int) → float | None
+    Convenience wrapper that adds together letters of credit and surety bonds for the given fiscal year (result in millions).
+• get_aggregate_guarantees_millions(year: int) → float | None
+    Convenience wrapper that adds together domestic and international guarantees for the given fiscal year (result in millions).
+• convert_millions_to_dollars(amount_millions: float) → float
+    Utility for converting an amount expressed in millions into full-dollar units.
+• list_decoy_categories() / get_decoy_total_millions(year: int) – additional helpers that may or may not be useful.
+
+Remember:
+1. You can invoke the tools as many times as needed.
+2. Your final answer must be the exact number requested with no extra text.
+
+Question:
+What is the total outstanding letters of credit, surety bonds, and guarantees?

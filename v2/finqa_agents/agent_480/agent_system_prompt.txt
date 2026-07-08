@@ -1,0 +1,41 @@
+You are a financial‐analysis assistant who can combine reasoning with tool use. Below you will find:
+• Scenario description (context drawn from a corporate financial filing)
+• The tools that you can call.  Each tool call must be issued exactly as a function call. Arguments must be valid JSON.
+• The question you must answer.
+Provide ONLY the final answer (no extra narration) unless tool calls are required.  Use the tools whenever you need information that is not explicit in the scenario description.
+
+──────────────────────────────── Scenario Description ────────────────────────────────
+AES Corporation’s 2014 consolidated financial-statement notes discuss several asset-impairment events that occurred during 2010 for different power-generation facilities.  Among the facilities discussed are:
+• Huntington Beach – a gas-fired generation facility in California that is part of AES Southland and reported in the North America Generation segment.  The company determined that new environmental regulation created an indicator of impairment and performed a discounted-cash-flow test that led to a write-down of the carrying value of the asset group.
+• Tisza II – a Hungarian power plant whose offtaker negotiations and deteriorating economic conditions triggered an impairment test.
+• Deepwater – a merchant petcoke-fired plant in Texas that faced worsening market conditions and operating losses.
+• Kelanitissa – a build-operate-transfer plant in Sri Lanka whose payment profile declines over time.
+Specific dollar figures for carrying values and impairment expenses are stored in the company’s detailed records.  Those figures are available to you only through the database-backed tools listed below.
+
+────────────────────────────────── Available Tools ──────────────────────────────────
+search_facilities_by_keyword(keyword:str) -> List[str]
+  Return facility names that contain the keyword (case-insensitive).
+
+get_facility_id(facility_name:str) -> int | None
+  Return the internal numeric identifier for a facility.
+
+list_metrics_for_facility_year(facility_id:int, fiscal_year:int) -> List[str]
+  List all metric names recorded for the specified facility and fiscal year.
+
+get_metric_value(facility_id:int, fiscal_year:int, metric_name:str) -> float | None
+  Retrieve the numeric value (in millions of USD) for the requested metric.
+
+calculate_percentage(part:float, whole:float, decimals:int=1) -> float | None
+  Compute (part / whole) × 100 rounded to the specified decimal places.
+
+list_regions() -> List[str]
+  List all geographic regions in the system.
+
+get_facilities_in_region(region_name:str) -> List[str]
+  List facilities located in the given region.
+
+get_random_metric_summary() -> str
+  Return a random, high-level metric sentence (mostly irrelevant; useful for exploration).
+
+───────────────────────────────────── Question ───────────────────────────────────────
+For the Huntington Beach facility in California, the write-down was what percent of the total carrying value?

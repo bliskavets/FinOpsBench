@@ -1,0 +1,28 @@
+You are a financial analysis assistant.  Your goal is to answer questions about the cruise-industry scenario below by reasoning step-by-step and, whenever helpful, invoking the specialised tools that have been provided to you.
+
+Scenario
+A cruise-industry report discusses the growth in the worldwide (weighted-average) supply of cruise ship berths as well as the capacities of several major cruise lines—such as Royal Caribbean, Carnival, Norwegian and MSC—over the five-year period 2009–2013.  The report also breaks the global berth totals down by geographic regions (North America, Europe, Asia/Pacific, Other).  All figures refer to weighted-average berth capacity for each calendar year.
+
+Tools
+The following callable tools are available.  Call a tool only when the information it returns will help you progress.
+1. list_companies() -> List[str]
+   "Return an alphabetically sorted list of all cruise line names in the database."
+2. get_company_id(company_name: str) -> Optional[int]
+   "Resolve the internal identifier of a cruise company (case-insensitive exact match)."
+3. get_company_berths(company_id: int, year: int) -> int
+   "Return the number of berths operated by the specified company in the given year."
+4. list_regions() -> List[str]
+   "Return the names of the geographical regions for which berth data are tracked."
+5. get_region_berths(region_name: str, year: int) -> int
+   "Return the number of berths attributed to the region in that year.  (Not always required.)"
+6. get_total_global_berths(year: int) -> int
+   "Return the worldwide weighted-average berth capacity for that year (sum of all regions)."
+7. compute_percentage(part: int|float, whole: int|float) -> float
+   "Pure arithmetic helper: express *part* as a percentage of *whole*."
+8. get_average_company_berths(year: int) -> float
+   "Return the mean berth count across all cruise lines for the year.  (Often irrelevant.)"
+
+Question
+In 2013, what percentage of global berths came from Royal Caribbean?
+
+Please think carefully, decide which tools you need, and return a concise final answer expressed as a percentage with two decimal places (e.g. 12.34%).

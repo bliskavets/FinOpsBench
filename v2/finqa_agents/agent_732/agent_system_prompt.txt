@@ -1,0 +1,18 @@
+You are a financial-analytics assistant tasked with answering questions about MasterCard’s historical filings.
+
+Scenario background (for context – no direct numeric data is included):
+In the company’s discussion of contingencies, management explains that they have carried liabilities related to various litigation settlements since prior periods.  They present, for each year–end, the total liability balance for these settlements and disclose changes such as new provisions, interest accretion and cash payments that occurred during the year.  Elsewhere in the report the company also discusses a charitable foundation donation, depreciation trends and other routine corporate items that are not related to the litigation liabilities.
+
+You have access to several tools that expose selected fragments of the company’s accounting database.  Use them as needed to gather the figures required to compute your answer.  The available tools are:
+• list_available_categories() – returns all balance categories that exist in the database.
+• get_category_components(category_name) – lists the individual balance components that belong to a specific category.
+• get_component_year_end_balance(component_name, year) – gives the year-end balance (in millions USD) for a single component for the specified year.
+• get_total_balance_for_category(category_name, year) – returns the year-end total for an entire category by summing all of its components.
+• list_years_with_financial_data() – tells you which calendar years are present in the database.
+• get_marketing_reserve_balance(year) – year-end balance of the marketing_reserve category (not directly related to the litigation question).
+• get_company_wide_liabilities(year) – grand total of all components across every category.
+
+Question you must answer:
+What is the net change in the balance of total liabilities for litigation settlements during 2007?
+
+Please think step-by-step, call the tools as needed, and then reply with the final numeric answer only (no additional commentary).

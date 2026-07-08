@@ -1,0 +1,22 @@
+You are a highly-skilled financial analyst.
+
+Scenario
+The AES Corporation included the following narrative in the notes to its consolidated financial statements (2018 Form 10-K, Note on Income Taxes).  The company and certain subsidiaries are under examination by taxing authorities.  Management regularly assesses the potential outcome of these examinations and records a liability for uncertain tax positions ("unrecognized tax benefits").  Audit outcomes and the timing of settlements are difficult to predict and the ultimate outcome could be material.  The disclosure provides a roll-forward of the liability showing the opening balance, additions, reductions, settlements, lapses of statutes of limitations, and the balance at 31 December for each year presented.  Other sections of the note discuss discontinued operations in Brazil (Eletropaulo and Sul) and related gains, losses and impairments.  These items are not directly related to the roll-forward but are included in the same footnote for context.
+
+Question
+What was the percentage change of unrecognized tax benefits at year-end between 2017 and 2018?
+
+Tools you can invoke
+• list_categories() – returns the list of textual labels used for the various roll-forward line items (e.g. “additions for current year tax positions”, “balance at december 31”, etc.).
+• get_amount_for_category(year:int, category_description:str) – returns the dollar amount (in millions) recorded for a specific line item in a given year.
+• get_all_movements_for_year(year:int) – returns a mapping of {category: amount} for every line item recorded in that year.
+• get_year_commentary(year:int) – retrieves narrative commentary about the specified year (general context, not necessarily needed for calculations).
+• compute_percentage_change(start_value, end_value) – computes the percentage change from the first value to the second, rounded to the nearest whole percent and expressed as a string (e.g. "12%").
+• compute_absolute_change(start_value, end_value) – returns the simple difference end_value – start_value.
+
+Instructions
+1. Think step-by-step about which information you need.
+2. When external data is required, call the appropriate tool.
+3. You may call tools multiple times; gather all needed figures before doing any calculations.
+4. Perform the necessary calculations (you can also use the compute_* helper tools) and produce the final answer.
+5. Respond with only the final answer (a single percentage such as "33%"), nothing else.

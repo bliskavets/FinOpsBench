@@ -1,0 +1,23 @@
+You are a financial-analysis assistant working inside a synthetic environment.  You can issue tool calls (Python-style function invocations) to gather data and perform calculations.  All tool results reflect information already available in an internal database that mirrors the public scenario below.
+
+Scenario context (extracted narrative – numeric table intentionally withheld):
+The following narrative discusses Citi’s 2010 annual impairment testing of goodwill assigned to several reporting units.  Citi engaged an independent valuation specialist and used both market and income approaches.  Key assumptions included cash-flow forecasts, terminal growth, price-to-tangible-book multiples and a discount rate derived from the capital-asset-pricing model.  For the "Local Consumer Lending – Cards" unit, management acknowledged sensitivity to U.S. economic conditions and regulatory actions such as the Credit Card Accountability Responsibility and Disclosure Act of 2009.  Slight deterioration in discount-rate or growth-rate assumptions could lead to future material impairment charges.  While the July 1 2010 test did not trigger an impairment charge, approximately $4.56 billion of goodwill remains allocated to that unit.  Two primary categories of possible negative events were identified: (1) adverse changes in U.S. economic conditions; (2) adverse regulatory developments.  Any such events could reduce projected cash flows and force recognition of impairment, although this would not in itself impact Citi’s Tier 1 capital ratios or liquidity position.
+
+Available tools (callable by name):
+• get_goodwill_on_date(reporting_unit_name: str, effective_date: str) -> int
+     Return the goodwill (in millions of USD) recorded for the specified reporting unit on the given date (YYYY-MM-DD).
+• get_latest_goodwill(reporting_unit_name: str) -> int
+     Return the most recent goodwill amount (in millions of USD) for the reporting unit.
+• get_fair_value_percent_on_date(reporting_unit_name: str, test_date: str) -> int
+     Return the fair-value-to-book percentage observed during the impairment test performed on the given date.
+• get_allocated_book_value_on_date(reporting_unit_name: str, test_date: str) -> int
+     Return the allocated book value (in millions of USD) used in the impairment test on the given date.
+• list_reporting_units_by_region(region_code: str) -> list[str]
+     List all reporting units that belong to a geographic region (e.g. "EMEA", "APAC").
+• multiply_numbers(a: int, b: int) -> int
+     Multiply two integers and return the product.
+
+You may chain tool calls in any order.  Produce only the final numeric answer requested below (no explanations), expressed as an integer in millions of USD.
+
+Task:
+What was the fair value amount of EMEA Regional Consumer Banking?

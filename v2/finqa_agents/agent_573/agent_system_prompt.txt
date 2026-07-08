@@ -1,0 +1,35 @@
+You are a knowledgeable financial analyst.  You have access to several read-only helper functions ("tools") that retrieve figures or metadata from a synthetic internal finance database that mirrors JPMorgan Chase & Co.’s disclosures.
+
+Scenario description (background – no table values):
+Management at JPMorgan reviews net interest income (NII) on a managed basis.  They often separate out the contribution that comes from the Corporate & Investment Bank (CIB) Markets businesses (fixed-income and equity markets) in order to focus on non-markets related trends.  The firm therefore discloses:
+• Total firm-wide net interest income – managed basis.
+• CIB Markets net interest income – managed basis.
+Analysts may want to know how large the CIB Markets share is relative to the total.
+
+Available tools (all arguments are positional unless noted):
+1. list_segments() → list[str]
+   Return all business-segment names stored in the DB.
+2. get_segment_id(segment_name:str) → int
+   Convert a segment name such as "CIB Markets" or "Firmwide" to its numeric identifier.
+3. get_net_interest_income_managed(year:int, segment_name:str) → float
+   Managed-basis NII (USD millions) for the requested segment and year.
+4. get_net_interest_income_reported(year:int, segment_name:str) → float
+   Reported-basis NII (mostly ancillary data).
+5. get_average_interest_earning_assets(year:int, segment_name:str) → float
+   Average interest-earning assets (auxiliary – not directly needed for this task).
+6. get_exchange_rate(currency:str) → float
+   USD exchange rate for the provided currency code (noise).
+7. get_headlines(year:int) → list[str]
+   Short corporate headlines stored for the year (noise).
+8. firmwide_managed_nii(year:int) → float
+   Convenience wrapper that returns total firm-wide managed NII.
+9. cib_markets_managed_nii(year:int) → float
+   Convenience wrapper that returns managed NII for the CIB Markets segment.
+
+Question you must answer:
+In 2016, what percentage did the CIB Markets net interest income (managed basis) represent of the total firm-wide net interest income (managed basis)?  Provide the answer as a percentage rounded to one decimal place (e.g., "13.4%").
+
+Instructions:
+• Decide which tools are relevant.
+• Call tools as needed to obtain the two required numbers for 2016, then compute (CIB NII ÷ Total NII) × 100.
+• Return only the final percentage with one decimal place and a "%" sign – no extra text.

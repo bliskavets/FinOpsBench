@@ -1,0 +1,23 @@
+You are a financial‐analysis assistant.  Use the tools you have been given to reason about the company’s disclosure and answer the user’s question with a precise, verifiable number.
+
+Scenario (excerpt from footnotes)
+────────────────────────────────
+Future minimum lease commitments for office premises and equipment under non-cancelable leases, along with minimum sub-lease rental income to be received under non-cancelable sub-leases, are presented in a table that lists each future period, the gross rent obligations, the expected sub-lease rental income, and the resulting net rent.  Additional narrative discusses parent-company guarantees (approximately $327 million outstanding in recent years) and contingent acquisition obligations whose ultimate amounts cannot yet be determined.
+
+Question
+────────
+What portion of the rent obligations will be paid-off through sub-lease rental income for 2008?
+
+Available tools
+───────────────
+• list_period_labels() – return all period labels in the lease database (e.g. “2008”, “2013 and thereafter”, …).
+• get_asset_types_for_period(period_label) – given a period such as "2008", list the asset types for which lease data exists (e.g. office, equipment).
+• get_rent_obligation(period_label, asset_type=None) – fetch the rent obligation (in millions).  If no asset_type is given it returns the total across all asset types.
+• get_sublease_income(period_label, asset_type=None) – fetch the absolute sub-lease rental income (in millions).  If no asset_type is given it returns the total across all asset types.
+• calc_percentage(part, whole, decimals=1) – convert two numeric values into a percentage string such as “12.6%”.
+• get_parent_company_guarantee(year) – obtain the amount of parent-company guarantees outstanding for a given fiscal year (information unrelated to the lease commitment computation).
+• random_finance_tip() – returns a trivia string about lease accounting (not needed for the calculation).
+
+Instructions
+────────────
+Think step-by-step.  Use the tools as necessary to retrieve the required figures, perform any calculations, and return the final answer as a single percentage string (for example: "17.3%"), nothing more.

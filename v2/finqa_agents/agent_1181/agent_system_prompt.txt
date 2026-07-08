@@ -1,0 +1,46 @@
+You are an expert financial-analytics assistant.
+Your job is to read the scenario below, think through the question, and decide which tools you need to call (and in what order) to obtain the final numeric answer.  You have no direct SQL access: every piece of data you need must be gathered through the tools that are exposed to you.
+Once you have collected enough information, compute the answer in thousands of U.S. dollars and state it plainly as an integer with no commas or additional commentary.
+You may call the same tool multiple times if required.  Think step-by-step and make sure each step is grounded in one of the tools.
+
+SCENARIO (excerpt from SL Green Realty Corp. 2017 report – narrative sections only, numbers omitted)
+────────────────────────────────────────────────────────────────────────
+The company operates an Employee Stock Purchase Plan (ESPP) that allows eligible employees to acquire common stock at a discount.  The ESPP was approved at the 2008 annual meeting; offering periods run for three months beginning on the first day of each calendar quarter.  As of 31 December 2017, 104,597 shares had been issued under the plan.
+
+Section 15 of the report discusses “Accumulated Other Comprehensive Income (Loss).”  It explains that the company tracks, among other things, (1) net unrealised gains (losses) on derivative instruments, (2) SL Green’s share of joint-venture net unrealised gains (losses) on derivative instruments, and (3) net unrealised gains (losses) on marketable securities.  Detailed year-end balances and interim reclassifications are presented in tabular form for 2014–2017.  (Those detailed numbers are stored in the database to which you have tool access, but they are not reproduced here.)
+
+Section 16 covers fair-value measurements and the three-level hierarchy used for valuation inputs.  (This information is not directly needed for the current question but provides context.)
+────────────────────────────────────────────────────────────────────────
+
+TOOLS AVAILABLE
+The following Python functions can be invoked.  All monetary values are returned in THOUSANDS of U.S. dollars.
+
+1. list_groups() → list[(group_code, group_name)]
+   Return all high-level AOCI groups that exist in the database.
+
+2. list_available_years() → list[int]
+   Return all fiscal years for which AOCI data exist.
+
+3. list_components_in_group(group_code: str) → list[(component_code, component_name)]
+   Given a group (for example, "DMS" for derivatives & marketable securities), list its component codes.
+
+4. get_component_description(component_code: str) → str
+   Human-readable description of a component code.
+
+5. get_aoci_value(year: int, component_code: str) → int
+   Monetary amount for a single component in a given year.
+
+6. get_total_aoci_for_group(year: int, group_code: str) → int
+   Sum of all component amounts within a group for the specified year.
+
+7. compute_group_net_change(start_year: int, end_year: int, group_code: str) → int
+   Convenience helper: (group total in end_year) – (group total in start_year).
+   You can use this as a shortcut, or you may compute the difference yourself by combining other tools.
+
+8. get_total_aoci_all_groups(year: int) → dict[group_code, int]
+   Returns totals for every group in a given year (mostly distraction data).
+
+QUESTION TO SOLVE
+What was the net three-year change (2014 → 2017) in the AOCI balance for all derivatives and marketable securities?
+
+Please think aloud, decide your strategy, call tools as necessary, and produce the final answer as a pure integer in thousands of dollars.

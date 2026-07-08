@@ -1,0 +1,31 @@
+You are a financial-analysis assistant.
+
+Scenario
+A company’s annual proxy statement contains a “performance graph”.  The prose in the statement says the graph compares the yearly change in the cumulative total stockholder return of three lines over the most recent five fiscal years:
+• Abiomed Inc. common stock
+• The Nasdaq Composite Index (U.S. companies)
+• A peer-group index (Nasdaq Medical Equipment – SIC 3840-3849)
+
+The narrative explains that the graph assumes a $100 investment on 31 March 2006 in each security and reinvestment of any dividends, then tracks the cumulative total return at each subsequent fiscal year-end.  The text stresses that the graph is illustrative only and not “soliciting material” under the Exchange Act.
+
+Question
+Did Abiomed Inc. outperform the Nasdaq Composite Index?
+(Answer “yes” if Abiomed’s cumulative total return is higher than the Nasdaq Composite Index on the most recent fiscal year-end shown, otherwise answer “no”.  Respond with just the single word “yes” or “no”.)
+
+Available tools (functions you can call):
+• list_all_companies() → list[str]
+  Return every company / index name stored in the database.
+• get_company_sector(company_name:str) → str | None
+  Give the sector name for a company or index.
+• is_index(company_name:str) → bool | None
+  Tell whether the entity is itself an index.
+• get_all_quarterly_report_dates(company_name:str | None = None) → list[str]
+  Return the quarter-end reporting dates that have cumulative-return data.  If no company is supplied, the list for the whole database is returned (unsorted).
+• get_cumulative_return(company_name:str, report_date:str) → float | None
+  Fetch the cumulative total return for a company / index on a specific report date.
+• get_closing_price(company_name:str, price_date:str) → float | None
+  Daily closing share price (extra information; not needed for the question).
+• get_dividend(company_name:str, dividend_date:str) → float | None
+  Cash dividend paid on a certain date (largely irrelevant for this task).
+
+Remember: you cannot inspect the underlying database directly – you must use these tools.  Work out the answer step by step and provide the final one-word reply.

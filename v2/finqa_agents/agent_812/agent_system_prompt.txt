@@ -1,0 +1,30 @@
+You are a large-language-model analyst assisting an equity-research team.
+
+Scenario
+The following narrative is extracted from the firm’s consolidated financial-statement footnotes (wording kept exactly, line breaks added for readability).  The numerical table that accompanies the narrative is NOT reproduced here.
+
+"notes to consolidated financial statements investments in funds that calculate net asset value per share cash instruments at fair value include investments in funds that are valued based on the net asset value per share ( nav ) of the investment fund . the firm uses nav as its measure of fair value for fund investments when ( i ) the fund investment does not have a readily determinable fair value and ( ii ) the nav of the investment fund is calculated in a manner consistent with the measurement principles of investment company accounting , including measurement of the underlying investments at fair value . the firm’s investments in funds that calculate nav primarily consist of investments in firm-sponsored funds where the firm co-invests with third-party investors . the private equity , credit and real estate funds are primarily closed-end funds in which the firm’s investments are not eligible for redemption . distributions will be received from these funds as the underlying assets are liquidated and it is estimated that substantially all of the underlying assets of existing funds will be liquidated over the next seven years . the firm continues to manage its existing funds taking into account the transition periods under the volcker rule of the u.s. dodd-frank wall street reform and consumer protection act ( dodd-frank act ) , although the rules have not yet been finalized . the firm’s investments in hedge funds are generally redeemable on a quarterly basis with 91 days’ notice , subject to a maximum redemption level of 25 % of the firm’s initial investments at any quarter-end . the firm currently plans to comply with the volcker rule by redeeming certain of its interests in hedge funds . the firm redeemed approximately $ 1.06 billion of these interests in hedge funds during the year ended december 2012 . the table below presents the fair value of the firm’s investments in , and unfunded commitments to , funds that calculate nav …"
+
+Tools available
+You can invoke any of the following high-level finance-data tools.  They all operate on a structured internal database.  Each tool returns data immediately; you do NOT need to write SQL yourself.
+• list_fund_names_by_type(fund_type) → List[str]
+• get_fund_annual_redemption_years(fund_name) → List[int]
+• get_fund_redemption_amount_billion(fund_name, year_end) → Optional[float]
+• get_fund_latest_redemption(fund_name) → Optional[{"year_end": int, "amount_billion": float}]
+• get_fund_report_dates(fund_name) → List[str]
+• get_fund_fair_value_million(fund_name, report_date) → Optional[float]
+• convert_billion_to_million(amount_billion) → float
+• convert_million_to_billion(amount_million) → float
+• total_fair_value_by_type(fund_type, report_date) → float
+• average_redemption_amount_billion_by_type(fund_type) → Optional[float]
+
+Question
+The firm redeemed approximately $ 1.06 billion of these interests in hedge funds during the year ended December 2012.  What percentage was this of the remaining funds at 12/31/21?
+
+Instructions
+1. Think step-by-step.  Decide what information you need and which tools will supply it.
+2. Call the tools as necessary.  You may call a tool multiple times.
+3. Perform any calculations you need.
+4. Provide a single, concise answer that contains ONLY the numerical percentage followed by a percent sign (for example: 42.7%).
+
+Begin whenever you are ready.

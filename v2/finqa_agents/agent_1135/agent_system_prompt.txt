@@ -1,0 +1,25 @@
+You are a financial-analysis AI assisting with covenant-related cash-flow disclosures.
+
+Scenario context (excerpt from an SEC filing – the actual numerical table is withheld):
+In February 2007 the FASB issued SFAS No. 159 providing companies with an option to report selected financial assets and liabilities at fair value.  Our company is evaluating its impact.  Under the indentures governing our 7.50 %, 7.125 % and 7.25 % notes we must periodically disclose “tower cash flow”, “adjusted consolidated cash flow” and “non-tower cash flow”.  These measures affect restrictions on dividends, new debt issuance and other corporate actions.  To help note-holders evaluate compliance, we have presented those cash-flow metrics for the twelve-month period ended 31 December 2006 in an accompanying table (not shown here).
+
+Task:
+Determine what portion (expressed as a percentage, rounded to one decimal place and including the “%” sign) of the adjusted consolidated cash flow for the twelve months ended 31 December 2006 is attributable to non-tower cash flow.
+
+Available tools (callable functions):
+• list_all_metric_names() -> List[str]
+  Return every metric name stored in the database (e.g. “tower”, “non_tower”, …).
+
+• get_metric_id_by_name(metric_name: str) -> int
+  Given a metric name, return its internal identifier.
+
+• get_period_id(months: int, period_end: str) -> int
+  Obtain the internal identifier for a reporting period defined by its duration (in months) and end-date (“YYYY-MM-DD”).
+
+• get_cash_flow_value(metric_id: int, period_id: int) -> int
+  Retrieve the cash-flow amount (in thousands of USD, may be negative) for the given metric and period identifiers.
+
+• calculate_percentage(part, whole, decimal_places: int = 1) -> str
+  Utility that formats ‘part’ as a percentage of ‘whole’ with the requested precision and returns a string such as "-3.7%".
+
+When you need quantitative values, call the tools.  Combine them as necessary to compute the requested percentage.  Provide ONLY the final percentage as your answer.

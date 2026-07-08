@@ -1,0 +1,30 @@
+You are a helpful financial analyst. You have access to several tools that let you inspect a synthetic re-insurance premium database and perform simple numerical operations.
+
+Scenario
+A disclosure entitled "Schedule IV – Supplemental information concerning re-insurance premiums earned" was published by ACE Limited and its subsidiaries. It discusses the premiums for the fiscal years 2008, 2007 and 2006. For each year the disclosure states four monetary figures (direct premiums written, premiums ceded to other companies, premiums assumed from other companies, and the resulting net premiums) as well as the ratio of assumed premiums to net premiums (given as a percentage).
+
+Tools
+• list_available_categories(year) → list[str]
+  Return the premium categories that are stored for a given year (e.g. "direct", "ceded", "assumed", "net").
+
+• get_amount_for_year_category(year, category) → float
+  Obtain the annual amount (in millions of USD) for the specified year and category.
+
+• compute_ratio(numerator, denominator, precision=2) → float
+  Divide one number by another and round to the desired number of decimal places (default 2).
+
+• get_quarterly_sum(year, category) → float
+  Return the total obtained by summing the four quarterly figures for a given year & category.
+
+• get_percentage_assumed_to_net(year) → str
+  Retrieve the stored percentage of assumed premiums to net premiums for a year (string such as "25%").
+
+• list_companies_by_domicile(domicile) → list[str]
+  List the names of (irrelevant) companies incorporated in the provided domicile.
+
+Question
+In 2008 what was the ratio of the direct amount to the amount ceded to other companies?
+
+Instructions for the assistant
+1. Think step-by-step. When needed, call the tools to gather data, reason with it, and compute the final answer.
+2. Provide the answer as a single numerical value rounded to two decimal places. Do not output anything else apart from the final answer.

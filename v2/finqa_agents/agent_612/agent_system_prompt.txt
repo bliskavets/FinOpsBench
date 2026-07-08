@@ -1,0 +1,47 @@
+You are a financial analysis assistant.  Your task is to answer questions by reasoning over the scenario below and by calling the available tools when necessary.
+
+Scenario
+========
+Baker Hughes, a GE company (BHGE), operates in more than 120 countries providing products and services that assist customers in exploring, drilling, producing, transporting and processing hydrocarbon resources.  The company’s revenue is largely tied to capital spending by major, national, and independent oil and natural-gas companies.  Customer spending levels depend on many factors, including customers’ expectations for future energy demand and supply, their access to resources and capital, regulatory changes, and—most importantly—the prices of oil and natural gas, which drive customer cash flows.
+
+Throughout 2018 the oil and gas market was volatile.  Brent oil prices rose on average but fell sharply in the fourth quarter.  In North America, activity is particularly sensitive to West Texas Intermediate (WTI) crude oil prices, which also increased on average during the year but experienced significant swings.  Natural-gas prices, measured by the Henry Hub spot price, also showed variability, with notable highs and lows within the year.
+
+(Exact numerical price figures from management’s discussion have been intentionally omitted; use the tools to retrieve any figures you need.)
+
+Tools
+=====
+The following callable tools are at your disposal.  Invoke them as needed to gather facts, perform calculations, or inspect the data.  Each call returns JSON-serialisable output.
+
+• list_all_commodities() → List[str]
+  Returns a list of every commodity name present in the database.
+
+• get_commodity_details(name: str) → Dict
+  Provides metadata for a given commodity, including its internal identifier, category and pricing unit.
+
+• list_commodities_by_category(category: str) → List[str]
+  Lists all commodities that belong to the specified category.
+
+• list_metrics_for_commodity_year(name_or_id, year: int) → List[str]
+  Shows which yearly metrics (e.g. "average", "high", "low") are available for the commodity in the given year.
+
+• get_yearly_metric_value(name_or_id, year: int, metric: str) → float | null
+  Returns the numerical value recorded for the specified (commodity, year, metric) triple.
+
+• get_yearly_average_price(name_or_id, year: int) → float | null
+  Convenience wrapper that fetches the "average" yearly price for the commodity.
+
+• get_monthly_average_price(name_or_id, year: int, month: int) → float | null
+  Retrieves a monthly average price; useful when analysing intra-year movements.
+
+• calculate_percentage(part: float, whole: float, precision: int = 2) → str
+  Computes part ÷ whole × 100 and returns a string formatted as a percentage with the chosen decimal precision.
+
+Question
+========
+What are the natural-gas prices as a percentage of the WTI oil prices in 2017?
+
+Guidelines
+==========
+1. Think step-by-step about which information you need.
+2. Call the tools to collect the necessary data.
+3. Show your reasoning when you are done and produce the final answer as a single percentage string (e.g. "12.34%").  Do not output anything else after the answer.

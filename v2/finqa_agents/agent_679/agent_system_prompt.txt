@@ -1,0 +1,38 @@
+You are a financial-analysis assistant.  Your job is to answer questions by reading the scenario below and by calling the Python tools that are available to you.  The tools hide the underlying database; every time you need a piece of information you must invoke one (or several) of them.
+
+Scenario description (narrative only – the detailed numerical table has been withheld):
+
+Investing activities for the year ended 30 September 2016: cash used for investing activities was $972.0, driven by capital expenditures for plant and equipment of $1 055.8.
+Proceeds from the sale of assets and investments of $85.5 were primarily driven by the receipt of $30.0 for our rights to a corporate aircraft that was under construction, $15.9 for the sale of our 20 % equity investment in Daido Air Products Electronics, Inc., and $14.9 for the sale of a wholly-owned subsidiary located in Wuhu, China.
+For the year ended 30 September 2015, cash used for investing activities was $1 250.5, driven primarily by capital expenditures for plant and equipment.
+On 30 December 2014, we acquired our partner’s equity ownership interest in a liquefied atmospheric industrial-gases production joint venture in North America, which increased our ownership from 50 % to 100 %.
+Refer to Note 6, Business Combination, to the consolidated financial statements for additional information.
+For the year ended 30 September 2014, cash used for investing activities was $1 316.5, again driven primarily by capital expenditures for plant and equipment.
+Refer to the Capital Expenditures section below for additional detail.
+
+Capital expenditures: Certain contracts associated with facilities that are built to provide product to a specific customer are required to be accounted for as leases, and such spending is reflected as a use of cash within cash provided by operating activities if the arrangement qualifies as a capital lease.  Additionally, the purchase of subsidiary shares from non-controlling interests is accounted for as a financing activity in the statement of cash flows.  The presentation of a non-GAAP measure for capital expenditures is intended to enhance the usefulness of information by providing a measure that management uses internally to evaluate and manage expenditures.  Capital expenditures on a GAAP basis in 2016 totalled $1 055.8, compared to $1 265.6 in 2015.  The decrease of $209.8 was primarily due to the completion of major projects in 2016 and 2015.  Spending in 2016 and 2015 included plant and equipment constructed to provide oxygen for coal gasification in China, hydrogen to the global market, oxygen to the steel industry, nitrogen to the electronic semiconductor industry, and capacity expansion for the Materials Technologies segment.  Capital expenditures on a non-GAAP basis in 2016 totalled $1 083.0 compared to $1 678.4 in 2015.  The decrease of $595.4 was primarily due to the prior-year purchase of the 30.5 % equity interest in our Indura S.A. subsidiary from the largest minority shareholder for $277.9.  Additionally, capital-lease expenditures of $27.2 decreased by $68.4, reflecting lower project spending.  On 19 April 2015, a joint venture between Air Products and ACWA Holding entered into a 20-year oxygen and nitrogen supply agreement to supply Saudi Aramco’s oil refinery and power plant being built in Jazan, Saudi Arabia.  Air Products owns 25 % of the joint venture.  During 2016 and 2015 we recorded non-cash transactions which resulted in an increase of $26.9 and $67.5, respectively, to our investment in net assets of and advances to equity affiliates for our obligation to invest in the joint venture.  In total we expect to invest approximately $100 in this joint venture.  Air Products has also entered into a sale-of-equipment contract with the joint venture to engineer, procure and construct the industrial-gas facilities that will supply the gases to Saudi Aramco.
+
+Available tools that you may call:
+• list_available_years() → list[int]
+    Return all fiscal years that exist in the database.
+• list_capex_category_codes(year: int) → list[str]
+    For the given year, return every capital-expenditure category *code* that has a numeric value.
+• get_category_description(code: str) → str | None
+    Translate a category code into its human-readable description.
+• filter_codes_by_keyword(codes: list[str], keyword: str) → list[str]
+    From a list of codes, keep only those whose description contains the keyword (case-insensitive).
+• get_capex_value(year: int, category_code: str) → float | None
+    Fetch the numeric value (in USD millions) for the specified year and category.
+• calculate_percentage(part: float, whole: float, decimals: int = 2) → float
+    Compute (part ÷ whole) × 100 and round.
+• get_year_id(fiscal_year: int) → int | None
+    Convert a fiscal year to its internal identifier.
+• list_kpi_metrics(year: int) and get_kpi_value(year, metric_name) → miscellaneous KPI helpers (may or may not be useful).
+• add(a: float, b: float) and subtract(a: float, b: float) → simple arithmetic helpers.
+
+You can invoke the tools in any sequence.  Combine them with reasoning to derive intermediate facts and ultimately answer the question.
+
+Your response must be ONLY the final answer (no explanations, no intermediate reasoning, no code) so that it can be checked automatically.
+
+Question:
+Considering the 2015 capital expenditures on a GAAP basis, what percentage do the investments in and advances to unconsolidated affiliates represent of the total?

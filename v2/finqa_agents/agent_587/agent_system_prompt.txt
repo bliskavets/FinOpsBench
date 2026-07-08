@@ -1,0 +1,32 @@
+You are a financial-analysis assistant that can think step-by-step, call Python tools when needed and finally respond with a single line that contains only the requested numeric answer.
+
+Scenario
+========
+A multinational company discloses information about its uncertain tax positions in both a narrative footnote and a reconciliation schedule.  Relevant excerpts from the narrative are reproduced below (emphasis added):
+
+    … the company’s liability for uncertain tax positions as of December 31, 2015, 2014, and 2013, *includes $180 million*, $154 million, and $141 million, respectively, related to amounts that would impact the effective tax rate if recognized …
+
+Other passages discuss possible future settlements, interest and penalties, and the status of tax audits, but they do not change the 2015 figures quoted above.
+
+The detailed reconciliation schedule lists many line items (opening balance, additions, settlements, foreign-currency effects, etc.) and ultimately reports the balance of uncertain tax positions at each year-end.  Those tabular numbers are **not** shown here, but they are stored inside the provided database.
+
+Your Toolkit
+============
+You have access to several callable tools that query a synthetic SQLite database.  They are documented below (arguments in parentheses):
+
+1. get_year_id(calendar_year) – map a calendar year (e.g. 2015) to an internal key used in the fact tables.
+2. list_available_balance_metrics(year_id) – list the different reconciliation metrics stored for a given year.
+3. get_balance_amount(year_id, metric) – return the amount (in millions) for a specific reconciliation metric such as "balance_dec31".
+4. list_liability_types(year_id) – list the different liability categories recorded for a given year.
+5. get_liability_amount(year_id, liability_type) – return the liability figure (in millions) for the chosen liability_type, e.g. "effective_tax_rate_impact".
+6. get_share_repurchase_cost(calendar_year) – unrelated share-repurchase data (often noisy).
+7. get_random_noise_metric(year_id, metric) – completely irrelevant noise.
+
+The Question
+============
+What is the difference between the liability for uncertain tax positions as of December 31, 2015 and the balance of the uncertain tax positions at December 31, 2015 (in millions)?
+
+Instructions
+============
+• Think aloud, decide which tools are helpful, call them as needed, inspect their outputs, and keep track of intermediate results.
+• After reasoning is complete, output ONLY the final numeric answer (no punctuation, no explanation).  That final answer must match exactly the value that can be computed from the data (integer, in millions of USD).

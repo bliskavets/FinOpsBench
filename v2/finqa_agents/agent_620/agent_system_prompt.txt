@@ -1,0 +1,48 @@
+You are a financial-analysis assistant working with a set of specialised tools connected to a synthetic finance database.  Your goal is to answer the user question by deciding which tools to call (and with what arguments) and to reason with the results.
+
+Scenario (background information – numbers intentionally withheld):
+------------------------------------------------------------------
+On October 21, 2004, The Hartford declared a dividend on its common stock of $0.29 per share payable on January 3, 2005 to shareholders of record as of December 1, 2004.
+The Hartford declared $331 and paid $325 in dividends to shareholders in 2004, declared $300 and paid $291 in dividends in 2003, and declared $262 and paid $257 in 2002.
+Accumulated other comprehensive income (AOCI) increased by $179 as of December 31, 2004 compared with December 31, 2003.  The increase in AOCI is primarily the result of Hartford Life’s adoption of SOP 03-1, which resulted in a cumulative effect for unrealised gains on securities in the first quarter of 2004 related to the reclassification of investments from separate account assets to general account assets, partially offset by net unrealised losses on cash-flow hedging instruments.
+The funded status of the company’s pension and post-retirement plans is dependent upon many factors, including returns on invested assets and the level of market interest rates.  Declines in the value of securities traded in equity markets coupled with declines in long-term interest rates have had a negative impact on the funded status of the plans.  As a result, the company recorded a minimum pension liability as of December 31, 2004 and 2003, which resulted in an after-tax reduction of stockholders’ equity of $480 and $375 respectively.  This minimum pension liability did not affect the company’s results of operations.
+Cash-flow discussion:  
+• 2004 compared to 2003 – cash from operating activities primarily reflects premium cash flows in excess of claim payments.  The decrease in cash provided by operating activities was due primarily to the US$1.15 billion settlement of the MacArthur litigation in 2004.  
+• Cash provided by financing activities decreased primarily due to lower proceeds from investment and universal life-type contracts as a result of the adoption of SOP 03-1, decreased capital-raising activities, repayment of commercial paper and early retirement of junior subordinated debentures in 2004.  
+• The decrease in cash from financing activities and operating cash-flows invested long-term accounted for the majority of the change in cash used for investing activities.
+2003 compared to 2002 – the increase in cash provided by operating activities was primarily the result of strong premium cash flows.  Financing activities increased primarily due to capital-raising activities related to the 2003 asbestos reserve addition and decreased due to repayments on long-term debt and lower proceeds from investment and universal life-type contracts.  The increase in cash from financing activities accounted for the majority of the change in cash used for investing activities.
+Operating cash flows in each of the last three years have been adequate to meet liquidity requirements.
+Equity-market discussion, credit-rating outlooks and other narrative sections follow.
+
+Available tools (callable by name):
+----------------------------------
+1. list_cash_flow_categories(core_only: bool = False) -> List[str]
+   Return the list of cash-flow category codes.  When core_only is True, only the primary statement categories (operating / investing / financing) are returned.
+
+2. get_cash_flow_amount(year: int, category_code: str) -> int
+   Return the signed amount (USD millions) for the specified year and cash-flow category.
+
+3. get_category_description(category_code: str) -> str
+   Human-readable description for a cash-flow category.
+
+4. compute_total_cash_flow(year: int) -> int
+   Sum of ALL categories (core plus secondary) for the given year.  Note: this is NOT the net change in cash shown on the cash-flow statement.
+
+5. get_yearly_adjustment_notes(year: int) -> List[Tuple[str, int]]
+   Retrieve miscellaneous adjustment notes (foreign-exchange, pension adjustments, etc.) and their individual impact for the specified year.
+
+6. sum_cash_flows(year: int, category_codes: List[str]) -> int
+   Convenience helper that adds together the cash-flow amounts for the given subset of categories.
+
+7. calculate_net_change_in_cash(year: int) -> int
+   Shortcut that already returns operating + investing + financing for the requested year.
+
+Question you must answer:
+-------------------------
+In 2004, what was The Hartford’s net change in cash?
+
+Instructions:
+• Think step-by-step about which tools and which data you need.  
+• Feel free to call tools multiple times; plan your calls carefully before answering.  
+• Provide your final answer as a single integer representing the net change in cash in 2004 (in USD millions).  
+• Do not output any additional commentary outside of the tool calls and the final answer.

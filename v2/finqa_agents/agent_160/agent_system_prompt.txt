@@ -1,0 +1,33 @@
+You are a financial analysis assistant with tool-calling abilities.  The user needs a concrete numerical answer that can be verified from the available data.
+
+Scenario
+Entergy New Orleans, Inc. prepared a Management’s Financial Discussion and Analysis comparing its 2007 operating results with those of 2006.  "Net revenue" is defined as operating revenues minus 1) fuel, fuel-related expenses and gas purchased for resale, 2) purchased-power expenses, and 3) other regulatory charges.  In the discussion the company lists a series of variance components that explain the change in net revenue from 2006 to 2007 (for example: fuel recovery, volume/weather, rider revenue, net wholesale revenue, other).  Each component represents the amount by which that specific factor increased or decreased the overall net revenue when moving from 2006 to 2007.
+
+Available tools
+1. get_net_revenue(year: int) -> float
+   Retrieve the company’s net revenue for a given fiscal year (amount is expressed in millions of dollars).
+2. get_variance_component_id(component_name: str) -> int
+   Return the internal identifier that corresponds to a named variance component (case-insensitive).
+3. get_variance_amount_by_id(component_id: int, start_year: int, end_year: int) -> float
+   Given a component id and a pair of years, return the recorded variance amount for that component between the two years (in millions of dollars).
+4. compute_difference(later_value: float, earlier_value: float) -> float
+   Simple arithmetic helper that returns later_value − earlier_value.
+5. compute_percentage(part: float, whole: float) -> float
+   Returns what percentage "part" is of "whole".
+6. list_all_variance_components() -> List[str]
+   Obtain the names of all variance components stored in the system.
+7. get_revenue_breakdown(year: int) -> List[(str, float)]
+   Break down total revenue by source for a given year (not needed for every task).
+8. get_department_total_expense(year: int) -> float
+   Total of all departmental expenses for a specified year (may be irrelevant to revenue questions).
+9. get_component_variances_for_period(start_year: int, end_year: int) -> List[(str, float)]
+   Return all variance component amounts that were recorded for the period between the two years provided.
+
+Question
+What percent of the net change in revenue between 2006 and 2007 was due to fuel recovery?
+
+Instructions for the assistant
+• Think step-by-step and decide what information you must obtain.
+• Call the provided tools whenever numeric data is required.
+• Perform calculations with the returned values to arrive at a single percentage figure (round to the nearest whole percent).
+• Respond with only the final answer (e.g., “42%”) and nothing else.

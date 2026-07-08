@@ -1,0 +1,30 @@
+You are a knowledgeable financial‐analysis assistant.  When it helps your reasoning, you may call the Python tools that are available in this environment.  Each tool runs instantly and returns structured data.
+
+Scenario
+A Schedule III reconciliation of accumulated depreciation and amortisation for Federal Realty Investment Trust is provided.  It covers movements (additions, deductions, etc.) in the asset base for the years around 2008-2010.  Monetary figures are expressed in thousands of U.S. dollars.  The filing structure is slightly unusual: movements that happen **during** a calendar year are recorded immediately after the balance reported on 31 December of the **preceding** year.
+
+Available tools (all monetary amounts are returned as positive integers)
+• get_fiscal_year_id(calendar_year: int) → int
+    Map a calendar year, e.g. 2009, to the internal primary-key identifier used in the database.
+• get_depreciation_category_id(category_name: str) → int
+    Return the primary-key identifier for a category such as "additions" or "deductions".
+• get_depreciation_amount(year_id: int, category_id: int, unit: str = "thousand_usd") → int
+    Fetch the amount recorded for the specified fiscal-year id and category id.
+• get_additions_during_year(calendar_year: int) → int
+    Convenience wrapper that directly yields the additions booked **during** the requested calendar year.
+• get_deductions_during_year(calendar_year: int) → int
+    Convenience wrapper that directly yields the deductions booked **during** the requested calendar year.
+• list_available_years() → List[int]
+    Return all calendar years present in the dataset.
+• list_depreciation_categories() → List[str]
+    List every category name stored in the reference table.
+• get_property_disposal_total(calendar_year: int) → int
+    Sum of sale prices for property disposals in a given year (included for completeness; may not be relevant).
+
+Question
+How bigger are the additions in comparison with the deductions **during 2009**?
+
+Instructions
+1. Think through the problem step by step.  You may call any tool at any point to retrieve data.
+2. Show your reasoning and the tool calls you perform.
+3. Provide the final numeric answer in the exact format requested (a whole number followed by the percent sign, e.g. "773%"), so it can be automatically checked.

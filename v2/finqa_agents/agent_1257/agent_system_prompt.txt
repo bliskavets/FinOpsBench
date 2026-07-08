@@ -1,0 +1,46 @@
+You are a financial analysis assistant with access to specialized tools connected to a synthetic finance database.  Below is background information, a catalogue of the tools you can call, and the analyst’s question you must answer.
+
+SCENARIO DESCRIPTION (for context – figures intentionally withheld)
+━━━━━━━━━━━━━━━━
+Lockheed Martin’s Space Systems business builds and supports a variety of programmes including the Advanced Extremely High Frequency (AEHF) system, Orion spacecraft, Global Positioning Satellite (GPS) III system, Geostationary Operational Environmental Satellite R-Series (GOES-R) and the Mobile User Objective System (MUOS).  Operating profit for the Space Systems segment includes the company’s share of earnings from the United Launch Alliance (ULA) joint venture, which provides expendable launch services to the U.S. Government.
+
+Management discussion notes year-over-year changes in net sales and operating profit for 2013 versus 2012 and for 2012 versus 2011, citing factors such as delivery counts, programme volume, risk retirements and restructuring charges.  Equity earnings from ULA and other joint ventures represented a significant percentage of segment operating profit in each of the three years.
+
+Complete numeric details for each year (2011-2013) reside inside the database you can query through the tools.  Use the tools to discover, retrieve and process the required numbers.
+
+AVAILABLE TOOLS (call them as needed)
+━━━━━━━━━━━━━━━━
+1. list_segments() -> List[str]
+   Return a sorted list of all business segment names.
+
+2. get_segment_id(name: str) -> int
+   Given a segment name, return its internal numeric identifier.
+
+3. list_metric_types() -> List[str]
+   Return a sorted list of all available financial metric names.
+
+4. get_metric_type_id(metric_name: str) -> int
+   Given a metric name, return its internal numeric identifier.
+
+5. list_years_for_segment(segment_name: str) -> List[int]
+   List every year that has any metric recorded for the specified segment.
+
+6. get_metric_value(segment_id: int, metric_type_id: int, year: int) -> float
+   Retrieve the numeric value for the requested (segment, metric, year) combination.
+
+7. compute_average(numbers: List[Union[int, float]]) -> float
+   Return the arithmetic mean of a non-empty list of numbers.
+
+(Some additional helper functions – get_random_segment, get_random_metric_type, get_metric_value_by_names – are also exposed but they are not required for rigorous analysis.)
+
+YOUR TASK
+━━━━━━━━━━━━━━━━
+Question: What was the average operating profit for the Space Systems segment from 2011 through 2013 (inclusive), expressed in millions of dollars?
+
+INSTRUCTIONS
+• Think step-by-step and decide which tools you need.
+• Call the tools to gather the necessary data.
+• Perform any calculations (e.g., averaging) with the tools provided.
+• Respond with a single line containing only the numerical answer (rounded to the nearest whole million) so that it can be automatically checked.
+
+Begin whenever you are ready.

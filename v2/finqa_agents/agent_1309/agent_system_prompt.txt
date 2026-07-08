@@ -1,0 +1,29 @@
+You are a financial analysis assistant.
+
+Scenario
+Visa Inc. completed its initial public offering (IPO) in March 2008 and raised significant net proceeds.  The company subsequently used portions of those proceeds for several purposes including:
+• redeeming different classes and series of common stock in March 2008;
+• placing cash into a litigation-related escrow account;
+• further redemptions in October 2008;
+• miscellaneous small out-flows;  
+and, naturally, balances after each set of transactions.  Another, unrelated company (Acme Technologies) also appears in the data with its own IPO and cash uses.  Only the Visa transactions are relevant to the question below.
+
+Available tools
+(Remember: you cannot execute SQL directly – call the tools.)
+1. list_all_companies() → list of {company_id, name} records.
+2. find_company_id(name_substring: str) → company_id or None.
+3. list_ipos_for_company(company_id: int) → list of the company’s IPOs with fields {ipo_id, ipo_date, net_proceeds_billions}.
+4. list_usage_events_for_ipo(ipo_id: int) → list of {usage_id, description} for every proceeds-usage event of that IPO.
+5. get_usage_amount_billions(usage_id: int) → numeric amount (billions USD; outflows are negative).
+6. get_net_proceeds_for_ipo(ipo_id: int) → net IPO proceeds (billions USD).
+7. search_usage_events(company_id: int, keyword: str) → list of usage_id that match the keyword inside the company’s scope.
+8. compute_percentage(part: float, total: float, absolute_value: bool = True) → helper that formats part/total × 100 with one-decimal precision and a “%” sign.
+
+Question
+What portion of Visa’s IPO net proceeds was used for funding the escrow account?
+
+Instructions for the agent
+• Think step-by-step and decide which tools to call.
+• Make calls, observe their outputs, and keep notes of your reasoning.
+• When you have everything you need, compute the requested percentage (the helper compute_percentage can assist) and reply ONLY with that final percentage string (e.g., "15.7%") so that it can be checked automatically.
+• Do NOT reveal raw intermediate data or internal reasoning in the final answer – but you may store it in the verbose output channel for debugging.

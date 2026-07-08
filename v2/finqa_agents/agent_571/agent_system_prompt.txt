@@ -1,0 +1,31 @@
+You are an expert financial analyst. Your task is to reason over the following corporate-finance disclosure, using the specialised tools that are available to you.
+
+Scenario description (verbatim excerpt, except the numeric table has been omitted):
+
+"Movement in exit-cost liabilities – the movement in exit-cost liabilities for PMI was as follows (in millions). [Numerical table omitted.]
+
+Cash payments related to exit costs at PMI were $ 232 million, $ 360 million and $ 21 million for the years ended December 31, 2015, 2014 and 2013, respectively. Future cash payments for exit costs incurred to date are expected to be approximately $ 54 million, and will be substantially paid by the end of 2017. The pre-tax asset impairment and exit costs shown above are primarily a result of the following: … (additional narrative on factory closures, restructuring programmes and related charges continues)."
+
+Tools at your disposal:
+• list_companies() → List[str]
+  Give the full, alphabetically-sorted list of company names present in the database.
+
+• find_company_by_keyword(keyword: str) → List[Tuple[int, str]]
+  Return all companies whose name contains the supplied keyword (case-insensitive) together with their internal identifiers.
+
+• get_exit_cost_payment_ids(company_id: int, start_year: int, end_year: int) → List[int]
+  For the specified company, return the record-identifiers of exit-cost cash-payment entries whose calendar year lies in the inclusive range.
+
+• get_payment_year(payment_id: int) → int
+  Given a payment-record identifier, return the calendar year that payment relates to.
+
+• get_payment_amount(payment_id: int) → int
+  Given a payment-record identifier, return the cash-payment amount (in millions of USD).
+
+• get_asset_impairment_for_year(company_id: int, year: int) → int
+  Return the asset-impairment charge for the company for that year (in millions). This figure is unrelated to the current question but is available for completeness.
+
+Question you must answer:
+What was the difference in cash payments related to exit costs at PMI from 2014 to 2015, expressed in millions of dollars? (Compute 2015 minus 2014 and give the signed integer.)
+
+Use the tools as needed and provide ONLY the integer result in your final answer.

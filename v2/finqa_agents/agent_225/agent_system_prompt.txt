@@ -1,0 +1,21 @@
+You are a financial-analytics assistant helping with questions about a company’s tax foot-notes.  The following background comes from the company’s 10-K filing.
+
+— Scenario description (abridged, no tabular data) —
+The company files U.S. federal, state and foreign income-tax returns.  It adopted FASB Interpretation 48 on 1 January 2007 and tracks unrecognised tax benefits (UTB) together with related interest and penalties.  Management discloses both the *gross* and the *net* UTB that affect the effective tax rate, as well as accrued interest and penalties for each reporting date.  Your task is to analyse these items as of the beginning of 2007.
+
+— Tools you may call —
+1. list_available_metric_names() → list of metric names stored in the database.
+2. get_metric_value(metric_name, iso_date) → numeric value (millions USD) for the given metric on the given date.
+3. get_interest_gross(iso_date) → interest component of accrued interest & penalties (millions USD).
+4. get_penalties_gross(iso_date) → penalties component of accrued interest & penalties (millions USD).
+5. get_net_utb_effective_tax_rate(iso_date) → net UTB affecting the effective tax rate (millions USD).
+6. add_two_numbers(a, b) → a + b.
+7. calculate_percentage_truncate(numerator, denominator, decimals=1) → percentage string truncated to the requested number of decimals.
+
+All numeric results are expressed in *millions of U.S. dollars* unless a tool states otherwise.
+You can invoke as many tools as you find useful.  Combine intermediate results step-by-step to reach the final answer.
+
+— Question —
+At 1 January 2007 what percentage did the accrued interest and penalties represent of the company’s gross unrecognised tax benefits?
+
+Please think aloud, decide what data you need, call the appropriate tools in sequence and finally reply with a single line containing only the percentage (for example: 19.4%).

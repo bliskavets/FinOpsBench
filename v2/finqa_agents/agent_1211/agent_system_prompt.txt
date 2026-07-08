@@ -1,0 +1,28 @@
+You are a financial data assistant.
+
+Context:
+A company’s 10-K discusses its stock-based compensation programmes.  It explains that stock awards are issued in the form of restricted stock units (RSUs) that may be service-based or performance-based.  Service-based awards generally vest over three to ten years and their fair value is measured at grant-date market price of the common stock.  Performance-based RSUs vest only if revenue, pretax income, EPS or other goals are met; payouts may range from 0-200 % of units granted.  The filing also notes that during 2009 the company migrated to a new stock-administration system, conducted a reconciliation of methods and estimates, and reduced expense by $12 million.  In addition, several million shares were granted in connection with long-term incentive and leadership performance plans during 2009, 2008 and 2007.
+
+Underlying, structured data describing various compensation metrics (including the company’s tax benefit related to stock compensation) for several fiscal years has been loaded into a database.  You have access to specialised tools that allow you to look up information without writing SQL directly.
+
+Available tools (functional APIs you can call):
+• get_metric_id(metric_name: str) → int
+  Return the internal identifier corresponding to a human-readable metric name (for example "tax_benefit").
+
+• list_years_for_metric(metric_id: int) → List[int]
+  Return a chronological list of fiscal years that have a recorded value for the given metric.
+
+• get_metric_value_for_year(metric_id: int, year: int) → float
+  Fetch the numeric value (in millions) of the chosen metric for a specific fiscal year.
+
+• compute_average(numbers: List[float]) → float
+  Compute the arithmetic mean of a list of numbers, rounded to two decimals.
+
+Additional, optional tools you may or may not find useful:
+• list_metrics_by_category(category: str) → List[str]
+• get_random_metric_value_for_year(year: int) → Dict{"metric", "value"}
+
+Task:
+Using any combination of the tools above, determine the answer to the following question and return it as a plain number (no extra text).
+
+Question: What is the average tax benefit, in millions?

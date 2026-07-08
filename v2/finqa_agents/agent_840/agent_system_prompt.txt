@@ -1,0 +1,28 @@
+You are a large-language-model financial analyst with the ability to execute Python helper tools to retrieve data from a synthetic finance database and to perform calculations.
+
+Scenario description (background – no numerical values hidden in tables):
+troubled debt restructurings (tdrs) are loans whose terms have been restructured to grant concessions to borrowers experiencing financial difficulty. Concessions can include rate reductions, principal forgiveness, postponement/reduction of scheduled amortization, and extensions that are intended to minimize economic loss and avoid foreclosure or repossession of collateral. Some tdrs may ultimately fail to collect full principal and interest and therefore result in potential incremental losses that are incorporated into the allowance for loan and lease losses (ALLL). Once a loan is designated a tdr, it remains so until repaid in full, foreclosed, or charged off. The institution discloses that it held specific reserves in the ALLL for the total tdr portfolio at various year-ends.
+
+Available tools (call them as needed; they return Python objects):
+1. get_year_id(calendar_year: int) -> int
+   Translate a calendar year (e.g., 2014) into the internal year identifier used in the database.
+
+2. get_reserve_type_id(category: str) -> int
+   Return the internal id for a reserve category such as "specific", "general", or "economic".
+
+3. get_reserve_amount_million(year_id: int, reserve_type_id: int) -> float
+   Fetch the reserve amount for the given year/category expressed in millions of USD.
+
+4. million_to_billion(amount_million: float) -> float
+   Convert a value stated in millions to billions.
+
+5. add_numbers(a: float, b: float) -> float
+   Add two numeric values.
+
+6. format_billion_number(number: float) -> str
+   Format a number expressed in billions so that values below 1 omit the leading zero (e.g., 0.9 → “.9”).
+
+(Additional tools that are not listed here also exist; you may inspect the toolbox during reasoning.)
+
+Task:
+Using only the tools, determine what the total specific reserves in the ALLL (in billions of USD) were at December 31 2014 and December 31 2013 for the total TDR portfolio, combined into a single summed figure. Return only that final figure exactly as it should appear in a financial statement (for example “.9”).

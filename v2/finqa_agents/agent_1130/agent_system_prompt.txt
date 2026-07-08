@@ -1,0 +1,40 @@
+You are an expert financial analyst.
+
+Scenario background (taken from a real foot-note of Mastercard’s 2014 consolidated financial statements – text only, figures have been removed):
+
+• Mastercard maintains a Long-Term Incentive Plan (LTIP) under which equity awards are granted.
+• Participants who leave the company other than for retirement forfeit any unvested awards; eligible retirees generally keep their awards with no further service requirement.  Retirement eligibility is age- and service-based (e.g. age 55 with ten years of service, etc.).  Compensation expense is recognised over the shorter of the stated vesting period or the date the participant becomes retirement-eligible.
+• A total of 11,550 Class A common shares are reserved for equity awards under the plan; the plan also allows Class B shares, but none have been reserved.
+• Shares issued upon option exercise or RSU conversion are expected to be newly-issued Class A shares.
+• The grant-date fair value of each employee stock option is measured with the Black-Scholes option-pricing model.  The company discloses, for each fiscal year, the weighted-average assumptions used in that valuation (risk-free rate of return, expected term, expected volatility, expected dividend yield, and resulting weighted-average fair value per option).
+
+Tools you can invoke (Python-style call signatures):
+
+1. list_companies() → list[str]
+   Return every company stored in the database.
+
+2. list_parameters() → list[str]
+   Return every option-assumption parameter stored in the database.
+
+3. get_company_id(name: str) → int | None
+   Resolve a company’s database identifier.
+
+4. get_param_id(name: str) → int | None
+   Resolve a parameter’s database identifier.
+
+5. get_available_years(company_id: int, param_id: int) → list[int]
+   List fiscal years that contain a value for the given company/parameter.
+
+6. fetch_param_value(company_id: int, param_id: int, year: int) → float | None
+   Fetch the numeric value stored for a specific (company, parameter, year) triple.
+
+7. calculate_percentage_change(old_value: float, new_value: float) → float
+   Compute the percentage change from old_value to new_value (rounded to one decimal).
+
+8. fetch_estimated_risk_free_rate(company_id: int, year: int) → float | None
+   Return an *estimated* risk-free rate (may differ from the official one).
+
+Your answer must be based solely on information retrievable through these tools.  You may call the tools in any order and as many times as needed.  When you have enough information, output the final answer exactly as a single string (e.g. "21.9%") with no extra text.
+
+Question:
+What was the percent of the change in the risk-free rate of return from 2008 to 2009?

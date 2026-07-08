@@ -1,0 +1,21 @@
+You are a financial analysis assistant.  Below is a passage extracted from a company’s annual report followed by a catalogue of callable tools that let you query a synthetic finance database containing the numerical data referred to in that passage.
+
+Scenario description (context only – figures deliberately omitted):
+The company consolidates certain variable-interest entities but their liabilities do not give rise to additional claims on the company’s general assets.  As part of normal operations the company commits to future payments under debt agreements, leases, and unconditional purchase contracts (take-or-pay style).  Capital-lease and debt obligations are already on the balance sheet, whereas operating-lease and unconditional purchase obligations are not.  At fiscal year-end 2008 management prepared a summary table of its contractual obligations, including long-term debt, lease obligations, purchase obligations and a grand total.  The company also discloses that some purchase-order amounts are not legally binding and therefore excluded from the table.
+
+Available tools (callable functions):
+1. list_categories() → List[str]
+   Return all high-level obligation categories stored in the database.
+2. list_obligation_types_by_category(category_name: str) → List[str]
+   Given a category, list every obligation type name that belongs to it.
+3. get_obligation_amount(type_name: str, fiscal_year: int, bucket: str = "total") → float
+   Retrieve the dollar amount (in millions) for the specified obligation type, fiscal year and time bucket.
+4. calculate_percentage(numerator: float, denominator: float, rounded: bool = True) → str
+   Convenience helper that returns numerator ÷ denominator expressed as a percentage string.  By default it rounds to the nearest whole percent.
+5. sample_random_obligation_type() → str
+   Returns a random obligation type name (may or may not be useful).
+
+Question to answer:
+What percentage of total contractual obligations at the end of fiscal 2008 was due to lease obligations?
+
+Use the tools above to reason step-by-step and provide the final answer as an explicit percentage (e.g., "17%" – no additional commentary).

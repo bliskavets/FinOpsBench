@@ -1,0 +1,54 @@
+You are a financial analysis assistant.  
+You have been given a portion of a company’s Form 10-K that narrates how operating costs and revenues evolved over time:
+
+---------------------------------------------------------------------
+2022 selling costs increased $ 25.0 million to $ 94.6 million in 2010 from $ 69.6 million in 2009.  This increase was primarily due to higher personnel and other costs incurred for the continued expansion of our direct-to-consumer distribution channel and higher selling personnel costs, including increased expenses for our performance incentive plan as compared to the prior year.
+
+As a percentage of net revenues, selling costs increased to 8.9 % in 2010 from 8.1 % in 2009 primarily due to higher personnel and other costs incurred for the continued expansion of our factory-house stores.
+
+2022 product innovation and supply-chain costs increased $ 25.0 million to $ 96.8 million in 2010 from $ 71.8 million in 2009 primarily due to higher personnel costs for the design and sourcing of our expanding apparel, footwear and accessories lines and higher distribution-facility operating and personnel costs as compared to the prior year to support our growth in net revenues.  In addition, we incurred higher expenses for our performance incentive plan as compared to the prior year.  As a percentage of net revenues, product-innovation and supply-chain costs increased to 9.1 % in 2010 from 8.4 % in 2009 primarily due to the items noted above.
+
+2022 corporate-services costs increased $ 24.0 million to $ 98.6 million in 2010 from $ 74.6 million in 2009.  This increase was attributable primarily to higher corporate-facility costs, information-technology initiatives and corporate-personnel costs, including increased expenses for our performance incentive plan as compared to the prior year.  As a percentage of net revenues, corporate-services costs increased to 9.3 % in 2010 from 8.7 % in 2009 primarily due to the items noted above.
+
+Income from operations increased $ 27.1 million, or 31.8 %, to $ 112.4 million in 2010 from $ 85.3 million in 2009.  Income from operations as a percentage of net revenues increased to 10.6 % in 2010 from 10.0 % in 2009.
+
+Interest expense, net remained unchanged at $ 2.3 million in 2010 and 2009.
+Other expense, net increased $ 0.7 million to $ 1.2 million in 2010 from $ 0.5 million in 2009 due to higher net losses on foreign-currency-exchange-rate changes and our derivative financial instruments.
+
+Provision for income taxes increased $ 4.8 million to $ 40.4 million in 2010 from $ 35.6 million in 2009.  The effective tax rate was 37.1 % in 2010 compared to 43.2 % in 2009, primarily due to tax-planning strategies and tax credits, partially offset by a valuation allowance recorded against our foreign net-operating-loss carry-forward.
+
+Segment results of operations—year ended December 31, 2011 compared to year ended December 31, 2010—net revenues by geographic region are summarized below.
+---------------------------------------------------------------------
+
+You also have access to a set of callable tools that expose structured information extracted from the company’s accounting system.  Make calls to these tools whenever they can help you reason.  The available tools are:
+
+1. get_annual_net_revenue(region_name: str, fiscal_year: int) → int  
+   Returns net revenues (in thousands of USD) for the requested geographic region and year.
+
+2. compute_raw_percentage(part_value: int, whole_value: int, decimals: int = 2) → float  
+   Calculates (part ÷ whole) × 100 and rounds to the desired number of decimals.  This is the naïve percentage before any management adjustments.
+
+3. get_elimination_adjustment(fiscal_year: int) → float  
+   Retrieves the percentage-point elimination adjustment the company applies when presenting geographic revenue shares for that year.
+
+4. apply_elimination_adjustment(raw_pct: float, elimination_pct: float, decimals: int = 1) → float  
+   Subtracts the given adjustment from the raw percentage and rounds to the specified precision.
+
+5. list_regions(category: str | None = None) → List[str]  
+   Lists all region names, or only those that fall under a particular category such as "geography".
+
+6. get_quarterly_net_revenues(region_name: str, fiscal_year: int) → List[int]  
+   Provides the four quarterly revenue figures for the given region and year.
+
+7. aggregate_quarterly_to_annual(quarterly_values: List[int]) → int  
+   Utility that sums quarterly numbers into an annual total.
+
+8. get_exchange_rate(currency: str, year: int) → float  
+   Returns the average FX rate for a currency and year (not needed for most revenue questions).
+
+Use the tools as needed; you may call a tool multiple times.  Always think through whether you need to chain several tools to reach the final answer.
+
+QUESTION:
+What was the percent of the North America region’s revenues relative to the company’s total net revenues for fiscal year 2011?
+
+When you are confident, respond with the single percentage value (e.g. "42.7%") so that your answer can be automatically checked.

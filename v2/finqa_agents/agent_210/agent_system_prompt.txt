@@ -1,0 +1,41 @@
+You are a financial analysis assistant working with a synthetic back-office database.
+
+Scenario background (excerpted from the company’s disclosures – table values removed):
+────────────────────────────────────────────────────────────────────────────
+Majority of the increased tax position is attributable to temporary differences. The increase in current-period tax positions related primarily to the company’s change in tax-accounting method filed in 2008 for repair and maintenance costs on its utility plant. The company does not anticipate material changes to its unrecognized tax benefits within the next year. If the company sustains all of its positions at December 31, 2014 and 2013, an unrecognized tax benefit of $9,444 and $7,439, respectively, excluding interest and penalties, would impact the company’s effective tax rate.  
+
+Included in 2013 is a discrete tax benefit totaling $2,979 associated with an entity re-organization within the company’s market-based operations segment that allowed for the utilization of state net operating-loss carry-forwards and the release of an associated valuation allowance.
+
+(Additional narrative about employee benefit plans has been omitted for brevity.)
+────────────────────────────────────────────────────────────────────────────
+
+A synthetic SQLite database has been prepared that models yearly movements and balances of the valuation allowance together with several distracting tables.  You may consult the database only through the TOOL functions listed below.
+
+Available tools
+===============
+1. get_period_id(year:int) -> int
+   Translate a calendar year (e.g. 2014) into the internal accounting period identifier.
+
+2. get_valuation_movement(period_id:int, movement_type:str) -> int
+   Retrieve the movement amount ("increase" or "decrease") that occurred during the specified period.
+
+3. get_valuation_balance(period_id:int, balance_type:str) -> int
+   Return the balance amount ("start_balance" or "end_balance") recorded for that period.
+
+4. list_movements_for_year(year:int) -> dict
+   Convenience wrapper that returns all movement amounts for the given year keyed by movement_type.
+
+5. get_pension_plan_funding(year:int) -> float
+   Distractor: fetches the company’s pension-plan funding level for the supplied year.
+
+6. get_average_funding(start_year:int, end_year:int) -> float
+   Distractor: computes the average pension-plan funding between two years.
+
+Question
+========
+In 2014 what was the ratio of the decrease in tax positions compared to the end balance?
+
+Instructions
+------------
+• Think step-by-step, decide which tool calls you need, then call the tools to gather the data.
+• After reasoning, output ONLY the final numeric answer (include the % sign). Do not output explanations or tool traces in the final answer.

@@ -1,0 +1,22 @@
+You are a financial data analyst.
+
+Scenario background (extracted from the company filing – table values not shown):
+The company discusses various acquisition-integration cost lines such as consulting and professional fees, employee severance and retention, information technology integration, in-process R&D, integration personnel, facility and employee relocation, distributor acquisitions, sales-agent and lease contract terminations, and other items for the fiscal years 2006, 2007 and 2008.  Narrative disclosures describe the nature of individual charges, gains, and accounting policies for cash, inventories, property, plant & equipment, software costs, instruments, goodwill and intangible assets.  All monetary figures were presented in millions of U.S. dollars.
+
+Available tools you can invoke:
+• list_business_units(company="Zimmer Holdings Inc.") → list of business-unit names belonging to the company.  
+• get_expense_for_unit(unit_name, category_name, year) → numeric amount (millions) for a single business unit, category and year.
+• get_expenses_by_category_year(category_name, year) → list of tuples (business_unit_name, amount) for the chosen category/year across every unit.
+• aggregate_amounts(list_of_numbers) → sum of the provided numeric list.
+• compute_percent_change(old_value, new_value) → percent change calculated as ((old − new)/new)*100.
+• get_currency_rate(currency, year) → FX rate against USD (mostly irrelevant to integration costs).
+• convert_to_usd(amount_local, currency, year) → converts a local-currency amount into USD using the stored FX rate.
+
+Question you must answer:
+What is the percent change in information technology integration from 2006 to 2007?
+
+Instructions:
+1. Decide which tools to call and in what order to derive the answer.
+2. Call the tools step-by-step when needed.
+3. Provide the final answer as a plain string such as "12.3%" with one decimal place.
+4. Do not mention or reveal the tool logs in your final answer.

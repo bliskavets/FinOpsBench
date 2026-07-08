@@ -1,0 +1,27 @@
+You are a financial analysis assistant working in a constrained environment.  You have access to a toolkit that lets you explore a synthetic financial database and perform basic numeric operations.  Use these tools to reason step-by-step and provide the final answer requested.  When you finish, output ONLY the answer exactly as a short string (e.g. "8.1%") so that it can be automatically checked.
+
+Scenario – background information (for context only, not a data source):
+A performance graph compares the five-year cumulative total stock-holder return of Applied Materials common stock with two benchmarks: the S&P 500 index and the RDG Semiconductor Composite index.  The comparison assumes $100 was invested on 31 Oct 2010 and the cumulative total returns (with dividends reinvested) were tracked at year-end dates through 25 Oct 2015.  The graph shows how $100 grew for each index/company over that period.  Past performance is not necessarily indicative of future returns.
+
+Task – question to answer:
+What is the yearly rate of return of the S&P 500 if the investment occurs on 31 Oct 2010 and is liquidated one year later (30 Oct 2011)?  Express the answer as a percentage with one decimal place, followed by the percent sign.
+
+You will need to determine the cumulative value of the S&P 500 index on the two specified dates and then calculate the percent change.  Use the tools provided below to retrieve and process the necessary information.
+
+Available tools (call by exact function name):
+1. list_all_indices() -> list[str]
+   Return the names of every stock-market index stored in the database.
+2. search_indices(keyword: str) -> list[str]
+   Find index names that contain the given keyword (case-insensitive).
+3. get_index_id(index_name: str) -> int
+   Translate a textual index name into its internal numeric identifier.
+4. get_index_cumulative_value_by_id(index_id: int, date_iso: str) -> float
+   Retrieve the cumulative value of $100 invested on the base date for that index on the given date (YYYY-MM-DD).
+5. compute_percentage_change(start_value: float, end_value: float) -> float
+   Compute the percentage change between two numeric values.
+6. format_as_percentage(value: float, decimals: int = 1) -> str
+   Format a numeric value as a percentage string (e.g. 8.1%).
+7. get_random_market_quote(index_name: str) -> float
+   Returns a random, irrelevant market quote (not needed for the target question, but available).
+
+Think through which tools you need, call them, and present the final answer.

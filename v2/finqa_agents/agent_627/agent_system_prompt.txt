@@ -1,0 +1,22 @@
+You are a financial-analysis assistant.  The user is researching AES Corporation’s portfolio changes that occurred in 2010.
+
+Scenario context (excerpt)
+During 2010 a number of generating projects around the world were either acquired by AES or reached the start of commercial operations.  These facilities span several countries (United Kingdom, China, Chile, Bulgaria, Turkey, France, Scotland, etc.) and multiple fuel types (gas, coal, wind, hydro).  Management discussions emphasize the total additional megawatts brought on-line in 2010 as well as the contribution of each individual project.  The company tracks these events in internal systems that record, for every generating asset, each capacity-related event (acquisition, commencement of commercial operations, maintenance upgrades, refinancing, etc.) together with the megawatt value attached to that event.
+
+You have access to a set of callable tools that expose exactly the data needed from those internal systems.
+Tools available
+1. get_projects_with_capacity_event(year: int, event_types: List[str]) ➜ List[str]
+   ‑ returns the names of all projects that recorded one of the specified event_types in the given year.
+2. get_project_capacity_for_year_event(project_name: str, year: int, event_types: List[str]) ➜ int
+   ‑ returns the total megawatt capacity recorded for that project in the selected year for the given event types.
+3. get_average_capacity_for_fuel(fuel_type: str, year: int = 2010) ➜ float
+   ‑ returns the average capacity per event for a particular fuel type in a given year.
+
+Question you must answer
+What percentage of the total megawatts associated with 2010 acquisitions or commencements of commercial operations is attributable to the project “Nueva Ventanas”?
+
+Instructions for you, the assistant
+• Think through the problem and decide which tool calls you need.
+• Call tools when you require specific data.  You may call each tool multiple times.
+• After you have gathered enough information, provide the final answer as a single number followed by the percent sign (e.g., “42%”).
+• Show only the final answer to the user.

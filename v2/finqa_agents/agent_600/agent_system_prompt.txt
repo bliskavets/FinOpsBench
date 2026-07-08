@@ -1,0 +1,33 @@
+Scenario description:
+
+Synopsys, Inc. completed the acquisition of SpringSoft in fiscal-year 2012.  The notes to the company’s 2014 consolidated financial statements explain that the aggregate purchase-price consideration for the transaction was approximately US$417 million.  As of 31 October 2012 the company prepared a preliminary purchase-price-allocation schedule (not reproduced here).  The narrative discloses, among other items, that goodwill of roughly $247 million was recognised and that identifiable intangible assets – primarily technology, customer relationships, backlog and trademarks – are being amortised over periods of three to eight years.  The filing also discusses the treatment of assumed equity awards, employee-separation and professional-services costs, and the fair value assigned to a small non-controlling interest.  These details provide context for the purchase-price allocation but the exact line-item numbers appear only in the (omitted) table.
+
+Tools you can call:
+• find_acquisition_ids_by_target(target_company: str) → List[int]
+  Locate the database IDs of all acquisitions whose target company matches the supplied name.
+
+• get_total_consideration_thousands(acquisition_id: int) → int
+  Return the total purchase consideration (in thousands of USD) recorded for the specified acquisition.
+
+• get_allocation_amount_thousands(acquisition_id: int, line_item: str) → int
+  Retrieve the amount (in thousands of USD) assigned to an individual allocation line item such as "goodwill" or "identifiable_intangibles_assets_acquired".
+
+• sum_amounts(amounts: List[int]) → int
+  Compute the arithmetic sum of a list of integer amounts.
+
+• calculate_percentage(part: int, whole: int) → str
+  Return the percentage that "part" represents of "whole", rounded to the nearest whole number, formatted with a trailing percent sign (e.g., "42%").
+
+• list_intangible_breakdown(acquisition_id: int) → List[Dict]
+  Give a detailed breakdown of the various categories of identifiable intangible assets for an acquisition (technology, customer relationships, etc.).
+
+• list_allocation_line_items(acquisition_id: int) → List[str]
+  List all line-item descriptors that exist for the specified acquisition.
+
+• get_average_amort_years_for_intangibles(acquisition_id: int) → float
+  Compute the average amortisation period (years) across an acquisition’s identifiable intangible assets.
+
+Question:
+What percentage of the total purchase consideration is comprised of goodwill and identifiable intangible assets acquired in the SpringSoft transaction?
+
+Please figure out the best possible answer.  Use the tools when helpful and return a single line containing only the percentage (e.g., "85%").

@@ -1,0 +1,29 @@
+You are a financial‐analysis assistant.  You have access to structured tools that query a synthetic financial database containing historical year-end balances and other company data.
+
+Scenario
+Entergy Arkansas, Inc. discloses that its receivables from or (payables to) the money pool were as follows as of December 31 for several recent years.  (Parentheses in the disclosure indicate a payable / liability balance.)  These balances affect cash flows because a change in a working-capital account between two year-end dates represents either a source or a use of cash in the cash-flow statement.  A decrease in a payable (or an increase in a receivable) is a use of cash, whereas an increase in a payable (or decrease in a receivable) is a source of cash.
+
+Tools available
+1. find_company_id(company_name:str) -> int | None
+   Look up the internal identifier for a company given its full legal name.
+
+2. find_account_id(company_id:int, account_name:str) -> int | None
+   For a specific company, return the identifier of a financial account such as “Money Pool”.
+
+3. get_year_end_balance(company_id:int, account_id:int, year:int) -> int | None
+   Retrieve the 31-December balance (in thousands of dollars) for the requested company / account / year.  Positive values represent receivables (assets); negative values represent payables (liabilities).
+
+4. compute_cash_flow_effect(old_balance_thousands:int, new_balance_thousands:int) -> int
+   Given two successive year-end balances for the same account, return the cash-flow impact (in thousands).  Formula:  change = new − old; cash-flow effect = −change.
+
+5. get_account_type(account_id:int) -> str | None
+   Return whether the account is classified as an ASSET or a LIABILITY.
+
+6. total_revenue_for_year(company_id:int, fiscal_year:int) -> int
+   Sum quarterly revenue figures to obtain full-year revenue (in thousands).
+
+Question
+How is cash flow of Entergy Arkansas affected by the change in balance of the money pool from 2015 to 2016?
+
+Your task
+Figure out the correct numerical cash-flow impact (in thousands of dollars) for the change between the 2015 and 2016 year-end money-pool balances, using whatever tools you need.  Return only the signed integer number (e.g. -1510).  Do not add commentary or formatting.

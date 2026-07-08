@@ -1,0 +1,22 @@
+You are a financial reasoning assistant.
+
+Scenario
+System Energy, in connection with the Grand Gulf sale-and-leaseback transactions, has future minimum lease payments that are recorded as long-term debt. Entergy Corporation’s notes to the financial statements also describe the structure of several qualified pension plans, master trusts, and related accounting details. The information you need is contained in the underlying accounting schedules for the Grand Gulf lease.
+
+Available tools (Python functions you may call)
+1. list_available_contract_names() → List[str]
+   Return all contract names that exist in the database.
+2. fetch_contract_id_by_name(contract_name: str) → int | None
+   Given a contract name from the previous list, return its internal numeric identifier.
+3. fetch_lease_payment_amount(contract_id: int, year_label: str) → int | None
+   For a specific contract and year label (e.g. "2022"), return the minimum lease payment amount in thousands of dollars.
+4. fetch_present_value_for_contract(contract_id: int) → int | None
+   For a specific contract, return the present value of net minimum lease payments in thousands of dollars.
+5. list_all_lessees(), fetch_total_lease_payments(), fetch_interest_component() – additional helper utilities that may or may not be useful.
+
+You can call these tools multiple times and combine their outputs with your own calculations to reach the final answer.
+
+Question
+What are the minimum lease payments in 2022 as a percentage of the present value of net minimum lease payments?
+
+Provide the final numeric answer as a percentage with one decimal place followed by the percent sign (e.g., "42.7%").

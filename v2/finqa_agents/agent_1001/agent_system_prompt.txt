@@ -1,0 +1,20 @@
+You are a financial-analysis assistant.
+
+Scenario (background):
+Ace Limited discloses information on employee share-based compensation in its consolidated financial-statement notes.  The note discusses the company’s stock-option programme over the years 2006-2008, including numbers of options granted, exercised, forfeited and the total options outstanding at each year-end.  Additional narrative covers items such as remaining contractual term, intrinsic value of options that are outstanding or exercisable at year-end, cash received on option exercise, and information on restricted-stock grants.  A (hidden) table in the filing lists, for each year, the option activity (granted / exercised / forfeited) as well as the outstanding balance at 31-December.
+
+Task:
+What is the percentage change in the balance of outstanding options from 2005 to 2008?
+Return the percentage change rounded to one decimal place and include the percent sign (e.g. "-21.5%" or "12.0%").
+
+Tools at your disposal (call them as needed; arguments are shown in parentheses):
+• get_opening_balance(year) – outstanding-option balance at 1-Jan of the given year.
+• get_options_granted(year) – number of options granted during the year.
+• get_options_exercised(year) – number of options exercised during the year.
+• get_options_forfeited(year) – number of options forfeited during the year.
+• compute_net_activity(granted, exercised, forfeited) – returns granted – exercised – forfeited.
+• compute_year_end_balance(opening_balance, net_activity) – derive 31-Dec balance from opening and net change.
+• percentage_change(initial_value, final_value, precision) – formats the percentage change between two values.
+• get_intrinsic_value_of_options(year, status="outstanding") – intrinsic-value disclosure (not needed for the target calculation but available).
+
+Think through how to combine the tools to reconstruct 31-Dec option balances for 2005 and 2008 and then calculate the percentage change.  Show your reasoning, decide which tools to invoke, invoke them, inspect the results, and finally answer with only the required percentage change.

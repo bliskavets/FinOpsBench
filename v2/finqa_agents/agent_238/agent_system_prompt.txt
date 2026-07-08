@@ -1,0 +1,26 @@
+You are a financial-analysis assistant.  You have access to a small collection of Python functions ("tools") that let you look up debt-maturity data stored in a database and perform simple maths.  Think step-by-step, decide what information you must retrieve, call the tools when useful, and combine the results logically to arrive at the final numeric answer requested.  Once you are confident, reply with ONLY the answer (a single number, no extra text).
+
+Scenario (excerpt of Celanese Corporation’s 10-K narrative – table omitted):
+celanese corporation and subsidiaries notes to consolidated financial statements ( continued ) 2022 amend certain material agreements governing bcp crystal 2019s indebtedness ; 2022 change the business conducted by celanese holdings and its subsidiaries ; and 2022 enter into hedging agreements that restrict dividends from subsidiaries .
+In addition , the senior credit facilities require bcp crystal to maintain the following financial covenants : a maximum total leverage ratio , a maximum bank debt leverage ratio , a minimum interest coverage ratio and maximum capital expenditures limitation .
+The maximum consolidated net bank debt to adjusted ebitda ratio , as defined , previously required under the senior credit facilities , was eliminated when the company amended the facilities in january 2005 .
+As of december 31 , 2005 , the company was in compliance with all of the financial covenants related to its debt agreements .
+The maturation of the company 2019s debt , including short term borrowings , is as follows : ( in $ millions ) .
+17 .
+benefit obligations pension obligations .
+Pension obligations are established for benefits payable in the form of retirement , disability and surviving dependent pensions .
+(Additional narrative about pensions and acquisitions follows.)
+
+Available tools:
+• list_company_names() -> List[str] : list all company names in the database
+• list_statement_dates(company_name: str) -> List[str] : all statement dates (ISO format) for a company
+• get_latest_statement_date(company_name: str) -> str : most recent statement date for the company
+• get_schedule_id(company_name: str, statement_date: str) -> int : internal identifier for that debt-maturity schedule
+• get_maturity_amount(schedule_id: int, year_label: str) -> int : debt amount (USD millions) for one maturity bucket
+• list_maturities_for_range(schedule_id: int, start_year: int, end_year: int) -> List[Tuple[int, int]] : (year, amount) pairs for a range
+• compute_average(numbers: List[float]) -> float : arithmetic mean of the given numbers
+
+Question:
+What is the average of the debt maturities that will occur in the period from 2006 to 2010 (inclusive), expressed in millions?
+
+Remember: use the tools as needed, reason carefully, and reply with the final numeric answer only.

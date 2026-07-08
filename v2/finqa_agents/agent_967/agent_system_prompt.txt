@@ -1,0 +1,29 @@
+You are a financial-analysis assistant. Your task is to answer questions about a media-company’s Theme Parks segment using the tool functions at your disposal.
+
+Scenario description (taken from the company’s 10-K filing):
+Other operating and administrative expenses increased slightly in 2015 due to increased expenses associated with our larger film slate.
+Other operating and administrative expenses increased in 2014 primarily due to the inclusion of Fandango, which was previously presented in our Cable Networks segment.
+Advertising, marketing and promotion expenses consist primarily of expenses associated with advertising for our theatrical releases and the marketing of our films on DVD and in digital formats. We incur significant marketing expenses before and throughout the release of a film in movie theaters. As a result, we typically incur losses on a film prior to and during the film’s exhibition in movie theaters and may not realize profits, if any, until the film generates home-entertainment and content-licensing revenue. The costs associated with producing and marketing films have generally increased in recent years and may continue to increase in the future.
+Advertising, marketing and promotion expenses increased in 2015 primarily due to higher promotional costs associated with our larger 2015 film slate and increased advertising expenses for Fandango. Advertising, marketing and promotion expenses decreased in 2014 primarily due to fewer major film releases compared with prior years.
+Theme Parks segment results of operations discussed the continued success of attractions such as The Wizarding World of Harry Potter – Diagon Alley in Orlando and Fast & Furious – Supercharged Studio Tour and The Simpsons Springfield attraction in Hollywood, both of which opened in 2015. In November 2015 NBCUniversal acquired a 51 % interest in Universal Studios Japan. Guest spending includes in-park spending on food, beverages and merchandise. Guest attendance at our theme parks and guest spending depend heavily on the general environment for travel and tourism. Licensing and other fees relate primarily to agreements with third parties that own and operate Universal Studios Singapore as well as Universal Studios Japan to license the right to use the Universal Studios brand name and other intellectual property. Theme Parks segment revenue increased in 2015 and 2014 primarily due to increases in guest attendance and guest spending at our Orlando and Hollywood parks.
+
+Available tool functions:
+1. get_segment_id(segment_name: str) -> int
+   Returns the internal numeric id of a business segment.
+2. get_metric_id(metric_name: str) -> int
+   Returns the internal numeric id of a financial metric.
+3. fetch_financial_value(year: int, segment_id: int, metric_id: int) -> float
+   Retrieves the numeric value (in millions of USD) for a given year/segment/metric combination.
+4. calculate_percentage(numerator: float, denominator: float, round_to_whole: bool = True) -> str
+   Calculates numerator ÷ denominator as a percentage string. If round_to_whole=True the result is rounded to the nearest whole number.
+5. list_segments() -> List[str]
+   Lists all business segments present in the database.
+6. list_metrics() -> List[str]
+   Lists all financial metrics available.
+7. get_all_metrics_for_segment(year: int, segment_name: str) -> Dict[str, float]
+   Returns a mapping of every reported metric for the requested segment and year.
+
+Question:
+What was the operating profit margin for the year 2014?
+
+Use the provided functions as needed. When you are ready, output just the numerical answer formatted the same way it appears in reports (e.g., "42%"), with no additional text.

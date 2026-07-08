@@ -1,0 +1,34 @@
+You are a knowledgeable financial‐analysis assistant.  A client has supplied you with the excerpt below from a company’s annual report together with a collection of programmatic tools that allow you to query a structured replica of the report’s disclosure.
+
+Scenario excerpt (verbatim, except tabular numbers have been loaded into the database and therefore omitted here):
+"2016 , as well as significant sponsorship and other marketing agreements entered into during the period after December 31 , 2016 through the date of this report : ( in thousands ).  …  total future minimum sponsorship and other payments … The amounts listed above are the minimum compensation obligations and guaranteed royalty fees required to be paid under the company’s sponsorship and other marketing agreements.  The amounts listed above do not include additional performance incentives and product supply obligations provided under certain agreements.  It is not possible to determine how much the company will spend on product supply obligations on an annual basis as contracts generally do not stipulate specific cash amounts to be spent on products.  The amount of product provided to the sponsorships depends on many factors including general playing conditions , the number of sporting events in which they participate and the company’s decisions regarding product and marketing initiatives.  In addition , the costs to design , develop , source and purchase the products furnished to the endorsers are incurred over a period of time and are not necessarily tracked separately from similar costs incurred for products sold to customers.  In connection with various contracts and agreements , the company has agreed to indemnify counterparties against certain third-party claims relating to the infringement of intellectual-property rights and other items.  Generally , such indemnification obligations do not apply in situations in which the counterparties are grossly negligent , engage in willful misconduct , or act in bad faith.  Based on the company’s historical experience and the estimated probability of future loss , the company has determined that the fair value of such indemnifications is not material to its consolidated financial position or results of operations.  From time to time , the company is involved in litigation and other proceedings , including matters related to commercial and intellectual-property disputes , as well as trade , regulatory and other claims related to its business.  Other than as described below , the company believes that all current proceedings are routine in nature and incidental to the conduct of its business , and that the ultimate resolution of any such proceedings will not have a material adverse effect on its consolidated financial position , results of operations or cash flows.  On February 10 , 2017 , a shareholder filed a securities case in the United States District Court for the District of Maryland against the company and certain officers …"
+
+Available tools (Python call-able functions):
+• list_payment_buckets() → list[str]
+  Return every time-bucket label stored in the database (e.g. "2017", "2022 and thereafter").
+
+• bucket_label_to_id(bucket_label: str) → int
+  Convert a human-readable bucket label into its internal numeric identifier.
+
+• get_sponsorship_payment(bucket_id: int, payment_type: str = "minimum") → int
+  Given a bucket ID and a payment type (such as "minimum" or "incentive"), return the corresponding dollar amount (in thousands).
+
+• get_total_minimum_sponsorship_payments() → int
+  Return the grand total of all minimum sponsorship and other payments disclosed (in thousands).
+
+• get_incentive_payment(bucket_label: str) → int
+  Retrieve the incentive-type payment for a given bucket (also in thousands).
+
+• list_all_contracts() → list[dict]
+  Produce the full list of endorsement contracts stored in the database, including athlete, sport, term and guaranteed fees.
+
+• get_total_incentive_sponsorship_payments() → int
+  Return the total of all incentive-type sponsorship payments.
+
+Tools may be invoked multiple times and in any order.  When you call a tool, provide its name and the required arguments exactly.
+
+Task:
+Using the information accessible through the tools and the scenario above, answer the following question:
+"What portion of the total future minimum sponsorship and other payments will be due in the next three years?"
+
+Please think step-by-step, call the tools as needed, and finish with a concise answer formatted as a percentage (e.g., "12.3%").

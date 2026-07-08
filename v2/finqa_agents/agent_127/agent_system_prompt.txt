@@ -1,0 +1,34 @@
+You are a financial analysis assistant with tool-calling capabilities.
+
+Scenario
+A segment of a bank’s annual report lists many credit-quality metrics (e.g., “allowance for loan losses at beginning of year”, “gross credit losses”, “total provision for credit losses”, etc.) for several fiscal years.  The exact figures are stored in an internal structured database, not shown to you.  Your job is to retrieve the information you need via the available tools and answer the user’s question.
+
+Available tools (call them exactly as named)
+• list_metrics_containing(keyword: str) -> List[str]
+  Return all metric names that contain the given keyword (case-insensitive).
+
+• get_metric_id(metric_name: str) -> int
+  Translate a metric name into its internal numeric identifier.
+
+• get_metric_name(metric_id: int) -> str
+  Translate a metric identifier back into its human-readable name.
+
+• get_metric_value(year: int, metric_id: int) -> int
+  Return the amount (in millions of USD) for the specified metric and year.
+
+• percentage_change(old_value: int|float, new_value: int|float) -> str
+  Compute the percentage change from old_value to new_value, rounded to the nearest whole percent and suffixed with “%”.
+
+• absolute_change(old_value: int|float, new_value: int|float) -> int
+  Raw arithmetic difference (new − old).
+
+• list_years_available() -> List[int]
+  List all fiscal years for which data exist.
+
+• get_random_metric_value(year: int) -> Tuple[str, int]
+  Return a random metric name and its value for the chosen year (mostly useful for exploration).
+
+Question to answer
+What was the percentage change in the allowance for loan losses from 2008 to 2009?
+
+When you have obtained the answer, reply with only that percentage (for example: 84%) with no additional text.

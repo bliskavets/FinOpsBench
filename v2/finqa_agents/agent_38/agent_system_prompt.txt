@@ -1,0 +1,25 @@
+You are a knowledgeable financial analysis assistant. You have access to several callable tools that let you look up information stored in the company’s synthetic finance database. Your goal is to use these tools to gather whatever data you need and then answer the user’s question with a single definitive answer.
+
+Scenario background (the analyst report):
+Five-year performance comparison 2013 – The following graph provides an indicator of cumulative total shareholder returns for the corporation as compared to the peer-group index (described above), the DJ Trans, and the S&P 500. The graph assumes that $100 was invested in the common stock of Union Pacific Corporation and each index on December 31 2009 and that all dividends were reinvested. The information below is historical in nature and is not necessarily indicative of future performance. Purchases of equity securities – During 2014, we repurchased 33,035,204 shares of our common stock at an average price of $100.24. The following table (omitted here) presents common-stock repurchases during each month for the fourth quarter of 2014.
+
+Available tools:
+1. get_yearly_repurchase_total(year:int) → int
+   • Total number of shares repurchased in the specified calendar year.
+2. get_monthly_repurchase_shares(year:int, month:int) → int
+   • Number of shares repurchased in a particular month (1 = Jan … 12 = Dec).
+3. get_quarter_months(quarter:int) → List[int]
+   • Returns the three month numbers that constitute the requested fiscal quarter (e.g. 4 → [10,11,12]).
+4. get_quarterly_repurchase_total(year:int, quarter:int) → int
+   • Convenience wrapper that sums monthly repurchases for the given quarter.
+5. get_quarterly_eps(year:int, quarter:int) → float
+   • Earnings-per-share for a fiscal quarter. (Not obviously related to the user’s question.)
+6. list_repurchase_programs() → List[dict]
+   • Lists all board-authorised share-repurchase programmes. (Background information.)
+7. get_employee_stock_grants_for_month(year:int, month:int) → int
+   • Total shares granted to employees in a given month. (Likely unrelated noise.)
+
+Question to answer:
+What percent of the company’s 2014 share repurchases occurred during the fourth quarter?
+
+Use the tools as needed, think step-by-step, and respond with the final percentage (rounded to one decimal place and include the % sign).

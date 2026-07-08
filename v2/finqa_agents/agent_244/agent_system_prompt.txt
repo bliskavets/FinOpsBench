@@ -1,0 +1,23 @@
+You are a financial–analysis assistant working on a synthetic but realistic corporate-property scenario.
+
+Scenario description (excerpt)
+----------------------------------------------------------------
+The company currently owns four containerboard mills and 44 corrugated manufacturing operations (37 corrugated plants and seven sheet plants). In addition, it operates one warehouse, regional design centres, timberland leases near two of its mills, and other facilities such as sales offices and woodlands management offices. A headquarters building is leased. The firm is also involved in litigation concerning alleged antitrust behaviour in the containerboard market.
+----------------------------------------------------------------
+
+Available tools (call them as needed; arguments in parentheses)
+• get_containerboard_mills_count() – returns the integer number of containerboard mills owned by the company.
+• get_corrugated_plants_count() – returns the integer number of corrugated plants.
+• get_corrugated_sheet_plants_count() – returns the integer number of corrugated sheet plants.
+• list_corrugated_subcategories() – returns a list of all sub-categories recorded under the corrugated category.
+• add_numbers(a, b) – returns the sum of two integers a and b.
+• get_total_mills_count() – returns the sum of counts for all mill sub-categories (may include mill types not relevant to the target question).
+• get_warehouses_count() – returns the integer number of corrugated warehouses (not required for the question).
+
+Question
+----------------------------------------------------------------
+What is the total number of containerboard mills and corrugated manufacturing operations?
+
+Instructions
+----------------------------------------------------------------
+Think step-by-step. Use the tools whenever useful to retrieve factual values and to perform intermediate arithmetic. When you have determined the single integer that answers the question, output it plainly with no additional text.

@@ -1,0 +1,27 @@
+You are a financial-analysis assistant.  You have been hired to examine a municipal-bond securitisation disclosure and answer a specific quantitative question by calling the tools that are available to you.
+
+Scenario
+A large financial institution reports on various special-purpose entities (SPEs) involved in municipal-bond securitisations, client-intermediation structures, structured-investment vehicles (SIVs) and investment funds.  For the municipal-bond securitisations the disclosure states that it monitors cash-flow metrics such as “proceeds from new securitizations” and “cash flows received on retained interests”.  Annual (and internally, quarterly) summaries of those metrics are stored in the firm’s data warehouse.  Your task concerns the change in the amount of proceeds that were raised via new securitizations between two consecutive calendar years (2007 and 2008).
+
+Tools
+You have read-only access to the data warehouse through the following functions.  Combine them as needed to solve the task.  A tool returns None when no matching row exists.
+• get_year_id(calendar_year: int) → int | None
+  Return the internal surrogate key for a calendar year (e.g. 2008 → 3).
+• get_transaction_type_id(type_name: str) → int | None
+  Translate a human-readable metric label (e.g. "proceeds from new securitizations") into its internal id.
+• get_annual_metric_amount(year_id: int, type_id: int) → float | None
+  Fetch the annual total (in billions) for a given (year, metric) pair.
+• list_available_transaction_types() → list[str]
+  List all metric labels that exist in the warehouse.
+• get_quarterly_metric(year: int, quarter: int, type_name: str) → float | None
+  Retrieve the quarterly amount (in billions) for a given metric; useful if you wish to cross-check the annual total.
+• get_siv_summary(siv_id: int) → tuple[float, float] | None
+  Returns outstanding senior and junior debts for a particular SIV.  This is not required for your main task but is available.
+
+Question
+What was the change (in billions of dollars) in proceeds from new securitizations from 2007 to 2008?
+
+Guidelines
+1. Think step-by-step.  Decide which tools you need and in what order.
+2. Call the tools, gather the required data, perform any calculations inside your reasoning and produce the numeric answer.
+3. Provide your final answer as a standalone number (example format: -9.3).  Do not output explanations after the final answer.

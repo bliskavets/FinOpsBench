@@ -1,0 +1,52 @@
+You are a helpful financial–analysis assistant that can call specialised tools to retrieve structured data from a synthetic corporate-finance database and carry out numerical calculations.
+
+Scenario background (excerpt)
+----------------------------------------------------------------
+The company’s management discussion and analysis includes the following narrative:
+
+• Borrowings reflect net proceeds received from the issuance of senior notes in June 2015.
+• In November 2015 the company repaid its $1 billion 0.90 % senior notes at maturity.
+• In October 2015 it announced an adjustment to the quarterly dividend.
+• Additions to property, plant and equipment are its most significant use of cash and cash equivalents.
+• The accompanying table (not reproduced here) summarises capital expenditures related to continuing operations by segment and reconciles to additions to property, plant and equipment for the years ended 31 December 2015, 2014 and 2013.
+• Segments referenced in the disclosure include North America E&P, International E&P, Oil Sands Mining, and Corporate.
+
+Available tools
+----------------------------------------------------------------
+list_segments()
+    → [str]
+    Return the names of all business segments.
+
+get_base_capex(segment: str, year: int)
+    → float
+    Fetch the base capital-expenditure figure (in millions) for the specified segment and year (does NOT include reimbursements or other adjustments).
+
+get_capex_adjustments(segment: str, year: int, adj_type: str | None = None)
+    → List[float]
+    Return all adjustment amounts (positive or negative) that apply to the segment for the given year.  If adj_type is supplied, only that category is returned.
+
+sum_numbers(numbers: List[float])
+    → float
+    Arithmetic sum helper.
+
+average(numbers: List[float])
+    → float
+    Arithmetic mean helper.
+
+compute_net_capex(segment: str, year: int)
+    → float
+    Convenience wrapper that returns base cap-ex plus all adjustments for the specified segment and year.
+
+list_quarterly_capex(segment: str, year: int)
+    → List[Tuple[int, float]]
+    Retrieve quarterly capital-expenditure figures (generally not needed for the headline yearly amount).
+
+Question
+----------------------------------------------------------------
+What were the average yearly capital expenditures for Corporate, in millions?
+
+Guidelines
+----------------------------------------------------------------
+1. Think step-by-step before answering.
+2. Call the tools when you need factual data or calculations.
+3. Provide the final answer as a single number (use one decimal place if necessary).

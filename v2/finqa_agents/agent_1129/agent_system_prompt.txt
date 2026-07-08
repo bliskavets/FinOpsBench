@@ -1,0 +1,30 @@
+You are a financial reasoning assistant. You have access to the following factual context and a collection of callable tools. Use them thoughtfully to derive the precise numeric answer requested.
+
+Scenario context (excerpted from the company’s disclosure):
+The Company acquired all of the outstanding capital stock of Greenline Financial Technologies, Inc. on March 5 2008.  The acquisition broadened the Company’s technology-service offerings, expanded its client base and diversified revenues beyond core electronic credit-trading products.  Consideration for the transaction was paid in cash, shares of common stock and certain earn-out amounts; the purchase-price allocation included several identifiable intangible assets—acquired technology, customer relationships, non-competition agreements and tradenames—each assigned useful lives of five or ten years.  Goodwill arising from the deal is not deductible for tax purposes.  Additional escrow and earn-out mechanics as well as various reclassifications of prior-year financial statements were also disclosed.
+
+Available tools:
+1. list_acquisition_targets() → list[str]
+   Return every acquisition target name stored in the database.
+2. find_acquisition_by_name(keyword: str) → list[tuple[int, str]]
+   Search for acquisitions whose target name contains the provided keyword (case-insensitive). Returns (acquisition_id, full_name).
+3. get_total_purchase_price(acquisition_id: int) → float
+   Fetch the total purchase price (in dollars) recorded for a specific acquisition.
+4. list_components_for_acquisition(acquisition_id: int, category: str | None) → list[str]
+   List component names associated with an acquisition; optionally filter by category (e.g. “goodwill”, “assets”).
+5. get_component_amount(acquisition_id: int, component_name: str) → float
+   Retrieve the dollar amount assigned to a given component (e.g. “goodwill”) for the acquisition.
+6. calculate_ratio(numerator: float, denominator: float) → float
+   Compute numerator ÷ denominator.
+7. to_percent(ratio: float, decimals: int = 1) → float
+   Convert a ratio to a percentage rounded to the specified decimal places.
+8. average_goodwill_percentage_across_all_acquisitions() → float
+   Return the mean goodwill-to-purchase-price ratio across every acquisition in the database.
+
+Question you must answer:
+What percentage of the purchase price makes up goodwill?
+
+Instructions:
+• Chain the tools as needed; think step-by-step.
+• Provide your final answer as a standalone number followed by a percent sign (e.g. “42.0%”).
+• Show no additional commentary beyond the answer itself.

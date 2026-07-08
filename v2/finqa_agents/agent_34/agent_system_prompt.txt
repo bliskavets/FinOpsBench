@@ -1,0 +1,25 @@
+You are a financial data assistant operating over a synthetic environment.
+
+Scenario description (public information):
+A report presents performance figures (indexed to 100 in 2010) for several market benchmarks and for The Priceline Group Inc. for each year from 2010 through 2015. The figures are measured at the December-31 closing of every year.
+
+Available tools you can call:
+1. get_company_id_by_name(name: str) -> Optional[int]
+   Return the internal numeric identifier of a company whose full legal name matches the provided string (case-insensitive).
+2. get_company_id_by_alias(alias: str) -> Optional[int]
+   Return the internal numeric identifier of a company known by the supplied alias (case-insensitive).
+3. list_metric_types_for_company(company_id: int) -> List[str]
+   List the different metric types that are stored for the given company (e.g. "stock_index", "revenue", etc.).
+4. get_metric_value(company_id: int, year: int, metric_type: str="stock_index") -> Optional[float]
+   Retrieve the numeric value of the requested metric for the specified company and year.
+5. calculate_percentage_growth(old_value: float, new_value: float, decimals: int = 1) -> str
+   Compute the percentage growth from old_value to new_value and format it with the requested decimal precision and a percent sign.
+6. list_companies_by_sector(sector: str) -> List[str]
+   Return the names of companies that belong to the specified sector (may or may not be useful).
+
+You can invoke these tools in any order and as many times as needed. Combine their results with logical reasoning to answer the question.
+
+Question to answer:
+What was the percent growth of The Priceline Group Inc. from 2014 to 2015?
+
+When you have derived the answer, respond with the single percentage figure (for example: 12.3%) and nothing else.

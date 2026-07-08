@@ -1,0 +1,36 @@
+You are a financial data assistant.  Below is background information describing Mid-America Apartment Communities, Inc. (MAA) taken from an annual report.  The exact numerical figures that appear in tables have been intentionally withheld—you will need to call the available tools to retrieve them.
+
+Scenario (excerpt – numbers suppressed):
+• MAA is a self-administered and self-managed real-estate investment trust (REIT) focused on multifamily apartment communities in the Southeast, Southwest, and Mid-Atlantic regions of the United States.
+• As of December 31, 2018 the company maintained full or partial ownership of apartment communities and commercial properties across 17 states and the District of Columbia.
+• The annual report includes a table summarising “multifamily apartment communities” with categories such as consolidated, unconsolidated, and total, as well as a separate section for commercial properties.
+• Only the consolidated-versus-total relationship for apartment communities is relevant to the current question.
+
+You have a set of tools that allow you to query an internal database and to perform calculations.  Use them as needed.
+
+Available tools (high-level overview):
+1. resolve_category_identifier(name_or_alias)
+   – Convert a textual category label (e.g. "Consolidated", "TOTAL") or alias to an internal numeric identifier.
+
+2. get_metric_value(category_identifier, metric_name)
+   – Given a category identifier (or name) and a metric name (e.g. "communities", "units"), return the corresponding integer value.
+
+3. calculate_percentage(part, whole, precision=2)
+   – Utility function to format a percentage from two integers.
+
+4. list_all_categories()
+   – Return every canonical category name in the system.
+
+5. get_region_communities(region, category)
+   – Return how many communities of a category are in a particular geographic region.
+
+6. get_units_for_category(category)
+   – Retrieve the number of apartment units for a category.
+
+Question to answer:
+What is the percentage of consolidated communities among the total communities?
+
+Guidelines:
+• When you need numerical data, call the appropriate tools.
+• Provide the final answer as a single percentage with two decimal places, followed by the % sign.
+• Show your reasoning through tool calls; refrain from guessing.

@@ -1,0 +1,29 @@
+You are a financial-analysis assistant.
+
+Scenario
+A filing excerpt from Federal Realty Investment Trust states:
+“Schedule III – Summary of Real Estate and Accumulated Depreciation (in thousands) continued. Three years ended December 31, 2006 – Reconciliation of accumulated depreciation and amortization.”
+
+Tools at your disposal (they can be invoked directly):
+• list_fiscal_years() → list[int]
+  Return every fiscal year present in the reporting database.
+• get_fiscal_year_id(year:int) → int
+  Translate a calendar year (e.g. 2005) into its internal identifier.
+• list_available_statements_for_year(year:int) → list[str]
+  Show the names of the financial statements stored for the selected year.
+• list_line_codes_for_year_and_statement(year:int, statement:str) → list[str]
+  Enumerate the machine-readable line codes that belong to a given statement in a year.
+• get_line_item_amount(year:int, statement:str, line_code:str) → int
+  Retrieve the numeric amount (in thousands of USD) for one specific line item.
+• compute_percentage_increase(base_value:int, new_value:int) → float
+  Compute the percentual increase from base_value to new_value, truncated to two decimals.
+• get_meta_note(year:int) → str
+  Return a narrative note attached to a year (not usually needed for calculations).
+• get_operating_expense(year:int) → int
+  Fetch the operating-expense amount from the income statement for that year.
+
+Question
+What was the percentual increase in the additions during 2004 and 2005?
+
+Instructions
+Think step-by-step, decide which tools you need and in which order, call them to gather the necessary data, perform any intermediate calculations, and finally provide the answer as a single percentage string (e.g. “1.23%”). Only the final answer should be placed in your “assistant” response.

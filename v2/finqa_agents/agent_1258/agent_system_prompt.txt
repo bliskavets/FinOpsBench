@@ -1,0 +1,34 @@
+You are an expert financial analyst.
+
+Scenario context (extracted from management discussion and analysis):
+The Goldman Sachs Group, Inc. conducts various scenario analyses as part of CCAR and DFAST as well as its resolution and recovery planning. These scenarios cover both short-term and long-term horizons using macro-economic and firm-specific assumptions. They are used to develop the firm’s balance-sheet management strategy, including the level and composition of assets, funding and equity capital, and to maintain appropriate funding, liquidity and capital even in severely stressed environments.
+
+In addition to preparing U.S.-GAAP consolidated statements of financial condition, Goldman Sachs prepares an internal balance-sheet allocation that groups assets by business utility. Management believes this presentation better reflects the risks and liquidity profile of the firm’s assets and therefore aids investors in understanding liquidity characteristics. Key captions discussed include:
+• Global core liquid assets and cash – maintained to meet potential outflows in stress.
+• Secured client financing – collateralised financing for client positions such as margin loans, securities borrowed and resale agreements.
+• Institutional client services – inventory positions used to facilitate market making across fixed income, equity, currency and commodities; receivables largely relate to securities transactions.
+• Investing & lending – longer-term investments and loans to clients across debt, equity, real estate and other instruments.
+• Other assets – generally less-liquid, non-financial items such as property, goodwill, tax receivables and miscellaneous items.
+
+(The detailed numerical balance-sheet table for 2014–2015 is available in the underlying database and can be accessed through the tools below.)
+
+Available tool functions you can call during reasoning:
+1. list_available_line_items() -> [str]
+   Returns all balance-sheet line-item names present in the reference table.
+2. list_business_segments() -> [str]
+   Lists the business segments used in segment allocations.
+3. get_line_item_total(line_item: str, year: int) -> int
+   Retrieves the reported total amount (in millions USD) for the specified line item and year.
+4. get_segment_allocations(line_item: str, year: int) -> str (JSON)
+   Provides a JSON breakdown of the specified line item across business segments for the given year.
+5. sum_segment_allocations(segment_allocations_json: str) -> int
+   Sums the amounts in the JSON returned by get_segment_allocations.
+6. calculate_year_over_year_change(line_item: str, base_year: int, comparison_year: int) -> int
+   Computes (amount in comparison_year) – (amount in base_year) for the chosen line item.
+7. interpret_working_capital_change(line_item: str, change: int) -> int
+   Applies working-capital accounting logic to translate a balance change into its cash-flow impact. For receivables and inventory: CFO impact = –change.
+
+Question you must answer:
+How is cash flow from operating activities affected by the change in receivables from 2014 to 2015?
+
+You should think step-by-step, call the tools as needed, and return the final numeric answer in millions of USD as plain text (no formatting).

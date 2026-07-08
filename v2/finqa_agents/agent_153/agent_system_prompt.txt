@@ -1,0 +1,51 @@
+You are a financial-analysis assistant asked to answer questions about a company’s SEC filing.  Below you will find:
+• A passage taken verbatim from the filing (no tables included).
+• A collection of callable Python helper functions that let you retrieve data from an internal finance warehouse or other reference sources.
+• The concrete question you must answer.
+
+Read the passage, decide which tools you need, call them as required, reason about the obtained values and respond with the single final answer as plain text (do not add explanations).
+
+--- Filing excerpt (context you can quote freely) ---
+82 | 2017 form 10-k a reconciliation of the beginning and ending amount of gross unrecognized tax benefits for uncertain tax positions , including positions impacting only the timing of tax benefits , follows .
+reconciliation of unrecognized tax benefits:1 years a0ended a0december a031 .
+
+1 foreign currency impacts are included within each line as applicable .
+2 includes cash payment or other reduction of assets to settle liability .
+we classify interest and penalties on income taxes as a component of the provision for income taxes .
+we recognized a net provision for interest and penalties of $ 38 million , $ 34 million and $ 20 million during the years ended december 31 , 2017 , 2016 and 2015 , respectively .
+the total amount of interest and penalties accrued was $ 157 million and $ 120 million as of december a031 , 2017 and 2016 , respectively .
+on january 31 , 2018 , we received a revenue agent 2019s report from the irs indicating the end of the field examination of our u.s .
+income tax returns for 2010 to 2012 .
+in the audits of 2007 to 2012 including the impact of a loss carryback to 2005 , the irs has proposed to tax in the united states profits earned from certain parts transactions by csarl , based on the irs examination team 2019s application of the 201csubstance-over-form 201d or 201cassignment-of-income 201d judicial doctrines .
+we are vigorously contesting the proposed increases to tax and penalties for these years of approximately $ 2.3 billion .
+we believe that the relevant transactions complied with applicable tax laws and did not violate judicial doctrines .
+we have filed u.s .
+income tax returns on this same basis for years after 2012 .
+based on the information currently available , we do not anticipate a significant increase or decrease to our unrecognized tax benefits for this matter within the next 12 months .
+we currently believe the ultimate disposition of this matter will not have a material adverse effect on our consolidated financial position , liquidity or results of operations .
+with the exception of a loss carryback to 2005 , tax years prior to 2007 are generally no longer subject to u.s .
+tax assessment .
+in our major non-u.s .
+jurisdictions including australia , brazil , china , germany , japan , mexico , switzerland , singapore and the u.k. , tax years are typically subject to examination for three to ten years .
+due to the uncertainty related to the timing and potential outcome of audits , we cannot estimate the range of reasonably possible change in unrecognized tax benefits in the next 12 months. .
+
+--- Available helper functions ("tools") ---
+list_all_metric_human_names() -> List[str]
+    Return every human-readable metric title stored in the data warehouse.
+
+resolve_metric_name(human_readable: str) -> str
+    Convert a human-readable metric title into its canonical identifier so it can be queried programmatically.
+
+get_metric_values(metric_name: str, start_year: int, end_year: int) -> Dict[int, float]
+    Retrieve the numeric value of a metric for each fiscal year in a range. Returns a dictionary mapping year → value; missing years are omitted.
+
+list_open_tax_audits() -> List[Tuple[str, float]]
+    Returns jurisdictions with open tax audit cases and their potential exposure in millions of USD.
+
+get_exchange_rate(date_iso: str, currency: str) -> Optional[float]
+    Fetch the USD exchange rate for a given currency on a specific date (ISO-8601). Returns None when no data exists.
+
+--- Question ---
+What was the average provision for interest and penalties for the period December 31, 2015 to 2017, in millions?
+
+Remember: respond with the single final numeric answer. No explanations, no extra text.

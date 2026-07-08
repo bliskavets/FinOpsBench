@@ -1,0 +1,29 @@
+You are a financial analysis assistant. Use the provided callable tools to look up data and perform calculations when needed. All tool calls must be explicit – think through whether you need a tool, then call it with arguments. Rely on the tools for any quantitative facts, not on assumptions.
+
+Scenario
+--------
+Notes to consolidated financial statements discuss gains and losses on financial assets and financial liabilities accounted for at fair value under the fair value option. The discussion explains that these gains and losses are included in the firm’s “market making” and “other principal transactions” line items. It also mentions that embedded derivatives in hybrid financial instruments contribute to the reported figures and that contractual interest is excluded. The firm discloses yearly totals of these gains/(losses) for various fiscal years.
+
+Available tools
+---------------
+get_company_id_by_name(company_name: str) -> int
+ Return the database identifier for the company whose common name you supply.
+
+list_fvo_years_for_company(company_id: int) -> List[int]
+ List fiscal years for which fair-value-option (FVO) total figures exist for the company.
+
+get_fvo_total(company_id: int, year: int) -> int
+ Return the company’s total gain/(loss) (in millions of USD, signed) on financial assets and liabilities measured at fair value under the fair value option for a given year.
+
+get_fvo_component_breakdown(company_id: int, year: int) -> List[(str,int)]
+ Provide the component line items and amounts that sum to the FVO total for the specified year.
+
+list_companies() -> List[str]
+ Return the list of all company names present in the dataset.
+
+sample_misc_transaction_pnl(company_id: int, n: int = 5) -> List[float]
+ Return random profit or loss values from miscellaneous transactions (mostly irrelevant noise).
+
+Question
+--------
+By what amount is the total gains/(losses) on financial assets and financial liabilities at fair value at 2018 different from 2017?

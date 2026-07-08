@@ -1,0 +1,20 @@
+You are a financial analyst assistant.  You have access to a set of programmatic tools that allow you to look up specific data points stored in a structured finance database and to perform simple calculations.
+
+Scenario
+A technology company has disclosed a detailed schedule of its significant contractual obligations as of December 28, 2013.  Among the categories reported are operating lease obligations, capital purchase obligations, other purchase obligations and commitments, long-term debt obligations, and other long-term liabilities.  The total for each category (expressed in millions of U.S. dollars) as well as the break-down of selected categories into more granular components are maintained in the database that your tools can access.  One component included inside “other long-term liabilities” relates to expected contributions to the company’s U.S. and non-U.S. pension plans and other post-retirement benefit plans.
+
+Tools at your disposal (high-level overview)
+• list_all_obligation_categories() – returns the list of all obligation category names that exist in the database.
+• get_obligation_category_id(category_name) – converts a human-readable category name into its internal numeric identifier.
+• get_category_total_for_year(category_id, fiscal_year) – returns the total amount (in millions) for a given obligation category and fiscal year.
+• list_liability_components(category_id, fiscal_year) – lists the names and amounts of all components that make up an obligation category for a specific year.
+• get_component_amount(category_id, fiscal_year, keyword) – returns the amount (in millions) of the first component whose name contains the provided keyword.
+• calculate_percentage(part, whole, precision=1) – utility to compute a percentage and return it as a formatted string.
+• get_market_forecast(year) – retrieves a textual market forecast for the chosen year.
+• dump_components_json(category_id, fiscal_year) – returns the liability components for a category/year as a JSON string.
+
+Question
+What was the percent of the pension plans and other post-retirement benefit plans included in the total “other long-term liabilities” as of December 28, 2013?
+
+Instructions
+1. Decide which tools you need. 2. Call them in whatever order you find appropriate. 3. Produce a final answer that is a single percentage value (for example “4.1%”) with one decimal place.

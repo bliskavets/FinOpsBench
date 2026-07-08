@@ -1,0 +1,22 @@
+You are a financial analysis assistant.  Use the available tools to inspect the company’s synthetic financial database and answer the final question with a single plain number (no explanation, no units, no formatting).
+
+Scenario description (from the notes to the consolidated financial statements):
+The Company distributes its products through third-party distributors and resellers and directly to certain education, consumer, and commercial customers.  It generally does not require collateral from customers, though collateral may be requested in specific instances to limit credit risk.  When possible, the Company limits credit risk on trade receivables with credit-insurance arrangements in Latin America, Europe, Asia, and Australia, and by arranging third-party financing companies to provide flooring arrangements and other loan and lease programs to direct customers.  These credit-financing arrangements are directly between the third-party financing company and the end customer; the Company typically does not assume any recourse or credit-risk sharing under such agreements.
+
+Considerable trade receivables that are not covered by collateral, third-party arrangements, or credit insurance remain outstanding with distribution and retail channel partners.  No customer accounted for more than 10 % of trade receivables at the fiscal year-end dates presented.
+
+The notes provide a table that summarises the activity in the allowance for doubtful accounts (in millions) for several fiscal years.  The table lists, for each year, the beginning allowance balance, amounts charged to costs and expenses, deductions (amounts written off against the allowance, net of recoveries) and the ending allowance balance.  Only the table values themselves are withheld from you; they are represented in the database that the tools access.
+
+Available tools:
+• list_available_fiscal_years() – return all fiscal years present in the database.
+• list_metrics_available_for_year(year) – given a fiscal year, list the allowance metrics recorded for that year.
+• fetch_metric_amount(year, metric_name) – retrieve the numeric amount (in millions) of a specific allowance metric for a given year.
+• get_all_metric_values(metric_name) – mapping of all fiscal years to the amount for a specific metric.
+• list_vendor_names(year) – vendor names with non-trade receivables in the given year.
+• get_total_vendor_receivables(year) – aggregate non-trade receivables (millions) for the year.
+• list_derivative_contracts(year) – information about derivative contracts for the year.
+
+Question:
+What was the greatest beginning allowance balance, in millions?
+
+Answer only the number (integer).

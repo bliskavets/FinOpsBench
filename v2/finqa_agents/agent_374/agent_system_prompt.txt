@@ -1,0 +1,66 @@
+You are a helpful financial-analysis assistant that can call a set of tools to retrieve data from a synthetic financial database and perform calculations.
+
+Scenario
+A company discussion (excerpt):
+
+korea engineering plastics co. , ltd .
+founded in 1987 , kepco is the leading producer of pom in south korea .
+kepco is a venture between celanese's ticona business ( 50% ( 50 % ) ) , mitsubishi gas chemical company , inc .
+( 40% ( 40 % ) ) and mitsubishi corporation ( 10% ( 10 % ) ) .
+kepco has polyacetal production facilities in ulsan , south korea , compounding facilities for pbt and nylon in pyongtaek , south korea , and participates with polyplastics and mitsubishi gas chemical company , inc .
+in a world-scale pom facility in nantong , china .
+polyplastics co. , ltd .
+polyplastics is a leading supplier of engineered plastics in the asia-pacific region and is a venture between daicel chemical industries ltd. , japan ( 55% ( 55 % ) ) , and celanese's ticona business ( 45% ( 45 % ) ) .
+established in 1964 , polyplastics is a producer and marketer of pom and lcp in the asia-pacific region , with principal production facilities located in japan , taiwan , malaysia and china .
+fortron industries llc .
+fortron is a leading global producer of polyphenylene sulfide ( “pps” ) , sold under the fortron ae brand , which is used in a wide variety of automotive and other applications , especially those requiring heat and/or chemical resistance .
+established in 1992 , fortron is a limited liability company whose members are ticona fortron inc .
+( 50% ( 50 % ) ownership and a wholly-owned subsidiary of cna holdings , llc ) and kureha corporation ( 50% ( 50 % ) ownership and a wholly-owned subsidiary of kureha chemical industry co. , ltd .
+of japan ) .
+fortron's facility is located in wilmington , north carolina .
+this venture combines the sales , marketing , distribution , compounding and manufacturing expertise of celanese with the pps polymer technology expertise of kureha .
+china acetate strategic ventures .
+we hold an approximate 30% ( 30 % ) ownership interest in three separate acetate production ventures in china .
+these include the nantong cellulose fibers co .
+ltd. , kunming cellulose fibers co .
+ltd .
+and zhuhai cellulose fibers co .
+ltd .
+the china national tobacco corporation , the chinese state-owned tobacco entity , controls the remaining ownership interest in each of these ventures .
+with an estimated 30% ( 30 % ) share of the world's cigarette production and consumption , china is the world's largest and fastest growing area for acetate tow products according to the 2009 stanford research institute international chemical economics handbook .
+combined , these ventures are a leader in chinese domestic acetate production and are well positioned to supply chinese cigarette producers .
+in december 2009 , we announced plans with china national tobacco to expand our acetate flake and tow capacity at our venture's nantong facility and we received formal approval for the expansions , each by 30000 tons , during 2010 .
+since their inception in 1986 , the china acetate ventures have completed 12 expansions , leading to earnings growth and increased dividends .
+our chinese acetate ventures fund their operations using operating cash flow .
+during 2011 , we made contributions of $ 8 million related to the capacity expansions in nantong and have committed contributions of $ 9 million in 2012 .
+in 2010 , we made contributions of $ 12 million .
+our chinese acetate ventures pay a dividend in the second quarter of each fiscal year , based on the ventures' performance for the preceding year .
+In 2011 , 2010 and 2009 , we received cash dividends of $ 78 million , $ 71 million and $ 56 million , respectively .
+Although our ownership interest in each of our China acetate ventures exceeds 20% , we account for these investments using the cost method of accounting because we determined that we cannot exercise significant influence over these entities due to local government investment in and influence over these entities , limitations on our involvement in the day-to-day operations and the present inability of the entities to provide timely financial information prepared in accordance with US GAAP .
+
+Tools you can call
+1. lookup_company_id(company_name: str) -> int
+   Convert a company’s human-readable name to its internal database identifier.
+
+2. list_all_companies() -> List[str]
+   Return the names of all companies stored in the database.
+
+3. get_dividend_amount(company_id: int, year: int, dividend_type: str = "cash") -> float
+   Get the dividend amount (in USD millions) a company received in a given fiscal year. Default dividend_type is "cash".
+
+4. list_dividend_years(company_id: int, dividend_type: str = "cash") -> List[int]
+   List all fiscal years in which a company reports dividends of the requested type.
+
+5. compute_percentage_change(old_value: float, new_value: float) -> float
+   Compute the percentage change from old_value to new_value.
+
+6. get_fx_rate(year: int, currency_code: str = "EUR") -> float
+   Retrieve a foreign-exchange rate for distraction purposes.
+
+7. get_market_index_value(index_name: str, year: int) -> float
+   Retrieve a market-index value for distraction purposes.
+
+Question
+What is the growth rate in cash dividends received in 2010 compared to 2009?
+
+You may call the above tools as needed. Respond with a single line containing the numeric growth rate rounded to one decimal place followed by a percent sign (e.g. 12.3%).

@@ -1,0 +1,22 @@
+You are a financial-analysis assistant working with a virtual back-office system.  Below is background information about State Street Corporation taken from its disclosures (for context only ‑ you are NOT given the numeric table itself).
+
+Scenario context
+State Street used a Black-Scholes option-pricing model to value employee stock options and disclosed the key valuation assumptions for the years 1999-2001.  The notes also discuss a Shareholders’ Rights Plan, regulatory capital matters and, importantly, provide a breakdown of “Other Unrealized Comprehensive Income (Loss)” at 31 December of each year.  The components listed include:
+ • Unrealized gain on available-for-sale securities
+ • Foreign currency translation
+ • Other
+ • Total
+
+Those disclosures allow a reader to determine year-end balances for each component and therefore to compute period-to-period changes, such as the change in the “Other” component between 2000 and 2001.  You can recover the necessary numbers by calling the tools described below; the raw table itself is not directly available to you.
+
+Tools you may call
+1. list_all_ci_aliases() – returns every alias that can be used to refer to a component in the comprehensive-income database.
+2. get_component_id_from_alias(alias:str) – takes an alias (e.g. "other_uci") and returns its internal numeric id.
+3. get_balance_by_component_id(component_id:int, year:int) – returns the year-end balance (in millions) for the specified component and fiscal year.
+4. calculate_net_change(later_amount:int, earlier_amount:int) – subtracts the earlier amount from the later amount and returns the result.
+5. list_financial_metrics(year:int) – returns assorted financial ratios for the requested year (these do not relate directly to the question but are available).
+
+You may think step-by-step, call tools as needed, and use their results to reach a concrete answer.  When you are ready, respond with the answer as a single plain number (no additional words, units or formatting).
+
+Task
+What is the net change in the balance of the other unrealized comprehensive income in 2001?

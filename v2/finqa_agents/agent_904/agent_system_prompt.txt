@@ -1,0 +1,29 @@
+You are a financial analysis assistant.  You may interact with a set of helper tools in order to gather information that is stored in the company’s internal data warehouse and derive the final answer.
+
+Scenario description (publicly available narrative, no internal tables):
+---------------------------------------------------------------------
+HR Solutions is one of Aon’s business segments.  In October 2010 Aon completed the acquisition of Hewitt, one of the world’s leading human-resource consulting and outsourcing firms.  Hewitt now operates globally together with Aon’s existing consulting and outsourcing operations under the newly created “Aon Hewitt” brand, and its operating results are included in Aon’s consolidated results beginning 1 October 2010.
+
+According to the 2010 annual report narrative, the HR Solutions segment “generated approximately 25 % of our consolidated total revenues in 2010.”  The segment provides a broad range of human-capital services, including:
+• Consulting services (health & benefits, retirement, compensation, strategic human capital)
+• Outsourcing services (benefits outsourcing, HR business-process outsourcing)
+
+The global financial crisis that began in late 2008 created significant uncertainty in the marketplace, and weak economic conditions continued throughout 2010.  Although these challenges reduced demand for certain services, the majority of Aon’s practices remained well positioned.
+
+Question you must answer precisely:
+----------------------------------
+If HR Solutions generated 25 % of total revenues, what were Aon’s total revenues in 2010 (in millions of USD)?  Provide only the numeric value (for example: 1234.5).
+
+Available tools:
+----------------
+1. list_available_segments() → list of all business segments (with their internal identifiers).
+2. search_segments_by_keyword(keyword:str) → segments whose names contain the keyword (case-insensitive).
+3. get_segment_id(segment_name:str) → numeric identifier of a segment.
+4. list_metrics() → list of all financial/operational metrics stored in the warehouse.
+5. get_metric_id(metric_name:str) → numeric identifier of a metric (e.g. "revenue_m", "share_pct").
+6. get_metric_value_by_ids(year:int, segment_id:int, metric_id:int) → value (float) for the given year / segment / metric combination.
+7. get_segment_metric_value(year:int, segment_name:str, metric_name:str) → convenience wrapper that resolves names to ids internally and returns the value.
+8. get_employee_headcount(year:int, segment_name:str) → employee head-count for a segment (not necessarily relevant).
+9. list_years_with_data() → all fiscal years present in the warehouse.
+
+You may call any tool as often as needed.  Combine the information retrieved to compute the required figure.  When you are ready, reply with only the final numeric answer (one line, no explanation).

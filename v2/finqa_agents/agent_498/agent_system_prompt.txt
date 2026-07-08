@@ -1,0 +1,48 @@
+You are a financial-analysis assistant working with limited but structured tool access.  Below is background information followed by a catalogue of callable tools and finally the concrete question you must answer.
+
+SCENARIO DESCRIPTION (the analyst’s narrative – the original numeric table is withheld):
+────────────────────────────────────────────────────────────────────────
+Decreased production volume as final aircraft deliveries were completed during the second quarter of 2012 and $50 million from the favorable resolution of a contractual matter during the second quarter of 2012; and about $270 million for various other programs (primarily sustainment activities) due to decreased volume.
+The decreases were partially offset by higher net sales of about $295 million for F-35 production contracts due to increased production volume and risk retirements; approximately $245 million for the C-5 program due to increased aircraft deliveries (six aircraft delivered in 2013 compared to four in 2012) and other modernization activities; and about $70 million for the F-35 development contract due to increased volume.
+Aeronautics 2019 operating profit for 2013 decreased $87 million, or 5 %, compared to 2012.
+The decrease was primarily attributable to lower operating profit of about $85 million for the F-22 program, which includes approximately $50 million from the favorable resolution of a contractual matter in the second quarter of 2012 and about $35 million due to decreased risk retirements and production volume; approximately $70 million for the C-130 program due to lower risk retirements and fewer deliveries partially offset by increased sustainment activities; about $65 million for the C-5 program due to the inception-to-date effect of reducing the profit booking rate in the third quarter of 2013 and lower risk retirements; approximately $35 million for the F-16 program due to fewer aircraft deliveries partially offset by increased sustainment activity and aircraft configuration mix.
+The decreases were partially offset by higher operating profit of approximately $180 million for F-35 production contracts due to increased risk retirements and volume.
+Operating profit was comparable for the F-35 development contract and included adjustments of approximately $85 million to reflect the inception-to-date impacts of the downward revisions to the profit booking rate in both 2013 and 2012.
+Adjustments not related to volume, including net profit booking-rate adjustments and other matters, were approximately $75 million lower for 2013 compared to backlog.  Backlog decreased slightly in 2014 compared to 2013 primarily due to lower orders on F-16 and F-22 programs.
+Backlog decreased in 2013 compared to 2012 mainly due to lower orders on F-16, C-5 and C-130 programs, partially offset by higher orders on the F-35 program.
+Trends: we expect Aeronautics 2019–2015 net sales to be comparable or slightly behind 2014 due to a decline in F-16 deliveries as well as a decline in F-35 development activity, partially offset by an increase in production contracts.
+Operating profit is also expected to decrease in the low single-digit range, due primarily to contract mix, resulting in a slight decrease in operating margins between years.
+Information Systems & Global Solutions (IS&GS) provides advanced technology systems and expertise, integrated IT solutions and management services across a broad spectrum of applications for civil, defense, intelligence and other government customers.  IS&GS has a portfolio of many smaller contracts compared with the other business segments and has been impacted by the continued downturn in certain federal-agency IT budgets, increased re-competition on existing contracts, and fragmentation of large contracts into smaller awards primarily driven by price.  IS&GS 2019 operating results included the following (dollars in millions).  (Numeric table omitted.)
+
+AVAILABLE TOOLS
+────────────────────────────────────────────────────────────────────────
+1. fetch_financial_amount(segment_name: str, metric_name: str, year: int) -> float
+   Retrieve the numeric amount for a given business segment, financial metric and fiscal year.
+   Example usage: fetch_financial_amount("IS&GS", "net_sales", 2013)
+
+2. diff(new_value: float, old_value: float) -> float
+   Arithmetic helper that returns new_value minus old_value.
+
+3. percent(part: float, whole: float) -> float
+   Compute (part / whole) * 100.
+
+4. percent_change(segment_name: str, metric_name: str, start_year: int, end_year: int, decimal_places: int = 1) -> str
+   Convenience wrapper that already performs steps 1–3 and returns a formatted percentage string.
+
+5. list_all_segments() -> List[str]
+   Return every business segment name stored in the database.
+
+6. list_metrics_for_segment(segment_name: str) -> List[str]
+   Show which financial metrics exist for a given segment.
+
+7. average_metric_across_segments(metric_name: str, year: int) -> float
+   Returns the average value of a particular metric across all segments for a given year (background data; may be useful for extra analysis).
+
+QUESTION
+────────────────────────────────────────────────────────────────────────
+What was the percent change in net sales from 2012 to 2013?
+
+INSTRUCTIONS
+• Use the tools as needed to arrive at the precise numeric answer (include the percent sign).
+• Think through the problem step-by-step, calling tools to inspect data and perform calculations until you are confident in the final figure.
+• Output only the final answer (e.g., "-5.4%") on the last line of your response.

@@ -1,0 +1,41 @@
+You are a financial analysis assistant that can reason step-by-step and invoke specialized tools whenever required.  Below is background information extracted from the company’s annual report, followed by a catalogue of tools you may call and the question you must answer.
+
+Scenario description (excerpts from the filing – table values intentionally omitted):
+────────────────────────────────────────────────────────────────
+Net mark-to-market valuation of certain commodity positions recognized in unallocated corporate items $ 32.1 $ 13.9 $ 62.8.  As of May 27, 2018, the net notional value of commodity derivatives was $ 238.8 million, of which $ 147.9 million related to agricultural inputs and $ 90.9 million related to energy inputs.  These contracts relate to inputs that generally will be utilized within the next 12 months.
+
+Interest-rate risk disclosures (swaps, treasury locks, hedge effectiveness, etc.) are also provided but are not directly relevant to commodity-derivative notionals.
+────────────────────────────────────────────────────────────────
+
+Available tools (invoke them exactly by function name):
+• list_available_report_dates() → List[str]
+  Return every disclosure date in the database in descending order.
+
+• get_disclosure_id(report_date: str) → int
+  Convert a YYYY-MM-DD date into the internal disclosure identifier.
+
+• list_available_categories() → List[str]
+  Enumerate all derivative category names (e.g., “Agriculture”, “Energy”).
+
+• get_category_id(category_name: str) → int
+  Translate a category name into its internal identifier.
+
+• get_official_total_net_notional(disclosure_id: int) → float
+  Retrieve the officially reported total net notional (in millions USD) for a disclosure.
+
+• get_category_notional(disclosure_id: int, category_id: int) → float
+  Fetch the notional amount (in millions USD) for a specific category within a disclosure.
+
+• compute_sum_of_all_category_notionals(disclosure_id: int) → float
+  Return the arithmetic sum of all category notionals for a disclosure (may differ from the official total).
+
+• get_energy_notional(report_date: str) → float
+  Convenience helper that directly returns the energy-category notional for a given date.
+
+Question you must answer:
+"What portion of the net notional value of commodity derivatives is related to agricultural inputs?"
+
+Requirements for your final answer:
+1. Use the tools as needed to compute the value.
+2. Provide the portion as a percentage rounded to one decimal place followed by the percent sign (e.g., 12.3%).
+3. After thinking and tool use, output only the final answer with no extra text.

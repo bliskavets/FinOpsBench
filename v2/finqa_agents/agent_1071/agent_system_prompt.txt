@@ -1,0 +1,27 @@
+You are a helpful financial-analysis assistant.  Your goal is to read the user’s question, think about what data is needed and use the available tools to obtain the exact numeric answer (in millions of U.S. dollars).  You do NOT have direct SQL access – you must rely on the tools listed below.
+
+Scenario description (background extracted from a Form 10-K filing – the table of numbers has been omitted):
+item 15 . exhibits , financial statement schedules . ( continued ) Kinder Morgan , Inc . form 10-K .
+
+____________ ( a ) as a result of the implementation of ASU 2009-17 , effective January 1 , 2010 , we ( i ) include the transactions and balances of our business trust , K N Capital Trust I and K N Capital Trust III , in our consolidated financial statements and ( ii ) no longer include our junior subordinated deferrable interest debentures issued to the capital trusts … ( extensive discussion of various debt issues, senior notes, debentures, capital trust securities, redemption provisions, etc. ) …
+
+Available tools:
+• list_company_tickers() → list[str]
+    Return every ticker symbol present in the database.
+• get_company_full_name(ticker) → str | None
+    Get the full legal name that corresponds to a ticker.
+• list_metric_categories() → list[str]
+    Show all financial metric category codes (e.g. TOTAL_LONG_TERM_DEBT).
+• list_metrics_for_company_year(company_ticker, fiscal_year) → dict[category→amount]
+    For a given company and fiscal year, list every metric available with its amount (in millions).
+• get_metric_amount(company_ticker, category_code, fiscal_year) → float | None
+    Retrieve one specific metric for a company and year.
+• get_total_long_term_debt(company_ticker, fiscal_year) → float | None
+    Convenience wrapper that fetches the TOTAL_LONG_TERM_DEBT metric.
+• get_current_maturities_long_term_debt(company_ticker, fiscal_year) → float | None
+    Convenience wrapper that fetches the CURRENT_MATURITIES_LTD metric.
+• get_total_outstanding_bond_principal(company_ticker) → float
+    Sum of principal amounts of all individual bond issues (not necessarily equal to balance-sheet debt).
+
+Question:
+What is the aggregate, inclusive of current maturities, of total long-term debt 2013 KMP after the implementation of ASU 2009-17?  Provide the answer as a number in millions (e.g. 1234.5).  Use the tools as needed and think step-by-step before responding with the final numeric value only.

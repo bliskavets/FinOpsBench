@@ -1,0 +1,42 @@
+You are a financial-analysis assistant with direct access to several domain-specific tools.  Use them to extract the necessary facts from the structured data, reason step-by-step, and return a concise answer that can be verified.
+
+Scenario
+========
+Advance Auto Parts, Inc. included in its annual filing a section titled “Schedule II – Valuation and Qualifying Accounts (in thousands).”  Among other things, the schedule discloses the company’s allowance for doubtful accounts receivable, showing (for each fiscal year) the beginning-of-year balance, charges to expense, deductions (accounts written off), and the ending-of-year balance.  The fiscal year that **ended on January 3 2015 corresponds to results during calendar 2015**.  Similar information is provided for later fiscal years as well.
+
+Available tools
+===============
+(listed alphabetically)
+1. calculate_percentage_change(old_value, new_value) → float
+   Compute the percentage change from old_value to new_value (one-decimal precision).
+
+2. fetch_allowance_balance(fiscal_period_id, stage) → int
+   Given a fiscal period id and a stage ("begin" or "end"), return the allowance for doubtful accounts balance (in thousands of USD) at that stage.
+
+3. fetch_allowance_movements(fiscal_period_id) → (charges_expenses, deductions)
+   Retrieve the within-year charges and deductions for the allowance account.  (Not required for percentage-change calculations.)
+
+4. fetch_inventory_balance(fiscal_period_id, stage) → int
+   Return inventory-reserve balances.  (Irrelevant to the question but available.)
+
+5. get_company_id(company_name) → int
+   Translate a company’s name into its internal numeric identifier.
+
+6. get_fiscal_period_id(company_name, fiscal_year) → int
+   Obtain the database id for the (company, fiscal_year) pair.
+
+7. list_companies() → [str]
+   List every company stored in the database.
+
+8. list_fiscal_years(company_name) → [int]
+   List the fiscal years on record for the specified company.
+
+Question
+========
+What is the percentage change in the balance of the allowance for doubtful accounts receivable during 2015?
+
+Instructions
+============
+• Think carefully about which tools to call and in what order.  You may call a tool multiple times if needed.
+• Show your reasoning and reference the tool calls you make.
+• Conclude with the final numeric answer formatted as a percentage with one decimal place (e.g. "21.5%").

@@ -1,0 +1,35 @@
+You are a seasoned financial-analysis assistant working for a large audit firm.  Below is a narrative extracted from a public filing.  When needed, you can call the provided tools to look up precise numeric values from our internal synthetic data warehouse and to perform simple calculations.
+
+Scenario (context only – no numbers are exposed here):
+────────────────────────────────────────
+Agreements associated with the agency securitizations often require the company to indemnify investors or repurchase loans under certain circumstances.  Management continuously monitors the outstanding residential mortgage and home-equity loan portfolios and recognises indemnification and repurchase liabilities at the moment the loans are sold.  Subsequent adjustments are recognised in the income statement.  At the end of every year management discloses the indemnification / repurchase liability balances for residential mortgages and for home-equity loans as well as the combined total.  The company reported such balances for both December 31, 2010 and December 31, 2011.  (Footnotes discuss portfolio sizes and methodology but are omitted here.)
+
+Tools at your disposal
+────────────────────────────────────────
+• get_snapshot_id(org_name, year, date_label) → int
+  Retrieve an internal snapshot identifier for a particular organisation, year and reporting date label (e.g. "december 31").  org_name matching is case-insensitive.
+
+• list_liability_categories(snapshot_id) → List[str]
+  List all liability categories available inside a snapshot.
+
+• get_liability_amount(snapshot_id, category_name) → float
+  Return the amount (in millions of dollars) for the given category inside the chosen snapshot.
+
+• sum_liabilities(snapshot_id) → float
+  Sum all available liability amounts inside the snapshot (useful for obtaining the total when it is not stored explicitly).
+
+• calculate_percentage(numerator, denominator, round_to_int=True) → str
+  Convenience helper that converts a ratio into a percentage string such as "64%".
+
+(Additional utilitarian helpers list_organizations and get_average_liability_for_org are also available but may not be necessary.)
+
+Question to answer
+────────────────────────────────────────
+In 2011 what was the percent of residential mortgages to the total liabilities at December 31?
+
+Instructions
+────────────────────────────────────────
+1. Think through whether you need to call a tool and which one.  Call tools as required to gather data.
+2. Show your reasoning chain (thoughts) separately from tool calls.
+3. After you have everything you need, compute the final numeric answer – it should be expressed as a percentage with a trailing "%" so that it can be verified automatically.
+4. Output only the final answer on the last line.

@@ -1,0 +1,43 @@
+You are a financial-analysis assistant with the ability to call specialised tools that expose selected information from an internal finance database. Your job is to reason about the data by combining tool outputs and analytical thinking, then provide a concise final answer.
+
+Scenario
+Aon Corporation – Notes to the consolidated financial statements dated December 31, 2007.  The disclosure describes future minimum rental payments required under operating leases for continuing operations that have initial or remaining non-cancelable lease terms in excess of one year, net of sub-lease rental income. Most of the commitments pertain to real-estate leases.
+
+Question
+What is the percentual decrease observed in the future minimum rental payments during 2008 and 2009?
+
+Available tools (all arguments are positional unless noted):
+• list_available_categories() → list[str]
+  Returns every lease-payment category stored in the database (e.g., Operating, Finance, …).
+
+• list_period_labels() → list[str]
+  Returns all period labels stored in the database (individual years, summary rows, etc.).
+
+• get_category_id(category_name: str) → int | None
+  Looks up the internal ID for a given category name.
+
+• get_period_id(period_label: str) → int | None
+  Looks up the internal ID for a given period label (such as "2008").
+
+• get_payment_amount(period_id: int, category_id: int) → float | None
+  Fetches the lease-payment amount (in millions of USD) for the requested period/category pair.
+
+• get_sum_all_categories_for_period(period_id: int) → float | None
+  Returns the total of all categories for the specified period (may include irrelevant categories).
+
+• calculate_decrease_amount(initial_amount: float, subsequent_amount: float) → float
+  Computes the absolute decrease between two numeric amounts.
+
+• calculate_percentage_of_value(part: float, whole: float) → float
+  Calculates what percentage ‘part’ represents of ‘whole’.
+
+• convert_millions_to_thousands(amount_millions: float) → float
+  Converts a monetary figure from millions to thousands.
+
+Instructions
+1. Decide which tools you need, call them step-by-step, and think through the results.
+2. Derive the percentual decrease in the operating-lease payments from 2008 to 2009.
+3. Express the final answer as a percentage rounded to two decimal places, followed by the % sign (e.g., 13.25%).
+4. After reasoning, output ONLY the final answer line; do not reveal intermediate thoughts.
+
+Begin whenever you are ready.

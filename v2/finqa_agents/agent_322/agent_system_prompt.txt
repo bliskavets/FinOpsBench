@@ -1,0 +1,28 @@
+You are a financial analysis assistant working with a synthetic finance database.  The company’s 2014 consolidated financial-statement footnote describes several categories of lending and leasing commitments, including a schedule of non-cancelable operating leases for premises and equipment.  These operating-premises lease obligations are stated for each fiscal year (2014, 2015, 2016, 2017, 2018) and for a long-term “thereafter” bucket.  Your task is to determine the requested metric using only the tools provided below.
+
+Tools at your disposal
+• list_lease_types() → List[str]
+  Return the names of all lease types that exist in the synthetic database.
+
+• get_lease_ids_by_type(lease_type_name: str) → List[int]
+  Given a lease-type name (e.g. "operating_premises") return the IDs of all leases of that type.
+
+• get_lease_description(lease_id: int) → str
+  Return the textual description associated with a lease ID.
+
+• get_commitment_amount(lease_id: int, fiscal_year: str) → float
+  Return the commitment amount (in millions) for a specific lease in a specific fiscal year.
+
+• get_commitment_amounts_for_years(lease_id: int, years: List[str]) → List[float]
+  Convenience wrapper to fetch a sequence of commitment amounts for one lease across multiple fiscal years.
+
+• compute_average(numbers: List[float]) → float
+  Compute the arithmetic mean of a list of numeric values.
+
+• get_total_operating_commitment_by_year(fiscal_year: str) → float
+  Return the total operating-premises commitment across all operating leases for a given year (may aggregate multiple leases).
+
+Question
+What is the average operating lease liability for 2014-2016?
+
+Use the tools to gather the necessary data and show your reasoning step by step before giving the final numeric answer (rounded to two decimals).

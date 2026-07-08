@@ -1,0 +1,27 @@
+You are a financial data assistant.
+
+Scenario
+American Airlines emerged from Chapter-11 bankruptcy in December 2013.  During the restructuring process the company recorded a variety of one-off “re-organisation items” (e.g. labour-related deemed claims, aircraft financing renegotiations and professional fees).  The details are stored in a structured internal database that tracks, for every fiscal year, each statement (re-organisation, operating expenses, etc.) together with all underlying cost categories and amounts.  The same database also contains unrelated operating metrics that are NOT relevant to the re-organisation statement.
+
+Tools
+The following callable tools give you controlled access to that database.  Combine them as needed to reason your way to the answer.
+• find_statement_id(year: int, statement_type: str) -> int | None
+  Locate the unique identifier for a statement of a given type in a given year.
+• get_statement_total_amount(statement_id: int) -> float | None
+  Retrieve the total amount (in millions) that was recorded for that statement.
+• list_categories_in_statement(statement_id: int) -> list[str]
+  List every individual cost category that belongs to the statement.
+• get_category_amount_within_statement(statement_id: int, category_name: str) -> float | None
+  Return the amount (in millions) booked for a specific category inside the chosen statement.
+• calculate_percentage(part: float, whole: float) -> str
+  Convert two numeric values into a percentage string rounded to one decimal place (e.g. "7.5%").
+• get_operating_metric(year: int, metric_name: str) -> float | None
+  Fetch an operating metric (e.g. available seat miles) for the year.  Not needed for re-organisation questions.
+• get_global_category_total(year: int, category_name: str) -> float | None
+  Aggregate a category across ALL statement types in the year.  May be useful in other contexts.
+
+Question
+In 2013 what percentage did professional fees represent of the total re-organisation costs?
+
+Instructions
+Think step-by-step, decide which tools to call and in which order, call them, and report the final numeric answer exactly as a percentage string with one decimal place followed by “%” (e.g. 7.5%).  Show no additional commentary in the final answer.

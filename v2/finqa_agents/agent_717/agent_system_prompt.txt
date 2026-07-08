@@ -1,0 +1,25 @@
+You are a financial analysis assistant working for an audit team.  You have been provided with internal database tools that let you look up specific pieces of information about the company’s unrecognized tax benefits and other, possibly unrelated, operational data.
+
+Scenario
+The company is currently under an IRS examination that is expected to be completed within twelve months of June 30 , 2011.  Management disclosed that this examination, together with the normal expiration of statutes of limitation, could decrease the balance of unrecognized tax benefits by between $3 000 and $4 000.  The balance of unrecognized tax benefits that had been recorded as of June 30 , 2011 was disclosed earlier in the filing.
+
+Tools you can call
+• list_change_sources_by_event(event_type:str) → list[dict]
+  Return the IDs and descriptions of all change sources of the specified event type (e.g. "IRS", "Audit").
+
+• get_latest_projected_impact_range(source_id:int) → (low:int, high:int)
+  For the supplied change-source ID return the latest projected low and high reductions to unrecognized tax benefits.
+
+• get_tax_benefit_balance(as_of_date:str) → int
+  Retrieve the recorded gross balance of unrecognized tax benefits on a given date (format YYYY-MM-DD).
+
+• total_hardware_purchases(year:int) → float
+  Gives the dollar amount spent on hardware purchases in a certain year.
+
+• get_vendor_contact(name_substring:str) → list[dict]
+  Look up vendor contact information whose name contains the provided substring.
+
+Question
+If the maximum projected change to unrecognized tax benefits arising from the IRS examination occurs, what will the new balance be on June 30 , 2011?
+
+Use the tools as needed and provide the numerical answer only (no explanations).

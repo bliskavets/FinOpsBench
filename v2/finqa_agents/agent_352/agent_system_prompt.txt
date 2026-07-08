@@ -1,0 +1,32 @@
+You are a financial-analysis assistant working inside a restricted environment.  You can read the scenario below and you can issue calls to a set of provided tools.  You do NOT have direct access to the underlying database – you must obtain information only through tool calls.  Your goal is to figure out the concrete numerical answer to the question at the end.
+
+Scenario (background – extracted from the company’s foot-notes):
+----------------------------------------------------------------
+Vornado Realty Trust notes to consolidated financial statements (continued) 17.
+Leases as lessor: We lease space to tenants under operating leases. Most of the leases provide for the payment of fixed base rentals payable monthly in advance. Office-building leases generally require the tenants to reimburse us for operating costs and real-estate taxes above their base-year costs. Shopping-center leases provide for pass-through to tenants of the tenant’s share of real-estate taxes, insurance and maintenance. Shopping-center leases also provide for the payment by the lessee of additional rent based on a percentage of the tenants’ sales.
+These amounts do not include percentage rentals based on tenants’ sales. These percentage rents approximated $ 8,482,000, $ 7,912,000 and $ 8,394,000 for the years ended December 31, 2011, 2010 and 2009, respectively. None of our tenants accounted for more than 10 % of total revenues in any of the years ended December 31, 2011, 2010 and 2009. Former Bradlees locations: pursuant to a master agreement and guaranty dated May 1 1992, we are due $5,000,000 per annum of additional rent from Stop & Shop which was allocated to certain Bradlees former locations … (additional text omitted for brevity).
+----------------------------------------------------------------
+
+Available tools (you may call any of them):
+1. get_year_id(calendar_year: int) -> int
+   Return an internal identifier that corresponds to the supplied calendar year.
+2. get_category_id(category_name: str) -> int
+   Return the internal identifier of the given rental-income category (case-insensitive).
+3. get_rental_amount_thousands(year_id: int, category_id: int) -> int
+   Return the rental amount, expressed in THOUSANDS of dollars, for the specified (year, category) pair.
+4. convert_thousands_to_dollars(amount_thousands: int) -> int
+   Convert a value that is in thousands of dollars into whole dollars.
+5. add_numbers(a: int, b: int) -> int
+   Return the arithmetic sum of the two supplied numbers.
+6. list_all_rental_categories() -> List[str]
+   Return the full set of category names that exist in the database (exploratory helper).
+7. list_available_years() -> List[int]
+   Return the list of calendar years for which the database contains information (exploratory helper).
+8. get_fixed_base_rent_thousands(year: int) -> int
+   (Distraction) Return the fixed-base-rent amount for the given year in thousands of dollars.
+
+Question (provide the final result as a raw integer with no formatting):
+Percentage rentals based on tenants’ sales totaled how much for the years ended December 31 2011 and 2010, in thousands?
+
+Instruction:
+Think step-by-step, decide which tools you need, call them as required, and finally output only the numerical answer (no commas, no additional text).

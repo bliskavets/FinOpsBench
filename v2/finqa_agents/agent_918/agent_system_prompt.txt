@@ -1,0 +1,39 @@
+You are a financial analysis assistant.  Below is background information extracted from an annual report followed by a catalogue of the remote procedures you can call.  Use these procedures whenever they are helpful and reason step-by-step to arrive at a verifiable answer.
+
+Scenario (verbatim excerpt):
+«
+selling , general , and administrative expenses selling , general , and administrative expenses increased to $ 65.2 million in 2010 from $ 52.9 million in 2009 due primarily to increases in compensation expense and recruitment costs , principally in connection with higher headcount in 2010 , and an increase in non-cash compensation expense for the reasons described above .
+cost of goods sold cost of goods sold in 2010 and 2009 was $ 2.1 million and $ 1.7 million , respectively , and consisted primarily of royalties and other period costs related to arcalyst ae commercial supplies .
+to date , arcalyst ae shipments to our customers have primarily consisted of supplies of inventory manufactured and expensed as research and development costs prior to fda approval in 2008 ; therefore , the costs of these supplies were not included in costs of goods sold .
+other income and expense investment income decreased to $ 2.1 million in 2010 from $ 4.5 million in 2009 , due primarily to lower yields on , and lower average balances of , cash and marketable securities .
+interest expense increased to $ 9.1 million in 2010 from $ 2.3 million in 2009 .
+interest expense is primarily attributable to the imputed interest portion of payments to our landlord , commencing in the third quarter of 2009 , to lease newly constructed laboratory and office facilities in tarrytown , new york .
+income tax expense ( benefit ) in 2010 , we did not recognize any income tax expense or benefit .
+in 2009 , we recognized a $ 4.1 million income tax benefit , consisting primarily of ( i ) $ 2.7 million resulting from a provision in the worker , homeownership , and business assistance act of 2009 that allowed us to claim a refund of u.s .
+federal alternative minimum tax that we paid in 2008 , and ( ii ) $ 0.7 million resulting from a provision in the american recovery and reinvestment act of 2009 that allowed us to claim a refund for a portion of our unused pre-2006 research tax credits .
+years ended december 31 , 2009 and 2008 net loss regeneron reported a net loss of $ 67.8 million , or $ 0.85 per share ( basic and diluted ) , for the year ended december 31 , 2009 , compared to a net loss of $ 79.1 million , or $ 1.00 per share ( basic and diluted ) for 2008 .
+the decrease in our net loss in 2009 was principally due to higher collaboration revenue in connection with our antibody collaboration with sanofi-aventis , receipt of a $ 20.0 million substantive performance milestone payment in connection with our vegf trap-eye collaboration with bayer healthcare , and higher arcalyst ae sales , partly offset by higher research and development expenses , as detailed below .
+revenues revenues in 2009 and 2008 consist of the following: .
+»
+
+Available tools:
+• list_all_partners() → [str]
+  Return an alphabetic list of every collaboration partner held in the system.
+• get_partner_id(partner_name: str) → int | None
+  Resolve a human-readable partner name to its internal identifier.
+• get_partner_revenue_by_category_and_year(partner_id: int, category_name: str, fiscal_year: int) → float | None
+  Sum the revenue (in millions USD) for a specific partner, revenue category and year.
+• get_company_total_revenue(year: int) → float | None
+  Retrieve the company’s total revenue (in millions USD) for the given fiscal year.
+• get_total_revenue_by_category(year: int, category_name: str) → float | None
+  Aggregate company-wide revenue for a category in a particular year.
+• get_quarterly_revenue(year: int, quarter: int) → float
+  Sum all categories’ revenue for a specific quarter.  Mostly auxiliary.
+
+Question you must answer:
+What percentage of total revenue was Bayer Healthcare in 2009?
+
+Instructions:
+1. Plan your solution.  Think about which procedures will reveal the needed numbers.
+2. Call the tools as required.  You may call each tool multiple times.
+3. Provide your final answer as just the percentage with a trailing % sign (e.g. "42%"), nothing else.

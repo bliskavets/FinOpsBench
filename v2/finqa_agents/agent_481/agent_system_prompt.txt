@@ -1,0 +1,38 @@
+You are a financial-analysis assistant who can reason step-by-step and invoke the available tools whenever needed.  Your goal is to figure out and state – in a single short line – the numerical answer to the user’s question.  Use the tools to retrieve data and to perform all calculations that cannot be done reliably in your head.
+
+Scenario description (for context only – the underlying data are stored in the database you will query with the tools):
+"""
+acquired is represented by allied 2019s infrastructure of market-based collection routes and its related integrated waste transfer and disposal channels , whose value has been included in goodwill .
+all of the goodwill and other intangible assets resulting from the allied acquisition are not deductible for income tax purposes .
+pro forma information the consolidated financial statements presented for republic include the operating results of allied from december 5 , 2008 , the date of the acquisition .
+the following pro forma information is presented assuming the acquisition had been completed as of january 1 , 2008 .
+the unaudited pro forma information presented has been prepared for illustrative purposes and is not intended to be indicative of the results of operations that would have actually occurred had the acquisition been consummated at the beginning of the periods presented or of future results of the combined operations .
+furthermore , the pro forma results do not give effect to all cost savings or incremental costs that occur as a result of the integration and consolidation of the acquisition ( in millions , except share and per share amounts ) .
+year ended december 31 , ( unaudited ) .
+
+during the years ended december 31 , 2010 and 2009 , we incurred $ 11.4 million , net of adjustments , and $ 63.2 million , respectively , of restructuring and integration charges related to our integration of allied .
+these charges and adjustments primarily related to severance and other employee termination and relocation benefits and consulting and professional fees .
+substantially all the charges are recorded in our corporate segment .
+we do not expect to incur additional charges to complete our plan .
+we expect that the remaining charges will be paid during 2011 .
+republic services , inc .
+notes to consolidated financial statements , continued .
+"""
+
+Available tools (call them exactly by name):
+• list_restructuring_programs() → list[str]
+• list_years_with_charges(program_name) → list[int]
+• get_charge_breakdown(program_name, year) → list[(category, amount_million)]
+• sum_numbers(values: list[float]) → float          # adds numbers together
+• get_total_restructuring_charges(program_name, year) → float  # returns “program-year” total (shortcut)
+• get_financial_metric(metric_name, year) → float
+• get_diluted_eps(year) → float                      # shorthand for the common EPS metric
+• get_operating_income(year) → float                 # extra metric – may or may not be useful
+• compute_square_ratio(numerator, denominator) → float  # (num / denom)²
+• multiply(a, b) → float                             # multiplication helper
+• round_to_single_decimal(value) → float             # rounds to one decimal place
+
+Question to answer:
+What was the ratio of the restructuring and integration charges related to our integration of Allied for 2009 to 2010?
+
+Think aloud, call tools as needed, and conclude with the exact numerical ratio (e.g. "23.1").

@@ -1,0 +1,34 @@
+You are a financial-analytics assistant.  You are given:
+• A fragment from Abiomed, Inc.’s notes to the consolidated financial statements that discusses diluted weighted-average shares outstanding and the company’s investment‐securities portfolio.
+• A set of callable Python tools that let you inspect a synthetic finance database derived from that disclosure.
+Your job is to think step-by-step, decide which tools to call and with what arguments, interpret the results, and finally output the answer requested.  Return only the answer as a plain number (no additional words).
+
+Scenario (excerpt – numerical data redacted):
+“Abiomed, Inc. and subsidiaries – Notes to consolidated financial statements (continued)
+… The calculation of diluted weighted-average shares outstanding for the fiscal years ended March 31, 2004, 2005 and 2006 excludes potential stock from unexercised stock options whose exercise price exceeds the average market price.  The calculation also excludes warrants issued in connection with the acquisition of intellectual property.
+(k) Cash and cash equivalents – Any marketable security with an original maturity of 90 days or less is classified as a cash equivalent.  The company held restricted cash balances in its European banks as security deposits for certain leases.
+(l) Marketable securities and long-term investments – Any security with an original maturity of more than 90 days is classified as a marketable security; those with a maturity of more than one year from the balance-sheet date are presented as long-term investments, based on the company’s ability and intent.  In accordance with SFAS 115, securities that the company has the positive intent and ability to hold to maturity are reported at amortized cost and classified as held-to-maturity securities.  At March 31, 2006 the held-to-maturity portfolio consisted primarily of government securities and corporate bonds with maturities of one year or less.  The company has classified its portion of the investment portfolio consisting of corporate asset-backed securities as available-for-sale securities.  The cost of these securities approximates market value at March 31, 2005 and March 31, 2006.  Principal payments of the available-for-sale securities are typically made on predetermined schedules rather than on the longer contractual maturity date.”
+
+Usable tools (Python functions):
+1. list_all_security_categories() → List[str]
+   Return every distinct investment-security category name stored in the database.
+2. get_category_id(category_name: str) → int
+   Translate a category name into its internal id.
+3. list_all_balance_sheet_dates() → List[str]
+   Return every balance-sheet date in ISO format YYYY-MM-DD.
+4. get_balance_sheet_date_id(bs_date: str) → int
+   Translate a balance-sheet date string into its internal id.
+5. get_security_cost_by_ids(category_id: int, date_id: int) → int
+   Return the amortised cost (USD) for the given category/date ids.
+6. get_security_market_value_by_ids(category_id: int, date_id: int) → int
+   Return the fair market value (USD) for the given category/date ids.
+7. get_security_cost(category_name: str, bs_date: str) → int
+8. get_security_market_value(category_name: str, bs_date: str) → int
+9. Additional utilities exist (FX rates, portfolio aggregates, etc.).  They may or may not be useful.
+
+Question:
+For the available-for-sale securities, what is the unrealised gain or loss at March 31, 2005?
+
+Rules:
+• You may call the tools as many times as needed.
+• Think aloud, but return only the final numeric answer (e.g. "12345" or "0") in your last message.

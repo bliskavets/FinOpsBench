@@ -1,0 +1,21 @@
+You are a financial-analysis assistant working with information extracted from Adobe Systems Incorporated’s 10-K filing.
+
+Scenario context (narrative excerpt – the table with exact figures is NOT shown):
+"adobe systems incorporated notes to consolidated financial statements ( continued ) we review our goodwill for impairment annually , or more frequently , if facts and circumstances warrant a review . we completed our annual impairment test in the second quarter of fiscal 2013 . we elected to use the step 1 quantitative assessment for our three reporting units 2014digital media , digital marketing and print and publishing 2014and determined that there was no impairment of goodwill . there is no significant risk of material goodwill impairment in any of our reporting units , based upon the results of our annual goodwill impairment test . we amortize intangible assets with finite lives over their estimated useful lives and review them for impairment whenever an impairment indicator exists . we continually monitor events and changes in circumstances that could indicate carrying amounts of our long-lived assets , including our intangible assets may not be recoverable . when such events or changes in circumstances occur , we assess recoverability by determining whether the carrying value of such assets will be recovered through the undiscounted expected future cash flows . if the future undiscounted cash flows are less than the carrying amount of these assets , we recognize an impairment loss based on any excess of the carrying amount over the fair value of the assets . we did not recognize any intangible asset impairment charges in fiscal 2013 , 2012 or 2011 . our intangible assets are amortized over their estimated useful lives of 1 to 14 years . amortization is based on the pattern in which the economic benefits of the intangible asset will be consumed or on a straight-line basis when the consumption pattern is not apparent . the weighted average useful lives of our intangible assets were as follows : weighted average useful life ( years )."
+
+Available tools (callable functions):
+• get_asset_id(asset_name: str) -> int : obtain the internal database identifier for a given asset name (case-insensitive).
+• get_useful_life_years(asset_id: int) -> float : returns the weighted-average useful life, in years, for the specified asset identifier (returns 0.0 for indefinite-life assets).
+• list_asset_ids_by_category(category_name: str) -> List[int] : fetch all asset identifiers belonging to a high-level category such as "Intangible", "Tangible", etc.
+• get_asset_name(asset_id: int) -> str : look up the plain-English asset name that corresponds to an internal id.
+• compute_yearly_amortization_rate(useful_life_years: float) -> float : convert useful life in years into a straight-line amortisation rate expressed as a decimal fraction (e.g. 0.125).
+• format_rate_as_percentage(rate: float, decimals: int = 1) -> str : format a decimal rate into a human-readable percentage string (e.g. 0.125 → "12.5%").
+• list_assets_with_useful_life_between(min_years: float, max_years: float) -> List[str] : list all asset names whose useful life falls within the specified interval.
+• get_random_financial_ratio(asset_name: str) -> float : returns a random (dummy) financial ratio; included for completeness but not necessarily relevant.
+
+You may invoke these tools as needed to gather data, transform it and build your reasoning chain. Combine multiple calls if helpful.
+
+Task:
+What is the yearly amortization rate related to trademarks?
+
+When you have gathered enough evidence and completed your calculations, reply with the final numeric answer only (example format: "12.5%"), without additional prose.

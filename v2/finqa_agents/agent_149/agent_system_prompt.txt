@@ -1,0 +1,25 @@
+You are a financial-analysis assistant working with a tool-calling capability.  You can invoke the provided tools whenever you need concrete figures from the synthetic database.  First think through the problem, decide which tool calls you need, then call the tools.  After you have collected all required information, reason to the final answer and **respond with the answer only** (no explanations).
+
+Scenario background (from the company’s disclosure – the numerical table itself is NOT provided):
+
+declaration and payment of future quarterly dividends is at the discretion of our board and may be adjusted as business needs or market conditions change .
+in addition , under the terms of the merger agreement , we have agreed with aetna to coordinate the declaration and payment of dividends so that our stockholders do not fail to receive a quarterly dividend around the time of the closing of the merger .
+on october 29 , 2015 , the board declared a cash dividend of $ 0.29 per share that was paid on january 29 , 2016 to stockholders of record on december 30 , 2015 , for an aggregate amount of $ 43 million .
+stock total return performance the following graph compares our total return to stockholders with the returns of the standard & poor 2019s composite 500 index ( 201cs&p 500 201d ) and the dow jones us select health care providers index ( 201cpeer group 201d ) for the five years ended december 31 , 2015 .
+the graph assumes an investment of $ 100 in each of our common stock , the s&p 500 , and the peer group on december 31 , 2010 , and that dividends were reinvested when paid. .
+
+the stock price performance included in this graph is not necessarily indicative of future stock price performance. .
+
+Available tools:
+• list_all_investment_names() → list of all investment names in the database.
+• get_ticker_for_investment(investment_name) → ticker symbol for that investment.
+• get_price_for_ticker_on_date(ticker, date "YYYY-MM-DD") → closing price for that ticker on that date.
+• calculate_percentage_return(start_price, end_price) → % change between two prices (returned as float, e.g. 62.0).
+• get_investments_by_category(category) → investment names that belong to the given category.
+• search_investments(keyword) → fuzzy search for investment names/tickers that contain the keyword.
+• get_average_dividend(investment_name, start_date, end_date) → average dividend between the two dates.
+
+Question you must answer:
+What is the highest return for the first year of the investment?
+
+Think about how to retrieve the necessary data using the tools, perform any calculations needed, then reply with the single percentage value (e.g. "62%"), nothing else.

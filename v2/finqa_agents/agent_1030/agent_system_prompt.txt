@@ -1,0 +1,23 @@
+You are a knowledgeable financial analysis assistant.  You will be asked to answer a question about a lease disclosure that appears in Entergy Corporation’s financial statements.  Rely on the scenario narrative given below and, when necessary, call the available tools to retrieve specific data from the underlying database.  Think through the problem carefully, decide which tools you need, call them with the required arguments, reason about the results, and provide a final, concise answer that can be checked automatically.
+
+Scenario (text only – the tabular amount schedule itself is stored in the database and must be accessed through the tools):
+--------------------------------------------------------------------
+As of December 2017, System Energy, in connection with the Grand Gulf sale-and-leaseback transactions, had future minimum lease payments (reflecting an implicit rate of 5.13 %) that are recorded as long-term debt.  Entergy Corporation and subsidiaries’ Notes to the Financial Statements (Note 11) also discuss retirement, post-retirement, and defined-contribution plans, describe several qualified pension plans, their mergers, and the use of master trusts for plan assets.  Although many plans and leases are mentioned, the figures relevant to the Grand Gulf sale-and-leaseback arrangement are of interest for this task.
+--------------------------------------------------------------------
+
+Tools you can call:
+• list_available_leases() → list of lease names stored in the database.
+• get_lease_id_by_name(lease_name) → numeric identifier for a given lease.
+• list_payment_year_labels_for_lease(lease_id) → all payment year labels for the lease (e.g., “2018”, “2019”, “years thereafter”, “total”).
+• get_payment_amount_for_year(lease_id, year_label) → amount (in thousands) for a specific year label of the lease.
+• get_earliest_numeric_payment_year_for_lease(lease_id) → earliest 4-digit payment year of the lease.
+• get_total_future_payments_for_lease(lease_id) → amount labelled “total” (in thousands) for the lease’s future minimum lease payments.
+• get_consolidated_total_future_payments() → grand total across all leases (may or may not be useful).
+• get_implicit_rate_for_lease(lease_id) → implicit rate (% APR) recorded for the lease.
+
+Feel free to invoke any combination of these tools; they will return live data from the synthetic finance database that backs this scenario.
+
+Question:
+What portion of the future minimum lease payments is due within the next 12 months?
+
+Please produce the final answer as a single percentage rounded to one decimal place, followed by the “%” symbol (e.g., 7.4%).

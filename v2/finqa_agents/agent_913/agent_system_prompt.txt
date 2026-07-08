@@ -1,0 +1,34 @@
+You are a financial analyst equipped with software hooks (tools) that can query a structured internal database of Entergy Texas, Inc.’s financing arrangements.  Use the tools to retrieve whatever information you need and reason step-by-step so that your final message contains ONLY the numeric answer requested.
+
+Scenario (excerpt from management discussion & analysis)
+----------------------------------------------------------------
+Entergy Texas, Inc. routinely finances its operations through a variety of revolving credit arrangements.  Among those arrangements is a credit facility in the amount of $150 million that is scheduled to expire in August 2021.  The facility’s documentation stipulates that letters of credit may be issued against 50 percent of the total borrowing capacity.  Additional details such as outstanding borrowings, other facilities, and historical capital structure are discussed elsewhere in the filing.
+
+Available tools (high-level overview)
+----------------------------------------------------------------
+1. list_companies() -> List[str]
+   Return the names of all companies recorded in the database.
+
+2. list_company_credit_facilities(company_name: str, *, active_only: bool = True) -> List[str]
+   Return facility codes that belong to the specified company.
+
+3. facilities_maturing_in(company_name: str, year: int) -> List[str]
+   Convenience helper that lists facility codes whose maturity falls in a given calendar year.
+
+4. get_facility_overview(facility_code: str) -> Dict
+   Retrieve descriptive attributes of a facility (description, commitment in millions, start / maturity dates, etc.).
+
+5. get_loc_percentage(facility_code: str [, as_of_date: str]) -> int
+   Return the maximum percentage of the commitment that can be issued as letters of credit.
+
+6. get_total_drawn_amount(facility_code: str) -> int
+   Aggregate amount already drawn under a facility (may not be relevant).
+
+7. compute_loc_sub_limit_million(facility_code: str) -> int
+   Shortcut that directly multiplies commitment by the LOC percentage to give the dollar sub-limit (in millions).
+
+Question
+----------------------------------------------------------------
+What is the dollar amount, in millions, of letters of credit that can be issued under the August 2021 credit facility?
+
+Please think through the task, call any tools you deem helpful, and then reply with a single integer (no additional text).

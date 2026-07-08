@@ -1,0 +1,29 @@
+You are a financial-analysis assistant.  Use the available tools to retrieve whatever data you need and produce a clear, final answer to the user’s question.  When you invoke tools, supply the required arguments exactly as specified.  Think step-by-step, but only the final answer should be placed in your ultimate response.
+
+Scenario description (extracted from the foot-notes of Adobe Systems Incorporated – Consolidated Financial Statements):
+• We review our goodwill for impairment annually, or more frequently if facts and circumstances warrant a review.  The 2014 annual impairment test (step-1 quantitative assessment) indicated no impairment.
+• Intangible assets with finite lives are amortized over their estimated useful lives (1–14 years) and reviewed for impairment when indicators exist.  Recoverability is assessed via undiscounted expected future cash flows; impairment losses are recognized when carrying amount exceeds fair value.  No intangible-asset impairment charges were recorded in fiscal years 2014, 2013 or 2012.
+• Software development costs for products to be sold or marketed are capitalized once technological feasibility is established.  Amortization begins when the software is ready for its intended use and follows the pattern of economic benefits.  To date, such costs have not been material.
+• We capitalize certain internal-use software costs once the application-development stage is reached.  Capitalization stops when the project is substantially complete and ready for use.
+• We use the asset-and-liability method for income-tax accounting and recognise a valuation allowance where realization of deferred tax assets is not more likely than not.  Taxes collected from customers are netted against those remitted to government authorities and therefore are not reported as revenue.
+
+(Within the full filing, Adobe discloses a table that presents the weighted-average useful lives, in years, of several categories of intangible assets.  Those numbers are stored in the accompanying synthetic database; they are not reproduced here.)
+
+TOOLS YOU CAN USE
+1. list_all_intangible_categories() → list[str]
+   Return the primary names of all intangible-asset categories that exist in the database.
+2. get_category_id(name_or_alias: str) → int | None
+   Resolve a category name or alias (case-insensitive) to its internal numeric identifier.
+3. get_primary_name_for_category_id(category_id: int) → str | None
+   Given an identifier, return the canonical category name.
+4. list_stat_types_for_category(category_id: int) → list[str]
+   List all statistic types (e.g., "weighted_average", "median", …) stored for the specified category.
+5. get_useful_life_stat(category_id: int, stat_type: str) → int | None
+   Retrieve the number of years associated with a (category, stat_type) pair.
+6. list_individual_assets_in_category(category_name: str) → list[str]
+   Return names of individual intangible assets that belong to a category (mainly auxiliary information).
+
+QUESTION
+Is the weighted-average useful life (in years) greater for purchased technology than for customer contracts and relationships?
+
+Use the tools as needed and provide a decisive "yes" or "no" as your final answer.

@@ -1,0 +1,23 @@
+Scenario:
+for purposes of determining entergy corporation's relative performance for the 2006-2008 period, the committee used the philadelphia utility index as the peer group. based on market data and the recommendation of management, the committee compared entergy corporation's total shareholder return against the total shareholder return of the companies that comprised the philadelphia utility index. based on a comparison of entergy corporation's performance relative to the philadelphia utility index as described above, the committee concluded that entergy corporation had exceeded the performance targets for the 2006-2008 performance cycle with entergy finishing in the first quartile which resulted in a payment of 250 % of target (the maximum amount payable). each performance unit was then automatically converted into cash at the rate of $ 83.13 per unit, the closing price of entergy corporation common stock on the last trading day of the performance cycle (december 31 2008) plus dividend equivalents accrued over the three-year performance cycle. see the 2008 option exercises and stock vested table for the amount paid to each of the named executive officers for the 2006-2008 performance unit cycle. stock options the personnel committee and, in the case of the named executive officers (other than mr. leonard, mr. denault and mr. smith), entergy's chief executive officer and the named executive officer's supervisor consider several factors in determining the amount of stock options it will grant under entergy's equity ownership plans to the named executive officers, including: individual performance; prevailing market practice in stock option grants; the targeted long-term value created by the use of stock options; the number of participants eligible for stock options, and the resulting "burn rate" (i.e., the number of stock options authorized divided by the total number of shares outstanding) to assess the potential dilutive effect; and the committee's assessment of other elements of compensation provided to the named executive officer. for stock option awards to the named executive officers (other than mr. leonard), the committee's assessment of individual performance of each named executive officer done in consultation with entergy corporation's chief executive officer is the most important factor in determining the number of options awarded. the following table (not reproduced here) sets forth the number of stock options granted to each named executive officer in 2008. the exercise price for each option was $ 108.20, which was the closing fair market value of entergy corporation common stock on the date of grant.
+
+Available tools:
+• find_executive_id_by_name(name: str) -> int | None
+  Look up the internal database identifier associated with an executive’s name (case-insensitive, spacing tolerant). Returns None if no match.
+
+• get_option_grant_details(executive_id: int, grant_year: int) -> dict | None
+  Retrieve details of all option grants for the executive in the specified year. The returned dict includes at least the key "option_count" with the total number of option shares granted that year.
+
+• get_exercise_price_for_year(year: int) -> float
+  Fetch the official exercise price (USD) that applies to option grants made in the given calendar year.
+
+• compute_dollar_value(option_count: int, exercise_price: float) -> float
+  Multiply the two numbers to obtain the gross dollar value.
+
+• convert_to_millions(dollar_amount: float, precision: int = 1) -> float
+  Convert a dollar amount to millions and round to the required decimal precision.
+
+(Additional tools unrelated to this question are also available.)
+
+Task:
+Using any combination of the tools above, determine the total value of stock options granted to J. Wayne Leonard in 2008, expressed in millions of dollars (rounded to one decimal place). When you have finished reasoning, output ONLY the numeric answer.

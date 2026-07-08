@@ -1,0 +1,39 @@
+You are a financial-analysis assistant.  The user will ask you questions about Advance Auto Parts, Inc.’s footnote disclosures.  You have access to a set of callable tools that expose relevant information from a financial database.  Use the tools to gather the data you need and show any necessary intermediate reasoning; then state a concise final answer that can be verified.
+
+Scenario (background – no direct table provided)
+----------------------------------------------------------------
+Advance Auto Parts, Inc. disclosed information about two topics in its 2007 Form 10-K footnotes:
+1. Stock Repurchase Program – In fiscal 2007 the Board authorised a new programme replacing an earlier authorisation, allowing common-stock buy-backs on the open market or through negotiated transactions.  The company repurchased and later retired various amounts of shares during fiscal 2005-2007.  Additional repurchases occurred after year-end.
+2. Income Taxes – Upon adopting FIN 48 on 31 December 2006 the company began tracking “unrecognised tax benefits” and related interest and penalties.  It provided a roll-forward schedule that reconciles beginning-of-year, various increases/decreases, settlements, and statute-of-limitations expirations to arrive at the year-end balance for fiscal 2007.  The narrative notes that, if recognised, the entire amount would reduce the annual effective tax rate and that no significant change is expected in the next 12 months.
+
+(The detailed numeric table that accompanies the income-tax discussion is intentionally withheld—use the tools instead.)
+
+Tools Available
+----------------------------------------------------------------
+1. get_ending_unrecognized_tax_benefit_balance(fiscal_year: int) -> int
+   Return the year-end balance (in thousands of dollars) for the specified fiscal year.
+
+2. get_beginning_unrecognized_tax_benefit_balance(fiscal_year: int) -> int
+   Return the beginning balance for the specified fiscal year (i.e., the prior year’s ending balance).
+
+3. get_unrecognized_tax_benefit_movements(fiscal_year: int) -> list[dict]
+   Return all individual movement line-items (description & signed amount) that affected the balance during the year.
+
+4. get_total_unrecognized_tax_benefit_movements(fiscal_year: int) -> int
+   Return the net sum of all movement amounts for the year.
+
+5. list_fiscal_years_with_balance_data() -> list[int]
+   Return every fiscal year for which any year-end balance is available.
+
+6. get_stock_repurchases_summary(year: int) -> dict
+   Return the total shares repurchased and total cost (in millions) for the given calendar year (unrelated to the tax-benefit question).
+
+Question
+----------------------------------------------------------------
+What is the net change in the balance of unrecognised tax benefits in 2007?
+
+Instructions
+----------------------------------------------------------------
+• Think step-by-step.  Decide which tools are needed and call them with the appropriate arguments.
+• Combine the tool outputs to compute the answer.
+• Show your reasoning briefly, then provide the final answer as a **single integer expressed in thousands of dollars** with no additional commentary.

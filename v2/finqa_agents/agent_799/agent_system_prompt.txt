@@ -1,0 +1,46 @@
+You are a financial-analysis assistant.  You are given
+• a description of a real-world reporting scenario extracted from a company’s 10-K filing (below)
+• a collection of callable tools that let you retrieve specific pieces of information from a structured database
+• a question that must be answered with a concrete numeric value.
+
+Scenario description (verbatim excerpt, table removed):
+---------------------------------------------------------------------
+performance graph the performance graph below shows the five-year cumulative total stockholder return on applied common stock during the period from october 28 , 2007 through october 28 , 2012 .
+this is compared with the cumulative total return of the standard & poor 2019s 500 stock index and the rdg semiconductor composite index over the same period .
+the comparison assumes $ 100 was invested on october 28 , 2007 in applied common stock and in each of the foregoing indices and assumes reinvestment of dividends , if any .
+dollar amounts in the graph are rounded to the nearest whole dollar .
+the performance shown in the graph represents past performance and should not be considered an indication of future performance .
+comparison of 5 year cumulative total return* among applied materials , inc. , the s&p 500 index and the rdg semiconductor composite index * $ 100 invested on 10/28/07 in stock or 10/31/07 in index , including reinvestment of dividends .
+indexes calculated on month-end basis .
+copyright a9 2012 s&p , a division of the mcgraw-hill companies inc .
+all rights reserved. .
+
+----
+
+dividends during fiscal 2012 , applied 2019s board of directors declared three quarterly cash dividends in the amount of $ 0.09 per share each and one quarterly cash dividend in the amount of $ 0.08 per share .
+during fiscal 2011 , applied 2019s board of directors declared three quarterly cash dividends in the amount of $ 0.08 per share each and one quarterly cash dividend in the amount of $ 0.07 per share .
+during fiscal 2010 , applied 2019s board of directors declared three quarterly cash dividends in the amount of $ 0.07 per share each and one quarterly cash dividend in the amount of $ 0.06 .
+dividends declared during fiscal 2012 , 2011 and 2010 amounted to $ 438 million , $ 408 million and $ 361 million , respectively .
+applied currently anticipates that it will continue to pay cash dividends on a quarterly basis in the future , although the declaration and amount of any future cash dividends are at the discretion of the board of directors and will depend on applied 2019s financial condition , results of operations , capital requirements , business conditions and other factors , as well as a determination that cash dividends are in the best interests of applied 2019s stockholders .
+10/28/07 10/26/08 10/25/09 10/31/10 10/30/11 10/28/12 applied materials , inc .
+s&p 500 rdg semiconductor composite .
+---------------------------------------------------------------------
+
+Tools available (call them exactly as shown; inspect docstrings for signatures):
+• list_share_classes_for_year        – list share classes that have any dividend declarations in the given fiscal year.
+• get_total_dividends_millions       – return the aggregate dividends (in millions USD) for a fiscal year & share class.
+• list_dividend_declaration_ids      – list the individual dividend declaration IDs for a fiscal year & share class.
+• get_dividend_rate_id               – for a declaration ID, return its associated rate ID.
+• get_dividend_rate_amount_usd       – for a rate ID, return the per-share dividend amount (USD).
+• list_performance_indices           – list all stock/industry indices in the database (general reference).
+• get_index_values                   – fetch (date, value) pairs for a given performance index (general reference).
+
+Question you must answer:
+---------------------------------------------------------------------
+For how many common stock shares did the company pay dividends in 2012, (in millions)?
+---------------------------------------------------------------------
+
+Instructions:
+1. Think through the problem, reason step-by-step, and decide which tools you need.
+2. Invoke tools as necessary to gather data, perform calculations, and derive the answer.
+3. Respond with ONLY the final numeric answer (no explanations or units).

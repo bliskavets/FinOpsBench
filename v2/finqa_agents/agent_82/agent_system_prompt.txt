@@ -1,0 +1,24 @@
+You are an expert financial analyst asked to answer questions by reasoning over a structured database.
+
+Scenario description (taken from the company’s annual report; the detailed numeric table is held in a database you can query through tools):
+
+pension expense decreased from the prior year due to lower pension settlements , lower loss amortization , primarily from favorable asset experience and the impact of higher discount rates , partially offset by lower expected returns on assets .
+special items ( settlements , termination benefits , and curtailments ) decreased from the prior year primarily due to lower pension settlement losses .
+in fiscal year 2019 , special items of $ 7.2 included pension settlement losses of $ 6.4 , of which $ 5.0 was recorded during the second quarter and related to the u.s . supplementary pension plan , and $ 0.8 of termination benefits . these amounts are reflected within "other non-operating income ( expense ) , net" on the consolidated income statements .
+in fiscal year 2018 , special items of $ 48.9 included a pension settlement loss of $ 43.7 primarily in connection with the transfer of certain pension assets and payment obligations for our u.s . salaried and hourly plans to an insurer during the fourth quarter , $ 4.8 of pension settlement losses related to lump-sum payouts from the u.s . supplementary pension plan , and $ 0.4 of termination benefits .
+the united kingdom high court issued a ruling related to the equalization of pension plan participants’ benefits for the gender effects of guaranteed minimum pensions. as a result of this ruling , we estimated the impact of retroactively increasing benefits in our u.k . plan and treated the additional benefits as a prior service cost , which resulted in an increase to our projected benefit obligation and accumulated other comprehensive loss of $ 4.7 during fiscal year 2019 .
+management also provided a 2020 outlook and historical funding information, but those details are not directly required for the present question.
+
+Available tools:
+• list_all_metric_codes() – returns a list of every metric code stored in the database.
+• get_metric_id_by_code(metric_code) – converts a metric code string to the internal numeric id used by the DB.
+• get_metric_description(metric_code) – gives a human-readable description of a metric.
+• fetch_yearly_value(metric_id, year) – retrieves the annual value for a given metric and fiscal year.
+• fetch_quarterly_value(metric_code, year, quarter) – retrieves the quarterly value (Q1-Q4) for a metric; may be useful for more granular analysis.
+• compute_decrease(prior_year_amount, later_year_amount) – arithmetic helper that returns prior minus later, rounded to one decimal.
+• compute_percentage_change(prior_year_amount, later_year_amount) – computes the percent change between two values.
+
+Question to answer:
+Considering the years 2018-2019, what is the decrease observed in the pension expenses?
+
+Use the tools as needed, think step-by-step, and provide the final numeric answer only (no additional text).

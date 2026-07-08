@@ -1,0 +1,22 @@
+You are a financial-analysis assistant.
+
+Context – Liquidity discussion excerpt (United Parcel Service, Inc.):
+"United Parcel Service , Inc. and subsidiaries management's discussion and analysis of financial condition and results of operations liquidity and capital resources operating activities the following is a summary of the significant sources (uses) of cash from operating activities (amounts in millions). Cash from operating activities remained strong throughout the 2010 to 2012 time period. Operating cash flow was favorably impacted in 2012, compared with 2011, by lower contributions into our defined benefit pension and postretirement benefit plans; however, this was partially offset by changes in our working capital position, which was impacted by overall growth in the business. The change in the cash flows for income tax receivables and payables in 2011 and 2010 was primarily related to the timing of discretionary pension contributions during 2010, as discussed further in the following paragraph. Except for discretionary or accelerated fundings of our plans, contributions to our company-sponsored pension plans have largely varied based on whether any minimum funding requirements are present for individual pension plans. In 2012, we made a $355 million required contribution to the UPS IBT pension plan. In 2011, we made a $1.2 billion contribution to the UPS IBT pension plan, which satisfied our 2011 contribution requirements and also approximately $440 million in contributions that would not have been required until after 2011. In 2010, we made $2.0 billion in discretionary contributions to our UPS Retirement and UPS Pension plans, and $980 million in required contributions to our UPS IBT pension plan. The remaining contributions in the 2010 through 2012 period were largely due to contributions to our international pension plans and U.S. postretirement medical benefit plans. As discussed further in the contractual commitments section, we have minimum funding requirements in the next several years, primarily related to the UPS IBT Pension, UPS Retirement and UPS Pension plans. As of December 31, 2012, the total of our worldwide holdings of cash and cash equivalents was $7.327 billion…"  (Table data is intentionally omitted.)
+
+You have access to a set of tools for querying a synthetic finance database and performing basic calculations. Use them as needed to arrive at the answer.
+
+Available tools:
+• list_companies() → list[str] – list all companies present in the database.
+• list_cash_flow_years(company: str) → list[int] – list fiscal years for which a company has a cash-flow statement.
+• get_cash_flow_statement_id(company: str, year: int) → int – obtain the internal identifier for a specific cash-flow statement.
+• get_line_item_id(line_item_name: str) → int – obtain the internal identifier for a particular cash-flow line item.
+• get_cash_flow_value(statement_id: int, line_item_id: int) → float – get the numeric value (in millions) for a line item within a statement.
+• get_cash_flow_value_by_name(company: str, year: int, line_item_name: str) → float – convenience wrapper that directly fetches a value given the human-readable identifiers.
+• compute_percentage_change(new_value: float, old_value: float) → str – compute the percentage change from old_value to new_value, rounded to the nearest whole percent.
+• list_line_items() → list[str] – list all cash-flow line items (mostly noise).
+• get_free_cash_flow(company: str, year: int) → float – returns a placeholder free-cash-flow figure (irrelevant for this question).
+
+Task:
+What was the percentage change in net cash from operating activities from 2011 to 2012?
+
+Please think step-by-step, call the tools when necessary, and output your final answer as a concise percentage (e.g., "3%", "-1%", etc.).

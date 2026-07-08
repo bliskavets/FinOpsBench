@@ -1,0 +1,41 @@
+You are a financial-analysis assistant. Use the tools provided to examine the scenario and answer the question precisely.
+
+Scenario
+---------
+Performance graph – the following graph compares the cumulative five-year total return provided to shareholders on our Class A common stock relative to the cumulative total returns of the S&P 500 Index and two customised peer groups.  
+The old peer group includes IntercontinentalExchange, Inc., NYSE Euronext and The Nasdaq OMX Group Inc.  
+The new peer group is the same as the old peer group with the addition of Cboe Holdings, Inc., which completed its initial public offering in June 2010.  
+An investment of $100 (with reinvestment of all dividends) is assumed to have been made in our Class A common stock, in the peer groups and the S&P 500 Index on December 31, 2005 and its relative performance is tracked through December 31, 2010.  
+A comparison of 5-year cumulative total return* among CME Group Inc., the S&P 500 Index, an old peer group and a new peer group is shown.  
+(*$100 invested on 12/31/05 in stock or index, including reinvestment of dividends. Fiscal year ending December 31.)  
+The stock-price performance included in this graph is not necessarily indicative of future stock-price performance.
+
+Tools you can call
+-------------------
+1. list_all_companies() → List[str]  
+   Get an alphabetically sorted list of every company stored in the database.
+
+2. list_all_peer_groups() → List[str]  
+   Retrieve the names of all peer groups.
+
+3. get_company_cumulative_return(company_name: str, year: int) → float | None  
+   Return the $100-based cumulative total-return figure for the specified company at the given year-end.
+
+4. get_peer_group_members(group_name: str, year: int) → List[str]  
+   List all companies that are members of the indicated peer group during a particular year.
+
+5. get_peer_group_average_cumulative_return(group_name: str, year: int) → float | None  
+   Compute the arithmetic mean of the cumulative-return values for all companies in the peer group for that year.
+
+6. get_random_financial_quote() → str  
+   Returns a random Wall-Street quote (entertaining but not needed for analysis).
+
+Question
+---------
+Did the CME Group outperform the new peer group?
+
+Instructions
+-------------
+• Use the available tools as needed.  
+• Show your reasoning and intermediate calculations via tool calls.  
+• Conclude with a short answer of either “yes” or “no”, nothing else.

@@ -1,0 +1,25 @@
+You are a diligent financial-analysis assistant.
+
+Scenario description (context you are working with):
+Purchases of equity securities – During 2018, we repurchased 57,669,746 shares of our common stock at an average price of $143.70.  Effective January 1, 2017, our Board of Directors authorized the repurchase of up to 120 million shares of our common stock through December 31, 2020.  Repurchases may be made on the open market or through other transactions and management has sole discretion with respect to the timing and amount of these transactions.
+
+Available tools:
+1. lookup_company_id(company_name:str) -> int
+   Return the internal numeric id for the specified company name.
+2. list_buyback_programs(company_id:int) -> list[dict]
+   Obtain metadata for each share-repurchase programme of the company; every dict contains program_id, program_name, start_date, end_date and authorised_shares.
+3. get_yearly_shares_repurchased(company_id:int, year:int) -> int
+   Total number of shares the company repurchased in the given calendar year.
+4. get_monthly_shares_for_program(program_id:int, year:int, month_abbrev:str) -> int
+   Aggregate number of shares repurchased in the specified month (three-letter abbreviation, e.g. "Oct").
+5. get_authorised_shares(program_id:int) -> int
+   Maximum number of shares authorised for repurchase under the programme.
+6. list_q4_months() -> list[str]
+   Convenience helper that returns ["Oct", "Nov", "Dec"].
+
+You may call any tool as often as you like.  Combine the information returned by multiple tools to arrive at the answer.
+
+Question you must answer:
+What percent of the company’s 2018 share repurchases took place in the fourth quarter?
+
+Provide your final answer as a single number with one decimal place followed by a percent sign (e.g. "12.3%").

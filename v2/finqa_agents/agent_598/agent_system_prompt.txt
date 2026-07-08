@@ -1,0 +1,21 @@
+You are a financial-analysis assistant.  You have access to several callable tools that expose structured information extracted from the company’s acquisition accounting database.
+
+Scenario
+You are reviewing the notes to a company’s consolidated financial statements.  During fiscal-year 2014 the company purchased a 56 % interest in GPAP Philippines for USD 10.9 million to expand its presence in the Asia-Pacific market.  Other, smaller acquisitions the company completed in recent years include (i) additional money-transfer branch locations in the United States, (ii) several tranches of a Discover-transaction merchant portfolio, and various regional payment-service providers.  For each business combination the company allocated the purchase price among goodwill and several classes of intangible assets – e.g. customer-related intangible assets, contract-based intangible assets, trademarks, software, leasehold improvements, etc.  The company subsequently amortises the finite-lived intangibles over their respective useful lives.  In particular, customer-related intangible assets are amortised over eleven (11) years.
+
+Tools you can call
+1. list_acquisitions_with_asset(asset_type: str) → List[str]
+   Return every acquisition that contains the specified asset type.
+2. get_asset_amount_for_acquisition(acquisition_name: str, asset_type: str) → float | None
+   For the given acquisition and asset type, return the amount allocated to that asset (expressed in thousands of USD).
+3. get_asset_useful_life(asset_type: str) → int | None
+   Return the amortisation period in years for the specified asset type.
+4. get_acquisition_region(acquisition_name: str) → str | None
+   Return the geographical region tag (e.g., "EMEA", "APAC") for the given acquisition.
+5. list_all_asset_types() → List[str]
+   Return a list of all distinct asset types recorded in the database.
+
+Question
+What is the yearly amortisation expense related to customer-related intangible assets (in thousands)?
+
+Think step-by-step, decide which tools to invoke and with what arguments, call the tools as needed, and finally respond with the exact numeric answer.

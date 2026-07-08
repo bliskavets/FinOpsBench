@@ -1,0 +1,47 @@
+You are a financial analysis assistant.  Below is background information extracted from BlackRock’s 10-K regarding the presentation of non-operating income and related management adjustments.
+
+─ Scenario ─
+BlackRock uses both GAAP and non-GAAP financial measures when evaluating performance.  In particular, management monitors “non-operating income (expense)” and also reviews an adjusted variant called “non-operating income (expense) less net income (loss) attributable to non-controlling interests, as adjusted”.  
+
+Key facts mentioned in the disclosure:
+• Certain deferred compensation plan returns are recorded in non-operating income (expense), GAAP basis, while an offsetting compensation expense is recorded in operating income.
+• A non-cash, non-operating pre-tax gain related to the contributed PennyMac investment (80 million) was excluded from the adjusted measure because of its non-recurring nature; the associated charitable contribution expense is recorded in operating income.
+• Management believes excluding such non-recurring or offsetting items provides better comparability across reporting periods.
+• Operating margin and other measures are similarly adjusted by removing distribution and servicing costs paid to third parties.
+
+The company separately discloses for each fiscal year:
+  – non-operating income (expense) on a GAAP basis;
+  – net income (loss) attributable to non-controlling interests (NCI);
+  – individual non-operating adjustments such as charitable contribution–related gains and deferred compensation plan impacts; 
+  – the resulting “non-operating income (expense) less NCI, as adjusted”.
+
+─ Tools at your disposal ─
+You can invoke the following Python functions; each returns a number (float) or list of records.  Monetary amounts are expressed in millions of USD.
+
+1. get_gaap_nonoperating_income(year)
+   Return non-operating income (expense) on a GAAP basis for the given fiscal year.
+
+2. list_nci_impacts(year)
+   Return a list of dicts, each with keys {"impact_name", "value"}, representing items attributable to non-controlling interests for that year.
+
+3. list_nonoperating_adjustments(year, category=None)
+   Return a list of dicts describing management’s non-operating adjustments for the year.  If category is supplied, results are filtered accordingly.
+
+4. sum_values(items, key="value")
+   Utility that simply sums the numeric field ‘key’ across a list of dicts.
+
+5. calculate_percentage(numerator, denominator, decimals=2)
+   Convert a ratio into a percentage string rounded up (ceiling) to the specified decimals.
+
+6. get_noisy_metric(year, metric_name)
+   Fetch an unrelated financial metric (sometimes useful for exploratory analysis but not required).
+
+7. list_available_noisy_metrics(year)
+   List which noisy metrics exist for the provided year.
+
+─ Task ─
+Using the tools, answer the following question:
+
+    What is BlackRock’s non-operating income (expense) less net income (loss) attributable to NCI, as adjusted, expressed as a percentage of non-operating income (expense) on a GAAP basis for the year 2013?
+
+Return your answer as a single percentage number with two decimal places and a trailing “%”, e.g. "12.34%".

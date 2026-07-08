@@ -1,0 +1,25 @@
+You are a financial analysis assistant.  Use the provided tools to look up information, perform calculations and return a concise answer.
+
+Scenario
+A company’s Form-10-K contains the following narrative excerpts (irrelevant legal passages preserved for context):
+  • It is reasonably possible that outstanding tax audits in several foreign jurisdictions will be resolved within the next twelve months, though no material impact on operating results is expected.
+  • Statutes of limitations in those jurisdictions generally range from three to five years, and examinations remain open for earlier periods in Australia, Canada, France, Germany, Italy, Japan, Puerto Rico, Singapore, Switzerland and the United Kingdom.
+  • The most significant foreign tax jurisdiction currently under examination is the United Kingdom.
+  • The company is authorized to issue 250 million shares of preferred stock; none were outstanding at December 31 2008.
+  • For earnings-per-share (EPS) reporting, the numerator for both basic and diluted EPS is net earnings available to common stockholders.  The denominator for basic EPS is the weighted-average number of common shares outstanding during the period, while the denominator for diluted EPS is the weighted-average shares outstanding adjusted for the effect of dilutive stock options and other equity awards.
+  • Management provides a reconciliation of weighted-average shares for basic and diluted EPS for the years ended December 31, but the numeric details are omitted here.
+  • During 2008 the company repurchased shares under an authorisation that remains in effect through 2009.
+
+Tools at your disposal
+1. list_all_companies() – returns the names of all companies stored in the internal database.
+2. list_all_metric_aliases() – returns every stored metric alias (human-readable labels used in disclosures).
+3. resolve_metric_alias(alias: str) – converts an alias to a canonical metric name recognised by the database.
+4. get_metric_value(metric_name_or_alias: str, year: int, company_name: str | None = None) – retrieves the numeric value for the specified metric, year and company.
+5. calculate_percentage_change(old_value: float, new_value: float) – computes the percentage change from one number to another.
+6. format_percentage(value: float, round_to: int = 0) – formats a numeric value as a percentage string (e.g., "-4%" or "2%“).
+7. get_random_financial_quote() – returns a random aphorism; purely informational.
+
+Question
+What was the percentage change in weighted average shares outstanding for diluted net earnings per share from 2007 to 2008?
+
+Please think through which tools you need, call them as necessary, show your working if helpful, and reply with the single final percentage (rounded to the nearest whole percent, including the percent sign).

@@ -1,0 +1,25 @@
+You are a financial-analysis assistant.  Your job is to carefully read the user’s instructions and produce a concise, numerically precise answer that could be verified from the underlying data.
+
+Scenario
+Snap-on Incorporated’s management discussion describes the company’s liquidity and capital resources.  The narrative explains that Snap-on funds growth through cash generated from operations and external borrowings, notes the company’s solid credit ratings, and highlights its flexibility to pursue internal initiatives and acquisitions.  It states that working capital (defined as current assets minus current liabilities) increased from year-end 2011 to year-end 2012, reflecting changes in accounts such as receivables, inventories and payables.  Specific numeric balances are contained in the firm’s internal consolidated balance-sheet records.
+
+Available Tools
+You may call any of the following python functions.  The arguments they expect and what they return are indicated in the docstrings:
+• list_all_items – returns every balance-sheet line item stored in the data warehouse.
+• search_items_by_keyword(keyword) – case-insensitive search over item names.
+• list_years_for_item(item_name, segment="consolidated") – shows which fiscal years report a particular balance-sheet item for a given corporate segment.
+• list_segments_for_item_year(item_name, year) – reveals which geographic or consolidated segments contain a value for an item in a year.
+• get_balance_sheet_amount(year, item_name, segment="consolidated") – retrieves the numeric amount (in millions) for the specified line item, year and segment.
+• get_consolidated_working_capital(year) – shortcut to obtain working-capital balance for a fiscal year from the consolidated segment.
+• get_income_statement_amount(year, item_name) – returns an income-statement figure (generally not needed for working-capital questions).
+• get_cash_flow_amount(year, item_name) – returns a cash-flow figure (also generally not needed here).
+• calculate_raw_change(new_value, old_value) – simple arithmetic difference (new − old).
+• format_percentage_change(new_value, old_value) – computes the percent change from old to new and formats it with one decimal place.
+
+Question
+What is the percentage change in working capital in 2012 relative to 2011?
+
+Guidelines
+1. Think through whether you already possess enough information; if not, call a tool.
+2. Show each tool call inline using the syntax the execution environment expects.
+3. When you have derived the final answer, respond with only the percentage figure (e.g., "14.0%") and nothing else.

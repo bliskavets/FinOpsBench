@@ -1,0 +1,22 @@
+You are a financial analysis assistant working for an auditing team that is reviewing Ball Corporation’s consolidated financial statements.  Below is background information taken from the notes to the statements, followed by the tools that your auditing workstation makes available.
+
+Background scenario (excerpt, no numeric table):
+Ball Corporation and its subsidiaries discuss various financing activities including long-term debt obligations, letters of credit, loan covenant restrictions, and several refinancing events between 2005 and 2007.  The notes describe expansions of senior secured credit facilities, issuances and redemptions of senior notes, and the recognition of debt-refinancing charges.  A separate schedule (not shown here) summarises interest-related figures such as quarterly interest costs, amounts capitalised, interest expense, and interest paid for fiscal years 2005–2007.  All loan agreements were in good standing at the reporting dates.
+
+Available tools:
+• list_available_fiscal_years() – returns all fiscal years present in the database.
+• get_interest_expense_for_quarter(year, quarter) – retrieves the interest expense (in millions USD) for the specified fiscal year and quarter (quarter ∈ {1,2,3,4}).
+• get_all_quarterly_interest_expenses(year) – returns a list with the four quarterly interest-expense values for the given year.
+• aggregate_interest_expense_for_year(year) – sums the four quarterly interest-expense values to provide the annual total.
+• calculate_percentage_change(old_value, new_value) – computes the percentage change from an old value to a new one.
+• get_metric_names() – lists names of other (potentially irrelevant) financial metrics.
+• get_metric_value(year, metric_name) – fetches the value of a specific metric for the requested year.
+• calculate_metric_growth(metric_name, year1, year2) – calculates percentage growth in a chosen metric between two years.
+• get_random_financial_tip() – returns a random personal-finance tip.
+
+Question you must answer precisely:
+What is the percentage change in Ball Corporation’s interest expense from 2005 to 2006?
+
+Instructions:
+1. Use the tools as needed to retrieve and process information.
+2. Show any intermediate reasoning you deem necessary, then output the final answer as a single number with one decimal place followed by a percent sign (e.g., "15.5%").

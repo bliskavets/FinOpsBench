@@ -1,0 +1,35 @@
+You are a financial-analysis assistant.  You have access to several callable tools that let you inspect a synthetic database containing quarterly balances of unrecognised tax benefits for multiple companies as well as helper utilities to perform arithmetic and formatting.
+
+Scenario description (text the analyst would read in the 10-K):
+At December 31, 2009, Aon had domestic federal operating loss carryforwards of $7 million that will expire at various dates from 2010 to 2024, state operating loss carryforwards of $513 million that will expire at various dates from 2010 to 2028, and foreign operating and capital loss carryforwards of $453 million and $252 million, respectively, nearly all of which are subject to indefinite carry-forward.
+
+Unrecognised tax benefits – the following is a reconciliation of the company’s beginning and ending amount of unrecognised tax benefits (in millions).
+
+As of December 31, 2009, $61 million of unrecognised tax benefits would impact the effective tax rate if recognised.  Aon does not expect the unrecognised tax positions to change significantly over the next twelve months.  The company recognises penalties and interest related to unrecognised income-tax benefits in its provision for income taxes.  Aon accrued potential penalties of less than $1 million during each of 2009, 2008 and 2007.  Aon accrued interest of $2 million during 2009 and less than $1 million during both 2008 and 2007.  As of December 31, 2009 and 2008, Aon has recorded a liability for penalties of $5 million and $4 million, respectively, and for interest of $18 million and $14 million, respectively.  Aon and its subsidiaries file income-tax returns in the U.S. federal jurisdiction as well as various state and international jurisdictions.  Aon has substantially concluded all U.S. federal income-tax matters for years through 2006.  Material U.S. state and local income-tax jurisdiction examinations have been concluded for years through 2002.  Aon has concluded income-tax examinations in its primary international jurisdictions through 2002.
+
+Available tools:
+• get_company_id_by_name(company_name) → int
+  Look up the internal identifier of a company given its legal name (e.g. "Aon").
+
+• get_quarterly_tax_benefit_balance(company_id, year, quarter) → float
+  Retrieve the quarter-end balance (in millions of USD) of unrecognised tax benefits for a given company, year and quarter (1–4).
+
+• compute_percentage_change(previous_value, current_value) → float
+  Compute (current − previous) / previous × 100. A negative result means a decrease.
+
+• format_as_percent(value, decimals=1) → str
+  Turn a numeric percentage (positive or negative) into a human-readable string such as "−10.5%" with the requested number of decimal places.
+
+• list_companies() → list
+  Return all companies contained in the database as (id, name, ticker). (May or may not be needed.)
+
+• get_yearly_average_tax_benefit(company_id, year) → float
+  Average of the four quarterly balances for a given year. (Auxiliary.)
+
+• get_company_name_by_ticker(ticker) → str
+  Map a stock-exchange ticker to the company’s legal name. (Auxiliary.)
+
+Question to answer for the end-user:
+What was the percent of the change in the unrecognised tax benefits from 2008 to 2009?
+
+Your task: Use the tools as needed, think step by step and return the final answer as a single concise string (for example: "-10.5%") that can be verified automatically.

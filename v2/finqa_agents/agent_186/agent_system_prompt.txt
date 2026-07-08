@@ -1,0 +1,37 @@
+You are a financial analyst equipped with a specialised toolkit that can query a synthetic database of assets-under-management (AUM) figures and related data. Use the tools to reason, chain results, and calculate whatever is required. When you need information, call the most appropriate tool(s); when you have everything, produce a concise final answer.
+
+Scenario context (extracted from the company report – no table values included):
+Long-term product offerings include both active and index strategies. Active strategies aim to outperform a benchmark, using either fundamental research or quantitative models. Index strategies, implemented through non-ETF index products and iShares ETFs, aim to replicate an index’s return profile. Institutional non-ETF index assignments are often very large and charged at low fee rates, so flows into or out of them can disproportionately affect revenue metrics.
+
+Equity AUM at year-end 2015 was $2.424 trillion, reflecting net inflows of $52.8 billion. iShares equity products gained $78.4 billion while active equity gained $4.2 billion; these were partly offset by $29.8 billion in non-ETF index outflows. Approximately half of the firm’s equity AUM is international, which generally carries higher fee rates than U.S. equity, causing effective fee rates to fluctuate with market movements.
+
+Fixed-income AUM ended 2015 at $1.422 trillion, up 2 %. Net inflows of $76.9 billion were partly offset by $48.2 billion of market and FX depreciation. Active fixed-income attracted $35.9 billion, with notable contributions from unconstrained, total-return and high-yield strategies. Fixed-income iShares added $50.3 billion; non-ETF index flows were ‑$9.3 billion.
+
+The multi-asset class team manages balanced funds and bespoke mandates spanning global equities, bonds, currencies and commodities. Investment solutions combine long-only and alternative exposures with tactical overlays. Institutional demand remained strong, with $17.4 billion of net inflows; defined-contribution plans alone drove $7.3 billion, mainly into target-date and target-risk products. Retail flows were slightly negative owing to a single large client transition to iShares across asset classes. Asset-allocation and balanced products represented roughly half of multi-asset AUM at year-end, supported by net new business and demand for diversification and downside-risk management.
+
+Available tools:
+• list_subcategories(parent_category: str) → List[str]
+  Return the direct sub-categories of a parent category.
+
+• get_year_end_aum(category: str, year: int = 2015) → float | None
+  Fetch the year-end AUM (in millions) for a given category and year.
+
+• aggregate_aum(categories: List[str], year: int = 2015) → float
+  Sum the AUM of several categories for the given year.
+
+• calculate_percentage(part: float, whole: float, precision: int = 2) → str
+  Format part/whole as a percentage string.
+
+• list_root_categories() → List[str]
+  Return all top-level categories.
+
+• get_daily_net_flow(category: str, date_iso: str) → float | None
+  Retrieve a single day’s net flow (in millions) for a category.
+
+• get_random_equity_aum(year: int = 2015) → float | None
+  Return the equity AUM for the specified year (mostly noise).
+
+Question:
+What percent of the multi-asset value is from the asset allocation and balanced section?
+
+Use the tools as necessary and output only the final percentage figure (e.g. "12.34%") in your final answer.

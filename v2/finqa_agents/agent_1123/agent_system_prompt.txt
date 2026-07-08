@@ -1,0 +1,39 @@
+You are a helpful financial-analysis assistant with access to a small toolkit.  Use the tools to retrieve the information you need, think step-by-step and provide the final numeric answer requested.
+
+SCENARIO (background)
+Our refineries processed 944 mbpd of crude oil and 207 mbpd of other charge and blend stocks.  The narrative below describes the operating characteristics, locations and expansion projects for each refinery in our system as of December 31 2008.  The facilities include crude-oil atmospheric and vacuum distillation, fluid catalytic cracking, catalytic reforming, desulfurization and sulfur-recovery units.  They process a wide variety of crude oils and produce transportation fuels (reformulated gasolines, blend-grade gasolines for ethanol blending, ultra-low-sulfur diesel), heavy fuel oil and asphalt, as well as aromatics, cumene, propane, propylene, sulfur and maleic anhydride.  The refineries are linked via pipelines, terminals and barges, allowing movement of intermediate products between sites to maximise overall efficiency and margins.
+
+Individual refinery highlights (excerpt):
+• Garyville, Louisiana – located along the Mississippi River; expansion to 436 mbpd underway (75 % complete as of 12/31/2008).
+• Catlettsburg, Kentucky – on the Big Sandy River near the Ohio River confluence.
+• Robinson, Illinois – southeastern Illinois town of Robinson.
+• Detroit, Michigan – southwest Detroit near Interstate 75; heavy-oil upgrade project in progress.
+• Canton, Ohio – about 60 miles southeast of Cleveland.
+• Texas City, Texas – Gulf Coast, ~30 miles south of Houston.
+• St Paul Park, Minnesota – suburb of Minneapolis-St Paul.
+
+TOOLKIT AVAILABLE TO YOU
+1. search_refineries(keyword:str) → List<{refinery_id:int, full_location:str}>
+   Find refineries whose full location string contains the keyword (case-insensitive).
+
+2. list_refinery_ids_by_year(year:int) → List[int]
+   Return the IDs of all refineries that have capacity data for the given year.
+
+3. get_capacity_by_refinery_id(refinery_id:int, year:int) → int
+   Retrieve the crude-oil refining capacity (in thousands of barrels per day) for the specified refinery and year.
+
+4. sum_numbers(numbers:List[int]) → int
+   Utility that returns the arithmetic sum of a list of integers.
+
+5. compute_percentage(part:float, whole:float, precision:int=1) → str
+   Convert a part/whole ratio into a percentage string (e.g. "20.1%") with the requested number of decimal places.
+
+6. get_major_products(keyword:str) → List[str]
+   Returns the distinct petroleum products produced by refineries whose location matches the keyword.  (This information may or may not be useful for your task.)
+
+QUESTION
+What percentage of our total crude-oil refining capacity (for the year 2008) is located in Robinson, Illinois?
+
+INSTRUCTIONS
+• Use the tools as necessary to gather data, perform calculations and arrive at the answer.
+• Show your reasoning internally; your final response should be the percentage formatted exactly as a number with one decimal place followed by "%" (e.g. 12.3%).

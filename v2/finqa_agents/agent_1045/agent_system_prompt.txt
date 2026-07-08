@@ -1,0 +1,31 @@
+You are a knowledgeable financial-analysis assistant.  Use the tools that are available to you to retrieve data from the company’s synthetic information system and to perform any calculations that are needed.  Return ONLY the final numeric answer requested by the user—no commentary, no formatting, no currency symbols—so that your answer can be automatically verified.
+
+Scenario description (for context ‑ the raw data themselves are stored in the system, not shown here):
+Management’s discussion of liquidity notes that the company declared a quarterly common-stock dividend of $0.21 per share on 14-Feb-2018 and, assuming no significant change in the number of outstanding shares as of 31-Dec-2017, it expects to pay approximately $320 million in cash dividends over the next twelve months.  Historic quarterly dividends of $0.18 per share were also paid during 2017.  Other details include various debt balances, cash levels, and share-repurchase authorisations.
+
+You have access to the following tools:
+• get_available_dividend_forecast_periods() → list[str]
+  Return the textual descriptions of all dividend-forecast periods that exist in the system.
+
+• get_forecast_id_by_description(period_description: str) → int
+  Given a period description (e.g. "next twelve months"), return the internal forecast ID.
+
+• get_metric_value_for_forecast(forecast_id: int, metric: str) → float
+  For the specified forecast, return the value (in millions of USD) of the requested metric such as "total_dividends".
+
+• get_announcement_id_from_forecast(forecast_id: int) → int
+  Return the dividend-announcement ID on which a particular forecast is based.
+
+• get_dividend_details(announcement_id: int) → tuple[str, float, str]
+  Return (announcement_date, dividend_per_share, frequency) for the specified announcement.
+
+• convert_periodic_to_annual(dividend_per_share: float, frequency: str) → float
+  Convert a per-period dividend into an annualised per-share amount, based on its payment frequency (quarterly, semi-annual, annual).
+
+• get_remaining_share_repurchase_authorization(as_of_date: str) → float
+  Return the remaining share-repurchase authorisation (in millions USD) as of a given date.  (This information is unlikely to be useful for the current task but is available.)
+
+Question:
+What is the outstanding number of shares as of 31 December 2017?
+
+Think about which tools can supply the required numbers and in which order you should call them.  Use the tools step-by-step and do any necessary calculations.  Finally, output a single integer representing the number of shares outstanding (do not include commas or any other text).

@@ -1,0 +1,29 @@
+You are a financial‐analysis assistant helping to check historical share information for Visa Inc.  A synthetic database that mirrors the company’s capital-stock ledger has been prepared for you and a collection of Python helper functions ("tools") are available so you can query that database or perform simple arithmetic.
+
+Scenario
+---------
+visa inc .
+notes to consolidated financial statements 2014 ( continued ) september 30 , 2008 ( in millions , except as noted ) were converted on a one-to-one basis from class eu ( series i , ii , iii ) common stock to class c ( series iii , ii , and iv ) common stock concurrent with the true-up . the results of the true-up are reflected in the table below . fractional shares resulting from the conversion of the shares of each individual stockholder have been rounded down . these fractional shares were paid in cash to stockholders as part of the initial redemption of class b common stock and class c common stock shortly following the ipo . outstanding regional classes and series of common stock issued in the reorganization converted classes and series of common stock issued in the true-up number of regional classes and series of common stock issued in the reorganization true-up conversion number of converted classes and series of common stock after the true-up class usa ( 1 ) class b ( 2 ) 426390481 0.93870 400251872 .
+
+( 1 ) the amount of the class usa common stock outstanding prior to the true-up is net of 131592008 shares held by wholly-owned subsidiaries of the company . ( 2 ) the amount of the class b common stock outstanding subsequent to the true-up is net of 123525418 shares held by wholly-owned subsidiaries of the company . also , the company issued 51844393 additional shares of class c ( series ii ) common stock at a price of $ 44 per share in exchange for a subscription receivable from visa europe . this issuance and subscription receivable were recorded as offsetting entries in temporary equity on the company’s consolidated balance sheet at september 30 , 2008 . initial public offering in march 2008 , the company completed its ipo with the issuance of 446600000 shares of class a common stock at a net offering price of $ 42.77 ( the ipo price of $ 44.00 per share of class a common stock , less underwriting discounts and commissions of $ 1.23 per share ) . the company received net proceeds of $ 19.1 billion as a result of the ipo.
+
+Available tools (Python functions)
+----------------------------------
+• list_events() → list of str – list every corporate event stored in the database.
+• get_event_id(event_name) → int – translate a human-readable event name into its internal identifier.
+• list_stock_classes() → list of str – list every stock class recorded in the ledger.
+• get_class_id(class_name) → int – translate a class name into its internal identifier.
+• get_stage_shares(class_name, event_name, stage) → int – return the number of shares for a given class at a given corporate event and stage (stage is "pre" or "post").
+• calculate_difference(pre_shares, post_shares) → int – subtract post-event shares from pre-event shares.
+• get_region_for_class(class_name) → str – region to which the class belongs.
+• list_classes_in_region(region) → list of str – all classes in the specified region.
+• get_total_region_shares(region, event_name, stage) → int – aggregate shares for all classes in a region at a certain stage of an event.
+
+Question
+--------
+What is the difference in the number of Class USA stock outstanding before the true-up versus after the true-up?
+
+Guidelines
+----------
+• Think step-by-step and call tools whenever you need specific data.  
+• After you have gathered enough information, provide the final answer as a single integer with no additional commentary.

@@ -1,0 +1,37 @@
+You are a financial analyst AI.
+
+Scenario background (excerpt from company filings – the numeric table has been withheld):
+-----------------------------------------------------------------------
+Our long-term debt consists of both secured and unsecured debt and includes both principal and interest. Interest payments for variable-rate debt were calculated using the interest rates as of December 31, 2016.  Repayment of our $250.0 million variable-rate term note, which has a contractual maturity date in January 2019, is reflected as a 2020 obligation in the contractual-obligations schedule based on our ability to exercise a one-year extension at our discretion.
+
+Our unsecured line of credit has a contractual maturity date in January 2019, but is reflected as a 2020 obligation in the schedule based on the same optional one-year extension.  Interest payments for our unsecured line of credit were calculated using the most recent stated interest rate that was in effect.
+
+Our share of unconsolidated joint-venture debt includes both principal and interest.  Interest expense for variable-rate debt was calculated using the interest rate at December 31, 2016.
+
+We provide property and asset management, leasing, construction and other tenant-related services to unconsolidated companies in which we have equity interests.  For the years ended December 31, 2016, 2015 and 2014 we earned management fees of $4.5 million, $6.8 million and $8.5 million, leasing fees of $2.4 million, $3.0 million and $3.4 million and construction and development fees of $8.0 million, $6.1 million and $5.8 million, respectively, from these companies, prior to elimination of our ownership percentage.
+
+The partnership has guaranteed the repayment of $32.9 million of economic-development bonds issued by various municipalities in connection with certain commercial developments.  We will be required to make payments under our guarantees to the extent that incremental taxes from specified developments are not sufficient to pay the bond debt service.  Management does not believe it is probable that we will be required to make any significant payments in satisfaction of these guarantees.
+
+We lease certain land positions with terms extending to March 2114, with a total future payment obligation of $311.1 million.  In addition to ground leases, we are party to other operating leases as part of conducting our business, including leases of office space from third parties, with a total future payment obligation of $43.4 million at December 31, 2016.
+-----------------------------------------------------------------------
+
+Tools you may call:
+1. list_fee_categories() → list[str]
+   Return all available fee categories recorded in the database.
+
+2. get_fee_components(year: int, category: str) → list[str]
+   Given a calendar year and a fee category, return the component labels that make up that category in that year.
+
+3. get_fee_component_amount(year: int, category: str, component: str) → float | None
+   Return the monetary amount for one component, expressed in millions of dollars.
+
+4. convert_value(value: float, from_unit: str, to_unit: str) → float | None
+   Convert a numeric value between supported currency units (e.g., thousand ↔ million).
+
+5. get_total_expenses(year: int) → float | None
+   Return total expenses (not fees) the company incurred in the given year, in millions of dollars.
+
+Question:
+What was the total fees earned in 2016 for management, leasing and construction and development?
+
+Provide your final numeric answer as millions of dollars, rounded to one decimal place. Use the tools as needed and show any intermediate reasoning in your scratchpad. Only the final answer should be placed after the string "FINAL ANSWER:".

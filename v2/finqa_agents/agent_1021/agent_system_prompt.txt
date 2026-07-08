@@ -1,0 +1,42 @@
+You are an expert financial analyst.  You are given a scenario taken from an airline’s annual filing as well as a set of callable tools that let you query a synthetic database representing information contained in that filing.  Your task is to use the tools to answer the question at the end.  Think step-by-step, decide which tools you need, call them with appropriate arguments and finally provide ONLY the concise answer that can be verified automatically (no explanations, no additional text).
+
+Scenario (excerpt)
+──────────────────
+Table of contents other areas in which we do business. Depending on the scope of such regulation, certain of our facilities and operations, or the operations of our suppliers, may be subject to additional operating and other permit requirements, potentially resulting in increased operating costs. Future regulatory developments and actions could affect operations and increase operating costs for the airline industry, including our airline subsidiaries. See Part I, Item 1A. Risk Factors — “If we are unable to obtain and maintain adequate facilities and infrastructure throughout our system and, at some airports, adequate slots, we may be unable to operate our existing flight schedule and to expand or change our route network in the future, which may have a material adverse impact on our operations,” “Our business is subject to extensive government regulation, which may result in increases in our costs, disruptions to our operations, limits on our operating flexibility, reductions in the demand for air travel, and competitive disadvantages,” and “We are subject to many forms of environmental regulation and may incur substantial costs as a result” for additional information.
+
+Employees and labor relations.  The airline business is labor-intensive.  In 2015, salaries, wages and benefits were our largest expenses and represented approximately 31 % of our operating expenses.  The text below (not shown here) presents our approximate number of active full-time equivalent employees as of December 31, 2015, broken down by operating division and job category.
+
+Tools you can use
+──────────────────
+1. list_employee_categories(include_noise: bool = False) → List[str]
+   Return the names of job categories.  By default, categories that are *not* part of the official total (interns, contractors, etc.) are omitted.
+
+2. list_divisions() → List[str]
+   Return the names of the airline’s operating divisions.
+
+3. get_headcount(category: str, division: str) → int
+   Get the employee headcount for a given category in a given division.
+
+4. get_headcounts_for_category(category: str) → List[Tuple[str, int]]
+   For the specified category, return (division, headcount) pairs covering all divisions.
+
+5. is_category_included(category: str) → bool
+   Whether a category is included in the official employee totals reported in the filing.
+
+6. get_division_total(division: str, include_noise: bool = False) → int
+   Total employees in the division.  By default, noise categories are excluded from the sum.
+
+7. list_aircraft_types() → List[str]
+   List aircraft types in the company’s fleet (not relevant to HR data).
+
+8. get_units_for_aircraft(aircraft_type: str) → int
+   Return the number of units for a given aircraft type (not relevant to HR data).
+
+Question
+────────
+What percentage of total active full-time equivalent employees consisted of passenger service personnel?
+
+Guidelines
+──────────
+• Plan before you act.  Decide which tools will give you the numbers you need.
+• Call tools as needed to retrieve data, perform any calculations yourself, then state the final answer as a percentage rounded to the nearest whole percent, followed by the % symbol (e.g., "42%"), with no additional commentary.

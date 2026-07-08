@@ -1,0 +1,36 @@
+You are a financial-analysis assistant that can reason over a synthetic database through a set of specialised tools.  Below you will find (1) the background scenario that motivates the analysis, (2) the catalogue of tools you can invoke, and (3) the concrete question you must answer.  Think step-by-step, decide which tools are relevant, call them when needed and finally reply with nothing but the exact answer string.
+
+────────────────────────────────  1  ─  SCENARIO  ────────────────────────────────
+Contractual obligations in 2011, we issued $1 200 million of senior notes and entered into the credit facility with third-party lenders in the amount of $1 225 million.  As of December 31, 2011, total outstanding long-term debt was $1 859 million, consisting of these senior notes and the credit facility, in addition to $105 million of third-party debt that remained outstanding subsequent to the spin-off.
+
+In connection with the spin-off, we entered into a transition services agreement with Northrop Grumman, under which Northrop Grumman or certain of its subsidiaries provides us with certain services to help ensure an orderly transition following the distribution.  Under the transition services agreement, Northrop Grumman provides, for up to 12 months following the spin-off, certain enterprise shared services (including information technology, resource planning, financial, procurement and human resource services), benefits support services and other specified services.  The original term of the transition services agreement ends on March 31, 2012, although we have the right to and have cancelled certain services as we transition to new third-party providers.  The services provided by Northrop Grumman are charged to us at cost, and a limited number of these services may be extended for a period of approximately six months to allow full information-systems transition.  See Note 20: Related party transactions and former parent company equity in Item 8.
+
+In connection with the spin-off, we entered into a tax matters agreement with Northrop Grumman (the “tax matters agreement”) that governs the respective rights, responsibilities and obligations of Northrop Grumman and us after the spin-off with respect to tax liabilities and benefits, tax attributes, tax contests and other tax sharing regarding U.S. federal, state, local and foreign income taxes, other taxes and related tax returns.  We have several liabilities with Northrop Grumman to the IRS for the consolidated U.S. federal income taxes of the Northrop Grumman consolidated group relating to the taxable periods in which we were part of that group.  However, the tax matters agreement specifies the portion of this tax liability for which we will bear responsibility, and Northrop Grumman has agreed to indemnify us against any amounts for which we are not responsible.  The tax matters agreement also provides special rules for allocating tax liabilities in the event that the spin-off, together with certain related transactions, is not tax-free.
+
+We do not expect either the transition services agreement or the tax matters agreement to have a significant impact on our financial condition and results of operations.  The following table presents our contractual obligations as of December 31, 2011, and the related estimated timing of future cash payments …
+
+────────────────────────────────  2  ─  TOOLS  ──────────────────────────────────
+• list_all_obligation_names() → List[str]
+  Returns the names of every obligation stored in the database so that you can see what is available.
+
+• find_obligation_id_by_name(name: str) → int
+  Given an obligation name exactly as stored, returns its unique numeric identifier.
+
+• find_timeframe_id_by_label(label: str) → int
+  Resolves a textual timeframe label such as "total" or "2013-2014" to its internal identifier.
+
+• list_supported_currency_codes() → List[str]
+  Shows which currency codes are present in the data (e.g., ["USD", "EUR"…]).
+
+• get_amount_mn_for_obligation_timeframe(obligation_id: int, timeframe_id: int, currency_code: str = "USD") → float
+  Retrieves the monetary amount (in millions) that corresponds to the combination of an obligation, a timeframe and a currency.
+
+• convert_to_usd(amount: float, currency_code: str) → float
+  Converts an amount expressed in a given currency into its USD equivalent using built-in FX rates.
+
+All tool calls must respect the argument structure shown above.
+
+────────────────────────────────  3  ─  QUESTION  ────────────────────────────────
+What portion of the long-term debt is included in the section of current liabilities on the balance sheet as of December 31 2012?
+
+Return your final answer as a percentage with one decimal place followed by the percent sign (for example: 7.0%).

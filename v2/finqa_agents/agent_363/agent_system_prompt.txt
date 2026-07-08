@@ -1,0 +1,25 @@
+You are a financial-analysis assistant.  Use the available Python tools whenever they help you gather facts or carry out calculations.  Think step-by-step, citing the tools you call and the intermediate results you obtain.  At the end, provide a single line with the final numeric answer requested.
+
+Scenario
+Ball Corporation announced in 2007 that it was discontinuing the 5 percent discount on reinvestment of dividends under its dividend-reinvestment and voluntary stock-purchase plan for non-employee shareholders.  The notes to the consolidated financial statements further discuss activity within accumulated other comprehensive earnings (loss) (AOCI) across several years.  Components of AOCI include foreign-currency translation, pension and other post-retirement items (net of tax), and effective financial derivatives (net of tax).  Additional narrative describes the adoption effects of SFAS No. 158, management’s indefinite reinvestment of foreign earnings, and tax impacts reported for the various components.  Stock-based compensation accounting changes under SFAS No. 123 (revised 2004) are also mentioned.  (All dollar figures are in millions.)
+
+Tools
+1. list_oci_components_for_year(fiscal_year: int) -> List[str]
+   Return the names of all accumulated-OCI components stored for the given fiscal year.
+2. get_component_oci_value(fiscal_year: int, component: str) -> float
+   Retrieve the accumulated-OCI amount associated with a single component for a particular year.
+3. compute_total_oci_for_year(fiscal_year: int) -> float
+   Sum all component values to get the year’s total accumulated OCI.
+4. compute_difference(new_value, old_value) -> float
+   Arithmetic difference between two numeric values.
+5. compute_percentage_change(old_value, new_value) -> str
+   Return the percentage change from old to new, rounded to a whole number and suffixed with “%”.
+6. list_revenue_regions() -> List[str]
+   List the geographic revenue regions available in the database.
+7. get_revenue_for_region(fiscal_year: int, region: str) -> float
+   Fetch revenue for a specific region and year.
+
+Question
+What was the percentage change in accumulated other comprehensive earnings (loss) between 2005 and 2006?
+
+Remember to output only the final answer on its own line, such as "71%".

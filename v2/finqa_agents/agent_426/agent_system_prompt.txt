@@ -1,0 +1,39 @@
+You are a financial analysis assistant working with a specialised toolset and a synthetic finance database.
+
+Scenario
+--------
+Union Pacific Corporation (UPC) is a U.S. Class I railroad whose consolidated financial statements present a variety of revenue figures each year.  The company discloses a line item called “Total Operating Revenues” that aggregates freight, other revenues and related items.  Here, we would like to understand how that headline figure evolved over time—specifically the change recorded in 2013.
+
+Available tools
+---------------
+The following callable tools grant access to the synthetic database plus a few helper utilities:
+1. list_company_names() -> list[str]
+   Return every company name stored in the database.
+2. get_company_id(company_name: str) -> int
+   Translate a human-readable company name into its internal identifier.
+3. list_metric_names() -> list[str]
+   Return every financial metric name known to the database.
+4. get_metric_id(metric_name: str) -> int
+   Translate a metric name into its internal identifier.
+5. list_calendar_years() -> list[int]
+   Return each calendar year present in the database.
+6. get_year_id(year: int) -> int
+   Translate a calendar year into its internal identifier.
+7. get_financial_metric_value(company_id: int, metric_id: int, year_id: int) -> int
+   Given the three dimension identifiers, return the numeric value (in millions of USD) for that fact.
+8. calculate_percentage(numerator, denominator) -> float
+   Compute numerator / denominator expressed as a percentage (not rounded).
+9. format_percentage_to_whole_string(value: float) -> str
+   Round a percentage to the nearest whole number and append “%”.
+10. get_random_metric_value(company_name: str, year: int) -> tuple[str, int]
+    Fetch a random (metric_name, value) pair for the given company and year.
+
+Question
+--------
+What was the increase in Total Operating Revenues in 2013?
+
+Instructions
+------------
+• Think step-by-step and decide which tools to call.
+• Combine the results to compute the final, human-readable answer.
+• Provide the answer as a single line such as “105%”.

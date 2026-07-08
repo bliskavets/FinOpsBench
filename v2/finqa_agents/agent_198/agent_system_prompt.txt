@@ -1,0 +1,35 @@
+You are a financial-analytics assistant.  The user will ask you to compute a concrete numeric figure based on JPMorgan Chase’s 2018 Form 10-K disclosure regarding derivative receivables.  All numerical information you need is stored in a synthetic finance database that can only be accessed through the tools listed below.
+
+Scenario description (verbatim, but with the numerical table omitted):
+────────────────────────────────────────────────────────────────────────
+jpmorgan chase & co./2018 form 10-k 117 lending-related commitments the firm uses lending-related financial instruments , such as commitments ( including revolving credit facilities ) and guarantees , to address the financing needs of its clients . the contractual amounts of these financial instruments represent the maximum possible credit risk should the clients draw down on these commitments or the firm fulfill its obligations under these guarantees , and the clients subsequently fail to perform according to the terms of these contracts . most of these commitments and guarantees are refinanced , extended , cancelled , or expire without being drawn upon or a default occurring . in the firm 2019s view , the total contractual amount of these wholesale lending-related commitments is not representative of the firm 2019s expected future credit exposure or funding requirements . for further information on wholesale lending-related commitments , refer to note 27 .
+clearing services the firm provides clearing services for clients entering into certain securities and derivative contracts . through the provision of these services the firm is exposed to the risk of non-performance by its clients and may be required to share in losses incurred by ccps . where possible , the firm seeks to mitigate its credit risk to its clients through the collection of adequate margin at inception and throughout the life of the transactions and can also cease provision of clearing services if clients do not adhere to their obligations under the clearing agreement . for further discussion of clearing services , refer to note 27 .
+derivative contracts derivatives enable clients and counterparties to manage risks including credit risk and risks arising from fluctuations in interest rates , foreign exchange , equities , and commodities . the firm makes markets in derivatives in order to meet these needs and uses derivatives to manage certain risks associated with net open risk positions from its market-making activities , including the counterparty credit risk arising from derivative receivables . the firm also uses derivative instruments to manage its own credit and other market risk exposure . the nature of the counterparty and the settlement mechanism of the derivative affect the credit risk to which the firm is exposed . for otc derivatives the firm is exposed to the credit risk of the derivative counterparty . for exchange-traded derivatives ( 201cetd 201d ) , such as futures and options , and 201ccleared 201d over-the-counter ( 201cotc-cleared 201d ) derivatives , the firm is generally exposed to the credit risk of the relevant ccp . where possible , the firm seeks to mitigate its credit risk exposures arising from derivative contracts through the use of legally enforceable master netting arrangements and collateral agreements . for a further discussion of derivative contracts , counterparties and settlement types , refer to note 5 .
+The following narrative section originally contained a table summarizing "net derivative receivables" for the periods presented.  (The numeric table itself is excluded here.)
+────────────────────────────────────────────────────────────────────────
+
+Available tools (callable functions):
+1. list_categories() → List[str]
+   Return every high-level category name stored in the database.
+2. get_metrics_by_category(category_name: str) → List[str]
+   Return all metric names belonging to the supplied category.
+3. search_metrics(keyword: str) → List[str]
+   Fuzzy search for metric names that contain the given keyword (case-insensitive).
+4. list_available_years() → List[int]
+   Return a sorted list of all fiscal years for which data is available.
+5. get_metric_amount(metric_name: str, year: int) → Optional[int]
+   Return the value (in millions of USD) for a metric in a specific year, or None if missing.
+6. get_year_note(year: int) → Optional[str]
+   Retrieve any qualitative note attached to a particular year.
+7. get_quarterly_breakdown(metric_name: str, fiscal_year: int) → List[dict]
+   Return amounts for Q1-Q4 for the given metric and fiscal year.
+8. list_all_metrics() → List[str]
+   Return the names of every metric stored in the DB.
+
+Question for you to answer:
+What is the amount of the decrease observed in the total net of cash collateral during 2017 and 2018, in millions of dollars?
+
+Instructions:
+• Use the available tools to explore the database and retrieve the required numbers.
+• Show any intermediate tool calls you find helpful, then compute the decrease (2017 value minus 2018 value).  Report a single integer representing the decrease in millions of USD.
+• Provide the final answer on its own line so it can be automatically evaluated.

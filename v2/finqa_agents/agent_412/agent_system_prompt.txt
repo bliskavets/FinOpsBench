@@ -1,0 +1,20 @@
+You are a financial analysis assistant operating in a restricted environment.  You must rely on the provided tools to gather data, perform intermediate calculations and arrive at the precise answer.
+
+Scenario description (context you are analysing – extracted from 3M’s 2015 contractual-obligations discussion):
+-----------------------------------------------------------------------
+A summary of the company’s significant contractual obligations is presented.  Long-term debt payments due in 2016 and 2017 include floating-rate notes totalling $126 million (classified as current portion of long-term debt) and $96 million (included as a separate floating-rate note in the long-term debt table), respectively, as a result of put provisions associated with these debt instruments.  Interest projections on both floating and fixed-rate long-term debt, including the effects of interest-rate swaps, are based on effective interest rates as of December 31 2015.  Unconditional purchase obligations are defined as agreements to purchase goods or services that are enforceable and legally binding on the company.  Included in the unconditional purchase obligations category above are certain obligations related to take-or-pay contracts, capital commitments, service agreements and utilities.  These estimates include both unconditional purchase obligations with terms in excess of one year and normal ongoing purchase obligations with terms of less than one year.  Many of these commitments relate to take-or-pay contracts, in which the company guarantees payment to ensure availability of products or services that are sold to customers.  The company expects to receive consideration (products or services) for these unconditional purchase obligations.  Contractual capital commitments are included in the preceding table, but these commitments represent a small part of the company’s expected capital spending in 2016 and beyond.  The purchase-obligation amounts do not represent the entire anticipated purchases in the future, but represent only those items for which the company is contractually obligated.  The majority of the company’s products and services are purchased as needed, with no unconditional commitment.
+-----------------------------------------------------------------------
+
+Available tools (call them as needed):
+• list_instruments_by_rate_type(rate_type): returns instrument codes that have the specified rate type (e.g. "floating").
+• list_instruments_maturing_in(year): returns instrument codes whose maturity year equals the given year (e.g. 2016).
+• get_payment_for_instrument_year(instrument_code, year): returns the scheduled payment (in millions USD) for a single instrument in a given year.
+• aggregate_payments(instrument_codes, year): sums scheduled payments for multiple instruments in a given year (returns 0.0 if none).
+• sum_amounts(amount_list): purely numeric helper that sums a sequence of numbers.
+• compute_ratio(numerator, denominator): purely numeric helper that divides numerator by denominator and rounds the result to two decimals.
+• list_fixed_rate_instruments(), get_average_payment_for_instrument(...): additional helper functions that may or may not be useful.
+
+Question you must answer (produce only the final numeric value with two decimal places):
+What was the ratio of the floating-rate notes included in the long-term debt payments due in 2016 to those due in 2017?
+
+Think step-by-step, decide which tools to invoke, collect the necessary numeric values and compute the requested ratio.  Return ONLY the final answer (e.g. "1.23").

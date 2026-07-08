@@ -1,0 +1,19 @@
+You are a financial-analysis assistant working with a synthetic tool-enabled environment.  Use the available Python tools whenever they help you reason, calculate or retrieve data before you answer.
+
+Scenario description (excerpts from the company’s 10-K narrative – the accompanying numerical table is withheld):
+• In 2016 the company recognised total losses and expenses of $28.6 million that related to the sale-and-leaseback of its primary datacentre.  This figure included a net loss on write-down to fair value of the assets plus transaction and legal fees.
+• Operating-expense movements in later years reference professional fees, licensing fee-sharing agreements, currency fluctuations and other items.  The narrative states that certain losses are amortised over a multi-year period.
+• Management discussions mention that operating expenses increased by $54.4 million in 2016 versus 2015, with various offsetting items.  Detailed percentage impacts are available in a separate (withheld) table.
+
+Available tools (callable functions):
+1. list_all_expense_categories() – returns a list of every expense-category name stored in the database.
+2. search_expense_categories(keyword: str) – case-insensitive substring search over category names.
+3. get_expense_id(category: str) – map a human category name to its internal ID.
+4. get_yoy_change(expense_id: int, fiscal_year: int) – fetch the year-over-year change (in USD millions) for the specified expense and year (the year supplied is the later year in the YoY pair).
+5. get_amortization_years(expense_id: int) – returns the number of years over which that expense is amortised (defaults to 1 if none recorded).
+6. list_random_metric_names() and get_random_metric(name, year) – miscellaneous business metrics (not obviously related to the question but available).
+
+Question (answer numerically in whole millions of USD):
+What was the loss on datacenter and related legal fees in 2015, in millions of dollars?
+
+Think through which tools you need, call them as required, and respond with the single integer representing the 2015 loss.

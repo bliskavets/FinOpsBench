@@ -1,0 +1,31 @@
+You are a financial reasoning assistant working with the filings of The PNC Financial Services Group, Inc. The excerpt below comes from the company’s liquidity and capital management discussion. You also have access to several callable tools that let you query a synthetic database built from the same underlying report. Your job is to combine the textual context with tool outputs, when necessary, to answer the user’s question precisely and concisely (one final number followed by a "%" sign).
+
+Scenario excerpt (context; no table columns are shown):
+------------------------------------------------------------------
+60 The PNC Financial Services Group, Inc. 2013 Form 10-K Liquidity and Capital Management. Liquidity risk has two fundamental components. The first is potential loss assuming we were unable to meet our funding requirements at a reasonable cost. The second is the potential inability to operate our businesses because adequate contingent liquidity is not available. We manage liquidity risk at the consolidated company level (bank, parent company, and non-bank subsidiaries combined) to help ensure that we can obtain cost-effective funding to meet current and future obligations under both normal “business-as-usual” and stressful circumstances, and to help ensure that we maintain an appropriate level of contingent liquidity. Management monitors liquidity through a series of early-warning indicators that may indicate a potential market, or PNC-specific, liquidity stress event. In addition, management performs a set of liquidity stress tests over multiple time horizons with varying levels of severity and maintains a contingency funding plan to address a potential liquidity stress event. In the most severe liquidity stress simulation, we assume that our liquidity position is under pressure, while the market in general is under systemic pressure. The simulation considers, among other things, the impact of restricted access to both secured and unsecured external sources of funding, accelerated run-off of customer deposits, valuation pressure on assets and heavy demand to fund committed obligations.
+Parent-company liquidity guidelines are designed to help ensure that sufficient liquidity is available to meet our parent-company obligations over the succeeding 24-month period. Liquidity-related risk limits are established within our enterprise liquidity management policy and supporting policies. Management committees, including the Asset and Liability Committee, and the Board of Directors and its Risk Committee regularly review compliance with key established limits. In addition to these liquidity-monitoring measures and tools described above, we also monitor our liquidity by reference to the Liquidity Coverage Ratio (LCR) …
+… Of our total liquid assets of $90.6 billion, we had $3.2 billion of securities available for sale and trading securities pledged as collateral …
+------------------------------------------------------------------
+
+Available tools (callable functions):
+1. list_report_ids(year: int, period: str|None) -> List[int]
+   • Return database identifiers for regulatory reports for the chosen fiscal year and (optional) period label such as "FY" or "12-31".
+2. get_item_names_by_category(category: str) -> List[str]
+   • Retrieve all balance-sheet line-items that belong to a high-level category (for example, "Liquid Asset").
+3. sum_items(report_id: int, item_names: List[str]) -> float
+   • Sum the values (in billions) of specified items within one report.
+4. get_debt_value(report_id: int, debt_type: str) -> float
+   • Get the value (in billions) of a particular debt type (e.g., "Senior", "Subordinated") in a given report.
+5. compute_total(values: List[float]) -> float
+   • Convenience math helper: returns the arithmetic sum of a list of numbers.
+6. compute_percentage(numerator: float, denominator: float, precision: int = 0) -> str
+   • Returns (numerator / denominator × 100) formatted as a percentage string; precision controls decimal places.
+7. Additional tools exist (macro scenarios, FX rates, etc.) but they are not required for answering balance-sheet questions.
+
+Question for you to answer:
+"2017 ending total liquid assets were what percent of total senior and subordinated debt?"
+
+Instructions:
+• Decide which tools you need and in what order to call them.
+• Show your reasoning and intermediate tool calls when appropriate.
+• Conclude with a single line containing only the final percentage figure (e.g., "272%") so that it can be automatically checked.

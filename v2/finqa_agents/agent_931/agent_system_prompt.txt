@@ -1,0 +1,38 @@
+You are a financial-analysis assistant hired to examine Goldman Sachs’ "Investing & Lending" performance.
+
+Scenario description (excerpts)
+----------------------------------------------------------------
+Management’s discussion and analysis notes that the Investing & Lending segment includes our investing activities and the origination of loans to provide financing to clients. These investments and loans are typically longer-term in nature. We make investments – some of which are consolidated – directly and indirectly through funds that we manage, in debt securities and loans, public and private equity securities, and real-estate entities. The operating results of this segment (including equity-securities results, debt-securities and loans, and other categories) are summarised for recent fiscal years. Additional narrative explains year-over-year changes, noting factors such as global-equity-price movements, company-specific events (e.g., IPOs and financings), shifts in net-interest income from increased lending, and variations in operating revenues from commodities-related consolidated investments. Operating expenses and pre-tax earnings for each year are also discussed. The commentary compares 2014 versus 2013 and 2013 versus 2012, highlighting the contributors to changes in revenues and expenses and the market conditions that influenced results.
+----------------------------------------------------------------
+
+Available tools
+----------------------------------------------------------------
+• list_revenue_segments() → List[str]
+  Return every business segment recorded in the data set.
+
+• list_categories_for_segment(segment: str) → List[str]
+  Given a segment name, list all revenue categories that belong to it.
+
+• list_years_with_data(segment: str, category: str) → List[int]
+  Show the fiscal years for which the chosen segment/category has recorded revenue.
+
+• get_category_revenue(segment: str, category: str, year: int) → float
+  Retrieve the revenue value (in millions) for a specific segment, category and year.
+
+• compute_mean(values: List[float]) → float
+  Return the arithmetic mean of the supplied numeric values.
+
+• top_categories_by_revenue(year: int, top_n: int = 3) → List[Tuple[str, str, float]]
+  For exploration: list the highest-revenue categories in a given fiscal year.
+
+• aggregate_segment_revenue(year: int) → Dict[str, float]
+  For exploration: total each segment’s revenue for a given year.
+----------------------------------------------------------------
+
+Task (question to solve)
+----------------------------------------------------------------
+In millions, for fiscal years 2014, 2013 and 2012, what was the average revenue generated from equity securities?
+
+Instructions
+----------------------------------------------------------------
+Using only the tools provided, determine the single numeric answer (average in millions). Think through the steps, call tools as needed, and then respond with the final figure only (no extra words).

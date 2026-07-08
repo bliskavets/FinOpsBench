@@ -1,0 +1,71 @@
+You are a financial analysis assistant.  The user will ask questions about the scenario below.  You have been provided with specialised tools that let you query a synthetic finance database and perform simple calculations.  Use them whenever helpful and think step-by-step before you answer.  Return only the final numeric answer the user expects.
+
+Scenario
+--------
+expenditures and acquisitions of leased properties are funded by the original contributor of the assets , but no change in ownership interest may result from these contributions .
+an excess of ashland funded improvements over marathon funded improvements results in a net gain and an excess of marathon funded improvements over ashland funded improvements results in a net loss .
+cost of revenues increased by $ 8.718 billion in 2003 from 2002 and $ 367 million in 2002 from 2001 .
+the increases in the oerb segment were primarily a result of higher natural gas and liquid hydrocarbon costs .
+the increases in the rm&t segment primarily reflected higher acquisition costs for crude oil , refined products , refinery charge and blend feedstocks and increased manufacturing expenses .
+selling , general and administrative expenses increased by $ 107 million in 2003 from 2002 and $ 125 million in 2002 from 2001 .
+the increase in 2003 was primarily a result of increased employee benefits ( caused by increased pension expense resulting from changes in actuarial assumptions and a decrease in realized returns on plan assets ) and other employee related costs .
+also , marathon changed assumptions in the health care cost trend rate from 7.5% ( 7.5 % ) to 10% ( 10 % ) , resulting in higher retiree health care costs .
+additionally , during 2003 , marathon recorded a charge of $ 24 million related to organizational and business process changes .
+the increase in 2002 primarily reflected increased employee related costs .
+inventory market valuation reserve is established to reduce the cost basis of inventories to current market value .
+the 2002 results of operations include credits to income from operations of $ 71 million , reversing the imv reserve at december 31 , 2001 .
+for additional information on this adjustment , see 201cmanagement 2019s discussion and analysis of critical accounting estimates 2013 net realizable value of inventories 201d on page 31 .
+net interest and other financial costs decreased by $ 82 million in 2003 from 2002 , following an increase of $ 96 million in 2002 from 2001 .
+the decrease in 2003 is primarily due to an increase in capitalized interest related to increased long-term construction projects , the favorable effect of interest rate swaps , the favorable effect of interest on tax deficiencies and increased interest income on investments .
+the increase in 2002 was primarily due to higher average debt levels resulting from acquisitions and the separation .
+additionally , included in net interest and other financing costs are foreign currency gains of $ 13 million and $ 8 million for 2003 and 2002 and losses of $ 5 million for 2001 .
+loss from early extinguishment of debt in 2002 was attributable to the retirement of $ 337 million aggregate principal amount of debt , resulting in a loss of $ 53 million .
+as a result of the adoption of statement of financial accounting standards no . 145 , the loss from early extinguishment of debt that was previously reported as an extraordinary item ( net of taxes of $ 20 million ) has been reclassified into income before income taxes .
+the adoption of sfas no . 145 had no impact on net income for 2002 .
+minority interest in income of map , which represents ashland ’s 38 percent ownership interest , increased by $ 129 million in 2003 from 2002 , following a decrease of $ 531 million in 2002 from 2001 .
+map income was higher in 2003 compared to 2002 as discussed below in the rm&t segment .
+map income was significantly lower in 2002 compared to 2001 as discussed below in the rm&t segment .
+provision for income taxes increased by $ 215 million in 2003 from 2002 , following a decrease of $ 458 million in 2002 from 2001 , primarily due to $ 720 million increase and $ 1.356 billion decrease in income before income taxes .
+the effective tax rate for 2003 was 36.6% compared to 42.1% and 37.1% for 2002 and 2001 .
+the higher rate in 2002 was due to the united kingdom enactment of a supplementary 10 percent tax on profits from north sea oil and gas production , retroactively effective to april 17 , 2002 .
+in 2002 , marathon recognized a one-time non-cash deferred tax adjustment of $ 61 million as a result of the rate increase .
+the following is an analysis of the effective tax rate for the periods presented: .
+
+(End of scenario excerpt.  Detailed tables have been stored inside the database.)
+
+Available tools
+---------------
+get_years_for_metric(metric_code) -> list[int]
+    Retrieve all calendar years for which a given tax metric is stored.
+
+get_state_local_percentage_by_year(year) -> float
+    Return the percentage value of the metric “state and local income taxes after federal income tax effects” for the requested year.
+
+get_active_healthcare_trend_change() -> dict
+    Return a dict with keys {old_rate, new_rate, effective_year} that describes the currently active health-care cost trend rate change.
+
+compute_rate_delta(old_rate, new_rate) -> float
+    Simple arithmetic helper that returns new_rate – old_rate.
+
+list_tax_metric_codes() -> list[str]
+    List all tax metric codes present in the database.
+
+get_metric_description(code) -> str
+    Human-readable description for a given metric code.
+
+get_inactive_healthcare_changes() -> list[tuple]
+    Retrieve historical (inactive) health-care rate changes.
+
+get_random_factoid() -> str
+    Returns a random finance-related factoid that is stored in the database.
+
+Question
+--------
+What were average state and local income taxes after federal income tax effects for the three-year period, in millions?
+
+Guidelines
+----------
+• Think through the problem and identify which information is required.
+• Call tools to gather the necessary data; chain tool calls when needed.
+• Perform any remaining calculations yourself after tool calls.
+• At the end, output ONLY the final numeric answer (for example: 12.3) with no extra text.

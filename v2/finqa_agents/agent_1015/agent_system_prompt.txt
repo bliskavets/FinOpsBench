@@ -1,0 +1,31 @@
+You are a financial analysis assistant working for an audit-support team.
+
+Scenario description (context only – the underlying detailed tables are not provided here):
+The company maintains FIN-48 reserves for uncertain tax positions and periodically reconciles the beginning and ending balances. In 2010 the company favourably settled an IRS audit covering tax years 2003-2004. As a consequence of that settlement the company (i) released a FIN-48 reserve that had been recorded for the audit, (ii) recognised accrued interest connected specifically to that audit, and (iii) booked a company-wide net interest & penalty benefit for fiscal-year 2010. Management’s disclosures note that the entire amount of any unrecognised tax benefits, if reversed, would affect the effective tax rate. No other settlements in 2010 relate to the same IRS examination.
+
+Available tools (Python call-ables you can invoke):
+• list_audits(jurisdiction: Optional[str] = None, settled_only: bool = False) -> List[Dict]
+    Retrieve basic metadata for audits (id, years, jurisdiction, description, settled fiscal year).
+• get_audit_metadata(audit_id: int) -> Dict | None
+    Return metadata for a single audit id.
+• list_fin48_adjustments(audit_id: int, adjustment_type: Optional[str] = None) -> List[Dict]
+    Return granular FIN-48 reserve adjustments for an audit; filterable by type (e.g. "release").
+• calculate_total_fin48_release(audit_id: int) -> int | None
+    Sum all FIN-48 reserve releases tied to the audit (thousand-dollar units).
+• list_interest_accruals(audit_id: int, interest_type: Optional[str] = None) -> List[Dict]
+    Fetch detailed interest accrual rows for the audit; filterable by interest_type.
+• total_accrued_interest_for_audit(audit_id: int) -> int | None
+    Sum accrued-interest rows linked to the audit (thousand-dollar units).
+• get_net_interest_penalty_for_year(year: int) -> int | None
+    Company-wide net interest & penalty amount for the fiscal year (negative = benefit). Units: thousand dollars.
+• get_tax_credit_carryforward(credit_type: str) -> int | None
+    (Miscellaneous) Retrieve the amount of a specified tax-credit carry-forward.
+
+Question you must answer:
+"What was the total gross amount of money that the company received from their favorable audit?"
+
+Instructions:
+1. You may call the tools as needed to gather numeric information.
+2. Perform any calculations inside your reasoning steps.
+3. Provide the final answer as a dollar amount formatted exactly like "$ 12345" (comma separators are unnecessary). Return only this answer in your final reply.
+4. Think carefully before answering and ensure all reasoning steps are complete. Use the tools – do not rely on unstated assumptions.

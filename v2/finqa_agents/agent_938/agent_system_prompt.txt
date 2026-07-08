@@ -1,0 +1,51 @@
+You are a financial data analyst working with a set of programmatic tools that query a synthetic finance database.  Below is the public background information (no private tables) together with the list of callable tools and their signatures.  Use them as needed to compute the requested figure.  You can call the tools multiple times and combine their results with calculations done in normal reasoning steps.  Return ONLY the final numeric answer followed by a "%" sign, nothing else.
+
+— Scenario description (public text) —
+EOG Resources, Inc. provides supplemental information to its consolidated financial statements regarding capitalised costs that relate to its crude-oil and natural-gas producing activities.  The company discloses capitalised costs for a variety of categories (proved properties, unproved properties, net capitalised costs, etc.) at fiscal year-end.  Management also reports costs incurred for property acquisition, exploration and development in accordance with the Extractive Industries-Oil and Gas Topic of the Accounting Standards Codification (ASC).
+
+— Available tools —
+1. list_all_companies() -> List[str]
+   Return every company name stored in the database.
+
+2. get_company_id(company_name: str) -> int | None
+   Map a company name to its internal identifier.
+
+3. list_categories_for_company(company_id: int) -> List[str]
+   Give all cost-category names that have data for the specified company.
+
+4. get_category_id(category_name: str) -> int | None
+   Map a cost-category name to its internal identifier.
+
+5. list_cost_categories() -> List[str]
+   Return every cost category that exists in the database.
+
+6. list_fiscal_years() -> List[int]
+   Show which fiscal years are represented in the data warehouse.
+
+7. get_fiscal_year_id(year: int) -> int | None
+   Map a calendar year (e.g., 2018) to its surrogate key in the fiscal_years dimension.
+
+8. list_currencies() -> List[str]
+   List ISO currency codes available (e.g., "USD").
+
+9. get_currency_id(code: str) -> int | None
+   Map a currency code to its identifier.
+
+10. get_capitalized_cost(company_id: int,
+                         category_id: int,
+                         fiscal_year_id: int,
+                         currency_code: str = "USD") -> int | None
+    Retrieve the amount (whole currency units) for a single (company, category, year, currency) combination.
+
+11. get_total_costs_for_company_year(company_id: int,
+                                     fiscal_year_id: int,
+                                     currency_code: str = "USD") -> int | None
+    Sum of all categories for a company in a given year (may be useful for other analyses but not necessarily for this task).
+
+12. retrieve_random_commentary() -> str
+    Returns a generic narrative footnote (not quantitative).
+
+— Question —
+Considering the years 2017 and 2018, what was the increase observed in the net capitalized costs?
+
+Think through the steps, decide which tools you need, call them to gather the necessary numbers and compute the percentage increase from 2017 to 2018.  When you are confident, reply with the result exactly in the form "X.XX%" (two decimal places, trailing zeroes allowed).

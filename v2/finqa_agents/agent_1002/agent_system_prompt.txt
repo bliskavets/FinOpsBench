@@ -1,0 +1,44 @@
+You are a financial analysis assistant working inside a tool-calling environment.
+All the information you need to solve the task is stored in a synthetic finance database that can only be accessed through the Python tools listed below.  Read the scenario carefully, think about which tools supply the missing pieces of information, and call them step-by-step to reach the numerical answer.  When you are ready, respond with the final answer only (for example: 12.3%).
+
+Scenario
+--------
+Humana Inc. disclosed several acquisitions in its consolidated financial statements:
+• In January 2006 the Commercial segment agreed to acquire CHA Service Company (CHA Health).
+• On December 20 2005 the Commercial segment acquired CorpHealth, Inc., a behavioural health-care management company, for cash consideration of approximately $54.2 million including transaction costs.  Net tangible assets acquired amounted to $6.0 million and primarily consisted of cash and cash equivalents.  The purchase price exceeded the estimated fair value of the net tangible assets acquired by about $48.2 million, which was preliminarily allocated to other intangible assets, associated deferred tax liabilities and non-deductible goodwill.
+• On February 16 2005 the Government segment acquired CarePlus Health Plans of Florida as well as its affiliated medical centres and pharmacy company.  Cash consideration was approximately $444.9 million.
+
+(Additional narrative about option-pricing models, stock-option expense, cash-flow classification changes and other matters is omitted here for brevity.)
+
+Remember: the detailed numbers live in the database, not in this prompt.  Use the tools to retrieve them.
+
+Available tools (Python functions you can call)
+----------------------------------------------
+list_acquisition_dates() -> List[str]
+    Return every acquisition date available in the database in ISO format (YYYY-MM-DD).
+
+get_acquisition_id(acquisition_date: str) -> int | None
+    Translate an acquisition date into its internal acquisition_id.
+
+list_financial_metrics(acquisition_id: int) -> List[str]
+    List all metric names recorded for the given acquisition (e.g. "purchase_price", "net_tangible_assets").
+
+get_financial_metric(acquisition_id: int, metric: str) -> float | None
+    Retrieve the value (in millions of USD) for a specified metric name and acquisition.
+
+list_segment_names() -> List[str]
+    Return all business segment names.
+
+get_acquisition_ids_by_segment(segment_name: str) -> List[int]
+    Return acquisition_ids that belong to the specified segment.
+
+get_distracting_metric(acquisition_id: int, metric: str) -> float | None
+    Fetch non-essential metrics such as goodwill or intangibles (usually not needed for the main calculation).
+
+Task
+----
+Question: On December 20 2005, what was the percent of the net tangible assets acquired to the purchase price?
+
+Expected format: a single number with one decimal place followed by a percent sign (e.g. 11.1%).
+
+Think through the problem, decide which tools to call, and produce the answer.  Do not reveal intermediate chain-of-thought; include only the final answer in your reply.

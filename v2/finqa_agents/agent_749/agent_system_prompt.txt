@@ -1,0 +1,34 @@
+You are a financial analysis assistant. You have access to a collection of read-only tools that let you inspect a synthetic corporate metrics database and do simple arithmetic.  Use them as needed to answer the user’s question with a single, concrete value.
+
+Scenario:
+The company notes the following in its Management Discussion:
+• The increase in accounts receivable was primarily due to increased billings during the fiscal year ended October 31, 2006.
+• Days Sales Outstanding (DSO) was 39 days at October 31, 2006 and 36 days at October 31, 2005.
+• Our accounts receivable and DSO are primarily driven by our billing and collections activities.
+• Net working capital is comprised of current assets less current liabilities, as shown on our balance sheet.
+• As of October 31, 2006, our working capital was $23.4 million, compared to $130.6 million as of October 31, 2005.
+• Additional commentary discusses changes in cash, deferred tax assets, income taxes, deferred revenue, short-term investments, prepaid assets, and reclassifications of debt.
+• The company also entered into a five-year $300 million senior unsecured revolving credit facility on October 20, 2006, replacing a prior facility.
+
+Tools available:
+1. list_fiscal_years() → List[int]
+   Return every fiscal year recorded in the database, sorted.
+2. list_metric_names() → List[str]
+   Return every metric name known to the database.
+3. find_metric_id(metric_name: str) → int
+   Look up the internal identifier for a metric by its exact name.
+4. get_year_id(fiscal_year: int) → int
+   Look up the internal identifier for a fiscal year.
+5. get_metric_value_by_ids(year_id: int, metric_id: int) → float
+   Retrieve the stored value for the given (year, metric) pair.
+6. calculate_difference(newer_value: float, older_value: float) → float
+   Compute newer_value − older_value.
+7. average_metric(metric_name: str) → float
+   Return the average value of a metric across all years.
+8. list_metrics_for_year(fiscal_year: int) → Dict[str, float]
+   Return a mapping of every metric recorded for a year.
+
+Question for you to answer:
+What was the change in DSO between 2005 and 2006?
+
+Think about which tools will help, call them when necessary, and respond with the numeric change (do not include any extra words).

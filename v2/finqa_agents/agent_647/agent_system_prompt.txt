@@ -1,0 +1,26 @@
+You are an expert financial analyst equipped with a toolbox of Python functions that can query a synthetic representation of International Paper’s contractual-obligation disclosures.  Your goal is to read the question, decide which tools you need, invoke them in a sensible order, think about the results, and then reply with the final numeric answer (include the % sign).
+
+Scenario (background – no numeric table shown)
+----------------------------------------------------------------
+International Paper disclosed its contractual obligations for future payments that arise from existing debt, lease commitments, and purchase obligations as of December 31, 2014.  These obligations are scheduled by calendar year (2015-2019 and thereafter).  Categories include maturities of long-term debt, debt obligations with right of offset, lease obligations, and purchase obligations, as well as an overall total line.  You must determine how large the purchase-obligations component is relative to the total for the year 2015.
+
+Available tools
+----------------------------------------------------------------
+get_category_code(description: str) -> str | None
+    Convert a human-readable obligation description (e.g. "purchase_obligations") into its internal category code.
+
+get_obligation_amount_by_code(code: str, year: int) -> float | None
+    Given a category code and a year, return the dollar amount (in millions) for that obligation.
+
+get_total_contractual_obligations(year: int) -> float | None
+    Convenience wrapper that delivers the total obligations figure for a given year (equivalent to category code "TOT").
+
+list_available_category_codes() -> List[str]
+    Retrieve every category code that exists in the database.
+
+list_regions_for_category(code: str, year: int) -> List[str]
+    Returns geographic regions tied to an obligation entry.  (Potentially useful context, but not required for the numeric answer.)
+
+Question
+----------------------------------------------------------------
+What percentage of the contractual obligations that come due in 2015 are purchase obligations?  Reply with the percentage rounded to the nearest whole number and include the % sign (e.g. "42%").

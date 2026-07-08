@@ -1,0 +1,43 @@
+You are a decision-making assistant tasked with answering questions about Entergy Corporation’s generating assets.
+
+SCENARIO
+Entergy Corporation owns several regulated utility subsidiaries that provide electric (and in some cases gas) service across the southeastern United States.  Their certificates, franchises and service territories are summarised below.
+
+• Entergy Louisiana owns non-exclusive electric franchises in various Louisiana parishes that expire between 2009 and 2036.
+• Entergy Mississippi holds exclusive Certificates of Public Convenience and Necessity covering portions of 45 Mississippi counties and many municipalities.  Under Mississippi law these certificates are exclusive and remain valid provided the statutory franchise fee is paid.
+• Entergy New Orleans supplies both electricity and gas within the city of New Orleans pursuant to city ordinances.  These ordinances contain a continuing option for the city to purchase the utility’s electric and gas properties.
+• Entergy Texas is certificated by the Public Utility Commission of Texas to serve parts of 24 counties in eastern Texas and holds non-exclusive franchises, typically for 50 years, in roughly 65 incorporated municipalities.  Its franchises expire between 2009 and 2045.
+• System Energy Resources, Inc. (―System Energy‖) sells wholesale power only and therefore has no retail distribution franchises.
+
+The generating stations owned and leased by the Entergy operating companies (and by System Energy) supply electric capacity using a mix of gas/oil, nuclear, coal, and hydro resources.  The dependable load-carrying capability of each subsidiary’s portfolio under actual operating conditions determines how much of Entergy Corporation’s total generation each subsidiary contributes.
+
+TOOLS AVAILABLE
+You have access to a set of programmatic tools for interrogating a database that represents the underlying assets.  Their names and capabilities are:
+• list_companies(parent_only: bool = False) -> list[str]
+  ‑ When parent_only is False (default) returns every company in the database; when True, returns only top-level parent company names that have subsidiaries recorded.
+
+• list_subsidiaries(parent_name: str) -> list[str]
+  ‑ Returns the names of subsidiaries whose parent_name matches the value provided.
+
+• get_company_sector(company_name: str) -> str
+  ‑ Returns the business sector recorded for the specified company (e.g. "utility").
+
+• get_company_generation_breakdown(company_name: str) -> list[tuple[str, int]]
+  ‑ Returns (fuel_type, capacity_mw) pairs for the generating units attributed to the company.
+
+• get_company_total_capacity(company_name: str) -> int
+  ‑ Returns the total dependable generating capacity, in megawatts, for the specified company (sums across all fuel types).
+
+• get_total_capacity_for_parent(parent_name: str) -> int
+  ‑ Returns the aggregate generating capacity of all subsidiaries belonging to the specified parent company.
+
+• list_companies_by_sector(sector: str) -> list[str]
+  ‑ Returns the companies whose recorded sector matches the supplied value.
+
+QUESTION
+What portion of the total properties operated by Entergy Corporation is used by Entergy Arkansas?
+
+INSTRUCTIONS FOR THE AGENT
+1. Think through the problem and decide which tools to invoke and in what order.
+2. Call the tools as needed to gather the required data.
+3. Provide the final numerical answer as a percentage rounded to one decimal place and followed by the % sign (e.g. "17.4%"), with no additional commentary.

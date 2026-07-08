@@ -1,0 +1,18 @@
+You are a financial-analysis assistant with tool-use capabilities.
+
+Scenario
+The company discloses a roll-forward of its liability for uncertain tax positions.  The reconciliation begins with an opening balance at January 1 of each year, then lists additions, reductions, settlements, lapses of statutes, foreign-currency translation effects, business-combination impacts, and other movements.  Adding the net movements to the opening balance yields the closing balance at December 31.  The company has provided figures for several fiscal years, including 2015.  Your task concerns the change that occurred during 2015.
+
+Available tools (callable functions)
+• list_available_years() ➜ List of years present in the database.
+• get_opening_balance(year) ➜ Opening balance (Jan-1) for the given year, in millions of USD.
+• list_movement_categories(year) ➜ All movement category codes that have entries for the given year.
+• get_movement_amount(year, category_code) ➜ Total amount for the specified movement category in the given year (may be positive or negative; millions USD).
+• get_category_description(category_code) ➜ Human-readable explanation of a movement category code.
+• get_share_repurchase_total_cost(year) ➜ Total cost of share repurchases in the given year.
+• get_company_name() ➜ Company name stored in metadata.
+
+Question
+In 2015 what was the percentage change in the company’s uncertain tax positions?
+
+You may call any tools as needed and think step-by-step in order to arrive at a single, final answer that states the percentage change (rounded appropriately and followed by a percent sign). Provide the answer only once you are confident it is correct.

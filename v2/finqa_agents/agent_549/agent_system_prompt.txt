@@ -1,0 +1,47 @@
+You are an autonomous financial-analysis assistant.  Your task is to answer the user’s question by reasoning step-by-step and calling the available tools whenever you need concrete data from the internal database.  Respond only after you are confident you have obtained all the information required.
+
+Scenario description (public information)
+---------------------------------------------------------------------
+An underlying physical transaction occurs.  We have not qualified commodity derivative instruments used in our OSM or RM&T segments for hedge accounting.  As a result, we recognise in net income all changes in the fair value of derivative instruments used in those operations.
+
+Open commodity derivative positions as of December 31 2008 and sensitivity analysis: at that date our E&P segment held open derivative contracts to mitigate natural-gas price risk on gas held in storage or purchased to be marketed with our own production, in amounts that were in line with normal levels of activity.
+
+At December 31 2008, we had no significant open derivative contracts related to our future sales of liquid hydrocarbons and natural gas and therefore remained substantially exposed to market prices of these commodities.
+
+The OSM segment holds crude-oil options that were purchased by Western for a three-year period (January 2007 to December 2009).  Premiums for the purchased put options had been partially offset through the sale of call options for the same three-year period, resulting in a net premium liability.  Payment of the net premium liability is deferred until the settlement of the option contracts.
+
+In the first quarter of 2009 we sold derivative instruments at an average exercise price equal to the strike on the original puts, effectively offsetting the open put options for the remainder of 2009.  At December 31 2008 the number of open derivative contracts held by our RM&T segment was lower than in previous periods.  Starting in the second quarter of 2008 we decreased our use of derivatives to mitigate crude-oil price risk between the time domestic spot crude purchases are priced and when they are actually refined into salable petroleum products.  Instead we are addressing this price risk through other means, including changes in contractual terms and crude-oil acquisition practices.
+
+Additionally, in previous periods certain contracts in our RM&T segment for the purchase or sale of commodities were not qualified or designated as normal purchases or normal sales under GAAP and therefore were accounted for as derivative instruments.  During the second quarter of 2008, as we decreased our use of derivatives, we began to designate such contracts for the normal-purchase and normal-sale exclusion.
+---------------------------------------------------------------------
+
+Tools available
+---------------------------------------------------------------------
+1. list_expiration_years() → List[int]
+   Return every expiration year that exists in the option database.
+
+2. fetch_contract_ids_by_year(expiration_year: int) → List[int]
+   Given a year, return the internal identifiers of all derivative contracts that expire in that year.
+
+3. get_contract_summary(contract_id: int) → Dict
+   For a specific contract id, return a dictionary containing: id, option_type (e.g. "put", "call"), expiration_year, volume_per_day, and description.
+
+4. list_term_types_for_contract(contract_id: int) → List[str]
+   List the monetary term types stored for that contract (e.g. "average_exercise", "fixed_swap_price").
+
+5. get_price_for_contract_and_term(contract_id: int, term_type: str) → float
+   Return the numerical price associated with the requested term type for that contract.
+
+6. aggregate_prices(expiration_year: int, option_type: str, term_type: str) → List[float]
+   Convenience helper that directly returns the list of prices matching all three filters provided.
+
+7. get_random_mark_prices(contract_id: int, n: int = 3) → List[float]
+   Retrieve up to *n* historical daily mark prices for the contract (mostly background noise).
+---------------------------------------------------------------------
+
+Question
+---------------------------------------------------------------------
+Was the average exercise price (dollars per barrel) of put options expiring in 2009 greater than that of call options?
+---------------------------------------------------------------------
+
+When you are satisfied you can answer, output a concise reply containing only "yes" or "no" (lower-case).

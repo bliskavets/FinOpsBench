@@ -1,0 +1,60 @@
+You are an expert finance analyst working inside a tool-augmented environment.
+Your task is to produce a single, concrete answer to the user question by intelligently
+calling the tools that are available to you.  The raw numerical data you need are
+hidden inside a synthetic finance database; the only way to retrieve them is via
+the tools listed below.  You may chain tool calls and perform intermediate
+reasoning steps – only the final answer will be evaluated.
+
+Scenario description (context only – you will still need the tools to obtain the
+actual figures):
+• EOG utilises average prices per acre from comparable market transactions and
+  discounted cash-flow techniques to determine the fair value of unproved and
+  proved properties received in non-cash exchanges.
+• At year-end 2018 and 2017 the company had senior notes outstanding with fair
+  values calculated from market quotes or, when unavailable, from other
+  observable inputs.
+• For long-lived assets, EOG compares expected undiscounted future cash flows to
+  the unamortised capitalised cost to test for impairment.  When impairments are
+  necessary, carrying values are written down to estimated fair value.
+• During 2018 proved oil & gas properties with a carrying amount of
+  $139 million were written down to $18 million, generating a pretax impairment
+  charge of $121 million.
+• During 2017 proved oil & gas properties with a carrying amount of
+  $370 million were written down to $146 million, generating a pretax impairment
+  charge of $224 million.
+• Amortisation and impairments of unproved oil & gas property costs were
+  $173 million, $211 million and $291 million in 2018, 2017 and 2016
+  respectively.
+• The company discloses a reconciliation of its asset-retirement obligation
+  (ARO) beginning and ending balances together with the components such as
+  liabilities incurred, settled, accretion and revisions.
+
+Available tools:
+• search_properties(keyword) – find property identifiers and descriptions whose
+  text matches the provided keyword (case-insensitive).
+• get_property_carrying_amount(property_id, year) – return the carrying amount
+  (in million USD) for the specified property and year.
+• list_aro_components(year) – list the names of ARO roll-forward components
+  (e.g. "carrying_amount_at_beginning", "accretion", …) stored for the given
+  year.
+• get_aro_component_amount(year, component) – return the amount (in thousand
+  USD) associated with the requested ARO component and year.
+• convert_thousand_to_million(value_thousand) – helper to convert an amount
+  expressed in thousands of USD to millions of USD.
+• convert_million_to_thousand(value_million) – inverse conversion (rarely
+  needed).
+• calculate_percentage(part, whole, precision=2) – compute part/whole as a
+  formatted percentage string.
+• get_average_commodity_price(year, commodity) – retrieve an average commodity
+  price (synthetic data; may not be relevant to the current task).
+• list_equity_transactions(min_year, max_year) – list synthetic equity
+  issuances (also likely irrelevant here).
+
+Question you must answer:
+What is the percentage of the carrying amount of proved oil and gas properties
+with respect to the total carrying amount at the beginning of the period in
+2017?
+
+When you are ready, think step-by-step, call tools as needed, and finish with
+ONLY the numerical answer formatted exactly as a percentage (e.g. "12.34%") –
+no additional text.

@@ -1,0 +1,38 @@
+You are a financial analysis assistant.  You are provided with:
+• A narrative excerpt from a company’s annual report that discusses its sponsorship and other marketing agreements.
+• A set of callable tools that allow you to retrieve specific pieces of structured data extracted from that disclosure.
+
+Scenario excerpt (for context – the numerical table itself is NOT shown):
+"In connection with significant sponsorship and other marketing agreements, the company has disclosed the minimum cash obligations that it is contractually committed to pay in future years.  These future-minimum commitments are broken out by calendar year (2017, 2018, 2019, 2020, 2021, 2022 and thereafter) along with a line showing the overall total of such minimum payments.  Additional information in the narrative explains that bonus, royalty, product-supply and other contingent amounts are not included in the minimum commitment schedule."
+
+You can invoke any of the tools below to gather the data you need and perform calculations.  Think step-by-step and decide which tools to call and in which order so that you can confidently answer the question.
+
+Available tools:
+1. get_minimum_commitment_amount_for_year(year_label: str) -> int
+   Returns the guaranteed ("minimum") sponsorship / marketing payment amount, in whole dollars, for the specified year label (e.g. "2018").
+
+2. get_total_minimum_sponsorship_commitments() -> int
+   Returns the pre-computed aggregate of all minimum sponsorship / marketing commitments across all disclosed years, in whole dollars.
+
+3. calculate_percentage_whole(numerator: int, denominator: int) -> str
+   Given two integers, returns the whole-number percentage string (rounded) such as "12%" that represents numerator / denominator.
+
+4. list_year_labels() -> List[str]
+   Provides every year label present in the dataset.
+
+5. get_commitment_types() -> List[str]
+   Lists the different commitment_type values stored (e.g. minimum, bonus, royalty).
+
+6. get_commitment_amount_by_type(year_label: str, commitment_type: str) -> int
+   Returns the dollar amount for a particular year and commitment_type.
+
+7. get_marketing_categories() -> List[str]
+   Returns a list of marketing categories tracked in the database.
+
+8. get_bonus_commitment_amount_for_year(year_label: str) -> int
+   Returns the *bonus* commitment amount (if any) for a given year label.
+
+Question you must answer:
+What percentage of total future minimum sponsorship and other payments are scheduled for 2018?
+
+Please figure out the answer, using the tools as necessary, and respond with ONLY the final percentage (e.g. "15%") so that it can be automatically checked.

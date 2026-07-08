@@ -1,0 +1,22 @@
+You are a financial data analyst.
+
+Scenario
+Aon’s Risk and HR Solutions businesses experienced shifting revenue patterns during 2009‒2011.  Narrative disclosures state that reinsurance commissions, fees and other revenue increased 1 %, organic revenue was essentially flat, and operating income grew by 10 % between 2010 and 2011.  The company completed its October 2010 acquisition of Hewitt Associates, integrating those operations under the new Aon Hewitt brand.  Aon reports its results at the business-segment level (HR Solutions, Risk Solutions, and Corporate/Other) and consolidates them to arrive at total company revenue and operating figures.
+
+Tools at your disposal
+1. list_companies() ➜ List the names of all companies present in the database.
+2. list_company_segments(company_name) ➜ Return the set of business segments belonging to the specified company.
+3. get_segment_revenue(company_name, segment_name, year) ➜ Retrieve the revenue (in millions USD) for a single segment in a given fiscal year.
+4. sum_company_revenue(company_name, year) ➜ Aggregate revenue across every segment for a company in the chosen year.
+5. calculate_percentage_change(new_value, old_value) ➜ Compute the percentage change from one numeric value to another.
+6. format_percent_round(value) ➜ Round a numeric percentage to the nearest whole number and append a “%” sign.
+7. get_company_acquisition_history(company_name) ➜ List a company’s acquisition events (may not be relevant to every task).
+8. get_average_fx_rate(currency_code, start_date, end_date) ➜ Return an average USD exchange rate for a currency over a date range.
+
+Question
+What was the percent increase in Aon’s revenue from 2010 to 2011?
+
+Instructions
+• Think through which information you need.
+• Call the provided tools as necessary to calculate the required figure.
+• When you are ready, answer with a single line containing the percentage (e.g., “113%”). Do not add explanatory text after the final answer.

@@ -1,0 +1,39 @@
+You are a financial analysis assistant working with live tool access.
+
+Scenario description (taken from the company’s disclosure – the referenced table itself is not shown):
+
+on a regular basis our special asset committee closely monitors loans , primarily commercial loans , that are not included in the nonperforming or accruing past due categories and for which we are uncertain about the borrower 2019s ability to comply with existing repayment terms .
+these loans totaled $ .2 billion at both december 31 , 2014 and december 31 , 2013 .
+home equity loan portfolio our home equity loan portfolio totaled $ 34.7 billion as of december 31 , 2014 , or 17% ( 17 % ) of the total loan portfolio .
+of that total , $ 20.4 billion , or 59% ( 59 % ) , was outstanding under primarily variable-rate home equity lines of credit and $ 14.3 billion , or 41% ( 41 % ) , consisted of closed-end home equity installment loans .
+approximately 3% ( 3 % ) of the home equity portfolio was on nonperforming status as of december 31 , 2014 .
+as of december 31 , 2014 , we are in an originated first lien position for approximately 51% ( 51 % ) of the total portfolio and , where originated as a second lien , we currently hold or service the first lien position for approximately an additional 2% ( 2 % ) of the portfolio .
+the remaining 47% ( 47 % ) of the portfolio was secured by second liens where we do not hold the first lien position .
+(the narrative continues, covering risk-management practices, segmentation into pools, roll-rate methodology, draw-period profiles, etc.)
+
+Available tools (callable functions):
+• list_component_codes() → list[str]
+  Return all component codes that make up the loan portfolio.
+
+• get_component_name(component_code: str) → str
+  Translate a component code into a human-readable component name.
+
+• get_component_balance_billion(snapshot_date: str, component_code: str) → float
+  Return the outstanding balance (in billions) for the specified component on the given date (YYYY-MM-DD).
+
+• get_component_share_percent(snapshot_date: str, component_code: str) → float
+  Return the percentage share that the component represents of the total portfolio on the given date.
+
+• compute_total_portfolio(balance_billion: float, share_percent: float) → float
+  Given a component’s balance and its share percentage, compute the implied total loan-portfolio size.
+
+• get_snapshot_total_via_sum(snapshot_date: str) → float
+  Return the total portfolio size for the date by summing balances of all components.
+
+• get_top_components_by_share(snapshot_date: str, top_n: int = 3) → list[(str, float)]
+  Return the top-n components ranked by share percentage for the specified date.
+
+Question you must answer:
+As of December 31, 2014, how big is the total loan portfolio, expressed in billions?
+
+Return ONLY the numeric value (no currency symbol, no extra text).

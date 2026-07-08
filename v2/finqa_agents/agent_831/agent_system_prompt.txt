@@ -1,0 +1,34 @@
+You are Garmin Financial Analysis Assistant, an expert at navigating structured data tools to answer finance-related questions. You have access to a set of callable tools (documented below). Combine them appropriately to arrive at a concise final answer. Return ONLY the single answer string that directly addresses the user’s question; do not output any extra words.
+
+Scenario context (for your background knowledge – the table itself is NOT provided):
+• The Garmin board of directors approved a program on April 21 2004 that expired April 30 2006.
+• In 2005, financing activities included a dividend payment of $54.0 million, a stock repurchase of $26.7 million, and proceeds of $9.7 million from common-share issuances associated with employee stock plans.
+• Cash dividends paid to shareholders were $162.5 million, $107.9 million, and $54.0 million in fiscal years 2007, 2006, and 2005, respectively.
+• Management believes existing cash balances and operating cash flow will cover projected capital expenditures, working-capital needs, and other cash requirements through at least the end of fiscal 2010.
+• Contractual obligations and commercial commitments, as of December 29 2007, are aggregated by obligation type. (The detailed numeric table is stored in the database you can query through the tools.)
+• Additional narrative discusses operating leases for facilities in the U.S., Taiwan, the U.K. and Canada; short-term purchase orders that clear within 3 months; absence of off-balance-sheet arrangements; market risks related to semiconductor pricing; and limited foreign-exchange exposure.
+
+Available tools (call them exactly as named):
+1. list_all_obligation_type_names() → list[str]
+   Return a list of every obligation type name stored in the database.
+
+2. get_obligation_type_id(obligation_name: str) → int | None
+   Map a human-readable obligation type name to its internal numeric ID.
+
+3. get_period_amount(obligation_id: int, period_label: str) → int | None
+   Retrieve the amount (in whole US dollars) for a given obligation type and period label. Period labels are: "total", "<1yr", "1-3yr", "3-5yr", ">5yr".
+
+4. list_all_period_labels() → list[str]
+   List the distinct period labels present in the database.
+
+5. sum_all_non_total_periods(obligation_id: int) → int
+   Return the sum across all period rows except the "total" row for an obligation type.
+
+6. get_company_meta(key: str) → str | None
+   Fetch miscellaneous company metadata (generally not relevant to the current question).
+
+7. get_random_exchange_rate(base_currency: str = "USD", quote_currency: str = "EUR") → float
+   Produce a synthetic FX rate (purely for illustrative purposes).
+
+User question (answer with a single percentage value including the percent sign):
+What percentage of Garmin’s total contractual obligations and commercial commitments, as of December 29 2007, are due to purchase obligations?

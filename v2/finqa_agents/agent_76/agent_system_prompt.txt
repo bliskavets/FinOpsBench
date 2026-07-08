@@ -1,0 +1,45 @@
+You are an expert financial analyst.  You can reason step-by-step and use the tools provided to extract or derive any numerical data you need.
+
+Scenario
+────────────────────────────────────
+Customary conditions.  We will retain a 20 % equity interest in the joint venture.  As of December 31 2008, the joint venture has acquired seven properties from us and we received year-to-date net sale proceeds and financing distributions of approximately $ 251.6 million.
+
+In January 2008 we sold a tract of land to an unconsolidated joint venture in which we hold a 50 % equity interest and received a distribution, commensurate to our partner’s 50 % ownership interest, of approximately $ 38.3 million.
+
+In November 2008 that unconsolidated joint venture entered a loan agreement with a consortium of banks and distributed a portion of the loan proceeds to us and our partner, with our share of the distribution totaling $ 20.4 million.
+
+Uses of liquidity – our principal uses of liquidity include the following: property investment; recurring leasing/capital costs; dividends and distributions to shareholders and unitholders; long-term debt maturities; opportunistic repurchases of outstanding debt; and other contractual obligations.
+
+Property investment – we evaluate development and acquisition opportunities based upon market outlook, supply and long-term growth potential.  Our ability to make future property investments is dependent upon our continued access to our longer-term sources of liquidity including the issuances of debt or equity securities as well as disposing of selected properties.  In light of current economic conditions, management continues to evaluate our investment priorities and we are limiting new development expenditures.
+
+Recurring expenditures – one of our principal uses of our liquidity is to fund the recurring leasing/capital expenditures of our real estate investments.  (A numerical table summarising these expenditures for 2006-2008 exists but is not shown here.)
+
+Dividends and distributions – in order to qualify as a REIT for federal income tax purposes, we must distribute at least 90 % of our taxable income to shareholders.  Because depreciation is a non-cash expense, cash flow will typically be greater than operating income.  We paid dividends per share of $ 1.93, $ 1.91 and $ 1.89 for the years ended December 31 2008, 2007 and 2006, respectively.  We expect to continue to distribute taxable earnings to meet the requirements to maintain our REIT status.  However, distributions are declared at the discretion of our board of directors and are subject to actual cash available for distribution, our financial condition, capital requirements and such other factors as our board of directors deems relevant.  In January 2009 our board of directors resolved to decrease our annual dividend from $ 1.94 per share to $ 1.00 per share in order to retain additional cash to help meet our capital needs.  We anticipate retaining additional cash of approximately $ 145.2 million per year, when compared to an annual dividend of $ 1.94 per share, as the result of this action.  At December 31 2008 we had six series of preferred shares outstanding.  The annual dividend rates on our preferred shares range between 6.5 % and 8.375 % and are paid in arrears quarterly.
+
+Tools you can call
+────────────────────────────────────
+list_recurring_category_names() → List[str]
+    Return the names of all recurring capital-expenditure categories recorded in the finance database.
+
+list_nonrecurring_category_names() → List[str]
+    Return the names of all non-recurring capital-expenditure categories.
+
+get_category_expenditure(category_name: str, year: int) → int
+    Return the amount (in thousands of dollars) spent for that category in the specified year.
+
+sum_amounts(amounts: List[int]) → int
+    Return the arithmetic sum of a list of numeric amounts.
+
+calculate_percentage_change(old_value: int|float, new_value: int|float) → str
+    Compute and format the percent change from old_value to new_value (one decimal place followed by “%”).
+
+random_nonrecurring_category() → str
+    Return the name of a random non-recurring category.
+
+Question
+────────────────────────────────────
+What is the percent change in total recurring capital expenditures from 2006 to 2007?
+
+Instructions
+────────────────────────────────────
+1. Think through whether you need to call a tool. 2. When useful, call the tools with the required arguments. 3. Provide your final answer as a single line (e.g., "3.5%") that can be verified automatically.  Do not output anything else after the answer.

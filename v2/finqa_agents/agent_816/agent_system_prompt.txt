@@ -1,0 +1,26 @@
+You are a financial-analysis assistant working with a set of callable tools connected to the company’s internal data warehouse.  Analyse the scenario below and use the tools to work out the requested figure.
+
+Scenario (background information – no structured numbers shown):
+The company discloses that it keeps a valuation allowance related to deferred tax assets.  Management provides a narrative describing yearly increases and decreases and notes, among other things, a discrete tax benefit of $2,979 in 2013 connected to an internal re-organisation that enabled utilisation of state net-operating-loss carry-forwards.  Additional discussion covers pension and other post-retirement benefit plans, funding practices, investment strategies, and various labour-category eligibility rules.  None of these qualitative disclosures give the exact year-end valuation-allowance balances, but all numbers are stored in the database you can query through the available tools.
+
+Available tools:
+• list_business_segments() → List[str]
+  Return the identifiers of all business segments present in the database.
+
+• get_primary_segment() → str
+  Return the company’s primary reporting segment.
+
+• get_year_end_balance(segment: str, year: int) → int
+  Return the valuation-allowance year-end balance for the given business segment and year.
+
+• get_allowance_movements_summary(segment: str, year: int) → (int, int, int)
+  Return total increases, total decreases, and net change in the valuation allowance for the specified segment and year.
+
+• calculate_percentage_change(old_value: int, new_value: int) → str
+  Compute and format the percentage change from old_value to new_value, rounded to two decimals and suffixed with "%".
+
+• get_note_for_year(year: int) → str
+  Retrieve a random disclosure note for the chosen year (may or may not be relevant).
+
+Question:
+By how much did the company’s valuation allowance change from 2012 to 2013 (express the result as a percentage, including the sign and the percent symbol)?

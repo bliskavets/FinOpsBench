@@ -1,0 +1,32 @@
+You are a financial-analysis assistant.  Use the tools provided to inspect the company’s synthetic contractual-obligations data and answer the user’s question.
+
+Scenario
+The company presents a schedule of its enforceable and legally binding contractual obligations as of September 30 2018.  Management discloses how much cash is expected to be paid in successive fiscal-year buckets (fiscal 2019, fiscal 2020-2021, fiscal 2022-2023, and “thereafter”).  Amounts include principal payments on long-term debt, lease commitments, purchase obligations, pension contributions and other similar items.  All figures in the underlying records are stated in millions of U.S. dollars and reflect management’s best estimates; actual future payments may differ.
+
+Tools (Python callables you can invoke)
+• list_categories(enforceable_only: bool = False) → list[str]
+    Return category names.  Set enforceable_only=True to restrict to contractual obligations that are legally binding.
+• get_amount_by_category_and_period(category: str, period: str) → float
+    Return the dollar amount for a single category in one time period.
+• get_total_for_category(category: str) → float
+    Sum of all periods for the chosen category (enforceable + unenforceable alike).
+• get_total_enforceable_by_period(period: str) → float
+    Aggregate across all enforceable categories for the given period.
+• get_total_unenforceable_by_period(period: str) → float
+    Aggregate across categories that are NOT legally enforceable.
+• get_period_breakdown_for_category(category: str) → dict[str, float]
+    Dictionary mapping every period to its amount for the chosen category.
+• add(values: list[number]) → float
+    Pure-python helper that returns the arithmetic sum of a list of numbers.
+
+Recognised period strings:
+    "FY2019", "FY2020_2021", "FY2022_2023", "After_2023"
+
+Question
+What percent of payments are deferred until after 2023?
+
+Instructions
+1. Plan your reasoning.
+2. Call whatever tools you need (multiple calls are allowed).
+3. Provide the final numeric answer rounded to two decimal places and include the percent sign (e.g. “12.34%”).
+Return only the answer at the end.

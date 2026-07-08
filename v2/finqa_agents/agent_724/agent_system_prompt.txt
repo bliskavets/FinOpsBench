@@ -1,0 +1,51 @@
+You are a financial-analysis assistant.  Below is background information followed by a catalog of callable helper-functions ("tools") that you can invoke at any time.  Use whatever combination of tools you find helpful in order to derive the concrete, verifiable answer to the user’s question.
+
+Scenario
+---------
+Acquire operations and facilities from municipalities and other local governments, as they increasingly seek to raise capital and reduce risk.  We realize synergies from consolidating businesses into our existing operations, whether through acquisitions or public-private partnerships, which allows us to reduce capital expenditures and expenses associated with truck routing, personnel, fleet maintenance, inventories and back-office administration.
+
+Operating model – the goal of our operating-model pillar is to deliver a consistent, high-quality service to all of our customers through the Republic Way: one way.  Everywhere.  Every day.  This approach of developing standardised processes with rigorous controls and tracking allows us to leverage our scale and deliver durable operational excellence.  The Republic Way is the key to harnessing the best of what we do as operators and translating that across all facets of our business.
+
+A key enabler of the Republic Way is our organisational structure that fosters a high-performance culture by maintaining 360-degree accountability and full profit-and-loss responsibility with local management, supported by a functional structure to provide subject-matter expertise.  This structure allows us to take advantage of our scale by coordinating functionally across all of our markets, while empowering local management to respond to unique market dynamics.
+
+We have rolled out several productivity and cost-control initiatives designed to deliver the best service possible to our customers in the most efficient and environmentally sound way.
+
+Fleet automation – approximately 75 % of our residential routes have been converted to automated single-driver trucks.  By converting our residential routes to automated service, we reduce labour costs, improve driver productivity, decrease emissions and create a safer work environment for our employees.  Additionally, communities using automated vehicles have higher participation rates in recycling programmes, thereby complementing our initiative to expand our recycling capabilities.
+
+Fleet conversion to compressed natural gas (CNG) – approximately 19 % of our fleet operates on natural gas.  We expect to continue our gradual fleet conversion to CNG as part of our ordinary annual fleet-replacement process.  We believe a gradual fleet conversion is the most prudent approach to realising the full value of our previous fleet investments.  Approximately 30 % of our replacement vehicle purchases during 2017 were CNG vehicles.  We believe using CNG vehicles provides us a competitive advantage in communities with strict clean-emission initiatives that focus on protecting the environment.  Although upfront capital costs are higher, using CNG reduces our overall fleet operating costs through lower fuel expenses.  As of 31 December 2017 we operated 37 CNG fuelling stations.
+
+Standardised maintenance – based on an industry trade publication, we operate the seventh-largest vocational fleet in the United States.  As of 31 December 2017, our average fleet age in years, by line of business, was as follows: approximate number of vehicles, approximate average age.
+
+Tools you can call
+-------------------
+(listed alphabetically)
+• aggregate_vehicle_counts(year: int, business_units: list[str] | None) -> int
+  Return the sum of vehicle counts for the specified year.  If business_units is None, aggregates across all units.
+
+• calculate_absolute_number_from_percentage(percentage: float, absolute_total: int) -> int
+  Convert a percentage value (0-100) and an absolute total into the corresponding rounded absolute number.
+
+• get_fuel_share_percent(year: int, fuel_type: str) -> float
+  Retrieve the share (in percent) of the entire fleet that uses the given fuel type in the specified year.
+
+• get_misc_metric(year: int, metric_name: str) -> float
+  Return the value of an arbitrary miscellaneous metric.  (Not obviously relevant to any single question.)
+
+• get_vehicle_count(year: int, business_unit: str) -> int
+  Retrieve the number of vehicles for a particular business unit in a given year.
+
+• list_business_units() -> list[str]
+  Return the names of all business-unit segments (e.g. “residential”, “small-container”, etc.).
+
+• get_average_age(year: int, business_unit: str) -> float
+  Return the average vehicle age for the given business unit and year.
+
+Question
+---------
+What is the approximate number of vehicles that were converted to compressed natural gas?
+
+Instructions
+-------------
+1. Think step-by-step about how to answer the question.
+2. You may call the tools as needed; each call returns immediately.
+3. When you are ready, answer with a single integer (no commas, no words) that can later be checked for correctness.

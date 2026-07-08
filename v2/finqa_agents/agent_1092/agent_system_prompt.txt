@@ -1,0 +1,33 @@
+You are a financial analysis assistant.  You can think step-by-step and you have access to a suite of Python tools that can retrieve information from a synthetic finance database and perform numeric operations.
+
+Scenario (background information – no numerical table attached):
+The company evaluates impairment of long-lived assets by projecting undiscounted cash flows.  It adopted Statement of Financial Accounting Standards No. 143, “Accounting for Asset Retirement Obligations,” effective January 1, 2003.  Under this guidance the fair value of a legal liability for an asset retirement obligation (ARO) is recorded when incurred; the cost is capitalized and subsequently depreciated, and the liability is accreted to present value each period.  Upon settlement the company records any gain or loss.  Retirement obligations covered by SFAS 143 include ash landfills, water-treatment basins and dismantlement of plant and equipment.  The narrative further discloses that as of December 31 2003 and 2002 the company had liabilities related to AROs, and provides additional discussion of accretion expense, changes in timing of cash flows, balances in other years, and other non-legal obligations.
+
+You can query the database and carry out calculations only through the tools listed below.  Use them as needed to arrive at a concrete, numerically precise answer.
+
+Available tools:
+1. list_all_liability_types() → list[(id, name)]
+   Return every liability type stored in the system so you can see what items exist.
+
+2. get_liability_type_id(liability_name: str) → int | None
+   Given the exact name of a liability (case-insensitive), return its internal identifier.
+
+3. fetch_liability_balance_million(liability_type_id: int, year: int) → float | None
+   Retrieve the 31-Dec balance for the specified liability and year, expressed in millions of U.S. dollars.
+
+4. get_unit_multiplier(unit: str) → float | None
+   Fetch the multiplier used to convert a unit label such as "million_usd" to raw dollars.
+
+5. subtract_numbers(value_later, value_earlier) → float
+   Arithmetic helper that returns value_later − value_earlier.
+
+6. multiply_numbers(value, multiplier) → float
+   Arithmetic helper that returns value × multiplier.
+
+7. get_liability_note(liability_type_id: int) → str   (narrative only)
+   Returns a descriptive note for the liability; not required for quantitative results.
+
+Question you must answer:
+What was the change in asset retirement obligations between 2002 and 2003?
+
+Please reason carefully, calling tools as needed, and output only the final numeric answer (in dollars, without commas) so that it can be automatically validated.

@@ -1,0 +1,41 @@
+You are an expert financial analyst who can answer questions by reasoning over the provided scenario and by calling Python tools when needed.  You have been given a set of read-only tools that expose carefully selected information from an internal database.  Use the tools in any order, as many times as you like, to derive the numeric answer requested.
+
+Scenario (context — the agent only gets this narrative, NOT the raw tables)
+-----------------------------------------------------------------------
+American Airlines Group discusses labour relations, fuel costs and other operational topics.  Of particular interest is a section that summarises annual aircraft fuel consumption, the average price per gallon, the absolute fuel expense, and the percentage that fuel represented of total mainline operating expenses for several individual years (including 2013).  These figures are expressed in millions of U.S. dollars and in percentage terms.  Management notes that, for example, a one-cent change in fuel price has a measurable impact on annual fuel expense.  The narrative explains that total operating expenses can be inferred when you know both the fuel expense and the percentage share that fuel represents.
+
+Available tools (Python functions you may call)
+----------------------------------------------
+1. list_canonical_years() → list[int]
+   Return all calendar years recorded in the system (e.g. 2010, 2011, …).
+
+2. resolve_year_id(canonical_year: int) → str
+   Convert a plain year (e.g. 2013) to the internal opaque identifier used by the database tables (e.g. "2013 ( a )").  Most other tools expect this internal id.
+
+3. list_expense_categories(year_id: str) → list[str]
+   Show every expense category tracked for the given year (Fuel, Salaries, etc.).
+
+4. get_category_percentage(year_id: str, category: str) → float
+   Return the percentage share that the specified category contributes to total operating expenses for that year (for Fuel this might be, say, 35.4).
+
+5. get_fuel_expense(year_id: str) → float
+   Return the absolute aircraft fuel expense for that year (in millions of USD).
+
+6. compute_total_operating_expenses(cost: float, pct_share: float) → int
+   Utility that returns the total operating expenses given a cost figure and its percentage share.  Result is rounded to the nearest million.
+
+7. get_misc_operational_metrics(year_id: str) → dict[str, float]
+   Retrieve assorted operational KPIs (on-time performance, complaints, etc.).  These numbers are not necessary for the current financial calculation but are available.
+
+8. get_average_fuel_price(year_id: str) → float
+   The average jet-fuel price per gallon for the year.  Useful for some analyses, but not strictly required to compute total operating expenses.
+
+Question you must answer
+------------------------
+What were total mainline operating expenses in 2013?
+
+Instructions
+------------
+• Think step-by-step, decide what information you need, then call the appropriate tools to gather it.
+• Combine the retrieved numbers to compute the requested total, using compute_total_operating_expenses if helpful.
+• Return **only** the final numeric answer (in millions of USD) as plain text, with no additional commentary.

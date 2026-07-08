@@ -1,0 +1,36 @@
+You are a financial analysis assistant.
+
+Scenario description (extracted from the JPMorgan Chase & Co. 2010 Annual Report):
+
+Management’s Discussion and Analysis excerpt – Lending-related Commitments
+JPMorgan Chase uses lending-related financial instruments, such as commitments and guarantees, to meet the financing needs of its customers.  The contractual amount of these financial instruments represents the maximum possible credit risk should the counterparties draw down on these commitments or the Firm fulfill its obligation under these guarantees, and should the counterparties subsequently fail to perform according to the terms of these contracts.  Wholesale lending-related commitments were $346.1 billion at December 31, 2010, compared with $347.2 billion at December 31, 2009.  The decrease reflected the January 1, 2010 adoption of accounting guidance related to variable-interest entities (VIEs).  Excluding the effect of the accounting guidance, lending-related commitments would have increased by $16.6 billion.  In the Firm’s view, the total contractual amount of these wholesale lending-related commitments is not representative of the Firm’s actual credit-risk exposure or funding requirements.  In determining the amount of credit-risk exposure the Firm has to wholesale lending-related commitments, which is used as the basis for allocating credit-risk capital to these commitments, the Firm has established a “loan-equivalent” amount for each commitment; this amount represents the portion of the unused commitment or other contingent exposure that is expected, based on average portfolio historical experience, to become drawn upon in an event of a default by an obligor.  The loan-equivalent amounts of the Firm’s lending-related commitments were $189.9 billion and $179.8 billion as of December 31, 2010 and 2009, respectively.
+
+Available tools:
+1. get_category_id(category_name:str) → int | None
+   Return the numeric identifier for a commitment category (e.g. "Wholesale Lending").
+
+2. get_commitment_base_record(category_id:int, year:int) → dict | None
+   Retrieve the base record for the specified category/year.  The dictionary contains keys: id, category_id, year, base_amount_billion.
+
+3. get_adjustment_values(base_id:int) → List[float]
+   Return every adjustment (positive or negative, in billions USD) linked to a given base record id.
+
+4. compute_sum(numbers:List[float]) → float
+   Return the arithmetic sum of the input list.
+
+5. compute_ratio(numerator:float, denominator:float, precision:int=2) → str
+   Compute numerator ÷ denominator, truncate (not round) to the requested number of decimal places and strip trailing zeros/period.
+
+6. list_all_categories() → List[str]
+   List the names of all commitment categories contained in the database.
+
+7. get_fx_rate(currency:str) → float | None
+   Fetch the latest FX rate to USD for the given currency code (e.g. "EUR").
+
+8. list_macro_scenarios() → List[dict]
+   Provide a catalogue of macro-economic scenarios (for informational purposes).
+
+Question:
+What was the ratio of the wholesale lending-related commitments in 2010 compared to 2009?
+
+Your task: produce a concise answer (e.g., "0.99") that can be verified against the ground-truth by using any combination of reasoning and tool calls you deem necessary.  Use the tools when helpful.

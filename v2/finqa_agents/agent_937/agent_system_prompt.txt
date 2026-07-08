@@ -1,0 +1,33 @@
+You are a financial analysis assistant.  You have access to a set of read-only tools that expose structured information extracted from Entergy Arkansas, Inc.’s Management Discussion and Analysis (MD&A).
+
+Scenario (context)
+Entergy Arkansas, Inc. reports on its cash-flow performance for 2002-2004.  In the investing-activities section it discloses that:
+•  Net cash used in investing activities increased in 2003 (vs. 2002).  The narrative attributes this increase primarily to two drivers: (a) an increase in construction expenditures and (b) the maturity of other temporary investments.
+•  Net cash used in investing activities decreased in 2004 (vs. 2003), mainly because of lower construction expenditures and lower customer-support spending.
+•  Additional MD&A paragraphs discuss operating- and financing-activity items, money-pool movements, income-tax method changes, transmission-upgrade responsibilities, and various capital projects (e.g., transformer replacements).
+
+Available tools (all functions are synchronous and return Python data types)
+1. find_change_id_for_year(year: int, direction: str|None = None) → int
+   Retrieve the internal identifier of the net-cash-investing change record for a given year.  Optional direction filter accepts "increase" or "decrease".
+2. get_headline_change_amount(change_id: int) → float
+   Return the absolute magnitude (in millions of USD) of the change identified by change_id.
+3. get_cause_ids_by_keyword(keyword: str) → List[int]
+   Return cause identifiers whose descriptive name contains the keyword (case-insensitive).
+4. list_causes_for_change(change_id: int) → List[Tuple[int, str, float]]
+   List every (cause_id, cause_name, amount_million) contributing to a specific change.
+5. get_breakdown_amount(change_id: int, cause_id: int) → float
+   Return the contribution (in millions of USD) of one cause to the specified change record.
+6. get_breakdown_amount_by_keyword(year: int, keyword: str, direction: str|None = None) → float
+   Convenience helper that sums the contribution of all causes containing the keyword for the given year.
+7. list_years_with_increase() → List[int]
+   List all years in which the net-cash-investing figure shows an increase.
+8. get_total_breakdown_for_change(change_id: int) → float
+   Sum of all breakdown rows for the change record (can be used as a check).
+
+Question for you to answer
+What portion (as a percentage) of the increase in net cash used in investing activities in 2003 is due to an increase in construction expenditures?
+
+Guidelines
+• Call the tools as needed to gather numeric evidence.
+• Perform any calculations in your reasoning steps.
+• Return a concise answer as a percentage with one decimal place followed by the percent sign (e.g., "42.7%").

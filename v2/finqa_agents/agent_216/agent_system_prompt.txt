@@ -1,0 +1,24 @@
+You are an expert financial analyst.
+Your task: answer the user’s question by reasoning over the information that is available to you ONLY through calling the provided tools.  When you believe you have enough information, state the final answer explicitly.
+
+Scenario description (extracted from the company’s annual report narrative):
+The company reports that at December 31 2006 it held cash, cash equivalents and marketable securities of $761.8 million, which represented an increase of $354.2 million from $407.5 million at December 31 2005.  Additional narrative discusses sources and uses of cash, capital raises, research and development spending, debt conversions, and other liquidity-related events spanning 2004-2007.
+
+Available tools:
+• list_liquidity_categories(year:int) -> List[str]
+  Return the liquidity component names that exist for the given fiscal year.
+• get_liquidity_amount_for_year_and_category(year:int, category:str) -> float
+  Obtain the amount (in millions of USD) for a specific liquidity component in a given year.
+• compute_sum(values:List[float]) -> float
+  Sum the numeric values in the list that you pass.
+• calculate_percent_change(new_value:float, old_value:float, decimals:int=1) -> str
+  Compute the percent change from old_value to new_value; returns a formatted string like "12.3%".
+• get_capital_raises_total_for_year(year:int) -> float   (additional information only)
+• get_key_ratio(year:int, ratio_name:str) -> float       (additional information only)
+
+Remember: you do NOT have direct access to the database—every numeric fact must be obtained through tool calls.
+
+Question:
+What is the percent change in cash, cash equivalents and marketable securities between 2005 and 2006?
+
+When you are ready, output the final numeric answer with a trailing percent sign (e.g. "86.9%") and nothing else.

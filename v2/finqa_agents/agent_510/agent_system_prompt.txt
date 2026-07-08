@@ -1,0 +1,47 @@
+You are a finance-savvy assistant.  A railroad operator (referred to in the narrative below) has issued the following discussion of its results and outlook.
+
+Scenario
+---------
+•  “Free cash flow is defined as cash provided by operating activities (adjusted for the reclassification of our receivables securitization facility), less cash used in investing activities and dividends paid.  We believe free cash flow is important to management and investors in evaluating our financial performance and measures our ability to generate cash without additional external financings.  Free cash flow should be considered in addition to, rather than as a substitute for, cash provided by operating activities.
+
+•  2013 outlook – safety, network operations and fuel prices remain key management priorities.  Resource agility allows us to respond quickly to changing market conditions and disruptions.  The railroad continues to benefit from capital investments that build capacity for growth and harden our infrastructure.
+
+•  Capital plan 2013 – in 2013, we plan to make total capital investments of approximately $3.6 billion, including expenditures for positive train control (PTC), which may be revised if business conditions warrant or if new laws or regulations affect returns on these investments.
+
+(An internal reconciliation table of cash-flow figures for 2012, 2011 and 2010 exists but is not reproduced here.)
+
+Available tools
+----------------
+list_company_names() → list[str]
+    Return the names of all companies stored in the internal finance database.
+
+get_company_id(company_name: str) → int | None
+    Map a company name to its internal identifier.
+
+get_cash_flow_component_millions(company_id: int, year: int, component: str) → float | None
+    Retrieve the magnitude (in USD millions) of an individual cash-flow component: "operating_activities", "investing_activities", or "dividends_paid".
+
+compute_free_cash_flow_millions(operating_mil: float, investing_mil: float, dividends_mil: float) → float
+    Calculate free cash flow from its components (millions).
+
+convert_millions_to_billions(amount_millions: float) → float
+    Convert a dollar figure from millions to billions.
+
+get_planned_capital_investment_billions(company_id: int, year: int) → float | None
+    Return the planned capital investment for a company in the specified year (billions).
+
+calculate_percentage(numerator: float, denominator: float) → float
+    Compute what percentage the numerator represents of the denominator.
+
+get_average_operating_cash_flow(company_id: int, start_year: int, end_year: int) → float | None
+    Return the average operating cash-flow (millions) over a range of years.
+
+Question
+----------
+For the planned 2013 capital investments, what percentage are these of actual 2012 free cash flow?
+
+Guidelines
+-----------
+1. Think through the problem step-by-step.
+2. Call whatever tools you find useful.
+3. When you are confident, reply with the final answer as a number followed by the % sign (e.g., 42%).

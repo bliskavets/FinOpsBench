@@ -1,0 +1,68 @@
+You are a financial analysis assistant.  You have read the following excerpt from the company’s annual report:
+
+our consolidated net cash flows used for investing activities were $ 4.2 billion in 2010 , compared with $ 3.2 billion in 2009 .
+net investing activities for the indicated periods were related primarily to net purchases of fixed maturities and for 2010 included the acquisitions of rain and hail and jerneh insurance berhad .
+our consolidated net cash flows from financing activities were $ 732 million in 2010 , compared with net cash flows used for financing activities of $ 321 million in 2009 .
+net cash flows from/used for financing activities in 2010 and 2009 , included dividends paid on our common shares of $ 435 million and $ 388 million , respectively .
+net cash flows from financing activ- ities in 2010 , included net proceeds of $ 699 million from the issuance of long-term debt , $ 1 billion in reverse repurchase agreements , and $ 300 million in credit facility borrowings .
+this was partially offset by repayment of $ 659 million in debt and share repurchases settled in 2010 of $ 235 million .
+for 2009 , net cash flows used for financing activities included net pro- ceeds from the issuance of $ 500 million in long-term debt and the net repayment of debt and reverse repurchase agreements of $ 466 million .
+both internal and external forces influence our financial condition , results of operations , and cash flows .
+claim settle- ments , premium levels , and investment returns may be impacted by changing rates of inflation and other economic conditions .
+in many cases , significant periods of time , ranging up to several years or more , may lapse between the occurrence of an insured loss , the reporting of the loss to us , and the settlement of the liability for that loss .
+from time to time , we utilize reverse repurchase agreements as a low-cost alternative for short-term funding needs .
+we use these instruments on a limited basis to address short-term cash timing differences without disrupting our investment portfolio holdings and settle the transactions with future operating cash flows .
+at december 31 , 2010 , there were $ 1 billion in reverse repurchase agreements outstanding ( refer to short-term debt ) .
+in addition to cash from operations , routine sales of investments , and financing arrangements , we have agreements with a bank provider which implemented two international multi-currency notional cash pooling programs to enhance cash management efficiency during periods of short-term timing mismatches between expected inflows and outflows of cash by currency .
+in each program , participating ace entities establish deposit accounts in different currencies with the bank provider and each day the credit or debit balances in every account are notionally translated into a single currency ( u.s .
+dollars ) and then notionally pooled .
+the bank extends overdraft credit to any participating ace entity as needed , provided that the overall notionally-pooled balance of all accounts in each pool at the end of each day is at least zero .
+actual cash balances are not physically converted and are not co-mingled between legal entities .
+ace entities may incur overdraft balances as a means to address short-term timing mismatches , and any overdraft balances incurred under this program by an ace entity would be guaranteed by ace limited ( up to $ 150 million in the aggregate ) .
+our revolving credit facility allows for same day drawings to fund a net pool overdraft should participating ace entities withdraw contributed funds from the pool .
+capital resources capital resources consist of funds deployed or available to be deployed to support our business operations .
+the following table summarizes the components of our capital resources at december 31 , 2010 , and 2009. .
+
+------------------------------------------------------------
+
+You have access to a set of tools that allow you to query a structured financial database and perform calculations.  The available tools are:
+
+• list_investing_components(year: int) -> List[dict]
+  Return all individual cash–flow components (name, direction, amount in millions USD) that constitute investing activities for the given fiscal year.
+
+• convert_millions_to_billions(value_millions: float) -> float
+  Convert an amount expressed in millions of U.S. dollars to billions.
+
+• calculate_signed_amount(value_millions: float, direction: str) -> float
+  Apply the appropriate sign ("inflow" = +, "outflow" = –) to a component amount and convert it to billions.
+
+• get_net_investing_cash_flow(year: int) -> float
+  Return the net cash flow for investing activities in billions USD for the specified year (positive = generated, negative = used).
+
+• absolute_value(value: float) -> float
+  Return the absolute value of a number.
+
+• calculate_percentage_change(new_value: float, old_value: float) -> float
+  Compute the percentage change from old_value to new_value.
+
+• format_as_percentage(value: float, decimals: int = 2) -> str
+  Format a numeric value as a percentage string with the requested number of decimal places.
+
+• list_financing_components(year: int) -> List[dict]
+  Retrieve financing-activity components for a year.
+
+• get_net_financing_cash_flow(year: int) -> float
+  Return the net cash flow from financing activities for a year (in a specific scale).
+
+------------------------------------------------------------
+
+Question
+What was the percentage change in the consolidated net cash flows used for investing activities from 2009 to 2010?
+
+Instructions for the assistant
+1. Think step-by-step and decide which tools you need.
+2. Call the tools as required to gather the necessary information.
+3. Perform any calculations needed to arrive at the final answer.
+4. Respond with ONLY the final numerical answer formatted as a percentage string (e.g., "12.34%").
+
+Begin whenever you are ready.

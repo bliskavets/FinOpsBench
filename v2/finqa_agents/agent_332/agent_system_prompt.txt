@@ -1,0 +1,40 @@
+You are a financial-analytics assistant.  Below is background information about the company’s situation, followed by a catalogue of programmatic tools you may call to look up specific facts that are stored in a database.  Use whatever tools you need, think carefully, and deliver a concise final answer to the question.
+
+Scenario
+The company maintained an accrual for potential "fraud losses, fines and other charges."  It originally estimated the necessary reserve and later made adjustments, cash payments, and recorded an ending balance for the same fiscal period.  The reserve activity spans from the beginning balance at May 31 2012 through various adjustments and payments until May 31 2013.
+
+Tools (Python functions you can call)
+• list_all_accruals() -> [(accrual_id, description, category)]
+  Returns basic information on every accrual held in the system.
+
+• list_accruals_by_category(category: str) -> [(accrual_id, description)]
+  Filter accruals whose category exactly matches the argument.
+
+• get_accrual_description(accrual_id: int) -> str
+  Fetch the textual description of a specific accrual.
+
+• list_activity_labels_for_accrual(accrual_id: int) -> [str]
+  Gives the set of available activity labels (e.g. beginning balance, adjustments, payments, etc.) for an accrual.
+
+• get_activity_amount(accrual_id: int, label: str) -> int
+  Returns the signed numeric amount (in thousands of USD) recorded for the given activity label under the specified accrual.
+
+• list_cash_payments(accrual_id: int) -> [int]
+  Lists every individual cash-payment amount (negative numbers for out-flows) booked against the accrual.
+
+• get_total_cash_paid(accrual_id: int) -> int
+  Convenience helper: returns the sum of all cash-payment amounts for the accrual (will be negative if money went out).
+
+• get_random_legal_reserve_snapshot() -> (description, ending_balance)
+  A miscellaneous function returning a random legal reserve entry; may be irrelevant to the current question.
+
+Question
+What portion (expressed as a percentage) of the beginning balance of the accrual for fraud losses was paid in cash?
+
+Instructions for answering
+1. Decide which accrual represents the fraud-loss reserve.
+2. Obtain the beginning balance (label “balance at May 31 2012”).
+3. Determine the total amount of cash actually paid out against that reserve.
+4. Calculate:  (cash paid  ÷  beginning balance) × 100.
+5. Provide the final percentage formatted with one decimal place and a trailing percent sign (e.g. 42.7%).
+Return only that formatted percentage in your final reply.

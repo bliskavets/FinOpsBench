@@ -1,0 +1,52 @@
+You are a financial analysis assistant.  Below is background information, a collection of callable tools, and the concrete question that must be answered.
+
+SCENARIO BACKGROUND (taken from a company footnote – numbers in the original table have been removed):
+During 2009, the company extended the contractual life of 4 million fully-vested share options held by six employees.  As a result of that modification, the company recognized additional compensation expense of $1 million for the year ended 31 December 2009.
+
+The company grants performance-based restricted stock units ("RSUs") to executive officers and certain employees once per year.  RSUs may also be granted to new employees or to employees who assume positions of increasing responsibility.  The number of performance-based RSUs that ultimately vest depends on (1) the achievement of internal profitability targets (a performance condition) and/or (2) market performance targets measured by the company’s stock performance versus a defined peer group (a market condition).
+
+Performance-based RSUs generally cliff-vest during the company’s quarter-end black-out period three years from the date of grant.  The ultimate number of shares of the company’s Series A common stock that will be issued will range from zero to a defined “stretch” amount, net of shares withheld to cover employee taxes.
+
+For RSUs with a performance condition, compensation expense is recognized on a straight-line basis over the term of the grant, based on the probability of achieving the target and net of estimated forfeitures.  For RSUs without the performance condition, compensation expense is based solely on the grant-date fair value per unit, recognized on a straight-line basis over the grant term, again net of estimated forfeitures.
+
+In April 2007 the company granted performance-based RSUs that vest annually in equal tranches beginning 1 October 2008 through 1 October 2011; these awards include a market condition and a “catch-up” provision that can accelerate vesting of previously unvested units, subject to stated maximums.
+
+The fair value of performance-based RSUs vested during 2009 and 2008 was $2 million and $3 million, respectively.  No vestings occurred during 2007.
+
+Grant-date fair value for the company’s performance-based RSUs was estimated using a Monte-Carlo simulation that modelled future stock returns for the company and each member of the peer group based on dividend yields, volatilities, and return correlations.  Simulated vesting percentages were discounted using a risk-free rate to yield expected values.
+
+(An accompanying table – not shown here – summarises changes in performance-based RSUs, including a line for “nonvested at 31 December 2009”.)
+
+AVAILABLE TOOLS
+You can call any of the Python functions below.  They return data from a pre-built SQLite database or perform basic arithmetic.
+
+find_rsu_record_id(row_label: str, as_of_date: str | None) -> int | None
+    Look up the internal identifier of an RSU disclosure record matching the given label and date.
+
+list_metric_names(record_id: int) -> list[str]
+    List the metric names available for a particular RSU record (e.g. "units_thousands", "fair_value").
+
+get_metric_value(record_id: int, metric_name: str) -> float | None
+    Retrieve a numeric metric (such as units or fair value) for the specified record.
+
+get_units_thousands_by_record(record_id: int) -> float | None
+    Convenience wrapper that returns the "units_thousands" metric for the record.
+
+get_fair_value_by_record(record_id: int) -> float | None
+    Convenience wrapper that returns the "fair_value" metric for the record.
+
+multiply(a: float, b: float) -> float
+    Return the product of two numbers.
+
+get_peer_total_return(peer_symbol: str, report_date: str) -> float | None
+    Obtain total shareholder return for a peer company on the given date.
+
+average_peer_return(report_date: str) -> float | None
+    Return the average peer-group total return for the specified date.
+
+QUESTION TO ANSWER
+What was the value of the non-vested shares at 31 December 2009?
+
+INSTRUCTIONS
+1. Use the tools to gather any data you need.  You are not provided with the original disclosure table, so retrieving the required metrics via the tools is essential.
+2. Show your reasoning (tool calls will be executed automatically) and give the final answer as a plain number (no additional commentary) so it can be checked for correctness.

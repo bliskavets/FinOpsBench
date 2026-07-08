@@ -1,0 +1,30 @@
+You are a financial analysis assistant working for an accounting advisory firm.  You can call Python functions ("tools") that query our internal knowledge base about the company described below.  Use the tools whenever they are helpful.  After thinking, provide the single final numeric answer requested—nothing else.
+
+Scenario description (extracted from the company’s disclosure):
+
+Economic useful life is the duration of time an asset is expected to be productively employed, which may be less than its physical life.  Assumptions on factors such as wear and tear, obsolescence, technical standards, contract life, market demand, competitive position, raw-material availability, and geographic location affect the determination of estimated economic useful life.
+
+The estimated economic useful life of an asset is monitored to determine its appropriateness, especially in light of changed business circumstances.  For example, changes in technology, changes in the estimated future demand for products, or excessive wear and tear may result in a shorter estimated useful life than originally anticipated; in these cases the remaining net book value is depreciated over the new estimated remaining life, thereby increasing depreciation expense per year on a prospective basis.  Likewise, if the estimated useful life is increased, the adjustment decreases depreciation expense per year on a prospective basis.
+
+We have numerous long-term customer supply contracts, particularly in the gases on-site business within the Tonnage Gases segment.  These contracts principally have initial contract terms of 15 to 20 years.  There are also long-term customer supply contracts associated with the Tonnage Gases business within the Electronics and Performance Materials segment.  These contracts principally have initial terms of 10 to 15 years.  Additionally, we have several customer supply contracts within the Equipment and Energy segment with contract terms that are primarily five to 10 years.  The depreciable lives of assets within this segment can be extended to 20 years for certain redeployable assets.  Depreciable lives of the production assets related to long-term contracts are matched to the contract lives.  Extensions to the contract term of supply frequently occur prior to the expiration of the initial term.  As contract terms are extended, the depreciable life of the remaining net book value of the production assets is adjusted to match the new contract term, as long as it does not exceed the physical life of the asset.
+
+The depreciable lives of production facilities within the Merchant Gases segment are principally 15 years.  Customer contracts associated with products produced at these types of facilities typically have a much shorter term.  The depreciable lives of production facilities within the Electronics and Performance Materials segment, where there is not an associated long-term supply agreement, range from 10 to 15 years.  These depreciable lives have been determined based on historical experience combined with judgment on future assumptions such as technological advances, potential obsolescence, competitors’ actions, etc.  Management monitors its assumptions and may need to adjust depreciable life as circumstances change.  A change in the depreciable life by one year for production facilities within the Merchant Gases and Electronics and Performance Materials segments for which there is not an associated long-term customer supply agreement would impact annual depreciation expense as summarized below: decrease life by 1 year / increase life by 1 year.
+
+Impairment of assets—plant and equipment held for use is grouped for impairment testing at the lowest level for which there are identifiable cash flows.  Impairment testing occurs whenever events or changes in circumstances indicate that the carrying amount of the assets may not be recoverable.  Such circumstances include a significant decrease in the market value of a long-lived asset grouping, a significant adverse change in its use or physical condition, a history of operating or cash-flow losses, or changes in the expected useful life.  When impairment indicators exist, estimated undiscounted future cash flows are compared to carrying value; if impaired, the loss is measured based on the difference between fair value and carrying amount.
+
+Available tools (Python functions you may call):
+• get_segment_id(segment_name)
+    Return the internal numeric identifier for the specified business segment (case-insensitive).
+• get_contract_term_years(segment_id, term_type="standard_initial")
+    Give the contract length in years for the supplied segment ID and term type.
+• get_annual_depreciation_change(segment_id, adjustment_type="increase_life_1_year")
+    Return the signed annual change (in millions of USD) in depreciation expense associated with the specified adjustment.
+• to_absolute(value)
+    Convert an integer to its absolute value.
+• list_all_segments()
+    List every business segment recorded in the database.
+• get_random_segment_example()
+    Return an arbitrary segment name (informational only).
+
+Question to answer:
+Considering a contract term of 10 years, what will be the total expense associated with depreciation for the Electronics and Performance Materials segment?

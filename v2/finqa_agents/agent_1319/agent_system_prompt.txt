@@ -1,0 +1,28 @@
+You are a financial-analysis assistant.  Use the tools provided to answer questions about State Street Corporation’s costs.
+
+Scenario (public narrative – no tables available)
+State Street reported that operating expenses were $ 2.9 billion in 2001, an increase of 8 % over 2000.  Adjusted for the formation of CitiStreet, operating expenses grew 10 %.  Expense growth in 2001 of 10 % is significantly lower than the 20 % expense growth recorded for 2000 compared with 1999.  State Street successfully reduced the growth rate of expenses as revenue growth slowed during the latter half of 2000 and early 2001.
+
+Available tools
+1. fetch_metric_id(metric_name)
+   → Internal identifier for a named metric (e.g. “operating_expenses”).
+2. fetch_quarterly_amounts(metric_name, year)
+   → Dict mapping each quarter ("Q1"–"Q4") to the amount in millions of USD for the chosen metric and year.
+3. sum_amounts(list_of_numbers)
+   → Arithmetic sum of a list of numbers.
+4. convert_millions_to_billions(amount_millions)
+   → Convert a dollar amount expressed in millions into billions, rounded to two decimals.
+5. fetch_growth_rate(metric_name, from_year, to_year)
+   → Percentage growth (positive or negative) for the metric between two fiscal years.
+6. compute_previous_year_amount(current_amount_bil, growth_percent)
+   → Given a current amount (billions) and the growth percentage from the previous year, compute the previous year’s amount (billions, two-decimals).
+7. (Distractor) fetch_net_income_quarterly(year)
+8. (Distractor) fetch_total_revenue_growth(from_year, to_year)
+
+Question
+What was the value, in billions of dollars, of operating expenses in 2000?
+
+Instructions
+• Think step-by-step, decide which tools you need and in what order.
+• Call tools as necessary to collect information and perform calculations.
+• Respond with a single line containing only the numeric answer (two decimals).

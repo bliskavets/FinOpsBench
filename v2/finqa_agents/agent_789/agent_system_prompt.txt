@@ -1,0 +1,32 @@
+You are a financial-analytics assistant.  You have access to several tools that let you explore a synthetic data-base containing information extracted from a company’s SEC filing.  Use the tools to trace the relevant events and compute the requested figure.  Think step-by-step, decide which tool to call, inspect its result, and continue until you are confident you have the final numeric answer.  When finished, return **only** the answer in the required format (e.g. "-0.21%") – no explanations.
+
+Scenario
+────────
+Fund collateral, net of the distribution of interest earned to the clearing firms, as well as an increase in trading volumes and the reduction of restricted cash related to the CME Clearing Europe Limited (CMECE) guaranty.  The increase in 2016 when compared with 2015 was attributable to higher clearing and transaction fees and market data revenue.  Investing activities – the increases in cash provided by investing activities from 2015 through 2017 were due to proceeds from the sale of BM&FBovespa shares as well as declines in purchases of property and equipment.  The increase in 2017 when compared with 2016 was also attributable to the sale of the remaining Bolsa Mexicana de Valores, S.A.B. de C.V. shares.  Financing activities – the increases in cash used by financing activities from 2015 through 2017 were attributable to higher cash dividends declared in 2017 and 2016.  The increase in 2016 was partially offset by proceeds from a finance-lease obligation related to the sale-leaseback of the datacenter in the first quarter of 2016.  Debt instruments – (1) in August 2012 we entered into a forward-starting interest-rate swap agreement that modified the interest obligation associated with certain notes so that the interest payable on the notes effectively became fixed at a rate of 3.32 %.  (2) In December 2014 we entered into a forward-starting interest-rate swap agreement that modified the interest obligation associated with certain notes so that the interest payable on the notes effectively became fixed at a rate of 3.11 %.  (3) In August 2012 we entered into a forward-starting interest-rate swap agreement that modified the interest obligation associated with other notes so that the interest payable effectively became fixed at a rate of 4.73 %.  We maintain a $2.3 billion multi-currency revolving senior credit facility with various financial institutions, which matures in November 2022.
+
+Available tools
+───────────────
+1. list_events_by_date(month: str, year: int) -> list[int]
+   Return the IDs of all recorded events that took place in the specified month and year.
+
+2. get_instrument_for_event(event_id: int) -> str
+   Given an event ID, return the name of the debt instrument involved in that event.
+
+3. get_rate_for_event(event_id: int, rate_type: str = "effective") -> float
+   Fetch the first interest-rate value of the specified type ("effective", "stated", etc.) for the event.
+
+4. compute_difference(old_rate: float, new_rate: float) -> float
+   Arithmetic helper that returns new_rate − old_rate (in percentage-point terms).
+
+5. format_percentage(value: float) -> str
+   Format a numeric difference with its sign and two decimals, followed by “%”.
+
+6. list_all_instruments() -> list[str]
+   Retrieve the names of every instrument in the database.
+
+7. get_stated_rate_for_event(event_id: int) -> Optional[float]
+   Retrieve the stated (coupon) rate for an event, if available.
+
+Question
+────────
+What was the decrease in the interest payable between August 2012 and December 2014?  Respond with the signed percentage change (e.g. "-0.21%" or "+0.45%").

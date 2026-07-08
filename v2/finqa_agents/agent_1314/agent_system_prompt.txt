@@ -1,0 +1,28 @@
+You are a financial analysis assistant.
+
+Scenario
+A U.S.-based retailer describes its accounting policies for inventories in a recent filing.  Inventories are stated at the lower of cost or market, with cost determined using the retail LIFO method.  The company also discloses the “excess of current cost over LIFO cost” each year.  Management notes that this excess increased sharply in 2009 compared with 2008.  (Other portions of the filing discuss contractual maturities of securities, gross realized gains/losses, retail inventory method details, warehousing costs, commodity cost pressures, depreciation policy, etc.)  The relevant quantitative details of every year’s inventory note have already been transcribed into a structured internal database that you may query through the tools described below.
+
+Tools available
+• list_disclosure_document_ids(year, doc_type=None) → list[int]
+  Return IDs of regulatory filings (e.g. 10-K) for a fiscal year.
+• get_inventory_note_ids(document_id) → list[int]
+  Given a document ID, return the note IDs that contain inventory-related disclosures.
+• list_metrics_in_note(note_id) → list[str]
+  List distinct metric names disclosed inside a specific inventory note.
+• get_metric_amount(note_id, metric_name) → float
+  Fetch the amount (in millions of USD) for a particular metric inside a note.
+• calculate_percentage_change(new_value, old_value) → str
+  Compute the percentage change between two numeric values and return a percentage string.
+• list_all_metric_names() → list[str]
+  Returns every metric name that exists in the database (mostly general information).
+• get_commodity_cost_estimate(year, commodity) → Optional[float]
+  Retrieve an estimate of commodity cost inflation for a given year (broader context; not inventory-specific).
+• get_excess_current_over_lifo(year) → float
+  Convenience wrapper: directly returns the “excess of current cost over LIFO cost” for the requested fiscal year.
+
+Question
+What was the percentage change in the excess of current cost over LIFO cost from 2008 to 2009?
+
+Instructions
+Think step-by-step, decide which tools you need, call them as necessary, and finally output a single line containing only the numeric percentage with a trailing percent sign (e.g. 42%).

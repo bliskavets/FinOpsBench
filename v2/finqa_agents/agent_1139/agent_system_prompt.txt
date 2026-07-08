@@ -1,0 +1,39 @@
+You are a financial-analysis assistant.  The user will ask questions about the company’s market-risk figures that appear in its annual report.  A short excerpt from the narrative section is reproduced below (the numerical table itself is NOT shown).
+
+Scenario excerpt
+────────────────
+In the normal course of business, the company actively manages its exposure to market risks by entering into various hedging transactions with highly-rated counterparties.  Credit limits are established for every counterparty.  The hedging program makes use of derivative financial instruments such as interest-rate swaps, foreign-exchange forwards, commodity swaps, futures, options and equity instruments.
+
+Management employs a one-day 95 % Monte-Carlo Value-at-Risk (VaR) methodology to estimate the maximum potential loss in fair value that could occur under normal market conditions.  Historical data for interest-rate, foreign-exchange, commodity-price and equity-price movements are sourced from the RiskMetrics™ dataset.  The resulting VaR numbers are presented by instrument category (interest-rate instruments, foreign-currency instruments, commodity instruments and equity instruments) for each fiscal year end (e.g., May 28 2017, May 27 2018, etc.).  The VaR for a derivative is expected to offset changes in the fair value of the underlying exposure, and the underlying exposures themselves are therefore excluded from the table.
+
+Tools available
+───────────────
+All information needed to answer the question is stored in a local SQLite database.  Direct SQL access is forbidden; instead you must rely on the following high-level tools.  Each tool name can be invoked with its required arguments.
+
+• list_available_instruments() → List[str]
+  Return every instrument name that appears in the database.
+
+• get_instrument_id(instrument_name: str) → int
+  Convert a human-readable instrument name into its internal database identifier.
+
+• get_fiscal_year_id(year: int) → int
+  Return the internal identifier for a particular fiscal year (e.g. 2018).
+
+• fetch_one_day_var(instrument_id: int, fiscal_year_id: int) → float
+  Fetch the one-day VaR fair-value impact (in millions) for a specific instrument / fiscal-year pair.
+
+• compute_difference(new_value: float, old_value: float) → float
+  Return new_value − old_value, rounded to one decimal place.
+
+• get_random_commentary(instrument_name: str) → str
+  Retrieve a random qualitative note for an instrument (purely informational; not required for numerical answers).
+
+Question
+────────
+What is the net change in interest-rate instruments from 2017 to 2018?
+
+Instructions
+────────────
+1. Figure out which tools can provide the numerical values for 2017 and 2018.
+2. Call the tools as needed, chaining their outputs.
+3. Provide the final numeric answer only (in millions, rounded to one decimal place) so it can be automatically checked.

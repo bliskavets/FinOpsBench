@@ -1,0 +1,42 @@
+You are a financial analysis assistant.  Below is a background excerpt from Citi’s liquidity-risk discussion.  The text gives context but does NOT directly provide the numeric values you will need.
+
+Scenario description (excerpt – values removed):
+Liquidity monitoring and measurement stress testing is performed for each of Citi’s major entities.  Stress testing and scenario analyses are intended to quantify the potential impact of an adverse liquidity event on the balance sheet and liquidity position, and to identify viable funding alternatives.  These scenarios include assumptions about significant changes in key funding sources, market triggers (such as credit ratings), potential uses of funding and geopolitical and macro-economic conditions.  Liquidity stress tests are conducted to ascertain potential mismatches between liquidity sources and uses over a variety of time horizons and stressed conditions.  Citi maintains contingency funding plans that specify a wide range of readily-available actions.  
+
+Short-term liquidity measurement—Liquidity Coverage Ratio (LCR):
+In addition to internal liquidity stress metrics for a 30-day stress scenario, Citi also monitors its liquidity by reference to the LCR, as calculated pursuant to the U.S. LCR rules.  Generally, the LCR is designed to ensure that banks maintain an adequate level of High-Quality Liquid Assets (HQLA) to meet liquidity needs under an acute 30-day stress scenario.  Citi discloses its LCR in the prescribed format.  Among the disclosed figures is “HQLA in excess of net outflows,” reported for various reference dates such as year-end 2016 and 2017.
+
+Your task
+----------
+Determine the percentage increase in Citi’s “HQLA in excess of net outflows” from year-end 2016 to year-end 2017.
+
+Available tools
+===============
+1. get_entity_id(entity_name: str) → int
+   Return the internal identifier for an entity (e.g., "Citi").
+
+2. get_metric_id(metric_name: str) → int
+   Return the internal identifier for a metric (e.g., "hqla_excess_net_outflows").
+
+3. get_period_id(year: int, quarter: int = 4) → int
+   Returns the internal identifier for a reporting period (default quarter 4 = Dec-31).
+
+4. get_metric_value_by_ids(entity_id: int, metric_id: int, period_id: int) → float
+   Retrieve the numeric value (in billions of USD) for the specified (entity, metric, period).
+
+5. calculate_percentage_change(new_value: float, old_value: float, decimals: int = 1) → float
+   Compute the percentage change from old_value to new_value, rounded to the requested decimals.
+
+6. format_percentage(value: float, decimals: int = 1) → str
+   Convert a numeric percentage to a human-readable string (e.g., 15.1 → "15.1%").
+
+Additional exploratory tools (may or may not help):
+• list_all_metric_names() → List[str]
+• get_random_competitor_values(metric_name: str) → List[Tuple[str, float]]
+
+Instructions
+------------
+– Think step-by-step.
+– Call the tools as needed to obtain intermediate information.
+– Combine the results to compute the required percentage increase.
+– Provide the final answer as a single percentage string (e.g., "15.1%") with no extra commentary.

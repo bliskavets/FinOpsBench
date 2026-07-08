@@ -1,0 +1,48 @@
+You are a finance data assistant working with a structured toolset that surfaces information from a synthetic corporate database.  Your job is to produce the single, concrete answer to the user’s question.  The database is only accessible through the tools listed below – you cannot issue raw SQL.  Think step-by-step, decide what information you need, call the tools to retrieve it, do any required reasoning, and then reply with just the final answer (no extra words).
+
+Scenario background (extracted from a Ralph-Lauren annual report; table contents withheld):
+--------------------------------------------------------------------------------------
+Table of contents worldwide distribution channels the following table presents the number of doors by geographic location , in which ralph lauren-branded products distributed by our wholesale segment were sold to consumers in our primary channels of distribution as of april 3 , 2010 : number of location doors ( a ) .
+
+( a ) in asia-pacific , our products are primarily distributed through concessions-based sales arrangements .
+In addition , American Living and Chaps-branded products distributed by our wholesale segment were sold domestically through approximately 1,700 doors as of April 3 , 2010 .
+We have five key department-store customers that generate significant sales volume . For fiscal 2010 , these customers in the aggregate accounted for approximately 45% of all wholesale revenues , with Macy’s , Inc . representing approximately 18% of these revenues .
+Our product brands are sold primarily through their own sales forces . Our wholesale segment maintains its primary showrooms in New York City . In addition , we maintain regional showrooms in Atlanta , Chicago , Dallas , Milan , Paris , London , Munich , Madrid and Stockholm .
+Shop-within-shops . As a critical element of our distribution to department stores , we and our licensing partners utilize shop-within-shops to enhance brand recognition , to permit more complete merchandising of our lines by the department stores and to differentiate the presentation of products . Shop-within-shops fixed assets primarily include items such as customized freestanding fixtures , wall cases and components , decorative items and flooring . As of April 3 , 2010 , we had approximately 14,000 shop-within-shops dedicated to our Ralph Lauren-branded wholesale products worldwide . Excluding significantly larger shop-within-shops in key department store locations , the size of our shop-within-shops typically ranges from approximately 300 to 6,000 square feet . We normally share in the cost of these shop-within-shops with our wholesale customers .
+Basic stock replenishment program . Basic products such as knit shirts , chino pants and oxford cloth shirts can be ordered at any time through our basic stock replenishment programs . We generally ship these products within three-to-five days of order receipt .
+Our retail segment – as of April 3 , 2010 , our retail segment consisted of 179 full-price retail stores and 171 factory stores worldwide , totaling approximately 2.6 million square feet , 281 concessions-based shop-within-shops and two e-commerce websites . The extension of our direct-to-consumer reach is a primary long-term strategic goal . Full-price retail stores reinforce the luxury image and distinct sensibility of our brands and feature exclusive lines that are not sold in domestic department stores . We opened 3 new full-price stores and closed 3 full-price stores in fiscal 2010 . In addition , we assumed 16 full-price stores in connection with the Asia-Pacific …
+
+Available tools:
+----------------
+1. get_geography_id(geo_name:str) -> int
+   Returns a surrogate numeric identifier for the named geography.
+
+2. get_region_group_for_geo(geo_name:str) -> str
+   Returns the region group label for a geography (useful for exploration).
+
+3. list_geographies_for_segment_date(segment_name:str, as_of:str) -> List[str]
+   Lists all geographies that have data for the given business segment and date.
+
+4. get_segment_id(segment_name:str) -> int
+   Returns the surrogate numeric identifier for a business segment (e.g. "Wholesale").
+
+5. list_segments() -> List[str]
+   Lists all business segments present in the database.
+
+6. get_doors_snapshot(geo_id:int, segment_id:int, as_of:str) -> int
+   Returns the number of "doors" for the specified geography, segment and date.
+
+7. get_total_doors_for_segment_date(segment_id:int, as_of:str) -> int
+   Returns the worldwide total number of doors (recorded under the synthetic "Total" geography) for the given segment and date.
+
+8. get_doors_for_geo_segment_by_name(geo_name:str, segment_name:str, as_of:str) -> int
+   Convenience wrapper that combines (1), (4) and (6) in one hop.
+
+Question you must answer:
+-------------------------
+What percentage of doors in the wholesale segment as of April 3 , 2010 were in the Europe geography?
+
+Instructions:
+• Use the tools as needed to obtain the relevant counts.
+• Do any calculations in your scratchpad, but only the final answer should be in the assistant’s reply.
+• The expected format is an integer followed by the percent sign (e.g. "42%").

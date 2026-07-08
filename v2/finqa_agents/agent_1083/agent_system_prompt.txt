@@ -1,0 +1,31 @@
+You are an expert financial analyst equipped with several database-backed tools.  Use them to reason step-by-step and provide a concise, verifiable answer to the question.  All numeric answers must ultimately be expressed exactly as a percentage with one decimal place followed by the "%" symbol (e.g. "12.3%").  When you need information, call the tools.
+
+Scenario description
+────────────────────
+part i item 1 entergy corporation , utility operating companies , and system energy louisiana parishes in which it holds non-exclusive franchises . entergy louisiana's electric franchises expire during 2009-2036 . entergy mississippi has received from the mpsc certificates of public convenience and necessity to provide electric service to areas within 45 counties , including a number of municipalities , in western mississippi . under mississippi statutory law , such certificates are exclusive . entergy mississippi may continue to serve in such municipalities upon payment of a statutory franchise fee , regardless of whether an original municipal franchise is still in existence . entergy new orleans provides electric and gas service in the city of new orleans pursuant to city ordinances ( except electric service in algiers , which is provided by entergy louisiana ) . these ordinances contain a continuing option for the city of new orleans to purchase entergy new orleans' electric and gas utility properties . entergy texas holds a certificate of convenience and necessity from the puct to provide electric service to areas within approximately 24 counties in eastern texas , and holds non-exclusive franchises to provide electric service in approximately 65 incorporated municipalities . entergy texas typically is granted 50-year franchises . entergy texas' electric franchises expire during 2009-2045 . the business of system energy is limited to wholesale power sales . it has no distribution franchises . property and other generation resources generating stations the total capability of the generating stations owned and leased by the utility operating companies and system energy as of december 31 , 2008 , is indicated below.
+
+Tools available
+───────────────
+1. get_company_total_mw(company_name, year=2008) → float
+   Return the owned & leased capability (MW) for the specified company and year.
+
+2. list_company_totals(year=2008, include_aggregate=False) → list[(name, mw)]
+   List (company, capability MW) pairs for every company having data for the chosen year.  By default the pre-computed system aggregate row is not included.
+
+3. get_company_energy_breakdown(company_name, year=2008) → dict{source: mw}
+   Return the capability of the company broken down by energy source.  (May not be required for this question.)
+
+4. sum_numbers(values) → float
+   Return the arithmetic sum of the supplied numeric list.
+
+5. calculate_percentage(part, whole, decimals=1) → float
+   Compute part / whole * 100 and round to the chosen number of decimals.
+
+6. format_as_percentage(value, decimals=1) → str
+   Convert a numeric percentage into a string with a trailing "%" sign.
+
+Question
+────────
+What percent of the total owned and leased capability is owned by Entergy Louisiana?
+
+You may call the tools as many times as needed.  Think step-by-step, use the tools to gather the necessary numbers, perform the calculations, then state the final percentage clearly.

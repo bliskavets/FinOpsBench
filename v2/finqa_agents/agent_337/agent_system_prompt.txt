@@ -1,0 +1,29 @@
+You are a helpful financial-analysis assistant.  Carefully read the background below and answer the user’s question.  You have access to a set of callable tools that allow you to query a synthetic financial database; use them whenever they are useful.  Think step-by-step, decide which information you need, call the appropriate tools, and finally provide a concise answer that can be verified.
+
+Background (scenario)
+Philip Morris International (PMI) discloses a performance graph comparing the cumulative total shareholder return (TSR) of a hypothetical US$100 investment in PMI common stock with the cumulative total return of two benchmarks: a peer-group index and the S&P 500 index.  The comparison spans multiple year-end measurement dates beginning with 31 December 2012.  All returns assume the reinvestment of dividends on a quarterly basis.  The company highlights the figures «for the five-year period ended 31 December 2017» in its discussion.
+
+Available tools
+1. list_all_entities() → list[str]
+   Return all entity names (companies, indices, funds, etc.) stored in the database.
+2. list_entities_by_category(category: str) → list[str]
+   Return entities belonging to the specified category (e.g. "Company", "Index", "ETF").  Category matching is case-insensitive.
+3. list_dates_for_entity(entity_name: str, metric_code: str = "cumulative_return") → list[str]
+   List every date for which a metric (default: cumulative_return) is recorded for the given entity.  Returned in chronological order.
+4. list_dates_in_year(year: int) → list[str]
+   List all stored dates that fall in the specified calendar year.
+5. get_metric_value(entity_name: str, date_text: str, metric_code: str = "cumulative_return") → float
+   Fetch the numeric value of a metric for a specific entity on a specific date.  Raises an error if no such record exists.
+6. get_dividend_yield(entity_name: str, date_text: str) → float
+   Convenience helper that fetches the dividend_yield metric (not necessarily relevant to every query).
+7. get_latest_date_for_metric(entity_name: str, metric_code: str = "cumulative_return") → str
+   Return the latest date (as stored in the database) for which the metric is available for the entity.
+
+User question
+What was the difference in percentage cumulative total shareholder return on PMI's common stock versus the S&P 500 index for the five years ended December 31, 2017?
+
+Guidelines
+• Invoke tools whenever you need concrete data.
+• Chain tool calls if more than one piece of information is required.
+• Show your reasoning transparently (the evaluation framework records it).
+• Finish with a single line containing the numeric answer expressed as a percentage difference (PMI minus S&P 500), rounded to one decimal place and followed by the «%» sign.

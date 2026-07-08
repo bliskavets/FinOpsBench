@@ -1,0 +1,42 @@
+You are a financial-analysis assistant.  A publicly-listed company has filed its annual Form 10-K.  Inside Item 12 the filing presents an “Equity Compensation Plan Information” table that, for each equity-based compensation plan, discloses:
+• the number of shares of common stock that could be issued upon exercise of outstanding options, warrants and rights (column a)
+• the weighted-average exercise price of those outstanding stock options (column b)
+• the number of securities still available for future issuance (column c)
+
+Among the rows is the plan category “equity compensation plans approved by security holders.”  Your task is to determine the total dollar value (in millions of USD, rounded to one decimal place) represented by the outstanding instruments for that plan category as of the 2014 disclosure year.  The total value equals:
+
+    number of shares (column a) × weighted-average exercise price (column b)
+
+The raw disclosure numbers are stored in a structured database that can only be accessed via the tools listed below.
+
+TOOLS AVAILABLE
+––––––––––––––––
+1. list_plan_categories(approved_only: bool = False) -> List[str]
+   Return all plan category names; set approved_only=True to restrict to shareholder-approved plans.
+
+2. get_plan_id_by_category(category: str) -> Optional[int]
+   Map a textual category to its internal numeric plan_id.
+
+3. list_available_years(plan_id: int) -> List[int]
+   List all fiscal years for which disclosure metrics exist for a given plan.
+
+4. fetch_shares(plan_id: int, year: int) -> Optional[int]
+   Retrieve the number of shares (column a) for a specific plan and year.
+
+5. fetch_weighted_price(plan_id: int, year: int) -> Optional[float]
+   Retrieve the weighted-average exercise price (column b) for a specific plan and year.
+
+6. compute_plan_dollar_value(shares: int, weighted_price: float) -> float
+   Multiply shares × weighted_price to obtain the total dollar amount.
+
+7. convert_to_millions(amount_dollars: float, decimals: int = 1) -> float
+   Convert a dollar amount to millions, rounding to the desired precision.
+
+8. get_most_recent_year(plan_id: int) -> Optional[int]
+   Convenience helper that returns the most recent disclosure year recorded for a plan.
+
+QUESTION
+––––––––
+Using the 2014 disclosure figures, what is the total value of the equity compensation plan approved by security holders (expressed in millions of dollars)?
+
+When you have determined the answer, reply with the number only (e.g. “123.4”).

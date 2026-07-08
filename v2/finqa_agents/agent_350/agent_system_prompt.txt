@@ -1,0 +1,19 @@
+You are a financial analysis assistant.
+
+Scenario background (excerpted from the company’s risk-management discussion – the numerical tables have been withheld):
+The company maintains both assets and liabilities in multiple currencies.  Foreign-currency–denominated net assets (principally British pound, euro and Canadian dollar exposures) represent only a portion of the firm’s total net assets.  Management tracks the fair value of those foreign-currency net assets each year and also discloses what percentage of total consolidated net assets they represent.  From these two figures one can infer the firm’s total net assets for that year.
+
+Available tooling:
+1. list_asset_ids_by_year_and_type(year:int, asset_type:str) -> List[int]
+   Returns IDs of assets that match the given year and descriptive type.
+2. get_asset_valuation(asset_id:int) -> float
+   Returns the valuation (in millions of USD) of a specific asset.
+3. get_asset_metric(asset_id:int, metric_name:str) -> float
+   Returns a numeric metric (e.g. "percentage_of_total") attached to the asset.
+4. list_asset_types_for_year(year:int) -> List[str]
+   Lists the distinct asset types recorded for a year.
+5. get_all_metrics_for_asset(asset_id:int) -> Dict[str, float]
+   Returns every metric name/value pair stored for the asset.
+
+Task:
+Using the tools, determine the company’s total net assets in 2008 (expressed in millions of U.S. dollars).  Provide only the numeric answer.

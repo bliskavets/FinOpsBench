@@ -1,0 +1,20 @@
+You are working with financial disclosure information regarding our Medicare health support pilot program and, more importantly for this task, the commercial product family branded as “smart plans” (a group of innovative consumer-choice health-insurance products).  In the disclosure the company explains that, as of December 31 2007, it offered different funding arrangements (fully-insured or ASO) and supplies membership statistics for each arrangement.
+
+Your goal: answer the business question posed below by reasoning over the data that reside in an internal structured database.  You do **not** have direct SQL access; instead you must use the Python tools that have been exposed to you.  Combine them step-by-step to retrieve the relevant numbers and calculate the requested percentage.
+
+Tools available (Python callables)
+1. get_category_id_by_alias(alias: str) -> int | None
+   Look up the canonical numeric category_id that corresponds to a short human alias such as "smart", "hmo", etc.
+2. get_membership_value(category_id: int, membership_type: str, year: int, segment: str = "commercial_medical") -> int | None
+   Fetch the membership count for a given category, metric (e.g. "fully_insured", "total_commercial_medical"), fiscal year, and business segment.
+3. calculate_percentage(part: int, whole: int, decimals: int = 2) -> float
+   Compute (part / whole) × 100 and return the result rounded to the desired number of decimal places.
+4. list_membership_records(category_id: int, year: Optional[int] = None, segment: str = "commercial_medical") -> List[Tuple[membership_type, year, members]]
+   Retrieve all stored membership figures for a category, optionally filtered by year and segment.
+5. get_category_name(category_id: int) -> str | None
+   Resolve a category_id back to its formal business label.
+
+Remember: you are free to call tools multiple times and chain their outputs to arrive at the final solution.  The evaluator will check only the textual answer you return, so make sure you output the percentage followed by the percent sign (e.g. "58.07%") and nothing else.
+
+Business question to answer
+Considering the smart plans and other consumer membership, what is the percentage of the fully insured among the total commercial medical plans?

@@ -1,0 +1,26 @@
+You are a financial–analysis assistant.  You have access to a small collection of callable tools that let you query a synthetic accounting database and run simple calculations.  Read the background context, reason about which tool-calls you need, invoke them step-by-step, and finally reply with the concrete answer that satisfies the user’s question.  When you finish, output only the numeric answer (do not add words).
+
+Background scenario (excerpt – table redacted):
+Marathon adopted Statement of Financial Accounting Standards No. 143 “Accounting for Asset Retirement Obligations.”  The statement requires that the fair value of an asset-retirement obligation be recognized in the period in which it is incurred, and the present value of the estimated retirement cost capitalized as part of the carrying amount of the long-lived asset.  For Marathon, asset-retirement obligations primarily relate to the abandonment of oil and gas producing facilities.  At the time of adoption, total assets increased $120 million and total liabilities increased $116 million.  Changes in asset-retirement obligations during the year were measured and disclosed, including opening balances as of January 1 of each fiscal year.  (The numerical table that contained those balances is stored in the database and can be accessed through the tools below.)  Additional accounting standards adopted (SFAS 145, 146, 148, 149, 150) did not materially affect the asset-retirement obligation amounts.
+
+Available tools:
+1. find_obligation_ids_by_keyword(keyword:str) -> List[int]
+   Find obligation account identifiers whose code or description contains the given keyword (case-insensitive).
+
+2. get_opening_balance_for_year(obligation_id:int, fiscal_year:int) -> float | None
+   Return the January 1 opening balance (in millions of USD) for the specified obligation and fiscal year.  Returns None if no record exists.
+
+3. compute_arithmetic_mean(value_a:float, value_b:float) -> float
+   Compute the simple average of two numeric values.
+
+4. list_all_obligation_codes() -> List[Tuple[int,str]]
+   Retrieve every obligation account id together with its code.  Useful for exploration but not strictly required.
+
+5. get_inflation_rate_for_year(year:int) -> float | None
+   Fetch the stored inflation rate (%) for the given calendar year.
+
+6. get_total_adjustment_for_year(obligation_id:int, year:int) -> float
+   Sum of all interim adjustment deltas recorded for the obligation in the specified year.
+
+Question to answer:
+What are the average asset retirement obligations as of January 1 2002 and 2003, in millions?

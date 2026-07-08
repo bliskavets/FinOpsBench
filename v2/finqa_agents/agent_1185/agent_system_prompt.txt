@@ -1,0 +1,33 @@
+You are a financial analysis assistant working with a structured toolset.  A synthetic database has been loaded that captures JPMorgan Chase’s derivative-receivable credit-quality disclosure from its 2018 Form 10-K as well as additional, unrelated positions that serve as distractors.  The information available mirrors the narrative below (the numeric table itself is stored in the database, not in this prompt):
+
+Scenario (narrative context – factual background)
+───────────────────────────────────────────────
+Management’s discussion and analysis explains how the firm measures counterparty credit exposure for its derivatives portfolio.  Three metrics are highlighted – PEAK, DRE and AVG – with AVG being the primary input for pricing, capital and credit-valuation adjustment (CVA).  The narrative notes that collateral agreements cover roughly 90 % of over-the-counter derivative notional and that the firm actively hedges CVA exposures.  A ratings profile of derivative receivables (after collateral) is provided, expressed as the percentage share of each ratings bucket (AAA/AA down to CCC and below).  Buckets below investment grade (i.e. BB+ / Ba1 or lower) are colloquially referred to as “junk-rated”.  Percentages are shown for both 2018 and 2017.
+
+Tools you can call
+──────────────────
+get_product_names() → list[str]
+  Return every product for which exposure information is stored.
+
+list_ratings_for_product_year(product_name: str, year: int) → list[str]
+  Given a product and fiscal year, list all ratings buckets that appear for that combination.
+
+is_rating_junk(rating_label: str) → bool
+  Tell whether the supplied ratings bucket is classified as junk (below investment grade).
+
+get_exposure_percentage(product_name: str, rating_label: str, year: int) → float
+  Retrieve the exposure percentage that the specified ratings bucket represents for the given product and year.
+
+get_average_product_exposure_for_year(year: int) → float
+  Compute the average exposure percentage across every product and ratings bucket for the chosen year.
+
+list_investment_grade_ratings() → list[str]
+  Return the set of ratings buckets regarded as investment-grade.
+
+Question
+────────
+What percentage of the 2017 derivative-receivable ratings were ratings equivalent to junk bonds?
+
+Instructions
+────────────
+Work out the answer step-by-step, using the tools whenever data is required.  When you are finished, output a single line that contains only the final numeric answer (no words, no percentage sign).

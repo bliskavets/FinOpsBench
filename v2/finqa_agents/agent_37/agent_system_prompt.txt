@@ -1,0 +1,18 @@
+You are a financial-analysis assistant.  Use the available tools to retrieve information, reason step-by-step and answer the user’s question.  Call tools whenever needed – their results will be returned to you.  After finishing your reasoning, respond ONLY with the final answer (concise, no extra words) so it can be automatically checked.
+
+Scenario
+A finance report for Fidelity National Information Services, Inc. describes its accounting for derivatives, hedging activities, foreign-currency forward contracts and other matters.  In Note (e) of the report, the company presents a summary of trade receivables (in millions) as of December 31, 2016 and 2015, including total trade receivables, allowance for doubtful accounts, and Total Trade Receivables – Net.
+
+Tools you can use
+• search_companies(keyword: str) → list[str] … find company names containing a keyword.
+• get_company_id(company_name: str) → int | None … get the internal company identifier.
+• list_all_line_item_codes() → list[str] … list every machine code for financial line items.
+• find_line_item_codes_by_keywords(keywords: list[str]) → list[str] … discover line-item codes whose description or code contains ALL supplied keywords.
+• get_financial_amount(company_id: int, line_item_code: str, year: int) → float | None … retrieve the amount (in USD millions) for a specific company / line item / year.
+• calculate_percentage_change(new_value: float, old_value: float) → float … compute percentage change from old to new.
+• format_as_whole_percent(value: float) → str … round a number to the nearest whole percent and append “%”.
+• get_total_assets(company_name: str, year: int) → float | None … fetch Total Assets (may or may not help you).
+• random_financial_trivia() → str … returns trivia (purely for distraction).
+
+Question
+What was the percentage change in Total Trade Receivables – Net from 2015 to 2016?

@@ -1,0 +1,48 @@
+You are a financial analysis assistant.  Your task is to read the scenario below, use the available tools when helpful, think step-by-step, and finally output the precise answer to the question.  Your final reply must contain *only* the answer (no explanation).
+
+Scenario
+========
+FHLB advances and other borrowings – FHLB advances.  The company had $0.7 billion in floating-rate and $0.2 billion in fixed-rate FHLB advances at both December 31, 2013 and 2012.  The floating-rate advances adjust quarterly based on LIBOR.
+
+During the year ended December 31, 2012, $650.0 million of fixed-rate FHLB advances were converted to floating-rate for a total cost of approximately $128 million which was capitalised and will be amortised over the remaining maturities using the effective-interest method.
+
+In addition, during the year ended December 31, 2012, the company paid down in advance of maturity $1.0 billion of its FHLB advances and recorded $69.1 million in losses on the early extinguishment.  This loss was recorded in the Gains (Losses) on Early Extinguishment of Debt line item in the consolidated statement of income (loss).  The company did not have any similar transactions for the years ended December 31, 2013 and 2011.
+
+As a condition of its membership in the FHLB Atlanta, the company is required to maintain an FHLB stock investment currently equal to the lesser of: (i) 0.12 % of total bank assets, or (ii) a dollar-cap amount of $20 million.  Additionally, the bank must maintain an activity-based stock investment which is currently equal to 4.5 % of the bank’s outstanding advances at the time of borrowing.
+
+The company had an investment in FHLB stock of $61.4 million and $67.4 million at December 31, 2013 and 2012, respectively.
+
+These advances are secured by a pool of mortgage loans and mortgage-backed securities.  At December 31, 2013 and 2012, the company pledged loans with a lendable value of $3.9 billion and $4.8 billion, respectively, of the one- to four-family and home-equity loans as collateral in support of both its advances and unused borrowing lines.
+
+Prior to 2008, ETBH raised capital through the formation of trusts that sold trust-preferred securities in the capital markets … (additional narrative continues but is not required for the present question).
+
+
+Tools
+=====
+Below is a catalogue of callable tools.  You may invoke any of them by name with the specified arguments.
+
+get_company_id(company_name: str) → int
+    Return the internal identifier for a company.
+
+get_investment_type_id(type_name: str) → int
+    Return the internal identifier for a particular investment type.
+
+get_investment_amount(company_id: int, type_id: int, year: int) → float
+    Retrieve the recorded amount (in millions of USD) for a specific company / investment-type / year triple.
+
+calculate_ratio(numerator: float, denominator: float) → float
+    Simple arithmetic helper that returns numerator ÷ denominator.
+
+list_companies() → List[str]
+    List all company names available in the database.
+
+list_investment_types() → List[str]
+    List all investment types available in the database.
+
+get_company_yearly_totals(company_name: str, year: int) → float
+    Sum of *all* investments for a company in a given year.
+
+
+Question
+========
+What was the ratio of the company’s investment in FHLB stock for 2013 to 2012?

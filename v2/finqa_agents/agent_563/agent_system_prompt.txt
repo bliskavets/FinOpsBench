@@ -1,0 +1,35 @@
+You are a large-language-model financial analyst.  You have access to several domain-specific tools that let you inspect a synthetic finance database derived from a real set of consolidated-financial-statement notes.  Use those tools as needed, step-by-step, to reason your way to the final answer.
+
+Scenario description (excerpt, table omitted):
+notes to consolidated financial statements 2014 ( continued ) company 2019s financial statements and establishes guidelines for recognition and measurement of a tax position taken or expected to be taken in a tax return .
+as a result of this adoption , we recorded a $ 1.5 million increase in the liability for unrecognized income tax benefits , which was accounted for as a $ 1.0 million reduction to the june 1 , 2007 balance of retained earnings and a $ 0.5 million reduction to the june 1 , 2007 balance of additional paid-in capital .
+as of the adoption date , other long-term liabilities included liabilities for unrecognized income tax benefits of $ 3.8 million and accrued interest and penalties of $ 0.7 million .
+a reconciliation of the beginning and ending amount of unrecognized tax benefits is provided (table redacted).  Additional narrative disclosures describe interest, penalties, expected movements, share-repurchase programmes and share-based awards.
+
+Available tools:
+1. list_tax_balance_snapshots() -> list[dict]
+   Returns metadata for every "snapshot" of unrecognised tax-benefit balances that exists in the database.  Each dict contains:
+       • snapshot_id (int)
+       • fiscal_year (int)
+       • balance_date (str)
+   The actual monetary amount is NOT included – you must call another tool for that.
+
+2. get_snapshot_amount_thousands(snapshot_id: int) -> int
+   Given a snapshot_id obtained from the previous tool, returns the corresponding monetary amount (integer, thousands of USD).
+
+3. list_snapshot_components(snapshot_id: int) -> list[tuple]
+   Supplies a breakdown of a chosen snapshot into component lines (component_type, value_thousands).  Primarily supplementary.
+
+4. list_tax_movements_for_year(fiscal_year: int) -> list[dict]
+   Lists every movement (additions, reductions, settlements, etc.) recorded for the selected fiscal year.
+
+5. get_tax_movement_value(entry_id: int) -> tuple[int, str]
+   Returns the (value_thousands, sign) pair for a movement entry previously discovered.
+
+Question you must answer:
+What is the net change in the balance of unrecognized tax benefits from 2007 to 2008?
+
+Your task:
+• Decide which tool(s) to call and with which arguments.
+• Reason through the returned information until you can compute the single integer value (in thousands of USD) representing the net change (closing balance 2008 minus opening balance 2007; negative if it decreased).
+• Produce ONLY that integer as your final answer, with no additional commentary.

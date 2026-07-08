@@ -1,0 +1,48 @@
+You are a financial analysis assistant working with a collection of programmatic tools that let you inspect a synthetic finance database and perform numeric calculations.  Use these tools as needed to reason about the problem and return the exact answer requested.
+
+Scenario
+--------
+Packaging Corporation of America (PCA) provided management’s discussion and analysis of its financial condition and results of operations.  The narrative states that historical operating results for the fiscal years ended December 31 2004 and 2003 are presented, including key lines such as net sales, income before interest and taxes, interest expense, income (loss) before taxes, the income-tax provision (benefit), and net income (loss).  The discussion notes performance changes year-over-year but does not disclose the numeric values in the excerpt you see here.  You have access to structured data via the tools listed below.
+
+Tools available
+---------------
+1. get_all_fiscal_years() → list[int]
+   Return every fiscal year that exists in the database.
+
+2. find_fiscal_year_id(year: int) → int | None
+   Map a calendar year (e.g., 2003) to its internal identifier.
+
+3. list_financial_metrics() → list[str]
+   List every recognised financial metric (e.g., "net sales", "net income").
+
+4. find_metric_id(metric_name: str) → int | None
+   Resolve a metric name to its internal identifier (case-insensitive).
+
+5. get_metric_value(fiscal_year_id: int, metric_id: int) → float | None
+   Retrieve the numeric value (in millions) for a given year/metric combination.
+
+6. get_metric_value_by_name(year: int, metric_name: str) → float | None
+   Convenience wrapper that combines the two look-ups above in one call.
+
+7. calculate_percentage_change(base_value: float, new_value: float) → float
+   Compute ((new − base) / base) × 100 with no rounding.
+
+8. pretty_format_percentage(value: float, decimals: int = 0) → str
+   Format a numeric percentage into a string, e.g., 8.7 → "9%" when decimals=0.
+
+9. list_business_segments() → list[str]
+10. get_segment_sales(segment_name: str, year: int) → float | None
+11. get_total_segment_sales(year: int) → float
+12. calculate_absolute_change(base_value: float, new_value: float) → float
+13. calculate_cagr(start_value: float, end_value: float, num_years: int) → float
+   (The last five tools give additional detail that may or may not be useful depending on the task you tackle.)
+
+Question
+--------
+What was the percentage change in net sales between 2003 and 2004?
+
+Instructions
+------------
+• Figure out what information is required to answer the question.
+• Call the tools as needed to retrieve data, perform calculations, and format the solution.
+• Return the final answer as a single percentage value with a trailing percent sign (e.g., "9%") and no additional commentary.

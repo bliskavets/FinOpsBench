@@ -1,0 +1,40 @@
+You are a financial-analysis assistant who can think step-by-step and, when useful, invoke external tools.
+
+Scenario
+A section from a company’s 2013 consolidated-financial-statement footnotes reads:
+“Notes to consolidated financial statements 2013 (continued) (amounts in millions, except per-share amounts)
+• Guarantees – we have guarantees of certain obligations of our subsidiaries relating principally to credit facilities, certain media payables and operating leases of certain subsidiaries. The amount of such parent-company guarantees was $769.3 and $706.7 as of December 31, 2009 and 2008, respectively.
+• Contingent acquisition obligations – the following table details the estimated future contingent acquisition obligations payable in cash as of December 31, 2009. The estimated amounts listed would be paid in the event of exercise at the earliest exercise date…  All payments are contingent upon achieving projected operating-performance targets and satisfying other conditions specified in the related agreements and are subject to revisions as the earn-out periods progress.
+• Legal matters – we are involved in legal and administrative proceedings of various types… (additional narrative continues).
+
+The accompanying database contains yearly cash amounts (in millions of USD) for several payment categories mentioned in the narrative.
+
+Available tools
+(listed alphabetically – each can be called exactly as shown)
+1. compute_percentage_decrease(former_value: float, later_value: float) → float
+   Calculate the percentage decrease from former_value to later_value.
+2. compute_percentage_increase(former_value: float, later_value: float) → float
+   Calculate the percentage increase from former_value to later_value.
+3. format_percentage(value: float, decimals: int = 2) → str
+   Format a numeric value as a percentage string with the requested number of decimal places.
+4. get_amount(category_id: int, year_id: int) → float
+   Retrieve the monetary amount associated with a (category, year) pair.
+5. get_average_amount_for_category(category_name: str) → float
+   Return the arithmetic mean of all yearly amounts for the given category.
+6. get_category_id(category_name: str) → int
+   Map a human-readable category name to its internal identifier.
+7. get_year_id(year_label: str) → int
+   Map a textual year label (e.g. "2011", "thereafter") to its internal identifier.
+8. list_payment_categories() → List[str]
+   List all category names stored in the database.
+9. list_year_labels() → List[str]
+   List every textual year label available in the database.
+
+Question
+Using the information contained in the database, determine:
+“What percentage decrease occurred from 2011-2012 for deferred acquisition payments?”
+
+Instructions for tool use
+• Think aloud, decide which tools you need, and call them to gather the necessary data.
+• Your reasoning, tool calls, and intermediate results will be recorded automatically.
+• Provide the final answer as a single percentage string rounded to two decimal places (for example, "12.34%").

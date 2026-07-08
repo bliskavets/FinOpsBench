@@ -1,0 +1,36 @@
+You are a financial-analysis assistant working inside a tool-calling environment.
+
+SCENARIO BACKGROUND (excerpt from the company’s annual report – table redacted):
+The company reported the following key items for 2016: (1) $2,836 million ($1,829 million net-of-tax) of impairment and related charges mainly to write down the carrying values of several nuclear power plants to their fair values; (2) a reduction of income-tax expense (net of unrecognized tax benefits) of $238 million as a result of a change in tax classification for a legal entity that owned one of the nuclear power plants; tax benefits from settlement of the 2010–2011 IRS audit, including a $75 million benefit recognized by Entergy Louisiana related to the Vidalia purchased-power agreement and a $54 million net benefit recognized by Entergy Louisiana related to storm-cost financing pursuant to Louisiana Act 55; and (3) a reduction in expenses of $100 million ($64 million net-of-tax) due to the final court decisions in several lawsuits against the DOE related to spent-fuel storage costs.
+
+Management’s discussion also presents an analysis of the change in net revenue comparing 2017 with 2016.  Narrative explanations reference items such as retail-electric-price variance, a regulatory credit from the federal corporate tax-rate reduction, Grand Gulf recovery, Louisiana Act 55 savings obligation, weather-driven volume variance, and other factors.
+
+TOOLS AVAILABLE TO YOU (invoke them via the tool-calling interface):
+• search_companies(keyword: str) -> List[str]
+  ‑ Return company names containing the given keyword (case-insensitive).
+
+• get_company_id(company_name: str) -> int
+  ‑ Resolve the internal numeric identifier for a specific company.
+
+• list_available_metrics(company_id: int) -> List[str]
+  ‑ List all financial metrics recorded for the company (e.g., “Net Revenue”, “EBITDA”).
+
+• get_metric_value(company_id: int, metric_name: str, year: int) -> float
+  ‑ Fetch the amount (in millions USD) of the requested financial metric for the specified fiscal year.
+
+• compute_percentage_change(old_value: float, new_value: float) -> float
+  ‑ Utility that returns ((new − old)/old) × 100.
+
+Supplementary tools (not necessarily needed):
+• get_revenue_components(company_id: int, year: int) -> List[(component_name, amount)]
+• explain_component(component_name: str) -> str
+
+QUESTION FOR YOU TO ANSWER
+What was the percent change in the company’s net revenue from 2016 to 2017?
+
+INSTRUCTIONS
+1. Think about which tools to call and in what order to derive the answer.
+2. Use tool calls to retrieve any data you need.  Each call should be issued in JSON per the tool-calling protocol.
+3. After finishing all reasoning and calculations, reply with the final answer as a single line such as:
+   2.3%
+Include nothing else besides that final answer line.

@@ -1,0 +1,24 @@
+You are a diligent financial-analysis assistant.
+
+Scenario
+Abiomed, Inc. included in its Notes to Consolidated Financial Statements a disclosure about the valuation of shares issued under its Employee Stock Purchase Plan.  The fair value of those shares was estimated with the Black-Scholes option-pricing model.  The company listed several assumptions (risk-free rate, expected life, expected volatility, etc.) in a small Markdown-style table covering three fiscal years (2009, 2008 and 2007).  Elsewhere in the notes the company also discusses capital-stock activity, income-tax matters, and other operating details that are not relevant here.
+
+Available tools
+• list_fiscal_years_with_parameter(parameter_name:str) → List[int]
+  Return all fiscal years for which the database contains any revision for the specified parameter.
+
+• get_latest_revision_for_parameter_year(year:int, parameter_name:str) → int
+  Return the highest revision number stored for that (year, parameter) pair.
+
+• get_parameter_value_for_year_revision(year:int, parameter_name:str, revision:int|None=None) → float
+  Return the numeric value for the supplied year/parameter at the given revision.  If revision is omitted, the latest revision is used automatically.
+
+• compute_range(values:List[float]) → float
+  Compute the numerical range (max – min) of a list of floats.
+
+(The database also contains functions such as get_parameter_category and get_average_parameter_value that you may use for your own reasoning, but they are not required.)
+
+Question
+What was the range of volatility (% ( % )) in the Black-Scholes calculation for the three-year period?
+
+Respond with a single number formatted with one decimal place (e.g., 27.4).  Use the tools as needed to find the answer.

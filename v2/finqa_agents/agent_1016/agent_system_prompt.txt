@@ -1,0 +1,54 @@
+You are a financial analysis assistant working with a set of high-level tools that give you indirect access to a corporate expense database.  You do NOT have raw SQL access – every data retrieval must be done via the provided tools.
+
+Scenario
+========
+13 .
+rentals and leases the company leases sales and administrative office facilities , distribution centers , research and manufacturing facilities , as well as vehicles and other equipment under operating leases .
+total rental expense under the company 2019s operating leases was $ 239 million in 2017 and $ 221 million in both 2016 and 2015 .
+as of december 31 , 2017 , identifiable future minimum payments with non-cancelable terms in excess of one year were : ( millions ) .
+
+the company enters into operating leases for vehicles whose non-cancelable terms are one year or less in duration with month-to-month renewal options .
+these leases have been excluded from the table above .
+the company estimates payments under such leases will approximate $ 62 million in 2018 .
+these vehicle leases have guaranteed residual values that have historically been satisfied by the proceeds on the sale of the vehicles .
+14 .
+research and development expenditures research expenditures that relate to the development of new products and processes , including significant improvements and refinements to existing products , are expensed as incurred .
+such costs were $ 201 million in 2017 , $ 189 million in 2016 and $ 191 million in 2015 .
+the company did not participate in any material customer sponsored research during 2017 , 2016 or 2015 .
+15 .
+commitments and contingencies the company is subject to various claims and contingencies related to , among other things , workers 2019 compensation , general liability ( including product liability ) , automobile claims , health care claims , environmental matters and lawsuits .
+[...remaining narrative continues but is not directly relevant to the task...]
+
+Available tools
+===============
+list_departments() → list[str]
+    Return all department codes that exist in the expense database.
+get_department_name(dept_code) → str
+    Human-readable department name for the given code.
+find_department_codes_by_keyword(keyword) → list[str]
+    Search department names for a keyword (case-insensitive); returns matching codes.
+
+list_expense_categories() → list[str]
+get_category_name(cat_code) → str
+find_category_codes_by_keyword(keyword) → list[str]
+    Same pattern as above but for expense categories.
+
+get_expense_amount(year, dept_code, cat_code) → float
+    Amount (in millions) for the specified year/department/category triple.
+
+calculate_percentage_change(old_value, new_value) → float
+    Compute the percentage change from old_value to new_value (negative means decrease).
+format_percentage(value, decimals=1) → str
+    Convert a float into a string with the given number of decimal places followed by "%".
+
+get_total_expense_for_year(year) → float
+get_average_expense_by_category(year, cat_code) → float
+    Auxiliary/diagnostic helpers that may or may not be useful for your reasoning.
+
+Task
+====
+Using ONLY the tools above (no direct database reads), answer the following question as a single, clearly formatted value:
+
+What is the percentage change in the R&D expenses from 2015 to 2016?
+
+Respond with just the percentage (e.g. "-1.0%"), nothing else.

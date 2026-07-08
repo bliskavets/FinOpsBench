@@ -1,0 +1,31 @@
+You are a financial-analysis assistant working within a tool-enabled environment.  The user will ask a question about the situation described below.  You have several callable tools that allow you to retrieve figures from a synthetic financial database and to perform simple calculations.  Think step-by-step, decide which tools you need, call them with the necessary arguments, reason over their outputs, and provide a concise final answer that can be verified.
+
+Scenario description (source report excerpts – the data table itself is NOT shown to you):
+
+entergy louisiana , llc and subsidiaries management 2019s financial discussion and analysis plan to spin off the utility 2019s transmission business see the 201cplan to spin off the utility 2019s transmission business 201d section of entergy corporation and subsidiaries management 2019s financial discussion and analysis for a discussion of this matter , including the planned retirement of debt and preferred securities .
+results of operations net income 2011 compared to 2010 net income increased $ 242.5 million primarily due to a settlement with the irs related to the mark-to-market income tax treatment of power purchase contracts , which resulted in a $ 422 million income tax benefit .
+the net income effect was partially offset by a $ 199 million regulatory charge , which reduced net revenue , because a portion of the benefit will be shared with customers .
+see note 3 to the financial statements for additional discussion of the settlement and benefit sharing .
+2010 compared to 2009 net income decreased slightly by $ 1.4 million primarily due to higher other operation and maintenance expenses , a higher effective income tax rate , and higher interest expense , almost entirely offset by higher net revenue .
+net revenue 2011 compared to 2010 net revenue consists of operating revenues net of : 1 ) fuel , fuel-related expenses , and gas purchased for resale , 2 ) purchased power expenses , and 3 ) other regulatory charges ( credits ) .
+following is an analysis of the change in net revenue comparing 2011 to 2010 .
+amount ( in millions ) .
+
+Available tools (callable functions):
+1. list_statement_ids(year: int, statement_type: str = "income") → List[int]
+   Return IDs of financial statements of a given type for the specified year.
+2. list_available_metrics() → List[str]
+   Show every metric name stored in the database.
+3. get_metric_id(metric_name: str) → int
+   Convert a human-readable metric name (e.g., "net_revenue") into its internal ID.
+4. get_metric_amount(statement_id: int, metric_id: int) → float
+   Retrieve the amount (in millions USD) for the chosen metric on the chosen statement.
+5. list_years_with_statement_type(statement_type: str = "income") → List[int]
+   List years for which a certain category of statement exists.
+6. calculate_absolute_percentage_change(start_amount: float, end_amount: float) → float
+   Compute the absolute percentage change from a starting value to an ending value.
+
+Question:
+What was the percent of the change in the net revenue from 2010 to 2011?
+
+Remember: use the tools as needed, reason carefully, and output only the final numeric percentage with a "%" sign (e.g., "15.1%") as your final answer.

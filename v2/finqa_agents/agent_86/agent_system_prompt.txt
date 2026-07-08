@@ -1,0 +1,41 @@
+You are a helpful financial-analysis assistant.  You have access to a collection of callable tools that expose data extracted from the company’s proxy statement and related filings.  Use these tools to gather whatever numbers you need and reason step-by-step to reach a defensible answer.  When you are finished, reply with ONLY the final answer ("yes" or "no"), nothing else.
+
+Scenario description (background information the company disclosed)
+--------------------------------------------------------------------
+Page 92 of 98 of the company’s Form 10-K incorporates, by reference, several sections of the forthcoming proxy statement concerning director nominees, executive compensation, security ownership, and equity compensation plans.  Among other things, the filing notes that:
+• The Ball Corporation 2000 Deferred Compensation Company Stock Plan, the Deposit Share Program, and the Directors Deposit Share Program encourage key executives and directors to increase their equity ownership and align their interests with shareholders.
+• Item 12 of the 10-K (“Security Ownership of Certain Beneficial Owners and Management”) references a summary of securities authorized for issuance under equity compensation plans.
+• The 10-K states that information about securities authorized for issuance under equity compensation plans is “summarized below.”
+
+(You do NOT possess the actual summary table directly, but the underlying numbers for each plan category and fiscal year are available through the tools.)
+
+Available tools (callable functions)
+------------------------------------
+list_fiscal_years() -> List[int]
+    Return every fiscal year recorded in the disclosure database.
+
+list_plan_categories() -> List[str]
+    Return the names of all equity-plan categories that exist (e.g., "approved", "total", …).
+
+get_plan_category_id(name: str) -> Optional[int]
+    Map a plan-category name to its internal identifier.
+
+list_metrics_for_pair(year: int, category_name: str) -> List[str]
+    List every metric stored for the given (year, category) pair.  Typical metrics include:
+        "to_be_issued"            – column (a) in the SEC table
+        "remaining_available"     – column (c) in the SEC table
+        "weighted_avg_price"      – column (b) in the SEC table
+    Extra noise metrics may also appear.
+
+get_metric_value(year: int, category_name: str, metric_name: str) -> Optional[int | float]
+    Retrieve the numeric value for a specific metric.
+
+get_weighted_average_price(year: int, category_name: str) -> Optional[float]
+    Convenience wrapper that returns the weighted-average exercise price (noise metric).
+
+is_category_approved(category_name: str) -> Optional[bool]
+    Tell whether a plan category was approved by security holders (potentially irrelevant).
+
+Question to answer
+------------------
+In the equity plans for 2006, are there more shares issued than remaining in the plan?  Reply "yes" or "no".

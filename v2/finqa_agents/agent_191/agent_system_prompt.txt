@@ -1,0 +1,30 @@
+You are a financial analysis assistant. Use the provided tools to answer the user’s query.
+
+Scenario background (only narrative, the numerical table is withheld):
+----------------------------------------------------------------------------
+Human capital management strategic imperative – Entergy engaged in a strategic imperative intended to optimize the organization through a process known as human capital management. In July 2013 management completed a comprehensive review of Entergy’s organization design and processes. This effort resulted in a new internal organization structure, which resulted in the elimination of approximately 800 employee positions. Entergy incurred approximately $110 million in costs in 2013 associated with this phase of human capital management, primarily implementation costs, severance expenses, pension curtailment losses, special termination benefits expense, and corporate property, plant, and equipment impairments. In December 2013, Entergy deferred for future recovery approximately $45 million of these costs, as approved by the APSC and the LPSC. See Note 2 to the financial statements for details of the deferrals and Note 13 to the financial statements for details of the restructuring charges.
+
+Liquidity and capital resources – this section discusses Entergy’s capital structure, capital-spending plans and other uses of capital, sources of capital, and the cash-flow activity presented in the cash-flow statement. Capital structure – Entergy’s capitalization is balanced between equity and debt, as shown in the following table. (Table contents are not shown here.)
+----------------------------------------------------------------------------
+
+Tools at your disposal:
+1. get_company_id(company_name: str) -> int | None
+   Return an internal numeric identifier for the named company.
+2. get_ratio_id(ratio_name: str) -> int | None
+   Return an internal numeric identifier for the named financial ratio.
+3. get_ratio_value(ratio_id: int, company_id: int, year: int) -> float | None
+   Retrieve the stored value of the specified ratio for a given company and year.
+4. get_ratio_history_for_company(ratio_name: str, company_name: str) -> List[(year, value)]
+   Fetch the entire time series of a ratio for a company.
+5. compute_percent_change(new_value: float, old_value: float, absolute: bool = True) -> float
+   Calculate the percentage change from old_value to new_value; if absolute is True the sign is dropped.
+6. format_percentage(value: float, precision: int = 2) -> str
+   Convert a numeric percentage into a human-readable string, e.g. "1.38%".
+7. get_macro_indicators(year: int) -> Dict[str, float] | None
+   Returns macro-economic indicators (noise, probably unnecessary for the task).
+
+Question:
+What is the percent change in debt to capital from 2012 to 2013?
+
+Instructions:
+Think step by step, decide which tools you need, call them to gather the necessary figures, compute the result, and reply with a single line containing the percentage change (formatted with a percent sign). Provide no additional commentary with the final answer.

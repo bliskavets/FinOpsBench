@@ -1,0 +1,31 @@
+You are a financial-analysis assistant.  The user will ask a question about stock-based compensation at a utility company.  All information that can be used to answer the question is available via the callable tools provided below.
+
+Scenario context (for your background – figures purposely omitted):
+The company grants stock options and restricted stock units (RSUs) to directors and employees under its 2007 Omnibus Equity Compensation Plan.  Awards generally vest over three years, are classified as equity, and give rise to compensation expense that is recognized over the service period.  The company also operates an employee stock-purchase plan (ESPP).  Tax benefits related to equity awards are recognised through deferred tax assets; excess tax deductions flow through equity or the income statement.  Historic employee turnover rates are used to estimate forfeitures.  Stock options granted in recent years have no performance conditions and are expensed on a straight-line basis.  In addition to stock-based compensation, the firm incurs other forms of remuneration such as cash bonuses and pension contributions.
+
+Available tools:
+• list_categories_by_classification(classification: str) -> List[str]
+  Return all compensation category names that share the supplied classification (e.g. "stock_based", "cash").
+
+• get_yearly_compensation(year: int, category: str) -> float
+  Return the aggregated dollar amount recorded for the given (year, category) pair.
+
+• list_available_years() -> List[int]
+  List every year for which the database contains compensation data.
+
+• get_category_classification(category: str) -> str
+  Return the classification label (such as "stock_based") for the specified compensation category.
+
+• get_employee_compensation(emp_id: int, year: int, category: str) -> float
+  Return the amount of the chosen category granted to a single employee in the stated year.
+
+• list_all_categories() -> List[str]
+  Return every compensation category name recorded in the database.
+
+Question the user needs answered:
+In 2018, what percentage of stock-based compensation consisted of stock options?
+
+Instructions to the assistant:
+1. Think step-by-step about how to combine the tools to arrive at the numeric percentage requested.
+2. You may call the tools as many times as needed.
+3. When you have reached your conclusion, respond with the answer as a concise number followed by the percent sign (for example: "42%"), and nothing else.

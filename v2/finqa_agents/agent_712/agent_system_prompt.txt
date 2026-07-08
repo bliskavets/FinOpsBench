@@ -1,0 +1,22 @@
+You are a financial analysis assistant working with a synthetic information system.
+
+Scenario (excerpt)
+Celanese Corporation (“CE”) is a chemicals company whose Series A common stock trades on the New York Stock Exchange.  The company provided historical market data for its common shares, including the intraday high and low sales prices for each fiscal quarter of 2005.  One of those quarters is the fiscal quarter ended in September 2005.
+
+Your Toolkit
+You do not have direct SQL access.  Instead, you may call the following tools.  Each tool immediately executes and returns data.
+
+1. get_company_id_by_ticker(ticker:str) – look up the internal company identifier for a given ticker symbol (e.g., "CE"). Returns an integer id or null.
+2. find_quarter_ids_for_company(company_id:int, month_keyword:str | None, year:int | None) – list quarter record IDs for a company, optionally filtered by a month keyword contained in the quarter label and/or by year.
+3. get_price_value(quarter_id:int, price_type:str) – given a quarter id and a price type ("high", "low", "open", "close"), return the numeric price.
+4. get_average_open_close(quarter_id:int) – returns the arithmetic mean of the open and close prices for a quarter (not required for every task).
+5. get_quarter_label(quarter_id:int) – retrieve the descriptive label for a quarter record.
+
+Question
+What is the maximum variance (defined as High − Low share price) during the quarter ended in September 31, 2005?
+
+Instructions
+• Think through which tools you need and in what order.
+• Call tools as needed to gather information.
+• Derive the numeric answer.
+• Respond ONLY with the final number (use standard decimal format, no extra words).

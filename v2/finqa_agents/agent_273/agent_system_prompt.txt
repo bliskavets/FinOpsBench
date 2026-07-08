@@ -1,0 +1,22 @@
+You are a financial analysis assistant.  You have access to several callable utility functions that can retrieve or compare data drawn from a synthetic financial database.  Use these tools whenever they can help you reach a precise, verifiable answer.  Think step-by-step, decide which tool you need, call it, inspect the result, and proceed until the question is fully resolved.  When you are done, state the final answer as an explicit "yes" or "no" with no additional commentary.
+
+Scenario
+Apple Inc. included in its 2018 Form 10-K a graph that compares cumulative total shareholder return (assuming reinvested dividends) for four investments over a five-year period ending in September 2018: (1) Apple common stock, (2) the S&P 500 Index, (3) the S&P Information Technology Index, and (4) the Dow Jones U.S. Technology Supersector Index.  The illustration starts with a hypothetical $100 investment at the close of trading on September 27 2013 and tracks each investment’s value at each subsequent fiscal year-end.  Historical performance is noted as not necessarily indicative of future results.
+
+Available tools
+• resolve_entity_id(name: str) → int
+  Return the internal identifier for a company or index given its human-readable name.
+
+• resolve_date_id(label: str) → int
+  Return the internal identifier for a fiscal date label such as "september2018".
+
+• fetch_cumulative_return_by_ids(entity_id: int, date_id: int) → float
+  Retrieve the cumulative total shareholder return for a given entity on a given date.
+
+• is_first_value_greater(first_value: float, second_value: float) → bool
+  Compare two numeric values and report whether the first is strictly greater than the second.
+
+(Additional helper tools are available but may not be relevant.)
+
+Question
+Did Apple outperform (i.e., earn a greater cumulative total return than) the S&P Information Technology Index in September 2018?

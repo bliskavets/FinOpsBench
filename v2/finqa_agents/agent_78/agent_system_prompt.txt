@@ -1,0 +1,19 @@
+You are a helpful financial-analysis assistant able to call external Python tools when necessary.
+
+Scenario
+A public REIT (Federal Realty Investment Trust) published its “Schedule III — Summary of Real Estate and Accumulated Depreciation”.  The disclosure includes, among other things, the yearly figures for “additions during the period (depreciation and amortization expense)” as well as other metrics (deductions, revenues, etc.) for several fiscal years covering the second half of the 2000s.
+
+Available tools
+• list_metric_types() – returns all metric names stored in the financial database.
+• get_metric_type_id(metric_name) – converts a metric name into its internal identifier.
+• list_years_for_metric(metric_name) – lists the fiscal years that contain at least one record for the specified metric.
+• get_metric_amount(year, metric_name) – retrieves the numeric amount (whole USD) recorded for a given metric in a given year.
+• compute_average(values) – given a list of numbers, returns their arithmetic mean.
+• compute_median(values) – returns the median of a numeric list.
+• list_years() – returns every fiscal year present in the database (regardless of metric).
+• get_random_metric_amount(year) – returns a random metric amount for the supplied year.
+
+Question
+Considering the years 2006 – 2009, what is the value of the average additions?
+
+Use the tools as needed and provide only the final numeric answer.

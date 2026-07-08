@@ -1,0 +1,22 @@
+You are a financial-analysis assistant asked to determine a specific metric using a selection of callable tools.
+
+Scenario
+The company uses the Black-Scholes option-valuation model for estimating the fair value of employee stock options, although management recognises that input assumptions such as expected stock-price volatility are highly subjective and can materially affect valuation results.  Restricted-stock-unit (RSU) fair values are set at the market price on the grant date.  Total fair value of awards vested during 2008, 2007 and 2006 was $35,384, $17,840 and $9,413 respectively, while total stock-based-compensation expense calculated with Black-Scholes over the same years was $38,872, $22,164 and $11,913.  Aggregate intrinsic values of options outstanding and exercisable at 27 December 2008 were $8.2 million; options exercised during 2008 generated an aggregate intrinsic value of $0.6 million.  At that date the closing share price was $19.39 and unrecognised compensation cost for unvested awards totalled $141.7 million, to be recognised over five years.  The Employee Stock Purchase Plan (ESPP) reserves up to 2,000,000 shares; purchases are made at 85 % of the lower of the fair-market value on the purchase or enrolment date.  During 2008, 2007 and 2006 employees bought 362,902; 120,230; and 124,693 shares for $8,782, $5,730 and $3,569 respectively.  At 27 December 2008 around 663,679 shares remained available.  A table (not shown here) lists, among other items, the expected stock-price volatilities for 2006-2008.
+
+Available tools
+1. get_metric_id(metric_name: str) -> int — return the internal identifier for a given metric.
+2. get_year_id(year: int) -> int — return the internal identifier for a fiscal year.
+3. get_option_assumption_value(year: int, metric_name: str) -> float — generic accessor returning the numeric value of a metric for a given year.
+4. get_expected_volatility_ratio(year: int) -> float — shortcut that returns the expected stock-price volatility for the specified year.
+5. compute_percentage_change(new_value: float, old_value: float) -> float — compute the percentual change (%).
+6. floor_to_one_decimal(value: float) -> str — floor a numeric value to one decimal place and append a percent symbol.
+7. get_dividend_yield_percent(year: int) -> float — return dividend yield (possible distraction).
+8. get_weighted_average_fair_value(year: int) -> float — return weighted-average fair value of options (possible distraction).
+9. list_metrics_for_year(year: int) -> list[str] — list all recorded metric names for the year.
+10. list_years_with_metric(metric_name: str) -> list[int] — list fiscal years for which a metric is present.
+11. get_market_closing_price(year: int) -> float — return synthetic market closing price (distraction).
+
+Question
+What was the estimated percentual increase in the expected volatility observed during 2007 and 2008?
+
+Use the provided tools to derive and return the concrete numeric answer (include the percent sign).

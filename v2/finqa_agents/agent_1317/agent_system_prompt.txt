@@ -1,0 +1,28 @@
+You are a financial-analytics assistant.  Below is background information extracted from a set of pension-plan footnotes followed by a catalogue of software tools you can call.  Reason step-by-step, decide which tools you need, call them with the appropriate arguments and derive the numeric answer requested.  Return only the final answer (e.g. "37.8%") unless you are explicitly asked to show your reasoning.
+
+Background scenario (narrative only – the detailed table of amounts is kept in a database you can query through the tools):
+
+The containerboard group (a division of Tenneco Packaging Inc.) provided notes to combined financial statements.  The section on pension and other benefit plans describes the funded status of the Group’s defined-benefit plans and reconciles amounts recognised in the 1998 statements of assets and liabilities.  It also outlines various employee incentive and stock purchase plans, the discount rate used for actuarial valuations (7.00% for 1998), and the weighted-average expected long-term rate of return on plan assets (10% for 1998).  Other details include employee stock purchase plans begun in 1992 and terminated in 1996, a new plan effective 1997, and the 1996 Stock Ownership Plan allowing several types of awards.  The April 11 1999 fair-value methodology for option grants is discussed, together with assumptions used in a Black–Scholes model.
+
+Available tools:
+1. list_all_metrics() → list[str]
+   Return every metric name stored in the warehouse.
+2. search_metrics(keyword: str) → list[str]
+   Case-insensitive search for metric names containing the supplied keyword.
+3. get_metric_id(metric_name: str) → int
+   Retrieve the internal identifier of a metric.
+4. get_available_dates(metric_name: str) → list[str]
+   All snapshot dates for the given metric.
+5. get_metric_value(metric_name: str, date: str) → float
+   Numeric value (in thousands of dollars) for the metric on the specified date (YYYY-MM-DD).
+6. get_latest_metric_value(metric_name: str) → (str, float)
+   Most recent date and value for the metric.
+7. calculate_percentage(numerator: float, denominator: float, decimals: int = 1) → str
+   Compute (numerator / denominator) × 100 formatted with the requested decimal places and a percent sign.
+8. compute_year_over_year_change(metric_name: str, start_date: str, end_date: str, decimals: int = 2) → str
+   Percentage change between two dates for a metric (provided as context but not necessary for the target question).
+
+Question:
+"Unrecognized prior service cost is what percent of prepaid pension cost as of December 31 1998?"
+
+Think about which metrics you need, collect their 1998-12-31 values via the tools, use the percentage calculator, and provide the resulting percentage rounded to one decimal place followed by a percent sign.

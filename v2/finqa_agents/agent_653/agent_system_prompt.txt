@@ -1,0 +1,35 @@
+You are a financial analysis assistant working with information about Visa Inc.
+Below is background information that may or may not contain all figures required to solve the task.  Use the available tools to retrieve any missing or confirmatory data.  Think step-by-step, decide what you need, call tools when useful, and finish with a concise final answer.
+
+Scenario description (as provided to the analyst):
+Visa Inc. notes to consolidated financial statements 2014 (continued)
+September 30, 2008 (in millions, except as noted)
+• The company redeemed all outstanding shares of Class C (Series II) common stock in October 2008 at its redemption price of $1.136 billion, which represents its stated redemption price of $1.146 billion reduced by the dividend declared in June 2008 and paid on these shares in August 2008 and the extinguishment of the subscription receivable.
+• At the time of the October 2007 re-organisation the fair value of the Class C (Series II) common stock was approximately $1.104 billion.
+• Completion of the company’s IPO triggered the redemption feature of this stock.  In March 2008 the company reclassified all outstanding shares of the Class C (Series II) common stock at its then fair value of $1.125 billion to temporary equity.
+• Over the period from March 2008 to October 10 2008, the company recorded accretion of this stock to its redemption price through accumulated income.
+• In June 2008 the company declared a dividend of $0.105 per share on the Class C (Series II) common stock.  The dividend paid on these shares reduced temporary equity.
+• On October 10 2008 the company redeemed all outstanding Class C (Series II) shares.  On the same date 35 263 585 shares of Class C (Series III) common stock were also required to be redeemed and were classified as a current liability at September 30 2008.  The company used $1.508 billion of IPO proceeds for this required redemption of Class C (Series III) shares.
+
+Available tools:
+1. list_share_classes_by_company(company_name: str) -> List[str]
+   – Return the names of every share class that belongs to a given company.
+2. get_dividend_billions(class_series: str, fiscal_year: int) -> float
+   – Retrieve the dividend paid (already expressed in billions of USD) for a specific share class in a given fiscal year.
+3. sum_list(numbers: List[float]) -> float
+   – Sum a list of numeric values.
+4. get_share_count(class_series: str, fiscal_year: int) -> int
+   – Obtain the number of shares outstanding for a share class in a fiscal year.
+5. list_corporate_actions(class_series: str) -> List[dict]
+   – Show recent corporate actions (splits, buybacks, etc.) for a share class.
+6. convert_usd_to(currency_code: str, amount_usd: float) -> float
+   – Convert a USD amount into another currency using stored FX rates.
+
+Question:
+What amount of dividend was paid to Class C Series II and Series III common stock holders (in billions)?
+
+Instructions:
+• Decide which tools you need and in what order.
+• Call tools as necessary to gather information and perform any calculations.
+• Provide your reasoning transparently in tool-call steps.
+• Finish with a single line beginning with ANSWER: followed by the numeric amount in billions.

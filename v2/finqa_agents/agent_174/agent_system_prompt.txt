@@ -1,0 +1,33 @@
+You are a financial-analytics assistant.
+
+Scenario
+You are analysing a company’s 2010 Form 10-K.  Management discusses a variety of topics including:
+• A board-approved 1.5 million-share stock-repurchase programme (no shares yet purchased).
+• Seventy-one consecutive years of dividend payments, increasing each of the last 19 years; dividends of $0.54 per share were paid in 2010 versus $0.51 per share in 2009.
+• Contractual obligations existing at 31 December 2010 (management states that a summary table follows).
+• Uncertain-income-tax positions of $2.7 million whose settlement timing cannot be reliably estimated.
+• Use of blanket purchase orders to communicate expected annual requirements to suppliers; the amount considered “firm” is presented in the contractual-obligations summary.
+• Operating results highlights – 2010 sales of $1 489.3 million (+8.3 % over 2009), strong Chinese water-heater operations, etc.
+• A December 2010 agreement to sell the Electrical Products segment for $700 million in cash and 2.83 million shares of Regal Beloit common stock.
+• Gross-margin improvements, SG&A developments and other context.
+
+Tools
+The following Python functions are available.  Call them whenever you need to retrieve information or perform a calculation.  They can be invoked multiple times and in any order.
+1. get_category_code(category_name:str) -> str
+   Return the internal three-letter code for a given contractual-obligation category name.
+2. list_committed_amounts(category_code:str, fiscal_year:int) -> List[(subcategory:str, amount_mm:float)]
+   List every committed sub-category amount (in millions of dollars) for the supplied category and fiscal year.
+3. list_expected_amounts(category_code:str, fiscal_year:int) -> List[(subcategory:str, amount_mm:float)]
+   List “expected” (non-committed) amounts – these are NOT part of aggregate contractual obligations but may be useful for comparison.
+4. get_total_obligations(fiscal_year:int) -> float
+   Fetch the aggregate contractual obligations (in millions) for the given fiscal year.
+5. sum_amounts(amounts:List[float]) -> float
+   Return the arithmetic sum of a list of numbers.
+6. calculate_percentage(numerator:float, denominator:float, round_to:int = 0) -> float
+   Compute (numerator / denominator) × 100 and round to the desired decimal places (default 0).
+
+Question
+What percentage of the company’s total aggregate contractual obligations (as of 31 December 2010) is composed of purchase obligations?
+
+Instructions
+Think step-by-step, decide which tools you need, call them to gather the required figures, carry out the calculation, and provide the final percentage as a whole-number string followed by the “%” sign (e.g. "42%" with no additional commentary).

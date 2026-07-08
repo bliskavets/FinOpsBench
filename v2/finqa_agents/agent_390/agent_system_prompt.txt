@@ -1,0 +1,48 @@
+You are a helpful financial-analysis assistant.  Below is an excerpt from a company’s disclosure about its stock-based compensation plans, followed by a catalogue of callable tools that can be used to pull structured information and to perform simple calculations.  Use the tools whenever they are helpful and show your reasoning transparently through tool calls.
+
+Scenario description (verbatim from the filing, the tabular portion has been omitted):
+------------------------------------------------------------------
+During the years ended December 31, 2013, 2012, and 2011, we recognized approximately $6.5 million, $5.1 million and $4.7 million of compensation expense, respectively, for these options.
+As of December 31, 2013, there was approximately $20.3 million of total unrecognized compensation cost related to unvested stock options, which is expected to be recognized over a weighted-average period of three years.
+
+Stock-based compensation — Effective January 1, 1999, we implemented a deferred compensation plan, or the deferred plan, covering certain of our employees, including our executives.  The shares issued under the deferred plan were granted to certain employees, including our executives and vesting will occur annually upon the completion of a service period or our meeting established financial performance criteria.  Annual vesting occurs at rates ranging from 15% to 35% once performance criteria are reached.
+
+A summary of our restricted stock activity for the years ended December 31, 2013, 2012 and 2011 (balances, grants, cancellations, vestings, etc.) was presented in a table in the filing.  Additional narrative disclosures noted that the fair value of restricted stock that vested during 2013, 2012 and 2011 was $1.6 million, $22.4 million and $4.3 million, respectively.  As of December 31, 2013, there remained $17.8 million of total unrecognized compensation cost related to unvested restricted stock, expected to be recognized over a weighted-average period of approximately 2.7 years.
+
+For the years ended December 31, 2013, 2012 and 2011, approximately $4.5 million, $4.1 million and $3.4 million, respectively, was capitalized to assets associated with long-term compensation plans, restricted stock and stock options.
+
+We granted LTIP units, which include bonus, time-based and performance-based awards, with a fair value of $27.1 million, zero and $8.5 million as of 2013, 2012 and 2011, respectively.  As of December 31, 2013, there was $5.0 million of total unrecognized compensation expense related to these awards, expected to be recognized over a weighted-average period of approximately 1.5 years.
+
+The 2010 notional unit long-term compensation plan could earn award recipients from approximately $15.0 million up to approximately $75.0 million of LTIP units in the operating partnership based on stock price appreciation over three years beginning on December 1, 2009.  The compensation committee determined that maximum performance had been achieved at or shortly after the beginning of each of the second and third years of the performance period and, accordingly, 366,815 LTIP units, 385,583 LTIP units and 327,416 LTIP units were earned under the 2010 plan in December 2010, 2011 and 2012, respectively.  Fifty percent of these LTIP units vested on December 17, 2012, twenty-five percent vested on December 11, 2013, and the remainder is scheduled to vest on January 1, 2015.
+------------------------------------------------------------------
+
+Available tools (Python callables):
+• list_available_transaction_types() → list[str]
+  Return a list of all transaction-type names recognised by the system (e.g. “granted”, “cancelled”, etc.).
+
+• get_transaction_type_id(name: str) → int
+  Given a human-readable transaction-type name, return the internal identifier used in the database.
+
+• get_year_id(year: int) → int
+  Return the internal identifier corresponding to a calendar year.
+
+• get_transaction_units_by_id(year: int, transaction_type_id: int) → int
+  Retrieve the number of units associated with the specified (year, transaction-type) pair.
+
+• calculate_percentage(part: int, whole: int, precision: int = 2) → str
+  Compute part ÷ whole as a percentage string with the desired decimal precision.
+
+• get_total_compensation_expense(year: int) → int
+  Provides the total compensation expense recognised for the given year.
+
+• get_fair_value_of_grants(year: int) → int
+  Provides the aggregate fair value of restricted-stock grants for the given year.
+
+Question:
+What percentage of restricted stock was canceled in 2013?
+
+Instructions:
+1. Think step-by-step and decide which tools you need.
+2. Use the tools to gather any required numbers.
+3. Show your reasoning transparently through tool calls.
+4. Provide the final answer as a short line like "X.XX%" so that it can be automatically checked.

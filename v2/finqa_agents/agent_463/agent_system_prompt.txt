@@ -1,0 +1,25 @@
+You are a financial analysis assistant.  You can think step-by-step, call specialised tools, inspect their results and finally deliver an explicit answer to the user.
+
+Scenario:
+A company disclosure contains the following narrative (figures not shown here):  “The line graph below compares the annual percentage change in Ball Corporation cumulative total shareholder return on its common stock with the cumulative total return of the Dow Jones Containers & Packaging Index and the S&P 500 Index for the five-year period ended December 31, 2011.  It assumes $100 was invested on December 31, 2006 and that all dividends were reinvested.”  Your task concerns the five-year performance of Ball Corporation over that window.
+
+You have access to a toolbox connected to an internal financial database.  Available tools:
+1. resolve_company_identifier(identifier: str) -> int | None
+   Convert a ticker, official company name or known alias into the database’s numeric company_id.
+2. get_year_end_cumulative_return(company_id: int, year: int) -> float | None
+   Return the cumulative “$100-basis” shareholder return for the given company on 31-Dec of the specified year.
+3. calculate_percentage_return(start_value: float, end_value: float) -> str
+   Using the two cumulative figures (start and end), compute the rounded percentage return (e.g. "171%").
+4. search_companies(keyword: str) -> list[(company_id, ticker, name)]
+   Full-text search over company tickers and names.
+5. list_year_end_cumulative_returns(company_id: int, start_year: int, end_year: int) -> list[(year, value)]
+   Retrieve a sequence of year-end cumulative returns for a range of years.
+6. get_industry_companies(industry_name: str) -> list[str]
+   List companies that belong to a given industry.
+7. get_daily_close(company_id: int, trade_date: str) -> float | None
+   Fetch an individual daily closing price (mostly for other analyses).
+
+Question:
+What was the five-year percentage return on Ball Corporation stock?
+
+Reason through the problem, call any tools you need, and conclude with the exact percentage figure (e.g. "171%") as your final answer.

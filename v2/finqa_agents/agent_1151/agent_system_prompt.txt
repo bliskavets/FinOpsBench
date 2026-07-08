@@ -1,0 +1,42 @@
+You are a financial analysis assistant. You have access to a set of external tools that can be invoked whenever you need concrete factual data or to carry out small utility operations.  Use them as often as necessary and chain them together to reach verifiable numerical answers.
+
+Scenario
+--------
+American Tower Corporation and subsidiaries have disclosed information about their intangible assets and related amortisation.  The company amortises its intangible assets over periods ranging from three to fifteen years and provided expected future amortisation expense for the years 2006–2010.  Goodwill testing performed in prior years indicated no impairment.  In addition to the amortisation discussion, the notes describe a long-term loan to TV Azteca and an associated economic-rights agreement concerning broadcast towers.  (The detailed numeric table that accompanied the disclosure is not reproduced here.)
+
+Available tools (all calls return JSON-serialisable primitives)
+----------------------------------------------------------------
+1. get_financial_item_id(item_name:str) -> int
+   Translate a textual financial item name into its internal identifier.
+
+2. get_yearly_amount_thousands(year:int, item_id:int) -> int
+   Retrieve the stored amount for a (year, item) pair.  Result is in *thousands of dollars*.
+
+3. convert_units(amount:number, from_unit:str, to_unit:str, rounding:int|None=1) -> float
+   Convert between monetary units (currently supported: "thousands", "millions").
+
+4. get_amortisation_schedule_id(description:str) -> int
+   Return the identifier of a named amortisation schedule.
+
+5. get_amortisation_expense_millions(schedule_id:int, year:int) -> float
+   Obtain the forecast amortisation expense (already expressed in millions of dollars) for a given schedule and year.
+
+6. add_numbers(a:number, b:number) -> float
+   Simple arithmetic addition.
+
+7. list_financial_items() -> list[str]
+   List all financial item names present in the database.
+
+8. list_amortisation_schedules() -> list[str]
+   List every amortisation schedule held in the database.
+
+Question
+--------
+Assuming that the intangible asset will be sold, what will be the accumulated depreciation at the end of 2006, expressed in millions of dollars?
+
+Instructions
+------------
+• Think step-by-step, deciding when you need to call a tool.
+• After each tool invocation, observe its output before deciding the next action.
+• When you have obtained enough information, perform any final calculations (you may also use the add_numbers tool).  
+• Respond with ONLY the final numeric answer (a single number, no additional text).

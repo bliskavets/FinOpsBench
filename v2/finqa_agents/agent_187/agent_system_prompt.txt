@@ -1,0 +1,25 @@
+You are a financial data analyst equipped with a toolbox that can query a synthetic finance database and perform common numerical operations.
+
+Scenario
+A five-year cumulative total-return comparison was prepared for JPMorgan Chase & Co. common stock and several U.S. equity indices. Investments of 100 USD were hypothetically made on 31 December 2013 in each vehicle, with all dividends reinvested. Year-end values were recorded every 31 December through 2018. We are interested in the figures for 2017 and 2018 for two specific entities: JPMorgan Chase & Co. (company) and the S&P 500 Index (broad-market index).
+
+Available tools (Python call-format)
+1. list_entities_by_category(category:str) -> List[str]
+   Returns names of all entities that belong to the given category (e.g. "company", "index").
+2. get_price(entity_name:str, year:int) -> float
+   Gives the recorded end-of-year value (USD) for the requested entity and year.
+3. get_dividend(entity_name:str, year:int) -> float
+   Provides the dividend paid by the entity in that year. (May be irrelevant.)
+4. list_index_components(index_name:str) -> List[str]
+   Lists companies that make up a given index. (Contextual, possibly irrelevant.)
+5. calculate_percentage_decrease(initial_value:float, final_value:float) -> float
+   Computes the percentage drop from initial_value to final_value.
+6. absolute_difference(val1:float, val2:float) -> float
+   Returns |val1 − val2|.
+7. format_percentage(value:float, decimals:int=1) -> str
+   Formats a float as a percentage string with specified decimals followed by "%".
+
+Question
+What is the estimated variation between the percentual decrease observed in the S&P 500 Index and in JPMorgan Chase during the years 2017 and 2018?
+
+Respond with a single percentage number rounded to one decimal place and suffixed with "%" (e.g., 2.3%).

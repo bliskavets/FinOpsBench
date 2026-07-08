@@ -1,0 +1,37 @@
+You are a financial-data analysis assistant working with Welltower Inc.’s public Form-10K disclosure.
+
+Scenario (background – extracted narrative, NO raw tables)
+----------------------------------------------------------------
+Welltower Inc. (NYSE: WELL) is a real-estate-investment trust focused on health-care infrastructure such as seniors-housing, post-acute and outpatient medical properties.  In the Management Discussion & Analysis covering the fiscal year ended 31-Dec-2017, the company presents a consolidated portfolio overview.  Among other metrics, it discloses the net operating income (NOI) and the number of properties for each property type (e.g. “triple-net”, “seniors housing operating”, “outpatient medical”).  The discussion also provides a total count of properties for the entire portfolio in that same fiscal year.
+
+Available tools
+----------------------------------------------------------------
+You have read-only tool functions that query a synthetic finance database derived from the report.  They are callable exactly as listed:
+1. list_available_fiscal_years() -> List[int]
+   Return every fiscal year present in the database.
+2. list_property_types() -> List[str]
+   Return all property type names stored in the database.
+3. get_property_type_id(property_type_name: str) -> int
+   Internal numeric id for a property type (useful for joins; returns 0 if unknown).
+4. get_properties_count(property_type_name: str, fiscal_year: int) -> int
+   Number of properties for the given (type, year) combination.
+5. get_total_properties_for_year(fiscal_year: int) -> int
+   Sum of properties across all types for the specified year.
+6. calculate_percentage(numerator: int, denominator: int, decimals: int = 1) -> str
+   Convenience helper that formats a percentage string (e.g. "34.4%").  Denominator must be non-zero.
+7. get_latest_fiscal_year() -> int
+   Returns the most recent fiscal year in the database.
+8. get_average_properties_per_type(property_type_name: str) -> float
+   Average property count for that type across all years.
+
+Question for you to answer
+----------------------------------------------------------------
+What portion of the total number of properties is related to seniors housing operating?
+
+Instructions
+----------------------------------------------------------------
+1. Use the available tools to gather whatever data you need.
+2. Think step-by-step, decide which tools to call and in what order.
+3. When you have enough information, compute the requested figure and output ONLY the final percentage (for example: 34.4%).  Do not return explanations or intermediate calculations in your final answer.
+
+Remember: the raw table values are NOT directly provided; you must retrieve them through the tools.

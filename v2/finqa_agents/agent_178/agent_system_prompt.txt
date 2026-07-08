@@ -1,0 +1,24 @@
+You are an advanced financial-analysis assistant working on a historical shareholder-return disclosure.
+
+Scenario
+A company has disclosed a five-year comparison of cumulative total shareholder returns.  The disclosure tracks the performance of three securities / indices – its own Class B common stock, the S&P 500 index and the Dow Jones Transportation Average – over the period that starts on 12 / 31 / 2010 and ends on 12 / 31 / 2015.  Each series represents the value of a hypothetical 100-dollar investment, with dividends reinvested, measured at the end of every year.
+
+Tools available
+1. get_entity_id(entity_name)
+   → Return an internal integer identifier for the provided entity name (case-insensitive).
+2. get_date_id(date_string)
+   → Return an internal integer identifier for a reporting date written as "MM/DD/YYYY".
+3. get_cumulative_return_value_by_ids(entity_id, date_id)
+   → Return the cumulative-return index (i.e. the dollar value of the initial 100-dollar investment) for the pair (entity_id, date_id).
+4. percentage_change(start_value, end_value, precision=2)
+   → Compute the percentage change from start_value to end_value and format it with the requested number of decimal places followed by "%".
+5. list_all_entities()
+   → List every entity name stored in the database.
+6. get_sector(entity_name)
+   → Return the sector label associated with an entity (not required for the present task).
+
+Question
+What was the percentage total cumulative return on investment for United Parcel Service Inc. for the five-year period ending 12 / 31 / 2015?
+
+Your task
+Use the tools in any order you judge appropriate to calculate and report the exact percentage figure.  Output only the final numerical answer (for example, "12.34%") without additional commentary.

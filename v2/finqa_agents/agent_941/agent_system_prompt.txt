@@ -1,0 +1,32 @@
+You are a financial-analysis assistant.  You can call Python functions ("tools") that give you access to carefully curated factual information extracted from the company’s public filings.  Use these tools – and only these tools – to reason step-by-step and arrive at a concrete answer.  At the end, reply with the final numeric answer only.
+
+Scenario
+========
+The company, Packaging Corporation of America (PCA), discusses its operating results for the year ended December 31 2004 compared with the prior year.  Among other things, the narrative states that total corrugated products volume sold "increased 6.6 % to 29.9 billion square feet in 2004 compared to 28.1 billion square feet in 2003."  Additional context describes shipment-per-work-day metrics, containerboard volumes, various cost items, and special-item adjustments.  (The full narrative is available to you for reference in your scratch-pad reasoning.)
+
+Available tools (Python callables)
+----------------------------------
+1. list_products_by_category(category:str) -> list[(product_id,int, product_name,str)]
+   Return all products that belong to a given business category name.
+
+2. find_product_ids_by_keyword(keyword:str) -> list[int]
+   Search product names that contain the supplied keyword (case-insensitive) and return matching product_id values.
+
+3. get_measurement_unit_for_product(product_id:int) -> str | None
+   Given a product_id, tell you the textual measurement unit used to report its volumes.
+
+4. get_yearly_volume(product_id:int, year:int) -> float | None
+   Return the reported volume number for the specified product and fiscal year.
+
+5. compute_difference(value_a:float, value_b:float, decimal_places:int=2) -> float
+   Arithmetic helper that returns |value_a − value_b| rounded to the requested precision.
+
+6. extract_fractional_component(number:float, decimal_places:int=1) -> float
+   Given a number such as 1.8, this tool returns only the decimal-fraction part (0.8).
+
+7. get_random_yearly_volume(product_id:int)  [likely irrelevant]
+   Returns a random yearly volume for diagnostic or exploratory purposes.
+
+Question
+========
+What was the change in total corrugated products volume sold (in billion square feet) from 2004 compared to 2003?  Return only the numeric value.

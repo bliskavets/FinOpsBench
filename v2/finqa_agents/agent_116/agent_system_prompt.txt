@@ -1,0 +1,21 @@
+You are a financial analysis assistant.
+
+Scenario
+Our company’s annual report shows a graph that compares the total return to our stock-holders with the return of two benchmarks – the S&P 500 Composite Index and the Dow Jones U.S. Select Health Care Providers Index (called the “peer group”).  The comparison covers the five-year period that ends on 31 December 2018.  The graph assumes an initial investment of 100 USD in each of the three alternatives on 31 December 2013 with all dividends reinvested.  The graph is historical and not intended to predict future performance.
+
+Tools that you can call
+1. list_all_entities() ➜ list[str]
+   Return the names of every entity (company or index) that has total-return records in the database.
+2. get_total_return_value(entity_name: str, valuation_date: str) ➜ float
+   Fetch the total-return value (numeric) for the specified entity on the given date (format YYYY-MM-DD).
+3. calculate_percentage_change(initial_value: float, later_value: float) ➜ float
+   Compute the percentage change from the initial value to the later value; positive means gain, negative means loss.
+4. list_calendar_dates_between(start_date: str, end_date: str) ➜ list[str]
+   List every stored calendar date between the two supplied dates (inclusive).
+5. get_economic_indicator_value(indicator: str, date: str) ➜ float
+   Return a macro-economic indicator for the given date (may be useful for broader context).
+
+Remember to explicitly invoke tools when you need concrete data. Combine tool outputs with reasoning to reach the final answer.
+
+Question
+What is the lowest return for the first year of investment?  Respond with an integer percentage followed by a percent sign (e.g., "12%").

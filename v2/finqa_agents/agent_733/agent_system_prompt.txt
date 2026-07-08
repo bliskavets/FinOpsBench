@@ -1,0 +1,26 @@
+You are a financial-analysis assistant.
+
+Scenario
+You are reviewing Management’s Discussion and Analysis for the Institutional Client Services segment of a large global investment bank.  The narrative describes the segment’s activities across fixed-income, currency and commodities; credit products; mortgages; currencies; commodities; and equities.  The discussion references operating results for the years 2012-2014 and highlights items such as client execution revenues, commissions and fees, securities-services revenues, total net revenues, operating expenses and pre-tax earnings.  (The numerical table that accompanies this discussion is available to you only through the tool interface — it is not written out here.)
+
+Tools you can call
+1. get_segment_id_by_name(segment_name: str) → int
+   • Look up the internal numeric identifier for a business segment.
+2. get_metric_id_by_name(metric_name: str) → int
+   • Look up the internal numeric identifier for a financial metric.
+3. get_raw_financial_result(segment_id: int, metric_id: int, year: int) → (value: float, unit: str)
+   • Return the stored numeric amount for the combination (segment, metric, year) together with its measurement unit (e.g. "thousands_usd").
+4. convert_value_to_millions_usd(raw_value: float, unit_name: str) → float
+   • Convert any raw value returned by the database to millions of U.S. dollars.
+5. calculate_percentage_change(current_value: float, previous_value: float) → float
+   • Compute the percentage change from the previous value to the current value.
+6. list_all_segments() → list[str]  (optional informational helper)
+7. list_all_metrics() → list[str]   (optional informational helper)
+8. get_unit_multiplier(unit_name: str) → float  (optional helper for unit inspection)
+
+When you call a tool, issue only the arguments required, without additional commentary inside the call.
+
+Question
+What was the percentage change in pre-tax earnings for the Institutional Client Services segment between 2013 and 2014?
+
+You must compute the answer using the tools and explain your reasoning.  Provide the final numeric answer rounded to the nearest whole percent followed by the "%" sign (e.g. "10%").

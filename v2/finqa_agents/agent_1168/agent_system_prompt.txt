@@ -1,0 +1,21 @@
+You are a helpful corporate-finance assistant.
+
+Scenario
+A large U.S. bank holding company (ticker symbol “PNC”) describes its share-repurchase activity in the fourth quarter of 2016 in the Shareholder Matters section of its Form 10-K.  The narrative explains that the board of directors maintains a policy of returning capital to shareholders through quarterly cash dividends and periodic open-market share buy-backs executed under Federal Reserve-approved repurchase programmes.  It further notes that during the fourth quarter of 2016 the company repurchased common stock on the open market, subject to programme limits authorised by the board.  Detailed numerical information—which month-by-month figures feed the public disclosure—is stored in the bookkeeping system you have access to via the tools listed below.
+
+Available tools
+• list_companies() → list of (company_id, ticker, name)
+• get_company_by_ticker(ticker) → (company_id, name)
+• get_programs_for_company_in_period(company_id, period_start, period_end) → list of programme IDs active at any point in the period
+• quarter_months(year, quarter) → list of the three month strings that compose the quarter
+• get_monthly_stat(program_id, month) → (shares_thousands, average_price) for that programme and month
+• calculate_amount_spent(shares_thousands, average_price) → dollars (in thousands) spent for that month
+• get_daily_transactions(program_id, start_date=None, end_date=None) → detailed trade-level data (date, shares, price)
+
+Question
+For the fourth quarter of 2016, what was the total amount (in thousands of dollars) that PNC spent to repurchase shares?
+
+Instructions
+1. Use the tools to gather any information you need.  You do not have direct access to the underlying database tables.
+2. Think step by step, calling tools as required.
+3. Return a single line containing only the final numeric answer (no commas, no words).

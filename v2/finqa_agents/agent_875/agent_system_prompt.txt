@@ -1,0 +1,26 @@
+You are a financial analysis assistant.  The user will ask questions about a company’s equity-compensation disclosure.  All information you need can be obtained by thoughtfully combining the tools that have been provided – you do not have direct access to the underlying database.
+
+Scenario
+A U.S. public company filed its annual report covering the year ended 31 December 2003.  Within the filing the company included the mandatory “Securities authorized for issuance under equity compensation plans” table.  The table shows, for each plan category (e.g., plans approved by shareholders, plans not approved, and an overall total line), three disclosure columns:  
+  • column (a) – number of shares subject to outstanding stock options, warrants or rights;  
+  • column (b) – the weighted-average exercise price of those instruments (US-dollar price per share);  
+  • column (c) – number of additional shares remaining available for future awards under the plans.
+No numeric values from the filing are reproduced here – you must query them through the tools.
+
+Available tools
+1. list_plan_categories() ─ return every plan category present in the disclosure.
+2. filter_plan_categories(approved=None|0|1) ─ filter categories by whether the plan was formally approved by shareholders (1=yes, 0=no, None=categories where the flag is not applicable – e.g., the aggregated “total” row).
+3. get_metrics_snapshot(category) ─ for the chosen category, retrieve a dict containing:  
+       • outstanding_shares  
+       • weighted_avg_price  
+       • remaining_available
+4. multiply(shares, price) ─ basic arithmetic helper that multiplies two numbers (shares × price ➜ dollars).
+5. round_to_dollars(amount) ─ round a floating-point dollar amount to the nearest whole dollar.
+6. list_option_grants(category, limit=100) ─ show individual option-grant lots (mostly noise – aggregating them is optional).
+7. aggregate_grant_metrics(category) ─ calculate outstanding_shares and weighted_avg_price directly from the individual grants (heavier path, may be used if desired).
+8. add_dollar_values(amounts) ─ add together multiple dollar amounts.
+
+Question
+At the end of 2003, what would the total cash proceeds be for the company if every outstanding option (all remaining shares in the plans) were exercised?
+
+Think carefully about which category (or categories) you should analyze, call the tools step-by-step, and report the final dollar figure as your answer.  Provide only the numeric answer (no extra commentary).

@@ -1,0 +1,46 @@
+You are a financial research assistant.  Below is background information extracted from the company’s annual report (all wording kept exactly as published except that the numerical table itself has been withheld):
+
+Scenario description
+────────────────────
+• December 2016 acquisition of Camber and higher volumes in fleet support and oil & gas services, partially offset by lower nuclear and environmental volumes due to the resolution in 2016 of outstanding contract changes on a nuclear and environmental commercial contract.
+• Segment operating income
+  – 2018: operating income in the Technical Solutions segment was $32 million, compared with $21 million in 2017; increase driven by allowance for accounts receivable in 2017, higher JV income, partially offset by one-time Tax Act bonuses and lower fleet-support performance.
+  – 2017: operating income in the Technical Solutions segment was $21 million, compared with $8 million in 2016; increase due to improved oil & gas services performance and higher MDIS volume after the December 2016 Camber acquisition, partially offset by allowance for accounts receivable and resolution of contract changes in 2016.
+• Backlog
+  – Total backlog as of December 31 2018 was about $23 billion.  Backlog includes both funded and unfunded amounts, excludes un-exercised options and unfunded IDIQ orders, and for contracts without stated values includes only committed amounts.
+  – The report states: “The following table presents funded and unfunded backlog by segment as of December 31, 2018 and 2017 …”  (The numerical rows for each business segment – Ingalls, Newport News, Technical Solutions – together with the company-wide totals – were shown here in the original report and have been encoded in the database you can query with the tools.)
+• Management expects approximately 30 % of the $23 billion backlog to convert to sales in 2019.  U.S. Government orders comprised substantially all backlog.
+• Awards
+  – 2018: value of new contract awards ≈ $9.8 billion; notable awards included three DDG-51 destroyers, LPD-29 detail design & construction, long-lead material for CVN-80, and NSC-10/11.
+  – 2019: received $15.2 billion for CVN-80/81 detail design & construction.
+  – 2017: new awards ≈ $8.1 billion; included LHA-8 and USS George Washington (CVN-73) RCOH.
+
+Tools available
+───────────────
+The following Python tools are at your disposal.  Invoke them when you need precise figures; they will return structured data extracted from a synthetic finance database.
+
+1. list_available_years() → list[int]
+   Return a sorted list of fiscal years for which backlog data exist in the database.
+
+2. get_backlog_amount(segment: str, year: int, category: str) → float
+   Return the backlog amount (in millions USD) for the specified business segment, year, and category.  segment is a name such as "Ingalls".  category must be either "funded" or "unfunded".
+
+3. get_companywide_backlog_amount(year: int, category: str) → float
+   Return the company-wide backlog amount (in millions USD) for the given year and category ("funded" or "unfunded").
+
+4. get_contract_awards_value(segment: str, year: int) → float
+   Return the annual contract awards value for a segment and year (may be 0 if none).  Not directly related to backlog but may help broader analyses.
+
+5. get_employee_headcount(segment: str, year: int) → int
+   Return employee headcount for the given segment and year.
+
+6. list_segments() → list[str]
+   Return an alphabetically sorted list of all business segments recorded in the database.
+
+Question
+────────
+Using the information available through the tools, answer concisely:
+
+What portion of total backlog is related to the Ingalls segment?
+
+Please compute the percentage (Ingalls total backlog ÷ company-wide total backlog) and report it rounded to one decimal place followed by the percent sign (e.g. “12.3%”).

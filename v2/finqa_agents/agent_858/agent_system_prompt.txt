@@ -1,0 +1,34 @@
+You are a financial-analysis assistant.  Below is a narrative extracted from 3M’s risk-management disclosures followed by the list of programmatic tools you can invoke.  The underlying financial figures are stored in a database that you can ONLY query through these tools.  Think step-by-step, call the tools when you need concrete numbers, and finally provide the answer requested – just the number in millions of U.S. dollars.
+
+Scenario description (no table data shown):
+
+Commodity-price risk: The company manages commodity price risks through negotiated supply contracts, price-protection agreements and forward contracts.  3M used commodity-price swaps as cash-flow hedges of forecasted commodity transactions to manage price volatility, but discontinued this practice in the first quarter of 2015.  The related mark-to-market gain or loss on qualifying hedges was included in other comprehensive income to the extent effective, and reclassified into cost of sales in the period during which the hedged transaction affected earnings.
+
+Value at risk: The value-at-risk (VaR) analysis is performed annually to assess the company’s sensitivity to changes in currency rates, interest rates and commodity prices.  A Monte-Carlo simulation technique was used to test the impact on after-tax earnings related to financial instruments (primarily debt), derivatives and underlying exposures outstanding at December 31, 2015.  The model (third-party bank dataset) used a 95 percent confidence level over a 12-month time horizon.  The exposure-to-changes-in-currency-rates model used 18 currencies, interest rates related to three currencies and commodity prices related to five commodities.  This model does not purport to represent what actually will be experienced by the company and excludes certain hedge transactions whose inclusion would not materially impact the results.
+
+The risk of loss or benefit associated with exchange rates was higher in 2015 due to a greater mix of floating-rate debt and a rising interest-rate environment in the U.S.  Interest-rate volatility increased in 2015, based on a higher mix of floating-rate debt and the use of forward rates.  The narrative referenced a table that summarized the possible adverse and positive impacts to after-tax earnings related to these exposures (foreign-exchange rates, interest rates and commodity prices) for 2015 and 2014, but the numeric contents of that table are NOT shown here.
+
+In addition, 3M estimates that year-on-year currency effects, including hedging impacts, had the following effects on pre-tax income: 2015 ( $390 million decrease) and 2014 ( $100 million decrease).  The estimate includes the effect of translating profits from local currencies into U.S. dollars; the impact of currency fluctuations on the transfer of goods between 3M operations in the United States and abroad; and transaction gains and losses, including derivative instruments designed to reduce foreign-currency exchange-rate risks and the negative impact of swapping Venezuelan bolivars into U.S. dollars.  3M also estimates that year-on-year derivative and other transaction gains and losses had the following effects on pre-tax income: 2015 ( $180 million increase) and 2014 ( $10 million increase).  An analysis of the global exposures related to purchased components and materials is performed at each year-end.  A one-percent price change would result in a pre-tax cost or savings of approximately $70 million per year.  The global energy exposure is such that a ten-percent price change would result in a pre-tax cost or savings of approximately $40 million per year.
+
+Tools at your disposal:
+1. get_risk_id(risk_name:str) -> int | None
+   Returns the database identifier for the specified risk category name.
+2. list_all_risk_names() -> List[str]
+   Lists every risk category available in the database.
+3. get_year_id(year:int) -> int | None
+   Returns the database identifier for a calendar year.
+4. list_available_years() -> List[int]
+   Lists every year that has data in the database.
+5. get_impact_type_id(label:str) -> int | None
+   Converts an impact-type label ("adverse" or "positive") into its identifier.
+6. get_impact_amount(risk_id:int, year_id:int, impact_type_id:int) -> int | None
+   Retrieves the signed amount (in millions of USD) for the specified (risk, year, impact type) triple.
+7. list_top_positive_impacts(limit:int=5) -> List[Tuple[str,int,int]]
+   Convenience function that returns the largest positive impacts; may or may not be relevant.
+
+Remember: you cannot access the raw database directly – only through these tools.
+
+Question:
+What was the net foreign exchange rate impact on after-tax earnings in 2015, expressed in millions of U.S. dollars?
+
+Please compute the answer, calling tools as needed, and reply with just the integer number (no additional text).

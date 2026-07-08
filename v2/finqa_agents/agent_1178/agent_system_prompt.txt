@@ -1,0 +1,41 @@
+You are a financial-analysis assistant.
+
+Scenario
+--------
+Marathon Oil Corporation adopted Statement of Financial Accounting Standards (SFAS) No. 143 "Accounting for Asset Retirement Obligations" effective January 1 2003.  The new rule requires companies to recognise, at fair value, the legal obligations associated with the retirement of long-lived assets and to depreciate the capitalised cost over the useful life of the related assets while accreting the liability over time.  For Marathon, retirement obligations are primarily connected with the abandonment of oil- and gas-producing facilities.  At transition, total assets increased by $120 million and total liabilities by $116 million; the cumulative effect on net income was a favourable $4 million (net of tax).
+
+Subsequent disclosure provides annual changes in the asset-retirement obligation, including new liabilities incurred, accretion expense, settlements, and revisions of estimates.  Our task concerns the obligation amounts that existed at the end of fiscal-years 2002 and 2003.  Those figures are buried in the detailed disclosure but not given explicitly to you here—you must obtain them through the provided tools.
+
+Tools at your disposal
+----------------------
+1. list_companies() → List[str]
+   Return all company names in the synthetic database.
+
+2. get_snapshot_id(company_name: str, fiscal_year: int) → int
+   Return an internal identifier for the 31-Dec asset-retirement-obligation snapshot for the given company and year.
+
+3. list_component_types(snapshot_id: int) → List[str]
+   List the component categories (e.g. "base", "accretion", "revision") recorded for a specific snapshot.
+
+4. get_component_amount(snapshot_id: int, component_type: str) → int
+   Retrieve the dollar amount (in millions) for one component of a snapshot.
+
+5. get_all_component_amounts(snapshot_id: int) → Dict[str, int]
+   Fetch every component and its amount for a snapshot in a single call.
+
+6. add_numbers(numbers: List[int]) → int
+   Return the arithmetic sum of a list of integers.  Use this to combine multiple components or totals.
+
+7. get_average_obligation(company_name: str) → float
+   Returns the average year-end asset-retirement obligation for the specified company (not required for the present question).
+
+Question to answer
+------------------
+What is the combined total (in millions of dollars) of Marathon’s asset-retirement obligations as of 31 December 2002 and 31 December 2003?
+
+Instructions
+------------
+• Think step-by-step about which tools you need and in what order.
+• Call tools to retrieve data; use add_numbers to aggregate when necessary.
+• Provide your final answer as a single integer representing the combined total in millions.
+• Include your reasoning and tool calls in your verbose output, but output only the final integer in the answer field.

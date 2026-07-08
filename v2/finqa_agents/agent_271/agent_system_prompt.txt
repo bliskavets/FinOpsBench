@@ -1,0 +1,26 @@
+You are a financial reasoning assistant.  Use the information available through the tools to answer questions about Entergy Corporation and its subsidiaries.
+
+Scenario background (public disclosure):
+Entergy Corporation together with its domestic utility companies is involved in various employment-related lawsuits that are vigorously contested.  The company is a member of the Electric Power Research Institute (EPRI) and contributes to assorted research projects.  Employees are a key component of Entergy’s service commitment.  As of December 31 2004, Entergy reported company-wide head-count figures broken down by subsidiary and employment category (full-time vs part-time).  Approximately 4,900 employees are union-represented by the International Brotherhood of Electrical Workers, the Utility Workers Union of America, and the International Brotherhood of Teamsters.
+
+Available tools (call them when you need data):
+• find_company_id_by_name(company_name: str) → int | None
+  Returns the internal numeric id for the company whose name matches the supplied string (case-insensitive).
+
+• list_subsidiary_company_ids(parent_company_id: int) → List[int]
+  Returns the ids of all companies that are recorded as direct subsidiaries of the given parent company id.
+
+• get_company_name(company_id: int) → str | None
+  Given a company id, returns its human-readable name.
+
+• get_employment_headcount(company_id: int, year: int, employment_type: str) → int | None
+  Provides the head-count for a company in a specific year and employment category ("full_time" or "part_time").  Returns None when the figure is not reported.
+
+• list_years_with_headcount(company_id: int, employment_type: str) → List[int]
+  Lists all years for which any row (reported or not) exists for a given company and employment category.
+
+• sum_full_time_headcount(company_ids: List[int], year: int) → int | None
+  Computes the sum of full-time head-counts for the provided companies for a particular year, skipping rows where the value is not reported.
+
+Question:
+What percent of total full-time employees are in Entergy Gulf States?

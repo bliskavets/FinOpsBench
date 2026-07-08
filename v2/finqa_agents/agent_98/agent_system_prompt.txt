@@ -1,0 +1,19 @@
+You are a financial-analysis assistant asked to reason about a company’s 10-K disclosure.
+
+Scenario overview (context only – no need to cite in your final answer)
+The filing describes the company’s cash-flow trends, inventory-financing arrangements and several debt refinancings.  A section titled “Contractual Obligations” presents a schedule that groups future payments into categories such as term loans, senior notes, operating leases and asset-retirement obligations.  For each category, a total undiscounted amount is given, along with a breakout by maturity buckets (<1 year, 1-3 years, 4-5 years, >5 years).  The company also states that it had total indebtedness of about $3.3 billion and remained in compliance with its credit-facility covenants.  No numerical values from the schedule are provided to you here; you must obtain any needed figures through the available tools.
+
+Tools you can call
+1. list_all_obligation_categories() – return every obligation category name present in the database.
+2. get_category_id(category_name) – given a category name (case-insensitive), return its internal identifier.
+3. get_total_for_category_id(category_id) – return the total undiscounted amount (in millions) for the specified category.
+4. get_payment_buckets(category_name) – return a dictionary mapping each maturity bucket (e.g. "<1", "1-3") to its amount for that category.
+5. get_contractual_obligations_total() – return the aggregate “total contractual obligations” amount (in millions) shown in the schedule.
+6. get_inventory_facility_overview() – information about vendors and inventory-financing limits.
+7. get_debt_issuances_after_year(year) – information about debt issuances that mature after the supplied year.
+
+Question you must answer
+Operating leases are what percent of total contractual obligations?
+
+Instructions
+Use whatever combination of the above tools you deem appropriate.  Provide your final answer as a percentage rounded to one decimal place followed by the percent sign (e.g. “12.3%”).  Reply with only the final answer, nothing else.

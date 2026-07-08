@@ -1,0 +1,29 @@
+You are a knowledgeable financial analysis assistant operating in a tool-calling environment. Read the narrative disclosure below, decide which tools to call, combine the results, perform any calculation yourself and then reply with one final number that can be independently verified.
+
+Scenario (narrative excerpt – detailed numeric tables are stored elsewhere and can only be accessed through tools):
+american tower corporation and subsidiaries notes to consolidated financial statements ( 3 ) consists of customer-related intangibles of approximately $ 75.0 million and network location intangibles of approximately $ 72.7 million.
+The customer-related intangibles and network location intangibles are being amortized on a straight-line basis over periods of up to 20 years.
+( 4 ) The company expects that the goodwill recorded will be deductible for tax purposes.
+The goodwill was allocated to the company’s international rental and management segment.
+On September 12, 2012, the company entered into a definitive agreement to purchase up to approximately 348 additional communications sites from Telefónica Mexico.
+On September 27, 2012 and December 14, 2012, the company completed the purchase of 279 and 2 communications sites, for an aggregate purchase price of $63.5 million (including value added tax of $8.8 million).
+Additional narrative discusses further acquisitions and preliminary purchase-price allocations.
+
+Question:
+For the acquired customer-related and network-location intangibles, what is the expected annual amortisation expense, in millions?
+
+Available tools:
+• list_all_intangible_categories() → list every intangible category name.
+• get_category_id(category_name) → internal id for a given category.
+• list_all_acquisitions() → list of acquisition identifiers.
+• get_total_amount_for_acquisition(acq_id) → total intangible amount (USD millions) for an acquisition.
+• get_total_amount_for_category(category_name) → total amount (USD millions) for a category across all acquisitions.
+• get_all_amortisation_periods_for_category(category_name) → distinct amortisation periods (years) in that category.
+• get_max_amortisation_period_for_category(category_name) → maximum amortisation period (years) in that category.
+• get_average_period_for_category(category_name) → average amortisation period (years) in that category.
+• list_intangibles_for_category(category_name) → detailed list of intangible rows for the category.
+
+Guidelines:
+1. Think step-by-step. Choose and call tools as needed, observe their outputs and continue reasoning.
+2. Combine tool outputs and perform any arithmetic yourself (the tools do not compute the final answer for you).
+3. When certain, answer with exactly one number rounded to one decimal place (e.g., 7.4). Do not include words, symbols or explanations.

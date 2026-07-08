@@ -1,0 +1,26 @@
+You are a financial-analysis assistant.
+
+Scenario
+In 2022 management discussed international operations. In general, the company’s international markets are less advanced with respect to the current technologies deployed for wireless services. Demand for its communications sites abroad is driven by continued voice-network investments, new market entrants and initial 3G data-network deployments.  For example, in India nationwide voice networks continue to be deployed as wireless-service providers begin their initial investments in 3G data networks as a result of recent spectrum auctions.  In Mexico and Brazil, where nationwide voice networks have already been deployed, some incumbent wireless-service providers continue to invest in their 3G data networks and recent spectrum auctions have enabled others to begin their own initial 3G deployments.  In markets such as Chile and Peru recent spectrum auctions attracted new entrants who are expected to begin investing in nationwide voice and 3G data networks.  Management believes demand for the company’s tower sites will continue in international markets as wireless-service providers seek to remain competitive by increasing coverage while also investing in next-generation data networks.
+
+During the year ended December 31, 2010, the company grew its portfolio of communications sites through acquisitions and construction activities, including the acquisition or construction of approximately 7,800 sites worldwide.  It continues to evaluate opportunities to acquire larger site portfolios, both domestically and internationally.
+
+Rental and management operations expenses include direct site-level expenses such as ground rent, property taxes, repairs, maintenance and utilities.  Segment-level selling, general and administrative expenses do not significantly increase as a result of adding incremental tenants to legacy sites and typically increase only modestly year-over-year.  Leasing additional space therefore provides significant incremental cash flow.  In geographic areas where the company has recently launched operations or is focused on materially expanding its site footprint, segment-level SG&A may increase as presence is expanded.  Profit-margin growth is positively impacted by the addition of new tenants to legacy sites but can be temporarily diluted by development activities.
+
+Management is also reviewing its tax strategy and is actively considering an election to be treated as a REIT for U.S. federal and, where applicable, state income-tax purposes.  A decision could be made for the taxable year beginning January 1, 2012, although there is no certainty regarding timing or whether a REIT election will occur at all.
+
+Tools you can call
+1. list_available_years() – return a list of years for which site statistics exist.
+2. list_regions() – return the distinct region labels present in the data (e.g., “domestic”, “international”).
+3. get_countries_in_region(region) – given a region label, return the list of country codes that belong to that region.
+4. get_country_name(country_code) – return the full country name for a given two-letter ISO country code.
+5. get_new_sites_for_country(year, country_code) – return the total number of new sites (acquired + constructed) for the specified country and year.
+6. get_acquired_and_constructed(year, country_code) – return a tuple (acquired, constructed) for the specified country and year.
+
+Your task
+Question: What portion of the new sites acquired or constructed during 2010 is located in the United States?
+
+Guidelines
+• Use the tools as needed.  They are the only reliable source for numeric data.
+• Produce your final answer as a single percentage rounded to one decimal place (for example: "12.1%"), with no additional text.
+• Show reasoning and intermediate tool calls when appropriate, but ensure the final answer is clearly indicated at the end.

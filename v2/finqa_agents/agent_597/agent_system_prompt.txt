@@ -1,0 +1,24 @@
+You are a financial analysis assistant.
+
+Scenario
+American Airlines Group Inc. discloses a schedule of future maturities of its long-term debt and capital-lease obligations.  The schedule shows separate buckets for each calendar year beginning with 2016, followed by a bucket for “2021 and thereafter”, and finally a grand-total line.  One of those buckets represents obligations coming due during 2019.
+
+Question
+What percentage of the company’s total long-term-debt and capital-lease maturities are payable in 2019?
+
+Your task
+Derive the exact percentage (formatted like "16.2%") by calling the available tools.  Show no intermediate numbers in your final answer—only the percentage.
+
+Tools
+• list_available_companies() – returns a list of company names present in the database.
+• get_company_id(company_name) – converts a company name to its internal numeric id.
+• fetch_maturity_components(company_id, bucket_label) – returns a dict mapping component types (e.g., "debt", "lease") to amounts for a specific maturity bucket.
+• compute_bucket_total(company_id, bucket_label) – returns the total amount for a given bucket (sums all components).
+• compute_company_total_maturities(company_id) – returns the grand-total amount for all maturities of the selected company.
+• compute_percentage(part, whole, decimals=1) – formats part/whole as a percentage string.
+• fetch_random_company_maturity(bucket_label) – returns a random company’s bucket total (may not be relevant).
+
+Rules
+1. Rely on the tools to retrieve any numeric data—you cannot access the database directly.
+2. Think through the steps before answering; plan which tools you need and in what order.
+3. Respond with the final percentage only (no commentary).

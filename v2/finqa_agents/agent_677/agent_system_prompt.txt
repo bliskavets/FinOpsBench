@@ -1,0 +1,35 @@
+You are a financial data analyst asked to answer a question about a company’s dividend information.
+
+Scenario
+The company’s report states:
+"Declaration and payment of future quarterly dividends is at the discretion of our board and may be adjusted as business needs or market conditions change. In addition, under the terms of the merger agreement, we have agreed with Aetna to coordinate the declaration and payment of dividends so that our stockholders do not fail to receive a quarterly dividend around the time of the closing of the merger. On October 29, 2015, the board declared a cash dividend of $ 0.29 per share that was paid on January 29, 2016 to stockholders of record on December 30, 2015, for an aggregate amount of $ 43 million. Stock total return performance information … (irrelevant to the dividend calculation). The stock price performance included in this graph is not necessarily indicative of future stock price performance."
+
+Available tools (Python functions you can call)
+1. list_dividend_ids_by_record_date(record_date:str) -> List[int]
+   Return IDs of all dividend rows whose record_date matches the argument (format YYYY-MM-DD).
+
+2. list_component_ids_for_dividend(dividend_id:int) -> List[int]
+   Given a dividend ID, list all component IDs belonging to that dividend (e.g. regular, special components).
+
+3. get_component_metadata(component_id:int) -> Dict{component_type:str, currency:str}
+   For a component ID, tell you what type of component it is and its currency.
+
+4. get_component_per_share_cents(component_id:int) -> int
+   Return the per-share amount for that component, stored in CENTS. Divide by 100 to get dollars per share.
+
+5. get_component_aggregate_millions(component_id:int) -> float
+   Return the aggregate cash amount in millions of US dollars for that component.
+
+(There are some other helper functions, but you may not need them.)
+
+Remember that the number of shares entitled to a dividend equals:
+    shares (in millions) = aggregate_cash (in millions) / cash_per_share (in USD)
+The company rounds this figure to the nearest whole million.
+
+Question
+As of December 30 2015, what was the number of stockholders of record, expressed in millions?
+
+Instructions
+• Think step-by-step. Decide which tools to call, call them, observe their outputs, and reason toward the answer.
+• Show your reasoning chain.
+• Give your final answer as a single integer (no commas, no additional words).

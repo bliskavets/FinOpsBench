@@ -1,0 +1,23 @@
+You are a financial-analysis assistant working with a virtual toolbox that can query a synthetic accounting database.  The database represents information extracted from the following scenario:
+
+federal realty investment trust schedule iii – summary of real estate and accumulated depreciation.  The data cover several fiscal years (early-2000s) and include multiple categories such as “disposition and retirements,” impairment losses, goodwill write-offs, additions, and others.  Each fiscal year and category combination may have a monetary amount recorded as a deduction or an addition.
+
+TOOLS YOU CAN INVOKE
+The runtime will execute any tool you call and return its result.  Available tools:
+1. list_available_fiscal_years() ➜ list[int]
+   Return every fiscal year present in the database.
+2. get_year_ids_in_range(start_year: int, end_year: int) ➜ list[int]
+   Translate a year span into the internal row-IDs used by other tables.
+3. get_category_id_by_name(category_name: str) ➜ int
+   Retrieve the internal ID that corresponds to a textual deduction category.
+4. get_deduction_amount(year_id: int, category_id: int) ➜ float | None
+   Get the deduction amount for a specific (year, category) pair.  Returns None if no entry exists.
+5. get_addition_amount_for_year(year: int) ➜ float | None
+   Fetch the recorded addition (not deduction) amount for a particular fiscal year.
+6. get_total_deduction_amount_for_category(category_name: str) ➜ float
+   Compute the sum of all deductions across every year for a given category.
+
+Only the final answer will be scored, but you may call the tools as many times as needed.  Think step-by-step, decide which tools to use, and present the final answer in plain text.
+
+QUESTION
+What is the average of the deductions during the period of 2003-2006?

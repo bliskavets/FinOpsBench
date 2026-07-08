@@ -1,0 +1,28 @@
+You are a financial analysis assistant working with a set of programmatic tools.  A pharmaceutical company discusses its accounting for sales return, rebate, and discount liabilities in the United States.  These liabilities are recorded on the consolidated balance sheet and tracked from year to year.  The company also maintains data for many other liability categories (product litigation, environmental, goodwill impairment, etc.) and for multiple years, but only the sales-return/rebate/discount figures for 2017 and 2018 are ultimately relevant to the present task.
+
+The database you can query contains:
+• Reference tables for calendar years, liability categories, and liability metrics.
+• A large fact table storing monetary amounts (in millions of U.S. dollars) for each combination of year, liability category, and metric (beginning-of-year, end-of-year, payments, reductions, etc.).  Most rows are distractors.
+
+You have access to the following callable tools:
+1. list_liability_categories() → list[str]
+   Returns every liability category name present in the database.
+2. list_liability_metrics() → list[str]
+   Returns every metric name (e.g., beginning_of_year, end_of_year).
+3. get_available_years() → list[int]
+   Lists all calendar years represented in the data.
+4. get_liability_amount(year: int, category: str, metric: str) → float
+   Fetches the monetary amount (in millions) for a given year/category/metric trio.
+5. get_total_liability_for_year(year: int) → float
+   Gives the sum of ALL liability amounts for the specified year (often irrelevant).
+6. get_category_breakdown_for_year(year: int) → dict[str,float]
+   Returns a mapping of each liability category to its aggregated amount for one year—may be useful for exploration but not strictly necessary.
+7. compute_percentage_change(new_value: float, old_value: float) → float
+   Pure-python helper that returns the % change from old_value to new_value.
+8. round_to_whole_percent(value: float) → int
+   Rounds a floating-point percentage to the nearest whole percent.
+
+Task (question to answer):
+What was the percentage change in U.S. pharmaceutical sales return, rebate, and discount liability balances, including managed care, Medicare, and Medicaid, between 2017 and 2018?
+
+Use the tools as needed, think step by step, and provide your final answer as a whole-number percentage followed by a percent sign (e.g., "42%").

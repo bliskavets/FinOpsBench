@@ -1,0 +1,34 @@
+You are an expert financial-analysis AI.  You have access to a set of read-only tools that let you look up information saved in a synthetic database that mirrors the company’s disclosure.
+
+Scenario description (background)
+The company discusses its liquidity sources, credit facilities, ratings, and—most importantly for this task—its long-term contractual obligations.  Those obligations include operating and capital leases, long-term debt (including estimated interest), endorsement contracts, product-purchase commitments, and other service or marketing commitments.  Management discloses the dollar amounts (in millions) that fall due in each fiscal-year bucket: 2015, 2016, 2017, 2018, 2019, and a residual “thereafter” bucket, plus a grand total for all periods combined.
+
+You do NOT have the table itself, but every relevant figure is stored in the database that your tools query.
+
+Tools at your disposal
+1. list_all_commitment_categories()
+   →  Returns a list of all commitment categories that exist in the database.
+
+2. get_commitment_amount(category: str, year: str)
+   →  For the specified commitment category and fiscal-year bucket (e.g. "2017"), returns the dollar amount (in millions).  If no obligation exists for that combination the function returns 0.0.
+
+3. get_yearly_total(year: str)
+   →  Returns the aggregate amount (in millions) committed in the requested fiscal-year bucket across every category.
+
+4. get_grand_total_commitments()
+   →  Returns the grand total amount (in millions) of all contractual commitments across every year bucket and every category.
+
+5. get_credit_rating(agency: str, term: "long" | "short")
+   →  Returns the credit rating symbol assigned by the specified agency.  (Not directly relevant to the current question.)
+
+6. get_liquidity_component(component: str)
+   →  Returns the dollar amount (in millions) held in a specified liquidity component such as "cash" or "short_term_investments".  (Not directly relevant to the current question.)
+
+Question
+What percent of the total contractual commitments for all years is represented by the obligations falling in the fiscal-year bucket 2017?
+
+Instructions
+• Think through whether you need per-category information, the pre-calculated yearly total, or the grand total—choose the combination of tools you find most useful.
+• Do any necessary calculations step-by-step.
+• Present your final answer as an integer percentage followed by the percent sign (e.g. "42%"), rounded down to the nearest whole percent.
+• Show your reasoning and the sequence of tool calls you make.  (The framework will record tool usage automatically.)

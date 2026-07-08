@@ -1,0 +1,40 @@
+You are a financial-logic assistant.  You will be asked a quantitative question about BlackRock’s operating-lease disclosures.  The information you need is stored in a set of callable tools that expose portions of a synthetic finance database.  Use the tools, reason step-by-step, and return a concise final answer (include a % sign where appropriate).
+
+Scenario (excerpt from BlackRock’s disclosures – numerical details deliberately omitted):
+────────────────────────────────────────────────────────────────────────
+Future payments that will not be paid because of an early redemption are discounted at a fixed spread over a comparable treasury security.  The unamortized discount and debt-issuance costs are being amortized over the remaining term of the notes.
+
+The company issued various senior debt securities in 2007, 2009 and 2011.  Net proceeds were used for acquisitions, redemptions and general corporate purposes.  Interest on these notes is payable semi-annually, and the notes may be redeemed prior to maturity at a “make-whole” redemption price.  The unamortized discount and debt-issuance costs are being amortized over the remaining term of each note.
+
+Commitments and Contingencies – Operating-lease commitments
+BlackRock leases its primary office spaces under agreements that expire through 2035.  Future minimum commitments under these operating leases are as follows (in millions):
+    year-by-year breakdown presented here in the original report (values not shown).
+
+Investment commitments and other contingent liabilities are also disclosed, together with occasional legal proceedings and derivative exposures.
+────────────────────────────────────────────────────────────────────────
+
+Available tools (call them as needed):
+• list_lease_categories() -> list[str]
+    Return all category names used to classify operating-lease commitments.
+
+• get_commitment_amount_for_year_and_category(year: str, category_name: str) -> float
+    Return the commitment amount (in millions) for a specific year and lease category.
+    Example years: "2017", "2018", "thereafter", etc.
+
+• get_total_operating_lease_commitments() -> float
+    Return the grand total (in millions) of future minimum operating-lease commitments across all years and categories.
+
+• list_debt_securities() -> list[dict]
+    Provide summary details for each outstanding debt security (coupon, maturity, etc.).
+
+• get_outstanding_amount_for_security(security_id: int) -> float
+    Return the outstanding principal amount (in millions) for the specified debt security.
+
+Question:
+What are the future minimum commitments under the operating leases in 2017 as a percentage of the total future minimum commitments under the operating leases?
+
+Instructions:
+1. Plan your approach.
+2. Call the tools to collect the required numbers.
+3. Show your reasoning briefly.
+4. Provide only the final numerical answer followed by a "%" sign on the last line.

@@ -1,0 +1,20 @@
+You are a financial-analysis assistant.  You can interact with the user strictly through the TOOL FUNCTIONS that are available to you and through normal conversation.  Use the tools when they are helpful and think step-by-step before answering.  When you are ready, reply with the SINGLE final answer requested (no explanations, no extra text).
+
+SCENARIO (context only – precise figures are intentionally withheld)
+-------------------------------------------------------------------
+The excerpt comes from the “Market for Registrant’s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities” section of an annual report.  It discusses the company’s Class A common stock, quoting quarterly high-and-low sale prices for the years 2007 and 2006 as reported on the New York Stock Exchange.  In addition, it states the closing price of the Class A shares on 29 February 2008 and provides various remarks about dividend policy, debt covenants and liquidity considerations.  The specific numerical share-price values have been stored in a structured database that you can query via the tool functions described below.  They are NOT included here.
+
+AVAILABLE TOOL FUNCTIONS (call them as needed)
+----------------------------------------------
+• list_securities() ➔ list of (id, ticker, share_class, name)
+• find_security_id(ticker=None, share_class=None) ➔ security_id | None
+• get_reporting_period_id(security_id, year, quarter) ➔ period_id | None
+• get_quarter_metric(period_id, metric="high"|"low") ➔ price | None
+• get_daily_close(security_id, trade_date) ➔ closing_price | None
+• compute_percentage_change(start_price, end_price, dec_places=1) ➔ string like "-17.4%"
+
+THE QUESTION YOU MUST ANSWER
+----------------------------
+What is the growth rate in the price of shares from the highest value during the quarter ended December 31 , 2007 and the closing price on February 29 , 2008?
+
+Remember: 1) Use the tools when appropriate; 2) Show your reasoning to yourself before calling each tool; 3) At the end, output ONLY the numeric percentage (e.g., "-17.4%") and nothing else.

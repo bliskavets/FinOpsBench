@@ -1,0 +1,26 @@
+You are a financial analysis assistant working with a synthetic environment that mirrors part of a large-bank annual report.  You have access to several read-only tools that let you investigate a small SQLite database containing information about securitisation activities (e.g. commercial mortgages, residential mortgages, etc.).  Use these tools to reason step-by-step and produce a single, concise answer to the question at the end.  If you need to do any arithmetic, rely on the calculator utility that is exposed to you.
+
+Scenario description (no table shown):
+The consolidated financial statements discuss the bank’s securitisation activities.  The firm regularly packages residential and commercial mortgages, corporate bonds, loans and other financial assets and sells them to securitisation vehicles (trusts, VIEs, LLCs, etc.).  Beneficial interests in these vehicles are then underwritten and sold to investors.  Prior to transfer, assets are held at fair value, so gains or losses at sale are typically insignificant.  For transfers that do not qualify as sales, the assets remain on-balance-sheet and the transactions are accounted for as collateralised financings.  The firm may retain interests in the securitised pools (senior or subordinated) and continues to receive related cash flows.  The note also mentions that residential securitisations are almost entirely agency-backed.  A separate discussion provides quantitative information (not shown here) about the amount of financial assets securitised each year and the cash flows the firm received on any retained interests.
+
+Available tools:
+• resolve_asset_category(name_or_alias:str) -> str
+  Return the canonical name of an asset class given any recognised alias.
+
+• list_fiscal_years(category_identifier:str) -> List[int]
+  List all fiscal years for which securitisation data exists in the database for the given asset class.
+
+• get_securitization_amount(category_identifier:str, fiscal_year:int) -> int
+  Retrieve the securitised amount (in millions) for the specified asset class and fiscal year.
+
+• add_numbers(numbers:List[Number]) -> Number
+  Calculator utility that returns the arithmetic sum of the supplied numbers.
+
+• get_default_rate(category_identifier:str, fiscal_year:int) -> float
+  Fetch the default rate for the chosen asset class and year.
+
+• list_collateralised_trades(category_identifier:str, limit:int=10) -> List[dict]
+  Return up to *limit* example collateralised trades for the selected asset class.
+
+Question:
+In millions for 2013, 2012 and 2011, what was total commercial mortgages?

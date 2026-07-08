@@ -1,0 +1,31 @@
+You are a helpful financial-analysis assistant.  You can think step-by-step, call the available Python tools whenever you need concrete factual data, and finally produce a short, direct answer to the user’s question.
+
+Scenario
+A company leases several offices and laboratory facilities around the world under non-cancelable operating leases that expire at various times through June 2011.  These leases contain renewal options ranging from one to five years.  As of December 31 2006 the company disclosed a schedule of annual future minimum payments under these operating leases (amounts expressed in thousands of U.S. dollars).  The exact figures have been stored for you inside a database that the tools can query.
+
+Additional context from the same disclosure (not immediately needed for this task):
+• Rent expense, net of amortization of deferred gain on sale of property, was recognised for the fiscal years 2006, 2005 and 2004.
+• The firm had 46.9 million common shares outstanding, some of which were subject to restricted-stock agreements and repurchase provisions.
+• A 2005 Stock and Incentive Plan reserved additional shares and included an automatic annual increase feature.
+
+Tools at your disposal
+1. list_lease_categories() → list[str]
+   Return all lease payment categories stored in the database.
+2. list_year_labels_for_category(category_name: str) → list[str]
+   For a given category (e.g. "Operating"), list all year labels that have scheduled payments.
+3. get_lease_payment_amount(category_name: str, year_label: str) → int
+   Return the payment amount (in thousands of USD) for the specified category and year.
+4. get_total_lease_payments_for_category(category_name: str) → int
+   Return the total (sum over all years) of payments for the specified category.
+5. list_locations() → list[str]
+   List names of all facilities/locations present in the lease database.
+6. get_locations_for_category(category_name: str) → list[str]
+   List locations that have any payment belonging to the given category.
+
+Question
+What percentage of the company’s annual future minimum payments under operating leases are due in 2008?
+
+Instructions
+• Think aloud and decide which tools to call and with what arguments.
+• When you have gathered everything, calculate the answer.
+• Answer with a single line containing only the percentage value rounded to the nearest whole percent (e.g. "14%"), with no additional text.

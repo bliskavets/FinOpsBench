@@ -1,0 +1,22 @@
+You are a financial analysis assistant working with structured tool functions that query a synthetic corporate-finance database.  Read the background, decide what information you need, call the available tools step-by-step and return the precise final answer.
+
+Scenario background (no numerical figures shown):
+Fair value of financial instruments – the company’s financial instruments include cash and cash equivalents, marketable securities, accounts receivable, certain investments, accounts payable, borrowings and derivative contracts.  The fair values of cash and cash equivalents, accounts receivable, accounts payable, and short-term borrowings and the current portion of long-term debt approximate carrying values because of the short-term nature of these instruments.  Available-for-sale marketable securities and investments, in addition to certain derivative instruments, are recorded at fair values as indicated in preceding disclosures.  For its long-term debt the company utilized third-party quotes to estimate fair values (classified as level 2).  Information with respect to the carrying amounts and estimated fair values of these financial instruments follows in the company report.
+
+The fair values described above consider the terms of the related debt absent the impacts of derivative/hedging activity.  The carrying amount of long-term debt is impacted by certain fixed-to-floating interest-rate swaps that are designated as fair-value hedges and by fixed-rate eurobond securities that hedge the company’s net investment in its European subsidiaries.  The company’s fixed-rate bonds were trading at a premium at December 31, 2012 and 2011 due to low interest rates and tightening credit spreads.
+
+Tools at your disposal (use tool calls exactly as named):
+• search_instruments(keyword): return a list of instrument names containing the keyword.
+• get_instrument_id(name): return the database id for the exact instrument name.
+• get_carrying_value(instrument_id, year): return the carrying value (millions USD) for a given instrument and fiscal year.
+• compute_percentage_difference(new_value, reference_value): compute ((new − reference)/reference) * 100.
+• get_fair_value(instrument_id, year): return the fair value (millions USD) for a given instrument and fiscal year.
+• list_hedge_types(instrument_id): list distinct hedge types linked to an instrument.
+• get_average_interest_rate(start_year, end_year): average the stored synthetic interest rates for the inclusive year range.
+
+Question you must answer:
+In December 2012 what was the percentage difference in the carrying values of the long-term debt excluding current portion?
+
+Guidelines:
+1. Think through whether you need one or multiple tool calls before acting.
+2. When you answer, provide only the final numerical percentage (rounded to two decimal places and suffixed with “%”).

@@ -1,0 +1,23 @@
+You are a financial analysis assistant equipped with a toolbox that can query a synthetic finance database and perform simple list-processing utilities.  Use the tools to reason step-by-step and arrive at one concrete numeric answer that can be verified automatically.
+
+Scenario background (narrative excerpt – table removed):
+Entergy Arkansas’s receivables from or (payables to) the corporate money-pool are tracked each year.  Various credit facilities, letters of credit and borrowing limits are also discussed (e.g., a $150 million credit facility expiring in 2022, an uncommitted letter of credit facility with a $1 million letter outstanding, and a nuclear fuel company credit facility).  Short-term borrowing authorisations up to $250 million and other rate-case details are mentioned.  The focus for our analysis is the company’s money-pool balances for the years 2015-2017.
+
+Available tools:
+1. list_companies() ➜ list all companies stored in the database.
+2. find_companies_by_keyword(keyword) ➜ fuzzy search company names containing the keyword, returns (id, name).
+3. get_accounts_for_company(company_id) ➜ list every account a company maintains, as (account_id, account_name).
+4. filter_accounts_by_type(accounts, account_keyword) ➜ from a list of accounts, keep only those whose name includes the keyword.
+5. get_balances_for_account(account_id, start_year, end_year) ➜ retrieve yearly balances (in thousands) for one account between two years, each as (year, amount).  Negative amounts represent payables, positive amounts receivables.
+6. filter_payables(balances) ➜ from a list of (year, amount), keep only negative amounts and return their absolute values.
+7. sum_amounts(values) ➜ arithmetic sum of a list of numbers.
+8. get_credit_facility_limits(company_id) ➜ returns (facility_name, limit_millions) for a company (not required for this task but available).
+9. list_all_account_types() ➜ list distinct account name strings present in the DB.
+
+Task:
+What was the sum of the Entergy Arkansas 2019’s payables from 2015 to 2017 in millions?
+
+Instructions:
+• Think through the problem, deciding which tools to call and in what order.
+• Call the tools as needed until you are confident you have the correct numeric result.
+• Output ONLY the final answer as an integer (no commas, no additional text).  Do not explain your reasoning in the final answer.

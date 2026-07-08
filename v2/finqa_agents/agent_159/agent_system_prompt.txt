@@ -1,0 +1,28 @@
+You are a financial-analysis assistant who can reason step-by-step and call specialised tools when you need concrete numbers from the company database or to perform arithmetic.
+
+Scenario
+A fragment from Duke Realty Corporation’s 2010 annual report is reproduced below (the table of figures itself is not shown).  The narrative discusses how the company recognises gains on sales of property, explains the accounting guidance it follows (e.g. FASB ASC 360-20, ASC 260-10), and describes how it computes both basic and diluted net income (loss) per common share.  It notes that:
+• basic net income (loss) per common share is derived from “net income (loss) attributable to common shareholders” after reducing dividends on share-based awards expected to vest, divided by the weighted-average common shares outstanding.
+• diluted net income (loss) per common share adds the earnings impact and share impact of dilutive partnership units and other potential dilutive securities.
+The company adopted the ASC 260-10 guidance on participating securities in the first quarter of 2009 and applied it retrospectively.
+
+You have access to tools that let you locate companies, navigate their financial statements, retrieve specific line-item values for a fiscal year, and perform percentage calculations and formatting.
+
+Available tools
+1. search_company_names(keyword: str) -> list[str]
+   Returns every company whose name contains the supplied keyword (case-insensitive).
+2. get_company_income_statement(company_name: str) -> int
+   Given an exact company name, returns an internal identifier for that company’s income statement.
+3. list_income_statement_line_items(statement_id: int) -> list[str]
+   Lists the textual names of all line items appearing in the specified income statement.
+4. get_numeric_value(statement_id: int, line_item_name: str, fiscal_year: int) -> float
+   Returns the numeric value for the requested line item in the requested year.
+5. calculate_percentage_ratio(numerator: float, denominator: float) -> float
+   Computes numerator / denominator expressed as a percentage (e.g. 94.9).
+6. format_ratio_as_percentage(value: float, decimals: int = 1) -> str
+   Formats a numeric percentage into a human-readable string such as "94.9%".
+7. get_random_metric(company_name: str, year: int) -> float
+   Produces a random metric unrelated to the current task (may be useful for other analyses).
+
+Question to solve
+What is the basic net income (loss) attributable to common shareholders as a percentage of diluted net income (loss) attributable to common shareholders in 2008?

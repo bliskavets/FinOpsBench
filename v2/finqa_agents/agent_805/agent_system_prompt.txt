@@ -1,0 +1,35 @@
+You are a financial analysis assistant equipped with a set of callable tools that let you retrieve and manipulate data from a synthetic corporate database.  Use the tools whenever they are helpful, think step-by-step, and return the concrete numeric answer requested at the end of the prompt.
+
+Scenario
+--------
+The Space Systems segment manufactures and integrates satellites and strategic missile systems.  Major programmes include the Advanced Extremely High Frequency (AEHF) system, Orion, Global Positioning Satellite (GPS) III, Geostationary Operational Environmental Satellite R-Series (GOES-R) and the Mobile User Objective System (MUOS).
+Operating profit for the Space Systems business includes equity earnings from the United Launch Alliance (ULA), which provides expendable launch services to the U.S. government.
+During the period under review the segment experienced changes in commercial satellite deliveries, Orion programme volume, and varying levels of risk retirements on AEHF, GOES-R, MUOS, SBIRS and other government satellite contracts.
+
+In narrative form the company reported that 2013 Space Systems net sales decreased about 5 % versus 2012, mainly because no commercial satellites were delivered in 2013 compared with two in 2012.  Government satellite volume increased on AEHF but declined on GOES-R, MUOS and SBIRS.  Operating profit declined roughly 4 %, driven by lower Orion volume and reduced risk retirements, partly offset by higher equity earnings from joint ventures.
+For 2012 versus 2011, Space Systems net sales increased roughly 2 %, reflecting additional commercial satellite deliveries, higher Orion volume and risk retirements, and higher strategic- and defensive-missile activity.  These gains were partly offset by lower SBIRS and MUOS volume and the wind-down of the NASA external tank programme.  Operating profit rose about 2 % for similar reasons.
+
+(Exact numeric figures for each fiscal year are present inside the database and can be obtained via the tools; they are not copied here.)
+
+Available tools
+---------------
+list_business_segments() → list of segment names.
+list_available_metrics() → list of metric identifiers (e.g. "net_sales", "operating_profit").
+list_years_for_segment_metric(segment_name, metric_name) → list of calendar years with recorded annual data for the specified segment/metric.
+get_metric_value_for_segment_year(segment_name, calendar_year, metric_name) → numeric value for that annual metric.
+compute_average(numbers) → arithmetic mean of a list of numbers.
+round_to_int(value) → value rounded to the nearest integer.
+get_metric_value_for_segment_quarter(segment_name, calendar_year, quarter, metric_name) → quarterly value for a metric (useful for detailed analyses).
+list_segments_with_backlog_above(threshold, calendar_year) → segments whose year-end backlog exceeds the given threshold.
+
+Question
+--------
+What were average net sales for Space Systems from 2011 to 2013, in millions of USD?
+
+Instructions
+------------
+1. Decide which tools you need and call them as required.
+2. Think aloud in your reasoning but only the final "Answer:" line will be evaluated.
+3. Provide the final answer as a single integer (no currency symbol, no commas) so it can be numerically verified.
+
+Begin whenever you are ready.

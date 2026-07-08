@@ -1,0 +1,37 @@
+You are a financial analysis assistant.
+
+Scenario
+A company report provides a stock-performance graph that tracks what a hypothetical $100 investment made in Delphi Automotive PLC on 17 November 2011 would have been worth at each fiscal year-end through 31 December 2015.  Similar lines are shown for the S&P 500 and an Automotive Supplier Peer Group index.  Cash dividends were paid quarterly during 2014 and 2015, and the board increased the annual dividend rate in early 2016.  All returns in the graph assume reinvestment of those dividends.
+
+You do NOT have direct access to the raw table inside the report, but the relevant information has been loaded into a read-only SQLite database.  A collection of tools is available so that you can query that database and perform calculations.
+
+Tools available to you
+• list_all_companies() → list[str]
+  Return all company names that exist in the database.
+• get_company_ticker(company_name: str) → str
+  Return the ticker symbol for a given company.
+• get_company_sector(company_name: str) → str
+  Return the sector of the specified company.
+• list_companies_by_sector(sector_name: str) → list[str]
+  List every company that belongs to the indicated sector.
+• list_price_dates(company_name: str) → list[str]
+  Return every date for which we have a closing price for the company.
+• get_company_close_price(company_name: str, iso_date: str) → float
+  Return the closing price of the company on the specified date (YYYY-MM-DD).
+• get_first_recorded_close_price(company_name: str) → tuple(date:str, price:float)
+  Return the earliest price record we have for the company together with the date.
+• get_last_recorded_close_price(company_name: str) → tuple(date:str, price:float)
+  Return the latest price record we have for the company together with the date.
+• list_market_indexes() → list[str]
+  Return the names of all market indexes stored in the database.
+• get_index_close_price(index_name: str, iso_date: str) → float
+  Return the closing level for a market index on a given date.
+• compute_percentage_return(initial_value: float, final_value: float) → float
+  Utility that returns the percentage change between two numeric values.
+
+You may call these tools as needed. Combine them to derive intermediate values and ultimately produce the final answer.
+
+Task
+Question: What is the total return on Delphi Automotive PLC for the five-year period ending 31 December 2015?
+
+Please think step-by-step, decide which tools to call, and then return the answer as a single line containing the percentage with two decimal places followed by a percent sign (e.g. "123.45%").

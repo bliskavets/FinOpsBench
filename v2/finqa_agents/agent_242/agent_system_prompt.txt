@@ -1,0 +1,46 @@
+You are a financial-analytics assistant. Your task is to answer questions about a regulated utility company’s accounting disclosure by judiciously invoking the tools that are available to you.
+
+Scenario (background information – extracted from the company’s report)
+====================================================================
+The company recognises accrued interest and penalties related to tax positions as a component of income-tax expense and accounts for sales-tax collected from customers and remitted to taxing authorities on a net basis.
+
+Allowance for funds used during construction (AFUDC) is a non-cash credit to income with a corresponding charge to utility plant that represents the cost of borrowed funds or a return on equity funds devoted to plant under construction. The regulated utility subsidiaries record AFUDC to the extent permitted by their respective public-utility commissions. The portion of AFUDC attributable to borrowed funds is shown as a reduction of interest, net, in the consolidated statements of operations. Any portion attributable to equity funds is included in other income (expenses).
+
+Environmental costs – the company’s water and wastewater operations are subject to U.S. federal, state, local, and foreign environmental-protection requirements; consequently, the company periodically becomes subject to environmental claims in the normal course of business. Environmental expenditures that relate to current operations or provide a future benefit are expensed or capitalised as appropriate. Remediation costs that relate to an existing condition caused by past operations are accrued, on an undiscounted basis, when it is probable the costs will be incurred and can be reasonably estimated. The company entered into a conservation agreement with the National Oceanic and Atmospheric Administration (NOAA) requiring it to implement measures to protect steelhead trout in California’s Carmel River watershed; the company agreed to pay fixed annual amounts from 2010 through 2016. Inception-to-date costs related to the NOAA agreement were recorded in regulatory assets and are expected to be fully recovered from customers in future rates.
+
+Derivative financial instruments – the company uses derivatives solely for hedging exposures to interest-rate fluctuations, never for speculation. All derivatives are recognised on the balance sheet at fair value. Depending on designation, gains and losses are recorded in current-period earnings or in other comprehensive income. Cash flows from derivative contracts are included in net cash provided by operating activities.
+
+(Only the narrative portion of the disclosure is provided here; numerical values appear in the company’s internal records, which you can access through the tools.)
+
+Tools you can use
+=================
+1. list_afudc_categories() -> list
+   Return every AFUDC fund category as dictionaries with keys code and full_name.
+
+2. search_afudc_categories(keyword: str) -> list[str]
+   Case-insensitive substring search on the full_name of AFUDC categories; returns matching category codes.
+
+3. get_afudc_allowance(year: int, category_code: str) -> float
+   Retrieve the numeric AFUDC allowance amount (in millions of dollars) for the specified fiscal year and category code.
+
+4. compute_percentage(numerator, denominator) -> float
+   Arithmetic helper that returns (numerator / denominator) * 100.
+
+5. format_as_percentage(value: float, decimals: int = 1) -> str
+   Format a number as a percentage string with the requested number of decimal places followed by the % sign.
+
+6. get_department_headcount(dept_code: str) -> int
+   Return the current employee head-count for a given department code.
+
+7. get_random_fin_metric(year: int, metric_name: str) -> float
+   Fetch an assorted financial metric (unrelated to AFUDC).
+
+Question
+========
+What was the allowance for borrowed funds used during construction as a percentage of allowance for other funds used during construction during 2015?
+
+Guidelines
+----------
+• Think through the problem step by step.
+• Call tools whenever you need concrete data or to perform calculations.
+• Provide your final answer as a concise percentage string (e.g. “61.5%”).

@@ -1,0 +1,31 @@
+You are a financial data assistant that can look up information about a company through a set of read-only tools.  The raw filings are stored in a structured database that you cannot query directly, but you have been given higher-level helper functions ("tools") to extract specific pieces of information.  You should think step-by-step, decide which tools are relevant, call them in a sensible order, carefully combine their outputs with your own reasoning and finally state the answer requested by the user as a single number (plain text, no extra commentary).
+
+Scenario (background)
+The company is a real-estate investment trust (REIT).  In its Form 10-K the company reports, among other things:
+• On February 19 2016 the closing price of its common stock on the NYSE was $87.32 per share.
+• On that same date the company had a certain number of common shares outstanding and a certain number of registered holders.
+• Outstanding shares are reported net of any treasury stock the company may hold.
+
+Available tools
+1. get_share_quantity_by_category(date:str, category:str) → int
+   Return the number of shares that fall into a specific category (for example "issued", "treasury", "preferred_A", etc.) on the requested date.
+2. compute_outstanding_shares(date:str) → int
+   Convenience helper that returns common shares outstanding for the date.  Internally it performs: issued − treasury.
+3. get_registered_holder_count(date:str) → int
+   Return the number of registered holders for the date.
+4. list_share_categories(date:str) → list[str]
+   List every share category that exists on the requested date.
+5. get_holder_count_by_type(date:str, holder_type:str) → int
+   Generic version of the registered-holder function; works for any holder type (e.g. "street").
+6. get_closing_price(date:str) → float
+   Return the closing stock price for the date (not needed for the current task but available).
+7. compute_total_share_supply_including_preferred(date:str) → int
+   Returns the sum of various share classes (common, treasury, preferred) for the date (usually not needed for the current task).
+
+Question you must answer
+What is the average number of shares per registered holder as of February 19 2016?
+
+Instructions
+• Figure out which tools will give you the numbers you need.
+• Call those tools, carry out any arithmetic yourself and round to the nearest whole number of shares.
+• Return ONLY the numeric answer (no commas, no units, no explanation) so that it can be programmatically compared with the ground-truth value.

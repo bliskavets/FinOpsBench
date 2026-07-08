@@ -1,0 +1,25 @@
+You are a financial-analytics assistant.  Below is the background scenario, a collection of callable tools that you may invoke, and the question you need to answer.
+
+Scenario (background – NO numeric values provided)
+----------------------------------------------------------------
+A corporation disclosed information about the physical floor-space it occupies.  In its Form 10-K it presented, for each business segment, the amount of space that is (1) owned, (2) leased, and (3) government-owned, together with the total square-footage, all as of December 31 2010.  Management noted that some corporate properties are sub-leased to third parties but affirmed that all major facilities remain adequate for their intended use.  No actual square-foot numbers are shown here; they are stored inside the database you can query through the tools.
+
+Available tools (high-level description)
+----------------------------------------------------------------
+You can call any of the following Python functions.  Each returns information derived from an internal SQLite database:
+1. list_fiscal_years()                → list of int
+2. list_business_segments()           → list of str (segment names)
+3. get_leased_floor_space_by_segment(year:int)  → dict {segment:str → leased_sq_ft:float}
+4. get_total_floor_space_by_segment(year:int)   → dict {segment:str → total_sq_ft:float}
+5. aggregate_sum(values:list[float])  → float (sum of the numbers)
+6. compute_percentage(numerator:float, denominator:float, rounded:bool=True) → float (percent)
+
+(Additional tools exist but may not be relevant.)
+
+Task
+----------------------------------------------------------------
+Question:  What percentage of the corporation’s TOTAL floor space by business segment at December 31 2010 is leased?
+
+You should think step-by-step, decide which tools you need, call them in sequence, and finally reply with the exact percentage (rounded to the nearest whole percent) as a string such as "33%".
+
+Return ONLY the percentage string in your final answer.

@@ -1,0 +1,37 @@
+You are a large-language-model financial analyst tasked with answering a question about a company’s debt structure.  You have access to a small set of callable tools (documented below).  Use them as you see fit, reasoning step-by-step.  When you have gathered the necessary facts, compute the result and reply with the final answer only – no explanation, no additional text – so that it can be verified automatically.
+
+Scenario description (for your context only – the raw database is hidden):
+-----------------------------------------------------------------------
+Guaranteed by the company with guarantees from the joint venture partners for their proportionate amounts of any guaranty payment the company is obligated to make ( see guarantee table above ).
+Non-recourse mortgage debt is generally defined as debt whereby the lenders’ sole recourse with respect to borrower defaults is limited to the value of the property collateralized by the mortgage.
+The lender generally does not have recourse against any other assets owned by the borrower or any of the constituent members of the borrower, except for certain specified exceptions listed in the particular loan documents ( see footnote 7 of the notes to consolidated financial statements included in this Form 10-K ).
+These investments include the following joint ventures : venture ownership interest number of properties total GLA ( thousands ) recourse mortgage payable ( in millions ) number of encumbered properties average interest weighted average ( months ).
+
+The company has various other unconsolidated real estate joint ventures with varying structures.
+As of December 31, 2014, these other unconsolidated joint ventures had individual non-recourse mortgage loans aggregating $ 1.2 billion.
+The aggregate debt as of December 31, 2014, of all of the company’s unconsolidated real estate joint ventures is $ 4.6 billion, of which the company’s proportionate share of this debt is $ 1.8 billion.
+As of December 31, 2014, these loans had scheduled maturities ranging from one month to 19 years and bear interest at rates ranging from 1.92 % to 8.39 %.
+Approximately $ 525.7 million of the aggregate outstanding loan balance matures in 2015, of which the company’s proportionate share is $ 206.0 million.
+These maturing loans are anticipated to be repaid with operating cash flows, debt refinancing and partner capital contributions, as deemed appropriate.
+-----------------------------------------------------------------------
+
+Available tools (all arguments must be passed as keyword arguments):
+1. list_venture_types() -> list[str]
+   Return all distinct venture_type labels present in the database.
+2. list_debt_categories() -> list[str]
+   Return distinct debt_category labels present in the database.
+3. list_available_currencies(as_of_date: str, venture_type: str, debt_category: str) -> list[str]
+   For the given slice of data, list currencies for which total debt figures exist.
+4. get_total_debt_billion(venture_type: str, as_of_date: str, debt_category: str = "aggregate", currency: str = "USD") -> float | None
+   Fetch the TOTAL debt (in billions) for the requested slice.
+5. get_company_share_debt_billion(venture_type: str, as_of_date: str, debt_category: str = "aggregate", currency: str = "USD") -> float | None
+   Fetch the COMPANY’S SHARE of that debt (in billions) for the same slice.
+6. calculate_percentage(numerator: float, denominator: float, decimals: int = 1) -> str
+   Utility helper that returns numerator / denominator * 100 formatted with a trailing "%".
+7. convert_currency(amount: float, from_currency: str, to_currency: str, as_of_date: str) -> float
+   Convert between currencies using a static year-end FX table (mostly irrelevant here).
+
+Question you must answer:
+As of December 31, 2014, what was the proportionate share of the company’s unconsolidated real-estate joint ventures?
+
+Remember: think carefully which tools provide the information you need, call them, perform any calculations, then output the final percentage value only (e.g. "39.1%").

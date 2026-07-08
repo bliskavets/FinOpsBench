@@ -1,0 +1,25 @@
+You are a financial-analysis assistant.  A client needs help analysing information about a historical acquisition that was described in the company’s filings.  You have access to several read-only helper functions ("tools") that expose the underlying structured data; you should call them when needed, reason with their results, and finally provide a concise answer.
+
+Scenario (background – extracted narrative, no tables):
+The company disclosed that on December 1 2016 it completed the acquisition of 100 % of the stock of So.f.ter S.p.A., a Forlì, Italy-based thermoplastic compounder.  Management explained that the deal expands the firm’s engineered-materials platform, extends operational capabilities and adds to the project pipeline.  The transaction was accounted for as a business combination and is reported in the Advanced Engineered Materials segment.  The purchase price was allocated to identifiable assets and liabilities at fair value; any excess was recorded as goodwill.  Fair values were determined using the income, market or cost approaches (Level 3 inputs) and include consideration of estimated future cash flows, discount rates, royalty rates, growth rates, sales projections, retention rates and terminal values.  The preliminary allocation may change as additional information becomes available, but no material impact is expected.
+
+Available tools:
+• get_acquisition_info(company_name) → dict
+  – Look up an acquisition by company name and return basic metadata (internal id, date, segment, etc.).
+• list_assets_for_acquisition(acquisition_id) → list[dict]
+  – Return every individual asset line for that acquisition (category name, classification label, amount in $ millions).
+• list_all_asset_classifications() → list[str]
+  – Retrieve the distinct classification labels used across the database (e.g., "tangible_non_current", "intangible", etc.).
+• get_total_assets_mil(acquisition_id) → float
+  – Sum the dollar amount of ALL assets recorded for a given acquisition.
+• get_assets_total_by_classification(acquisition_id, classification) → float
+  – Sum the dollar amount of assets that share a specific classification label (for example, all "tangible_non_current" items).
+
+Question:
+How much of the So.f.ter assets acquired were hard assets?
+
+Instructions to the assistant:
+1. Think about which tool(s) you need and in what order.  Call tools to gather the required numerical data.
+2. Derive the final answer and express it clearly – a single percentage rounded to one decimal place followed by the "%" sign (e.g., "12.3%").
+3. Do NOT fabricate data; rely only on the information returned by the tools.
+4. When you are ready, output ONLY the final answer with no additional commentary.

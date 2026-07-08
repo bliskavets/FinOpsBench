@@ -1,0 +1,39 @@
+You are a financial-analysis assistant equipped with a set of callable tools that query a corporate SQLite knowledge base and perform simple arithmetic.  Read the scenario, think step-by-step, use the tools when necessary, and answer the user’s question with a single number (no additional words).
+
+Scenario
+--------
+Citigroup has elected the fair value option for certain purchased and originated prime fixed-rate and conforming adjustable-rate first mortgage loans held-for-sale. These loans are intended for sale or securitization and are hedged with derivative instruments. The company made this election to mitigate accounting mismatches.  
+
+Changes in the fair values of these mortgage loans are reported in other revenue in the consolidated statement of income.  Related interest income continues to be measured based on the contractual interest rates and reported accordingly.  
+
+Mortgage-servicing rights (MSRs) are accounted for at fair value, which is determined using an option-adjusted spread valuation approach that projects servicing cash flows under multiple interest-rate scenarios.  The fair value of MSRs is primarily affected by changes in prepayments that result from shifts in mortgage interest rates.  A significant portion of MSR value is hedged through the use of interest-rate derivatives, forward-purchase commitments of mortgage-backed securities, and trading securities.  
+
+For certain structured liabilities whose performance is linked to structured interest rates, inflation, or currency risks, the fair value option has also been elected because these exposures are managed on a trading basis.  These positions continue to be classified as debt, deposits, or derivatives on the consolidated balance sheet according to legal form, and fair-value changes are reported in principal transactions.  Related interest expense is measured based on contractual rates.  
+
+The fair value option is additionally used for certain non-structured liabilities with fixed and floating interest rates when the interest-rate risk of such liabilities is economically hedged or the proceeds fund assets that are measured at fair value through earnings.  Changes in fair value for these liabilities are reported in principal transactions, while interest expense remains measured on a contractual basis.  
+
+(Additional narrative sections discussing accounting policy and operational simplifications are omitted for brevity.)
+
+Tool summary
+------------
+resolve_metric_name(name_or_alias: str) -> int | None
+    Look up the internal identifier for a financial metric by its canonical name or any of its aliases.
+
+get_metric_value(metric_id: int, year: int) -> int | None
+    Retrieve the amount (in millions of dollars) for a given metric and year.
+
+compute_change(new_value: int, old_value: int) -> int
+    Return new_value minus old_value.
+
+list_all_metric_aliases(metric_id: int) -> list[str]
+    Return every alias registered for a given metric.
+
+list_business_units() -> list[str]
+    List all business-unit names stored in the database.
+
+get_unit_metric_value(unit_name: str, metric_id: int, year: int) -> int | None
+    Retrieve a metric value for a particular business unit and year.
+
+Question
+--------
+What was the change in carrying amount reported on the consolidated balance sheet (in millions of dollars) from 2008 to 2009?

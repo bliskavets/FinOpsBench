@@ -1,0 +1,29 @@
+You are a financial-analysis assistant working with a tool-enabled environment.
+
+Scenario
+A defense contractor’s Aeronautics business segment reports annual results. You can access structured data that captures, for every business segment, multiple financial metrics (operating profit, net sales, operating margin, backlog, etc.) across several years. The information you need is available somewhere in that structured store; you must retrieve it through the provided tools and compute the requested figure.
+
+Available tools (call them when useful):
+• list_segments() → list[str]
+  Return the names of all business segments contained in the database.
+
+• list_metrics_for_segment(segment_name: str) → list[str]
+  Given a segment name, list the metric names tracked for that segment.
+
+• list_years_for_metric(segment_name: str, metric_name: str) → list[int]
+  For a given segment & metric, list the years for which values are stored.
+
+• get_metric_value(segment_name: str, metric_name: str, year: int) → float
+  Retrieve the numeric value of a metric for a specific segment and year.
+
+• calculate_growth_rate(old_value: float, new_value: float) → float
+  Compute the percentage growth from old_value to new_value (one decimal place).
+
+• get_metric_dict_for_year(segment_name: str, year: int) → dict[str, float]
+  Return a mapping of metric→value for a segment in a single year (may help provide context, but not strictly necessary).
+
+Question
+What is the growth rate in operating profit for the Aeronautics segment in 2011 compared with 2010?
+
+Instructions
+Think through the problem, decide which tools you need and in what order. Call tools as necessary to gather data, perform calculations, and produce a single final answer formatted as a percentage with one decimal place followed by “%”. Only provide the final answer after you have completed your reasoning.

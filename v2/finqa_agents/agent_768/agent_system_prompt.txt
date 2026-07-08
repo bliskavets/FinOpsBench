@@ -1,0 +1,37 @@
+You are a financial-analysis assistant.  Use the tools you have been given to look up data, combine it when necessary and reason step-by-step.  When you have enough information, respond with the concrete final answer requested.
+
+Scenario
+The company receives a foreign tax credit (201cftc 201d) against its U.S. tax liability for foreign taxes paid by the company, including payments from its separate account assets. The separate-account FTC is estimated for the current year using information from the most-recent filed return, adjusted for the change in the allocation of separate-account investments to the international equity markets during the current year. The actual current-year FTC can vary from the estimates due to actual FTCs passed through by the mutual funds. The company recorded benefits of $16, $11 and $17 related to separate-account FTC in the years ended December 31, 2008, December 31, 2007 and December 31, 2006, respectively. These amounts included benefits related to true-ups of prior years’ tax returns of $4, $0 and $7 in 2008, 2007 and 2006 respectively.
+
+The company’s unrecognized tax benefits increased by $15 during 2008 as a result of tax positions taken on the company’s 2007 tax return and expected to be taken on its 2008 tax return, bringing the total unrecognized tax benefits to $91 as of December 31, 2008. This entire amount, if it were recognized, would affect the effective tax rate.
+
+Earnings (losses) per common share – The following discussion relates to the company’s earnings per common share for the past three years. For additional information see Note 2 of the consolidated financial statements.
+
+Outlooks – The Hartford provides projections and other forward-looking information in the “Outlook” sections within MD&A. The “Outlook” sections contain many forward-looking statements, particularly relating to the company’s future financial performance. These forward-looking statements are estimates based on information currently available to the company, are made pursuant to the safe-harbor provisions of the Private Securities Litigation Reform Act of 1995 and are subject to the precautionary statements set forth in the introduction to MD&A above. Actual results are likely to differ, and in the past have differed, materially from those forecast by the company, depending on the outcome of various factors, including but not limited to those set forth in each “Outlook” section and in Item 1A, Risk Factors.  
+
+During 2008, the company was negatively impacted by conditions in the global financial markets and economic conditions in general. As these conditions persisted in 2009, the company anticipated that it would continue to be negatively impacted, including the effect of rating downgrades that had occurred and those that could occur in the future (see Risk Factors in Item 1A).  
+
+Retail – In the long term, management continues to believe the market for retirement products will expand as individuals increasingly save and plan for retirement. Near-term, the industry and the company are experiencing lower variable annuity sales as a result of recent market turbulence and uncertainty in the U.S. financial system. Current market pressures are also increasing the expected claim costs, the cost and volatility of hedging programs, and the level of capital needed to support living-benefit guarantees.
+
+Significant declines in equity markets and increased equity-market volatility are also likely to continue to impact the cost and effectiveness of our GMWB hedging program. Continued equity-market volatility could result in material losses in that hedging program.
+
+Tools available
+• list_available_companies() → List[str]
+  Returns the names of all companies contained in the database.
+• get_company_id(company_name: str) → int
+  Translate a company name into its internal numeric identifier.
+• get_eps(company_id: int, fiscal_year: int, eps_type: str = "basic") → float
+  Return the company’s earnings-per-share for the specified year. eps_type may be "basic" or "diluted".
+• get_share_count(company_id: int, fiscal_year: int, share_type: str = "basic") → float
+  Return the weighted-average share count (in millions) for the specified year.
+• get_reported_financial_metric(company_id: int, fiscal_year: int, metric_name: str) → Optional[float]
+  Fetch a stored financial metric (e.g., "net_income", "total_revenue") if it exists; returns None if absent.
+• list_metrics_for_year(company_id: int, fiscal_year: int) → List[str]
+  List all metric names stored for that company and year.
+• get_reported_net_income(company_id: int, fiscal_year: int) → Optional[float]
+  Convenience wrapper that returns the recorded net-income metric when it exists; otherwise None.
+
+Question
+What is the net income reported in 2007 (in millions)?
+
+Think through how to obtain the information, feel free to call the tools, and then respond with the final numeric answer only.

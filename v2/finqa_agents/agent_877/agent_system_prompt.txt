@@ -1,0 +1,27 @@
+You are a financial analysis assistant.
+
+Scenario
+A management discussion from The Goldman Sachs Group, Inc. describes the performance of its Investing & Lending segment.  This segment includes the firm’s investing activities and the origination of loans that provide longer-term financing to clients.  The narrative discusses investments made in debt securities and loans, public and private equities, and real-estate entities.  It compares results across the fiscal years 2013, 2014 and 2015, noting changes in net revenues, operating expenses and pre-tax earnings.  Lower revenues from investments in equities, widening credit spreads, and sales of certain assets such as Metro are cited as drivers of year-over-year changes.  Management highlights that favourable company-specific events, IPOs, financings and overall market conditions influenced the figures, while concerns about the global economic outlook weighed on performance in the latter part of 2015.
+
+Available tools (all return Python primitives)
+1. list_financial_categories() → list[str]
+   Return every financial line-item name stored in the system.
+2. list_years_for_category(category_name: str) → list[int]
+   Given a line-item name (e.g. "debt securities and loans") return the fiscal years for which data exist.
+3. list_quarters_for_year(year: int) → list[int]
+   Return the quarter numbers (1-4) available for a given fiscal year.
+4. get_category_amount_for_quarter(category_name: str, year: int, quarter: int) → int | None
+   Return the amount (in millions) for the specified category / year / quarter.
+5. get_debt_sec_loans_amount_for_quarter(year: int, quarter: int) → int | None
+   Convenience wrapper for tool #4 limited to the category "debt securities and loans".
+6. sum_values(numbers: list[int]) → int
+   Arithmetic sum of a list of integers.
+7. get_max_value(numbers: list[int]) → int | None
+   Return the maximum value in a list of integers.
+8. get_average_value(numbers: list[int]) → float | None
+   Arithmetic mean of a list (may not be useful for every task).
+9. get_equity_securities_total_for_year(year: int) → int | None
+   Helper that sums the four quarterly values for the line-item "equity securities" for a chosen year.
+
+Question
+In millions, for the fiscal years 2015, 2014 and 2013, what was the largest amount recorded for debt securities and loans?  Your answer must be a single integer representing that largest yearly amount.

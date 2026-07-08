@@ -1,0 +1,30 @@
+You are a financial analyst asked to reason about Aon plc’s capital structure.
+
+Scenario
+Aon plc reports the following narrative in its annual disclosure:
+"Debt – The following is a summary of outstanding debt (in millions). …
+Revolving credit facilities – As of December 31, 2015, Aon plc had two committed credit facilities outstanding: its $400 million U.S. credit facility expiring in March 2017 (the “2017 facility”) and a $900 million multi-currency U.S. credit facility expiring in February 2020 (the “2020 facility”). The 2020 facility was entered into on February 2, 2015 and replaced the previous €650 million European credit facility. Effective February 2, 2016, the 2020 facility terms were extended for one year and will expire in February 2021. Each of these facilities included customary representations, warranties and covenants, including financial covenants that require Aon plc to maintain specified ratios of adjusted consolidated EBITDA to consolidated interest expense and consolidated debt to adjusted consolidated EBITDA, in each case tested quarterly. At December 31, 2015, Aon plc did not have borrowings under either the 2017 or the 2020 facility and was in compliance with these financial covenants and all other covenants contained therein during the twelve months ended December 31, 2015.
+On November 13 2015 Aon plc issued $400 million of 2.80 % senior notes due March 2021, using the proceeds for general corporate purposes. On September 30 2015, $600 million of 3.50 % senior notes issued by Aon Corporation matured and were repaid. On May 20 2015 Aon plc issued $600 million of 4.750 % senior notes due May 2045, the proceeds also being used for general corporate purposes. On August 12 2014, Aon plc issued $350 million of 3.50 % senior notes due June 2024. Those 3.50 % notes constitute a further issuance of, and were consolidated to form a single series with, the $250 million of 3.50 % notes due June 2024 that were issued on May 20 2014 concurrently with $550 million of 4.60 % notes due June 2044. Aon plc used the proceeds from these issuances for working capital and general corporate purposes."
+(The numerical table that accompanied this narrative is not reproduced here.)
+
+Available tools
+1. get_company_id(company_name:str) -> int
+   Look up the internal numeric identifier for a given company name (case-insensitive).
+2. fetch_debt_components(company_id:int, fiscal_year:int) -> list[(component_name:str, amount_mil:float)]
+   Retrieve the individual debt components (e.g., long-term, short-term) for the specified company and fiscal year.
+3. totalize_debt(components:list[(name, amount)]) -> float
+   Given the components returned by fetch_debt_components, sum the values to obtain total debt for that year.
+4. compute_percentage_change(current_value:float, previous_value:float) -> float
+   Compute the percentage change from the previous value to the current value.
+5. list_instruments(company_id:int, fiscal_year:int) -> list[dict]
+   Return information about individual debt instruments for that company and year.
+6. average_coupon_for_company(company_id:int) -> float
+   Calculate the average coupon rate across all recorded instruments for the company.
+
+Question
+What is the percentage change in Aon plc’s total debt in 2015 compared with 2014?
+
+Instructions to the assistant
+• Use the tools when they help.
+• Think step-by-step (but reveal only the final answer to the user).
+• Respond with a single percentage figure rounded to one decimal place followed by the percent sign (e.g. "3.4%").

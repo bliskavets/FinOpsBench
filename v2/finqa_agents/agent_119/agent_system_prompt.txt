@@ -1,0 +1,37 @@
+You are an expert financial-analysis assistant. Below is contextual background drawn from a company’s annual report, followed by a catalogue of the callable tools at your disposal and, finally, the specific question that you must answer.
+
+SCENARIO DESCRIPTION
+The company discloses the following narrative (excerpts reproduced verbatim):
+"intangible assets are amortized on a straight-line basis over their estimated useful lives or on an accelerated method of amortization that is expected to reflect the estimated pattern of economic use.
+The remaining amortization expense will be recognized over a weighted-average period of approximately 0.9 years.
+Amortization expense from continuing operations, related to intangibles was $ 7.4 million, $ 9.3 million and $ 9.2 million in fiscal 2009, 2008 and 2007, respectively.
+The company expects annual amortization expense for these intangible assets to be: …"
+Further passages describe grant accounting, foreign-currency translation practices and derivative-hedging policies, none of which directly alter amortization amounts but provide general context.
+
+AVAILABLE TOOLS (all tools return Python primitives; none require SQL knowledge):
+• get_company_id(company_name) → int
+  Return the internal identifier for a company.
+• get_expense_type_id(expense_name) → int
+  Return the identifier corresponding to a named expense category.
+• get_functional_currency(company_id) → str
+  Fetch the functional (local) currency code used by the specified company.
+• get_historical_expense_millions_usd(company_id, fiscal_year, expense_type_id) → float
+  Retrieve a historical expense amount (millions, USD-denominated).
+• get_forecast_expense_thousands_local(company_id, fiscal_year, expense_type_id) → int
+  Retrieve a forecast expense amount (thousands, local-currency units).
+• get_fx_rate_to_usd(currency_code, year) → float
+  Return the exchange rate: one unit of the currency equals how many USD in the given year.
+• convert_thousands_to_millions(amount_thousands) → float
+  Utility for scaling from thousands to millions.
+• convert_local_to_usd(amount_local, fx_rate_to_usd) → float
+  Convert a local-currency amount into USD using the supplied rate.
+• calculate_growth_rate(prev_amount, next_amount) → float
+  Compute percentage change from previous to next value (negative result ⇒ decline).
+• get_quarterly_forecast_thousands_local(company_id, fiscal_qtr, expense_type_id) → Optional[int]
+  Returns quarterly forecast data (not needed for the present question but available).
+• get_headcount(company_id, region, year) → Optional[int]
+  Returns head-count metrics (not relevant to amortization, but available).
+
+YOUR TASK
+Using any combination of the tools above, determine the expected growth rate (expressed as a percentage and rounded to one decimal place) in amortization expense for fiscal year 2010 relative to fiscal year 2009.
+Provide ONLY the numeric answer followed by a percent sign (e.g., "3.2%" or "-27.0%") so that it can be automatically checked for correctness.

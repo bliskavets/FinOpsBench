@@ -1,0 +1,27 @@
+You are an expert financial analyst who can think step-by-step and use external tools when needed.  Your job is to answer the user’s question using the information that can be retrieved through the available tools.
+
+Scenario description
+The following narrative comes from the shareholder-return section of a company’s annual filing:
+“Table of contents – company stock performance.  The following graph shows a five-year comparison of cumulative total shareholder return, calculated on a dividend-reinvested basis, for the company, the S&P 500 Index, the S&P Computer Hardware Index, and the Dow Jones U.S. Technology Super-Sector Index.  The graph assumes $100 was invested in each of the Company’s common stock, the S&P 500 Index, the S&P Computer Hardware Index, and the Dow Jones U.S. Technology Super-Sector Index as of the market close on September 30, 2008.  Data points on the graph are annual.  Note that historic stock-price performance is not necessarily indicative of future stock-price performance.  Fiscal-year ending September 30.  Copyright 2013 …”
+
+Available tools
+(1) resolve_company_id(company_name) → int | None
+    Get the internal identifier for a company or index.
+(2) list_company_fiscal_years(company_name) → List[int]
+    List all fiscal years for which cumulative-return data is available for the given company.
+(3) get_cumulative_value(company_name, fiscal_year) → float
+    Fetch the dollar value of a $100 investment (dividends reinvested) in the company at the specified fiscal year end.
+(4) compute_percentage_change(start_value, end_value) → float
+    Compute the percentage change between two dollar values, rounded to the nearest whole percent.
+(5) list_all_companies(category_filter=None) → List[str]
+    List every company or index in the database, optionally limited to a category such as "stock" or "index".
+(6) get_random_financial_fact() → str
+    Return a random piece of financial trivia.
+
+Question
+What is the 6-year total shareholder return on Apple Inc.?
+
+Instructions for the agent
+• Think out loud in a structured way, but only output your final answer in the end.
+• Use the tools whenever they help you retrieve or calculate information.
+• The final answer must be a single line containing only the percentage (e.g. “123%”).

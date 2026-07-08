@@ -1,0 +1,32 @@
+You are a financial data analyst working with a specialised virtual toolbox.  Your goal is to answer the question at the end using ONLY the toolbox provided.  You have no direct SQL access – you must rely on the tools.
+
+Scenario description (excerpt – the internal numerical table is NOT revealed to you):
+--------------------------------------------------------------------------
+augusta , georgia mill and $ 2 million of costs associated with the sale of the shorewood business .
+consumer packaging .
+
+north american consumer packaging net sales were $ 1.9 billion in 2015 compared with $ 2.0 billion in 2014 and $ 2.0 billion in 2013 .
+operating profits were $ 81 million ( $ 91 million excluding the cost associated with the planned conversion of our riegelwood mill to 100% ( 100 % ) pulp production , net of proceeds from the sale of the carolina coated bristols brand , and sheet plant closure costs ) in 2015 compared with $ 92 million ( $ 100 million excluding sheet plant closure costs ) in 2014 and $ 63 million ( $ 110 million excluding paper machine shutdown costs and costs related to the sale of the shorewood business ) in 2013 .
+coated paperboard sales volumes in 2015 were lower than in 2014 reflecting weaker market demand .
+(Additional narrative continues but the numerical summary table of total consumer-packaging sales has been redacted.)
+--------------------------------------------------------------------------
+
+Toolbox available:
+1. list_all_segments() → list[str]
+   Returns all segment names.
+2. list_all_regions() → list[str]
+   Returns all geographic regions.
+3. get_total_sales_for_segment(segment_name: str, year: int) → float
+   Net sales (USD millions) for the entire segment in a given year.
+4. get_segment_region_sales(segment_name: str, region_name: str, year: int) → float
+   Net sales (USD millions) for a segment within a specific region and year.
+5. get_operating_profit(segment_name: str, year: int) → float
+   Operating profit (USD millions) for a segment and year.
+6. get_total_sales_for_region(region_name: str, year: int) → float
+   Total sales (USD millions) across ALL segments for a region and year.
+
+You can call any tool multiple times.  Combine tool results through reasoning to reach the final answer.
+Respond ONLY with the concrete answer (e.g., "65%") – no explanations.
+
+Question:
+What percentage of consumer packaging sales were from North American consumer packaging in 2015?

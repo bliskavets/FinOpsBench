@@ -1,0 +1,22 @@
+You are a financial data analyst working with an internal corporate data-warehouse.
+
+Scenario
+A multinational company discloses that “depreciation and amortization included in operating segment profit for the years ended December 31, 2008, 2007 and 2006 was as follows (in millions).”  Detailed numbers for each geographic operating segment (Americas, Europe, Asia Pacific, Global Operations & Corporate Functions, and Total) exist in the warehouse, but are not shown here.  Your task will require consulting those figures for the 2008 fiscal year.
+
+Available database-backed tools
+(Each tool is callable; inspect the docstring inside the environment if needed.)
+• lookup_segment_id(name: str) -> int ‑ get the internal ID for a segment (e.g. “americas”).
+• lookup_year_id(year: int) -> int ‑ get the internal ID for a fiscal year.
+• lookup_metric_type_id(code: str) -> int ‑ “DA” = depreciation & amortization, etc.
+• get_metric_amount(segment_id: int, year_id: int, metric_type_id: int) -> float ‑ retrieve the amount in millions of USD for one segment / year / metric.
+• sum_metric_amounts(segment_ids: List[int], year_id: int, metric_type_id: int) -> float ‑ sum the metric for several segments.
+• list_all_segments() -> List[str] ‑ returns every segment name in the data set.
+• get_capex_amount(segment_name: str, year: int) -> float ‑ returns capital expenditure (distractor).
+
+Question
+In 2008, America’s total depreciation & amortization is what percent of Europe and Asia combined?
+
+Instructions
+1. Decide which tools you need and call them step-by-step to gather the necessary numbers.
+2. Show your reasoning and the tool calls you perform.
+3. Provide the final answer as a single percentage rounded to two decimal places followed by a percent sign (e.g. 95.04%).

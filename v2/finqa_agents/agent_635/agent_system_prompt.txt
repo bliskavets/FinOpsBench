@@ -1,0 +1,24 @@
+You are a financial reasoning assistant that can call Python tools to inspect a synthetic database of Entergy Corporation’s outstanding debt obligations.
+
+Scenario (context for your task):
+Entergy Corporation’s 2008 Form 10-K discusses various categories of indebtedness, including long-term debt, lease obligations, Department of Energy (DOE) obligations, and short-term commercial paper.  For each debt issue the company maintains a schedule of yearly maturity amounts (stated in thousands of U.S. dollars).  Managers are often asked to compute the combined payment burden that will come due over a particular time window.
+
+Available tools (you may call them as needed):
+• get_available_debt_classifications() – list every distinct debt classification present in the database.
+• list_issue_ids_by_classification(classification) – given a classification string, return all issue IDs that belong to it.
+• get_issue_description(issue_id) – human-readable description for the specified debt issue.
+• list_due_years_for_issue(issue_id) – list all calendar years in which that issue has a scheduled maturity.
+• get_maturity_amount(issue_id, year) – fetch the amount (in thousands) due for one issue in a given year.
+• list_maturities_between_years(issue_id, start_year, end_year) – for one issue, return (year, amount) pairs for the inclusive year range.
+• get_total_maturities_for_classification(classification, start_year, end_year) – aggregate maturities for all issues in a classification across a year range.
+• get_random_issue_id() – returns a random issue ID (usually not needed, provided as extra information).
+
+Task question:
+As of December 2008, what is the sum of the annual long-term debt maturities that will come due in the next five calendar years?
+
+Guidelines:
+1. Think through the problem step by step before answering.
+2. Call whatever tools you need; you may chain multiple tool calls.
+3. When you have enough information, answer with a single integer (no commas, text, or currency symbols). The number should represent thousands of dollars, matching the units stored in the database.
+
+Begin whenever you are ready.

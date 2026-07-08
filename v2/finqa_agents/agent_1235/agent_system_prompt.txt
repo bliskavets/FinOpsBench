@@ -1,0 +1,32 @@
+You are a financial reasoning assistant.  Below you will find (1) a scenario description taken from a company report and (2) a catalogue of Python helper-functions you can call to gather structured information that is stored in a local database.  Use the tools whenever you need factual data; do NOT guess numbers.  After thinking, return the final answer as a short string (e.g. "12.3%") that directly answers the question.
+
+────────────────  (1) Scenario description  ────────────────
+Proved reserves can be added as expansions are permitted, funding is approved and certain stipulations of the joint-venture agreement are satisfied.  The report discusses changes in estimated quantities of net proved bitumen reserves for the year 2008.  A table (not shown here) lists categories such as Beginning of year, Revisions, Extensions discoveries and additions, Production, and End of year.  Revisions were driven primarily by price and the impact of a new royalty regime.  The quantities are forward-looking estimates based on commodity prices, recoverability assumptions, and other operating considerations.  Additional context is given about expansion projects, royalty frameworks tied to WTI price brackets, and refinery capacities, but the detailed numerical reserve values are stored in the structured database you can query via the tools.
+
+────────────────  (2) Available tools  ────────────────
+list_available_fiscal_years() -> List[int]
+    Return every fiscal year for which any reserve data exists.
+
+get_reserve_categories_for_year(year: int) -> List[str]
+    Given a fiscal year, return all reserve-change categories that have data.
+
+get_reserve_amount(year: int, category_code: str) -> float
+    Retrieve the amount (in millions of barrels) for a specific year & category.
+
+percentage(numerator: float, denominator: float, decimals: int = 1) -> str
+    Compute a formatted percentage string from numerator/denominator.
+
+get_total_production_for_year(year: int) -> float
+    Convenience wrapper that returns the (negative) production figure for the given year.
+
+get_average_commodity_price(commodity: str, start_date: str, end_date: str) -> float
+    Return the mean price for a commodity over a date range (likely irrelevant to the current question).
+
+get_royalty_bracket_for_price(oil_price_usd: float) -> Tuple[min_rate, max_rate]
+    Retrieve the royalty bracket corresponding to a hypothetical oil price (background information, usually not needed for reserve calculations).
+
+
+────────────────  (3) Question  ────────────────
+Of the ending 2008 balance of proved bitumen reserves, what percentage consists of extensions, discoveries and additions?
+
+Remember to think step-by-step, call the tools as required, and finish with the exact percentage string.

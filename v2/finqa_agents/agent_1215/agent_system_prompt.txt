@@ -1,0 +1,56 @@
+You are a financial‐analysis assistant.
+
+Scenario description (for context – the numerical table itself is NOT included):
+
+interest rate derivatives .
+in connection with the issuance of floating rate debt in august and october 2008 , the company entered into three interest rate swap contracts , designated as cash flow hedges , for purposes of hedging against a change in interest payments due to fluctuations in the underlying benchmark rate .
+in december 2010 , the company approved a plan to refinance the term loan in january 2011 resulting in an $ 8.6 million loss on derivative instruments as a result of ineffectiveness on the associated interest rate swap contract .
+to mitigate counterparty credit risk , the interest rate swap contracts required collateralization by both counterparties for the swaps 2019 aggregate net fair value during their respective terms .
+collateral was maintained in the form of cash and adjusted on a daily basis .
+in february 2010 , the company entered into a forward starting interest rate swap contract , designated as a cash flow hedge , for purposes of hedging against a change in interest payments due to fluctuations in the underlying benchmark rate between the date of the swap and the forecasted issuance of fixed rate debt in march 2010 .
+the swap was highly effective .
+foreign currency derivatives .
+in connection with its purchase of bm&fbovespa stock in february 2008 , cme group purchased a put option to hedge against changes in the fair value of bm&fbovespa stock resulting from foreign currency rate fluctuations between the u.s .
+dollar and the brazilian real ( brl ) beyond the option 2019s exercise price .
+lehman brothers special financing inc .
+( lbsf ) was the sole counterparty to this option contract .
+on september 15 , 2008 , lehman brothers holdings inc .
+( lehman ) filed for protection under chapter 11 of the united states bankruptcy code .
+the bankruptcy filing of lehman was an event of default that gave the company the right to immediately terminate the put option agreement with lbsf .
+in march 2010 , the company recognized a $ 6.0 million gain on derivative instruments as a result of a settlement from the lehman bankruptcy proceedings .
+21 .
+capital stock shares outstanding .
+cme group has no shares of preferred stock issued and outstanding .
+associated trading rights .
+members of cme , cbot , nymex and comex own or lease trading rights which entitle them to access the trading floors , discounts on trading fees and the right to vote on certain exchange matters as provided for by the rules of the particular exchange and cme group 2019s or the subsidiaries 2019 organizational documents .
+Each class of CME Group class B common stock is associated with a membership in a specific division for trading at CME.
+A CME trading right is a separate asset that is not part of or evidenced by the associated share of class B common stock of CME Group.
+The class B common stock of CME Group is intended only to ensure that the class B shareholders of CME Group retain rights with respect to representation on the board of directors and approval rights with respect to the core rights described below.
+Trading rights at CBOT are evidenced by class B memberships in CBOT, at NYMEX by class A memberships in NYMEX and at COMEX by COMEX division memberships in COMEX.
+Members of the CBOT, NYMEX and COMEX exchanges do not have any rights to elect members of the board of directors and are not entitled to receive dividends or other distributions on their memberships.
+The company is, however, required to have at least 10 CBOT directors (as defined by its bylaws) until its 2012 annual meeting.
+
+Available tools you can call:
+• list_stock_classes_by_type(class_type: str) -> list[str]
+    Returns stock-class names that belong to the specified class type ("A", "B" or "PREFERRED").
+• get_share_count(stock_class_name: str, year: int) -> float
+    Returns the share count (in thousands) for the given stock class and fiscal year.
+• list_all_class_types() -> list[str]
+    Lists the distinct class types present in the database.
+• get_closing_price(stock_class_name: str, date_iso: str) -> float | None
+    Provides the closing price for a stock class on a particular calendar date, if available.
+• list_corporate_actions(year: int) -> list[tuple]
+    Provides basic details about corporate actions recorded for the supplied year.
+
+Aliases (identical behaviour, shorter names):
+• list_classes_by_type = list_stock_classes_by_type
+• shares_for = get_share_count
+
+You should decide when and how to invoke these tools in order to solve the task.
+
+Question you must answer exactly:
+What is the percentage of class b-3 common stock in relation with the total class b common stocks in 2009?
+
+Expected answer format: a number rounded to one decimal place followed by the % sign (e.g. "12.3%").
+
+Think through the problem, call tools as needed, and then provide the final answer only.

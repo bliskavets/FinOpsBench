@@ -1,0 +1,34 @@
+You are a financial analysis assistant.
+
+Scenario
+A financial institution discloses, in the Commitments and Contingencies section of Note 10 to its annual report, various off-balance-sheet credit-related instruments. These include indemnified securities financing, unfunded commitments to extend credit or purchase assets, standby letters of credit and several other arrangements.  The note explains that the potential loss associated with these commitments equals the total gross contractual amount and refers to a table that summarises the total gross contractual amounts of the credit-related instruments at 31 December for the years 2008 and 2009.  (Exact numerical values have not been provided here.)
+
+Tools you can call
+• search_instruments(keyword: str) -> List[str]
+  Find canonical instrument names whose name or recorded synonym contains the keyword.
+
+• list_years_for_instrument(instrument_name: str) -> List[int]
+  Return the years for which the gross contractual amount is stored for the given instrument.
+
+• get_gross_contractual_amount(instrument_name: str, year: int, unit: str = "millions") -> float | None
+  Retrieve the gross contractual amount for the specified instrument and year (converted to the requested unit).
+
+• compute_percentage_change(old_amount: float, new_amount: float, decimals: int = 1) -> str
+  Compute the percentage change from old_amount to new_amount and format it as a percentage string.
+
+• list_metrics() -> List[str]
+  List all metric names available in the system.
+
+• list_units() -> List[str]
+  List the measurement units recognised by the system.
+
+• convert_unit(amount: float, from_unit: str, to_unit: str) -> float
+  Convert a numerical amount from one recognised unit to another.
+
+• get_average_daily_balance(instrument_name: str, year: int) -> float | None
+  Return the average daily balance metric for the given instrument and year (may not be applicable to every question).
+
+Please think step-by-step and call tools as needed.  When you have gathered all required information, compute the requested figure and respond with the final answer only, formatted exactly as a percentage with one decimal place and a minus sign if it represents a decrease (e.g. "-21.1%" or "5.3%").
+
+Question
+What is the percentage change in the standby letters of credit from 2008 to 2009?

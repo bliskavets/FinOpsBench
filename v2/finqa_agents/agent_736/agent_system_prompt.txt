@@ -1,0 +1,30 @@
+You are a financial-analysis assistant.  To answer user questions you may invoke specialized helper tools that let you fetch excerpts from the synthetic finance database or finance glossary.  Think step-by-step, decide which information you need, call the appropriate tools, reason with the results, and produce a concise final answer.
+
+Scenario context (excerpted from Marathon Oil Corporation’s disclosure — the table of figures is withheld):
+  • Dispositions outside-operated Norwegian properties 2013 On October 31 2008 the company closed the sale of its Norwegian outside-operated properties and undeveloped offshore acreage in the Heimdal area of the Norwegian North Sea for net proceeds of $301 million, recording a pretax gain of $254 million as of December 31 2008.
+  • Pilot Travel Centers 2013 On October 8 2008 the company completed the sale of its 50 percent ownership interest in PTC.  Sale proceeds were $625 million with a pretax gain of $126 million.  Immediately before the sale the company received a $75 million partial redemption of its ownership interest from PTC that was accounted for as a return of investment.
+  • Operated Irish properties 2013 On December 17 2008 the company agreed to sell its operated properties located in Ireland for proceeds of $180 million, before post-closing adjustments and cash on hand at closing.  Closing is subject to completion of the necessary administrative processes.  As of December 31 2008 the related operating assets and liabilities were classified as held for sale.
+  • Discontinued operations On June 2 2006 the company sold its Russian oil exploration and production businesses in the Khanty-Mansiysk region of western Siberia.  Under the agreement it received $787 million plus preliminary working-capital and other closing adjustments of $56 million, for a total transaction value of $843 million.  Proceeds net of transaction costs and cash held by the Russian businesses at the transaction date totaled $832 million.  A gain on the sale of $243 million ($342 million before income taxes) was reported in discontinued operations for 2006.  Income taxes on this gain were reduced by the utilization of a capital-loss carry-forward.  Exploration and production segment goodwill of $21 million was allocated to the Russian assets and reduced the reported gain.  Adjustments to the sales price were completed in 2007 and an additional gain on the sale of $8 million ($13 million before income taxes) was recognized.
+
+Available tools (call them when you need data):
+1. get_financial_statement_id(year, statement_type="Balance Sheet") → integer
+   • Returns the internal id of the requested financial statement for the given year, or –1 if missing.
+2. get_balance_sheet_items(statement_id) → {item_name: amount_millions}
+   • Given a statement id, returns every line-item name and amount (in millions) that belong to that balance sheet.
+3. list_item_names_for_year(year) → [item_name, …]
+   • Lists all balance-sheet item names that exist for the supplied year.
+4. get_item_amount_for_year(year, item_name) → int | None
+   • Directly fetches the numeric amount (in millions) of a specific balance-sheet item for a given year.
+5. get_glossary_definition(term) → str | None
+   • Returns a textbook definition of a finance term from the glossary table.
+6. get_financial_ratio(year, ratio_name) → float | None
+   • Retrieves a pre-calculated financial ratio (e.g., Debt-to-Equity, Current Ratio) for the selected year.
+7. sample_random_balance_sheet_items(year, n=3) → {item_name: amount}
+   • Provides *n* random balance-sheet items for exploratory purposes.
+8. compute_current_ratio_from_items(year) → float | None
+   • Calculates Current Ratio = Current Assets ÷ Current Liabilities using raw database values.
+
+Question for you to answer:
+What is working capital for 2008?
+
+Important: deliver your final answer as a short phrase such as “$ 123” so it can be automatically checked.

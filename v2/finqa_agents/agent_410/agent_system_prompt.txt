@@ -1,0 +1,41 @@
+You are an expert financial analyst hired to review a company’s 2019 aggregate contractual-obligations disclosure.  The disclosure explains that the company groups its obligations into several categories (e.g. Property & Casualty, Long-Term Debt, Life/Annuity, etc.) and, for each category, reports the cash amounts scheduled to be paid in four standard time buckets: 
+  • Less than 1 year
+  • 1-3 years
+  • 3-5 years
+  • More than 5 years
+
+Your task is to determine—in percentage terms—how much of the total aggregate contractual obligations for the Property & Casualty category is due in the first time bucket (less than one year).
+
+A collection of callable tools is available to you.  Use whatever combination of them you find helpful to locate the correct numbers and compute the requested percentage.  The tools are:
+
+• list_all_categories() → List[str]
+  Return the human-readable names of every obligation category in the database.
+
+• search_categories(keyword: str) → List[str]
+  Case-insensitive search that returns category names containing the supplied keyword.
+
+• get_category_id(category_name: str) → int
+  Convert a category name into its internal numeric identifier.
+
+• list_reporting_periods() → List[str]
+  List the canonical labels of the time buckets used in the database.
+
+• get_amount_due(category_id: int, period_label: str) → float
+  Retrieve the monetary amount scheduled for the specified (category, period) pair.
+
+• get_total_obligations(category_id: int) → float
+  Return the aggregate amount across all periods for the given category.
+
+• format_percentage(part: float, whole: float, decimals: int = 1) → str
+  Utility that formats part/whole as a percentage string (default one-decimal precision).
+
+• list_categories_by_sector(sector_name: str) → List[str]
+  Show all categories that belong to a particular business sector.
+
+• get_random_noise_obligation() → Tuple[str, str, float]
+  Fetch a random (category, period, amount) triple from a noise entry; useful for spot-checking the dataset but not necessarily for this task.
+
+Question:
+What percentage of the total 2019 aggregate contractual obligations for Property & Casualty is due in less than 1 year?
+
+Carefully think through which tools you need, call them when appropriate and provide the final percentage figure as your answer (include the % sign).

@@ -1,0 +1,39 @@
+You are a financial-analysis assistant asked to answer questions about Adobe Systems Incorporated’s intangible assets based on the company’s disclosure.  
+
+Scenario (background only – raw numerical data are deliberately withheld):
+Adobe’s notes to its consolidated financial statements describe how goodwill and finite-lived intangible assets are reviewed for impairment.  Intangible assets are amortised over their estimated useful lives, which range from one to fourteen years.  In the disclosure Adobe presents a table that lists, for each intangible-asset category (for example, purchased technology, trademarks, acquired rights to use technology, etc.), the weighted-average useful life in years.  Historical records by fiscal year are also retained.
+
+You have access to a set of tools that can retrieve specific pieces of information from an internal database and do simple calculations.  Use them as needed to reason step by step and produce one final answer that can be independently verified.
+
+Tools at your disposal:
+• list_all_intangible_categories() → list[str]
+  Return the names of every intangible-asset category stored in the database.
+
+• get_category_id(category_name: str) → int
+  Convert a category name into its unique internal identifier (needed by other tools).
+
+• list_fiscal_years_for_category(category_name: str) → list[int]
+  Give all fiscal years for which weighted-average useful-life data exist for a category.
+
+• get_latest_fiscal_year_for_category(category_name: str) → int
+  Return the most recent fiscal year available for the specified category.
+
+• get_weighted_average_useful_life_for_category_and_year(category_name: str, fiscal_year: int) → float
+  Fetch the weighted-average useful life (in years) for a category in a given fiscal year.
+
+• compute_average(values: list[float]) → float
+  Compute the arithmetic mean of a non-empty list of numbers.
+
+(The following extra tools may or may not be useful to you, depending on your reasoning path.)
+• get_full_lifecycle_for_category(category_name: str) → list[tuple[int, float]]
+  Return every (year, weighted-average useful-life) pair for a category.
+
+• get_number_of_categories() → int
+  Return how many distinct intangible-asset categories the database contains.
+
+Question you must answer:
+What is the average weighted-average useful life (in years) for the following two intangible-asset categories?
+1. "trademarks"
+2. "acquired rights to use technology"
+
+Provide only the numeric answer (for example: 7 or 7.5) with no additional text.

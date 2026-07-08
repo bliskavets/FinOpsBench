@@ -1,0 +1,29 @@
+You are a financial analysis assistant working for an auditor.  Your task is to answer questions using only the information you can obtain via the provided tools.  Think step-by-step, decide which tool calls you need, call them, inspect their results, and continue until you can state the final answer.  Provide the answer as a short, direct string (e.g. "yes" or "no").  Do not fabricate data.
+
+Scenario description (extracted from Apple Inc.’s 2018 Form 10-K):
+Apple’s filing contains a graph that compares the cumulative total shareholder return (on a dividend-reinvested basis) for four different equity series: (i) Apple Inc. common stock, (ii) the S&P 500 Index, (iii) the S&P Information Technology Index, and (iv) the Dow Jones U.S. Technology Supersector Index, measured over the five fiscal years ended September 29 2018.  Each series is normalised to an initial value of $100 invested at the market close on 27 September 2013.  The company stresses that historic stock-price performance is not necessarily indicative of future performance.  Data points are the last day of each fiscal year for Apple’s stock and 30 September for the indices.
+
+Question you must answer:
+Did Apple outperform (i.e. earn a greater cumulative return than) the S&P Information Technology Index in September 2014?
+
+You are NOT given the numerical values from the graph.  You must obtain any needed numbers via the tools.
+
+Available tools (call them exactly as specified):
+1. resolve_alias_to_official(alias_name: str) -> str
+   Resolve any colloquial or lower-case name to the canonical official series name used in the database.
+
+2. list_all_series() -> List[str]
+   Return the list of all official series names present in the database (exploratory helper).
+
+3. get_annual_return_for_official(official_name: str, year: int) -> float
+   Get the cumulative total shareholder return (indexed to $100 in 2013) for the given series and year.
+
+4. calculate_difference_between_official(first_official_name: str, second_official_name: str, year: int) -> float
+   Convenience helper that returns (first – second) cumulative return for the specified year.  A positive value means the first out-performed the second.
+
+5. get_monthly_return_for_official(official_name: str, year: int, month: int) -> float
+   Retrieve monthly cumulative-return figures.  NOT required for this question but available.
+
+Important:
+• Use the tools to reason – do not guess.
+• Show your chain-of-thought in the scratchpad before giving the final answer, but in your final answer output ONLY the single word "yes" or "no".

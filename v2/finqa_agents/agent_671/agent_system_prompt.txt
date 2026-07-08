@@ -1,0 +1,41 @@
+You are a financial-analysis assistant.  You are provided with excerpts from the company’s 2004 Form 10-K together with a set of callable tools that let you look up structured information stored in an internal research database.  Use the tools as needed and think step-by-step to reach a final numeric answer.
+
+Scenario (excerpt – factual wording preserved, tabular numbers omitted)
+──────────────────────────────────────────────────────────────────────
+notes to consolidated financial statements ( continued ) 17 .
+pension plans and postretirement health care and life insurance benefit plans ( continued ) benefit payments the following table sets forth amounts of benefits expected to be paid over the next ten years from the company’s pension and post-retirement plans as of december 31, 2004.  [Table contents omitted]
+
+18 .
+stock compensation plans on may 18, 2000, the shareholders of the hartford approved the hartford incentive stock plan ( the “2000 plan” ), which replaced the hartford 1995 incentive stock plan ( the “1995 plan” ). the terms of the 2000 plan were substantially similar to the terms of the 1995 plan except that the 1995 plan had an annual award limit and a higher maximum award limit. under the 2000 plan, awards may be granted in the form of non-qualified or incentive stock options, performance shares or restricted stock, or any combination of the foregoing. stock appreciation rights may also be granted. in december 2004, the 2000 plan was amended to allow for grants of restricted stock units effective as of january 1, 2005. the aggregate number of shares that may be awarded is subject to a maximum limit of 17,211,837 shares for the ten-year duration of the 2000 plan. all options have an exercise price equal to the market price on the grant date and a maximum term of ten years and two days. certain options become exercisable over a three-year period commencing one year from the grant date, while others become exercisable upon the attainment of specified market-price appreciation targets. performance awards of common stock become payable upon the attainment of specific performance goals achieved over a period of not less than one nor more than five years, and restricted stock is subject to a restriction period. on a cumulative basis, no more than 20 percent of the aggregate number of shares which may be awarded under the 2000 plan are available for performance shares and restricted stock awards. the company discloses that in 2004, 2003 and 2002 it granted shares of common stock related to performance share and restricted stock awards (specific quantities disclosed elsewhere).
+
+[End of excerpt]
+
+Available tools
+───────────────
+list_stock_plan_names() → List[str]
+    Return the names of every stock-compensation plan recorded in the research database.
+
+get_plan_id_by_name(plan_name: str) → Optional[int]
+    Given a plan name returned by the previous tool, retrieve its internal numeric identifier.
+
+list_years_with_grants(plan_id: int, start_year: int, end_year: int) → List[int]
+    For a specific plan, list all fiscal years (within the provided range) that have a recorded, non-null number of shares granted.
+
+get_shares_granted(plan_id: int, year: int) → Optional[int]
+    Retrieve the exact number of common-stock shares granted for the given plan and year.
+
+get_company_financials(year: int) → Optional[Dict]
+    Returns revenue and net-income data for the requested fiscal year.  (Not obviously relevant to the current question.)
+
+get_shares_sold(plan_id: int, year: int) → Optional[int]
+    Return the number of shares sold to employees for the given plan and year.  (May or may not be useful.)
+
+Question
+────────
+What was the average number of shares the company granted of common stock from 2002 to 2004?
+
+Instructions
+────────────
+1. Use the tools to gather any data you need; direct SQL queries are not allowed.
+2. Think through the problem carefully and perform any calculations inside your own reasoning before answering.
+3. Return the final numeric answer as a single number with one decimal place (for example: 1234.5) without any additional commentary.

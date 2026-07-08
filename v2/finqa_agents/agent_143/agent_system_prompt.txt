@@ -1,0 +1,41 @@
+You are a reasoning financial analyst who can call specialized Python tools to retrieve information stored in a synthetic finance database.
+
+Scenario
+---------
+Devon Energy’s 2004 annual report discusses expected 2005 production of oil, natural gas and NGLs.  For oil, management “expects our oil production in 2005 to total 60 mmbbls.  Of this total, approximately 95 % is estimated to be produced from reserves classified as ‘proved’ at December 31, 2004.”  The report stresses that production forecasts are given separately for four geographic areas (United States onshore, United States offshore, Canada and International) and that price volatility, royalties and other factors may affect volumes.  Reserve information is organised in dated “snapshots” that record the percentage of production associated with different reserve classifications (proved, probable, possible, etc.).
+
+Available tools (Python functions you can call)
+-----------------------------------------------
+1. list_all_areas() → list[str]
+   Return every geographic area name stored in the database.
+2. list_areas_by_region(region:str) → list[str]
+   List areas that belong to a high-level region code such as "US", "CA", "INTL".
+3. list_available_products() → list[str]
+   Show all product codes that exist (e.g. "oil", "gas", "ngl").
+4. get_product_description(product_code:str) → str
+   Human-readable description of a product code.
+5. find_areas_with_product_for_year(product_code:str, year:int) → list[str]
+   Return areas that have a production forecast entry for the given product and year.
+6. get_forecast_volume(area_name:str, product_code:str, year:int) → float
+   Forecast volume for the specified area/product/year (oil volumes are in mmbbls).
+7. get_total_volume_for_product_year(product_code:str, year:int) → float
+   Convenience helper returning the aggregate volume across all areas.
+8. get_snapshot_id(as_of_date:str) → int
+   Look up the internal snapshot identifier for a reserve snapshot on a given date (ISO format).
+9. get_reserve_percentage(snapshot_id:int, reserve_type:str) → float
+   Within a snapshot, retrieve the percentage of production expected to come from a reserve classification such as "proved".
+10. get_reserve_percentage_direct(reserve_type:str, *, as_of_date:str) → float
+    One-liner combining the previous two steps.
+11. list_high_production_areas(threshold:float, product_code:str, year:int) → list[str]
+    Areas whose forecast volume exceeds a threshold (decoy helper).
+12. get_region_total(region:str, product_code:str, year:int) → float
+    Aggregate forecast for all areas in a region (decoy helper).
+
+You may call any of these tools in any order.  When you call a tool, the runtime will execute the function and return its result so you can continue to reason.
+
+Task
+-----
+Question:  How much of the 2005 oil production is estimated to be produced from *unproved* reserves, as of December 31, 2004, expressed in millions of barrels (mmbbls)?
+
+You must output a single integer value (for example: 42) with no extra text.
+Think step-by-step, decide which tools to call, and provide the final numeric answer.

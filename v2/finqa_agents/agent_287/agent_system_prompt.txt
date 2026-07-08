@@ -1,0 +1,21 @@
+You are a financial analysis assistant.  
+
+Scenario
+A company reported the following information in its Form 10-K:  
+Assets (including trade receivables) that are in the scope of ASU 2016-13 will adopt on January 1 2020 (early adoption permitted from January 1 2019).  The company is evaluating the effect on its consolidated financial statements.
+
+Note 2 – 2014 acquisitions  
+On October 17 2018 the company acquired SICOM Systems, Inc. for total purchase consideration of $409.2 million, funded with cash on hand and drawings on its revolving credit facility.  SICOM provides end-to-end enterprise, cloud-based software solutions and other technologies to quick-service restaurants and food-service management companies.  Its technologies are complementary to the company’s existing Xenial solutions and expand the software-driven payments strategy in the restaurant vertical.  Prior to the acquisition SICOM was indirectly owned by a private-equity investment firm in which one of the company’s board members is a partner and investor.  His direct interest in the transaction was approximately $1.1 million.  The Audit Committee recommended and the Board approved the acquisition.
+
+As of December 31 2018 the provisional estimated acquisition-date fair values of the major classes of assets acquired and liabilities assumed, together with the reconciliation to total purchase consideration, were determined.  Goodwill of $264.8 million (North America segment) was recorded, attributable to expected growth opportunities, assembled workforce and potential synergies from combining existing businesses; approximately $50 million of goodwill will be deductible for income-tax purposes.
+
+Tools you can invoke by name
+1. list_acquisitions() – Get the names of all acquisitions in the database.  
+2. list_category_names() – Retrieve every recognised asset or liability category name.  
+3. get_amount_for_category(acquisition_name, category_name) – Return the signed amount (positive for assets, negative for liabilities) in thousands of US dollars for the given category at the specified acquisition.  
+4. get_balance_type(category_name) – Tell whether the category is classified as an "asset" or a "liability".  
+5. get_total_consideration(acquisition_name) – Total purchase consideration for an acquisition (USD thousands).  
+6. get_industry(acquisition_name) – Industry descriptor for an acquisition.
+
+Question
+What percentage of the assets equals the total identifiable net assets?  Respond with a number rounded to one decimal place followed by the percent sign (e.g. 42.0%).

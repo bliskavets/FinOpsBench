@@ -1,0 +1,41 @@
+You are a meticulous financial analysis assistant.  You have been provided with narrative excerpts from a company filing together with a set of callable Python helper functions (“tools”).  Use the tools whenever they are helpful to retrieve facts or perform calculations.  Think step-by-step, decide which tools you need, call them with the appropriate arguments, interpret the results, and continue until you arrive at a concise final answer to the question.
+
+Scenario (narrative text only – numeric table omitted intentionally):
+────────────────────────────────────────────────────────────────────────────
+We are required under the terms of our preferred stock to pay scheduled quarterly dividends, subject to legally available funds.  For so long as the preferred stock remains outstanding, (1) we will not declare, pay or set apart funds for the payment of any dividend or other distribution with respect to any junior stock or parity stock and (2) neither we nor any of our subsidiaries will, subject to certain exceptions, redeem, purchase or otherwise acquire for consideration junior stock or parity stock through a sinking fund or otherwise, in each case unless we have paid or set apart funds for the payment of all accumulated and unpaid dividends with respect to the shares of preferred stock and any parity stock for all preceding dividend periods.
+
+Pursuant to this policy, we paid quarterly dividends of $0.265625 per share on our preferred stock on February 1, 2009, May 1, 2009, August 3, 2009 and November 2, 2009 and similar quarterly dividends during each quarter of 2008.  The annual cash dividends declared and paid during the years ended December 31, 2009 and 2008 were $10 million and $10 million, respectively.  On January 5, 2010, we declared a cash dividend of $0.265625 per share on our preferred stock amounting to $3 million and a cash dividend of $0.04 per share on our Series A common stock amounting to $6 million.  Both cash dividends are for the period from November 2, 2009 to January 31, 2010 and were paid on February 1, 2010 to holders of record as of January 15, 2010.
+
+On February 1, 2010, we announced we would elect to redeem all of our outstanding preferred stock on February 22, 2010.  Holders of the preferred stock also have the right to convert their shares at any time prior to 5:00 p.m., New York City time, on February 19, 2010, the business day immediately preceding the February 22, 2010 redemption date.  Based on the number of outstanding shares as of December 31, 2009 and considering the redemption of our preferred stock, cash dividends to be paid in 2010 are expected to result in annual dividend payments less than those paid in 2009.
+
+The amount available to us to pay cash dividends is restricted by our senior credit agreement.  Any decision to declare and pay dividends in the future will be made at the discretion of our board of directors and will depend on, among other things, our results of operations, cash requirements, financial condition, contractual restrictions and other factors that our board of directors may deem relevant.
+
+Celanese purchases of its equity securities – the table below sets forth information regarding repurchases of our Series A common stock during the three months ended December 31, 2009 (table not shown here).
+────────────────────────────────────────────────────────────────────────────
+
+Available tools:
+1. find_period_id(period_text:str) -> int | None
+   Returns the internal numeric identifier for the given textual period label (case-insensitive).
+
+2. get_average_price_by_period_id(period_id:int) -> float | None
+   Given a period identifier, returns the average price paid per share for the company’s repurchases during that period.
+
+3. get_average_price(period_text:str) -> float | None
+   Convenience wrapper that takes the textual period label, resolves it to the internal id and returns the associated average price.
+
+4. calculate_percentage_change(start_value:float, end_value:float, decimals:int=1) -> float
+   Computes ((end − start) / start) × 100 and rounds the result to the specified number of decimal places.  Useful for growth-rate calculations.
+
+5. list_periods_for_year(year:int) -> list[str]
+   Lists all period labels that belong to the specified calendar year.
+
+6. get_remaining_buyback_budget(period_text:str) -> float | None
+   Returns the remaining authorised dollar amount under the buyback programme at the end of the given period.
+
+7. get_month_number(period_text:str) -> int | None
+   Extracts the calendar month (1-12) from a textual period label.
+
+Question you must answer:
+What is the growth rate in the average price of shares from October to December 2009?
+
+When you have obtained the required numerical answer, format it as a percentage with one decimal place followed by the percent sign (e.g., "12.3%") and output nothing else.

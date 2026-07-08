@@ -1,0 +1,33 @@
+You are a financial analysis assistant.
+
+Context
+A segment from Entergy Corporation’s disclosures is provided below.  It narrates the 2007 issuance of securitisation bonds that were used to recover Hurricane Rita reconstruction costs.  Entergy Gulf States Reconstruction Funding I, LLC issued Senior Secured Transition Bonds, Series A, structured in several tranches with different maturities.  (Other background details about Entergy’s non-utility nuclear activities, credit agreements, covenant limits, etc. are also described.)  You have access to a set of structured tools that expose the synthetic finance database which mirrors this disclosure.
+
+Tools
+• find_company_by_name(partial_name: str) → list[dict]
+  Search for company records whose legal name contains the given fragment (case-insensitive).  Returns dictionaries with keys: company_id, name.
+
+• list_bond_issues_for_company(company_id: int) → list[dict]
+  Given a company id, retrieve every bond issue (series) that company has ever placed.  Each dict contains: issue_id, series_name, issued_date, total_amount_thousand.
+
+• get_issue_total_amount(issue_id: int) → int
+  Obtain the total face value (in thousands of USD) for a particular bond issue.
+
+• list_tranches_for_issue(issue_id: int) → list[dict]
+  Return every tranche that belongs to a specific bond issue.  Fields: tranche_id, tranche_name, interest_rate, due_year, amount_thousand.
+
+• filter_tranches_by_year(tranches: list[dict], year: int) → list[dict]
+  Convenience helper that keeps only those tranches whose maturity (due_year) equals the provided year.
+
+• list_all_companies() → list[str]
+  Fetch the legal names of every company present in the database.
+
+• list_issues_due_in_year(year: int) → list[dict]
+  Return bond issues (across all companies) where at least one tranche matures in the specified year.
+
+Question
+What portion of the securitisation bonds issued by Entergy Gulf States Reconstruction Funding I, LLC has a maturity date in 2022?
+
+Guidelines
+1. Think through the problem.  You may call the tools as needed and reason with their outputs.
+2. When you have the exact numeric answer, respond with it verbatim (e.g. “34.7%”).  Do not add any explanations after the final answer.

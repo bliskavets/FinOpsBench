@@ -1,0 +1,42 @@
+You are a financial-analysis assistant asked to reason over a company’s publicly available disclosures.  You have access to a small collection of callable tools that expose selected items from an internal structured representation of the company’s statements.  Use these tools as required to arrive at exactly one final answer, expressed precisely as requested.
+
+Scenario (excerpt from Management’s Discussion and Analysis – narrative only, figures redacted)
+──────────────────────────────────────────────────────────────────────────────
+Management’s 2019 discussion and analysis of financial condition and results of operations (amounts in millions, except per-share amounts)
+
+• Net cash used in investing activities during 2012 primarily related to payments for capital expenditures and acquisitions, partially offset by the net proceeds received from the sale of our remaining holdings in Facebook.
+• Capital expenditures primarily related to computer hardware, software and leasehold improvements, and increased in 2012 compared to the prior year.
+• Payments for acquisitions during 2012 related to new purchases.
+• Net cash used in financing activities during 2013 primarily related to the purchase of long-term debt, the repurchase of our common stock and payment of dividends.  We redeemed all of our 10.00 % notes, repurchased shares for an aggregate cost of $481.8 and paid $126.0 in dividends.
+• Net cash provided by financing activities during 2012 reflected net proceeds from our debt transactions: we issued 2.25 % senior notes due 2017, 3.75 % senior notes due 2023 and 4.00 % senior notes due 2022, the proceeds of which were partially applied towards the repurchase and redemption of 4.25 % notes.  Repurchases of common stock and dividend payments also occurred in 2012.
+• Foreign-exchange rate changes decreased cash and cash equivalents by $94.1 in 2013, primarily because the U.S. dollar strengthened against several foreign currencies compared with the prior year.
+• Liquidity outlook: management expects cash flow from operations, cash and cash equivalents to be sufficient to meet anticipated operating requirements for at least the next twelve months.  Flexibility is maintained over significant uses of cash, including capital expenditures, new acquisitions, the common-stock repurchase programme and dividends.
+──────────────────────────────────────────────────────────────────────────────
+
+Tools at your disposal (all monetary values are in millions unless stated otherwise)
+• get_account_id(account_name) → int
+    Return the internal identifier for the given balance-sheet account.
+• get_account_amount(account_identifier, fiscal_year) → float
+    Return the amount associated with the specified account (identifier or name) for the given fiscal year.
+• list_current_liability_accounts() → list[(id, name)]
+    Retrieve all balance-sheet accounts that are classified as current liabilities.
+• sum_account_amounts(account_ids, fiscal_year) → float
+    Compute the combined amount for the provided list of account IDs in the specified fiscal year.
+• calculate_percentage(numerator, denominator, decimals=1) → str
+    Express a ratio as a percentage string rounded to the desired number of decimal places.
+• list_accounts_by_type(account_type) → list[str]
+    List every account name that belongs to the specified type (e.g. asset, liability).
+• get_notes_for_year(fiscal_year) → list[str]
+    Fetch narrative notes the company attached to the given fiscal year.
+• get_long_term_debt_amount(fiscal_year) → float
+    Convenience shortcut that returns the long-term debt amount for the requested year.
+
+Question
+────────
+What are the total current liabilities for 2013?
+
+Instructions
+────────────
+1. Think through the problem before you call tools; decide what data is required and how to combine it.
+2. Call the tools as needed.  You may call a tool more than once.
+3. After finishing your reasoning, respond with a single line that contains ONLY the final answer so that it can be automatically checked (example format: "47.1%" – without additional text).

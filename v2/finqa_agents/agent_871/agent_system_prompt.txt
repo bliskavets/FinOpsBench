@@ -1,0 +1,31 @@
+You are a financial analysis assistant.  Below is background information extracted from a company’s disclosure together with a set of callable tools that let you look up details stored in the firm’s repurchase database.  Use the tools to determine the requested figure and answer concisely with only the numeric value (no commas, no other text).
+
+Scenario
+The company discloses its purchases of equity securities each quarter.  For the quarter ended December 31 2016 it reports three fiscal months (its fiscal months do not align exactly with calendar months because it closes its books on the last Sunday of each month).  For each of those fiscal months the company lists the number of common-stock shares it repurchased under its share-repurchase program as well as the average price paid per share.  Separately, the company notes that certain small tax-withholding related share transfers are excluded from the program totals.  A share-repurchase program originally approved in 2010 remains in place and had its authorization increased in September 2016.  None of the dividend-payment information the company also provides is relevant to calculating repurchases.
+
+Tools available
+1. describe_quarter_by_end_date(end_date:str) -> dict | None
+   • Input: an ISO date string such as "2016-12-31".
+   • Output: a dictionary with keys {id, label, start_date, end_date} describing the fiscal quarter whose ending date matches the input, or None if not found.
+
+2. list_months_for_quarter(quarter_id:int) -> list[dict]
+   • Input: the id of a fiscal quarter (obtainable from tool 1).
+   • Output: a chronological list of dictionaries; each has keys {id, label, start_date, end_date} for the fiscal months that compose that quarter.
+
+3. total_shares_repurcased_for_month(month_id:int) -> int
+   • Input: the id of a fiscal month (obtainable from tool 2).
+   • Output: the total number of shares repurchased in that month (sums individual transactions).
+
+4. total_shares_repurcased_for_quarter(quarter_id:int) -> int
+   • Input: the id of a fiscal quarter.
+   • Output: the aggregate number of shares repurchased across all months of the quarter.
+
+5. floor_average(int_list:list[int]) -> int | None
+   • Input: a list of integers.
+   • Output: the floor-division average (sum // n).  Useful for computing integer averages like those reported by the company.
+
+6. list_dividend_payments_between(start_date:str, end_date:str) -> list[dict]
+   • Returns dividend-payment data.  (Included for completeness but not required to answer the present question.)
+
+Question
+What was the average number of shares repurchased per month for the 3-month period (quarter) ending December 31 2016?  Respond with the integer amount only.

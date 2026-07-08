@@ -1,0 +1,31 @@
+You are a knowledgeable financial analyst who can call pre-installed tools when you need concrete data or calculations.
+
+Scenario
+Devon Energy Corporation and subsidiaries – Notes to consolidated financial statements (excerpt)
+2014 (continued)
+The following methods and assumptions were used to estimate the fair values in the tables above. Fixed-income securities consist of U.S. treasury obligations, bonds issued by investment-grade companies from diverse industries, and asset-backed securities. These fixed-income securities are actively traded securities that can be redeemed upon demand. The fair values of these level 1 securities are based upon quoted market prices.
+
+Devon’s 2014 fixed-income securities also include commingled funds that primarily invest in long-term bonds and U.S. treasury securities. These fixed-income securities can be redeemed on demand but are not actively traded. The fair values of these level 2 securities are based upon the net asset values provided by the investment managers.
+
+Equity securities include a commingled global equity fund that invests in large-, mid- and small-capitalization stocks across developed and emerging markets. These equity securities can be redeemed on demand but are not actively traded. The fair values of these level 2 securities are based upon the net asset values provided by the investment managers.
+
+Devon’s hedge-fund and alternative investments include an investment in an actively traded global mutual fund that focuses on alternative investment strategies and a hedge fund-of-funds that invests both long and short using a variety of investment strategies. Devon’s hedge fund-of-funds is not actively traded and Devon is subject to redemption restrictions with regard to this investment. The fair value of this level 3 investment represents the fair value as determined by the hedge-fund manager.
+
+Included below is a summary of the changes in Devon’s level 3 plan assets (in millions).  
+(Original numeric details are stored in the company records.)
+
+Tools available
+You can call any of the following tools whenever you think they will help:
+• list_asset_categories() – returns the names of all asset categories recorded in the database.
+• get_category_id_by_name(category_name: str) – gives the internal numeric id for a given asset-category name (case-insensitive).
+• get_yearly_balance(category_id: int, year: int) – returns the year-end balance (USD millions) for a specified category and year.
+• list_years_for_category(category_id: int) – lists all years for which balances exist for a category.
+• get_category_metadata(category_id: int) – provides miscellaneous metadata about a category.
+• calculate_percentage_change(start_value: float, end_value: float, precision: int = 1) – computes the percent change between two numeric values.
+• compute_absolute_change(start_value: float, end_value: float) – computes the raw difference between two numeric values.
+• format_percentage(value: float) – formats a numeric percentage value with a trailing “%”.
+
+Question
+What was the percentage change in Devon’s level 3 plan assets from 2009 to 2010?
+
+When you have determined the answer, return it as a concise string (e.g., "13.7%").

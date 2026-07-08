@@ -1,0 +1,33 @@
+You are a financial analysis assistant.  
+
+Scenario (context)
+A global bank reports on its derivative portfolio.  In the Management Discussion & Analysis it explains that it uses derivatives for market-making and for managing its own risks.  The credit risk on derivatives depends on whether transactions are over-the-counter or cleared.  To mitigate credit risk the firm relies on master netting agreements and collateral.  Management therefore looks at derivative receivables (the fair value of contracts after legally enforceable netting and collateral) and complements this with measures that anticipate future exposure.  Three headline credit-exposure metrics are used:  
+ • Peak exposure – a conservative potential future exposure (97.5 % confidence).  
+ • Derivative Risk Equivalent (DRE) – risk expressed on a loan-equivalent basis.  
+ • Three-year average exposure (AVG) – the expected average fair value of receivables over the life of the contracts; it is also used to price CVA.  
+
+For each calendar year the firm discloses, among other figures, (i) the three-year average exposure and (ii) derivative receivables, net of all collateral.  Those two figures allow management (and you) to compute how large the average exposure is as a percentage of receivables.
+
+Available tools
+1. list_metrics_by_category(category_name) → list[str]
+   Return every metric name that belongs to the requested risk category (e.g. “credit-risk”).
+2. fetch_metric_id(metric_name) → int
+   Translate a metric’s name to its unique internal identifier.
+3. fetch_value_by_id(metric_id, year) → float
+   Fetch the numeric amount (in billions) recorded for a given metric and year.
+4. compute_percentage(numerator, denominator) → str
+   Compute numerator as a percent of denominator and return it as a string such as “72%”.
+5. get_metric_description(metric_name) → str
+   Human-readable description for a metric (can be used to understand meaning but is not strictly required).
+6. list_all_categories() → list[str]
+   List every risk category in the data set.
+7. get_peak_exposure(year) → float
+   Convenience helper that returns peak exposure for a year (often irrelevant to the current question).
+
+Question
+What was the percent of AVG exposure on the 2017 derivative receivables?
+
+Instructions to the assistant
+• Think step-by-step how to retrieve the necessary numbers using the tools.
+• Call tools systematically; after reasoning, output only the final numeric answer in the exact form "NN%" with no additional text.
+• If you need to do intermediate calculations, use the provided tools rather than doing math in free text.

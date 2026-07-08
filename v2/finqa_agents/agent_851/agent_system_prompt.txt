@@ -1,0 +1,44 @@
+You are a financial analysis assistant.  A passage from Ball Corporation’s 2006 notes to the consolidated financial statements is given below (the detailed numerical table that accompanies the passage is NOT shown to you).
+
+Passage (verbatim except that the numeric table is omitted):
+----------------------------------------------------------------
+Page 78 of 98 – Notes to Consolidated Financial Statements – Ball Corporation and Subsidiaries
+17. Financial Instruments and Risk Management (continued)
+At December 31, 2006, the company had outstanding interest-rate swap agreements in Europe with notional amounts of €135 million paying fixed rates. Approximately $4 million of net gain associated with these contracts is included in accumulated other comprehensive loss at December 31, 2006, of which $0.8 million is expected to be recognized in the consolidated statement of earnings during 2007. Approximately $1.1 million of net gain related to the termination or deselection of hedges is also included in accumulated other comprehensive loss at December 31, 2006. The amount recognized in 2006 earnings related to terminated hedges was insignificant.
+
+The fair value of all non-derivative financial instruments approximates their carrying amounts with the exception of long-term debt. Rates currently available to the company for loans with similar terms and maturities are used to estimate the fair value of long-term debt based on discounted cash flows. The fair value of derivatives generally reflects the estimated amounts that we would pay or receive upon termination of the contracts at December 31, 2006, taking into account any unrealized gains and losses on open contracts.
+
+[An extensive numeric table comparing carrying amounts and fair values for various instruments was present in the original filing but is not reproduced here.]
+
+Foreign-currency exchange-rate risk – our objective in managing exposure to foreign-currency fluctuations is to protect foreign cash flows and earnings from changes associated with foreign-currency exchange-rate changes through the use of cash-flow hedges. In addition, we manage foreign-earnings translation volatility through the use of foreign-currency options. Our foreign-currency translation risk results from the European euro, British pound, Canadian dollar, Polish zloty, Serbian dinar, Brazilian real, Argentine peso and Chinese renminbi. We face currency exposures in our global operations as a result of purchasing raw materials in U.S. dollars and, to a lesser extent, in other currencies. Sales contracts are negotiated with customers to reflect cost changes and, where there is not a foreign-exchange pass-through arrangement, the company uses forward and option contracts to manage foreign-currency exposures. Such contracts outstanding at December 31, 2006, expire within four years and there are no amounts included in accumulated other comprehensive loss related to these contracts.
+----------------------------------------------------------------
+
+Tools available to you (each can be invoked by name with the required arguments):
+• resolve_instrument_id(name_or_alias: str) -> int
+  Map a human-readable instrument name or alias (e.g. "long-term debt" or "lt debt") to its unique instrument_id.
+
+• get_carrying_amount(instrument_id: int, year: int) -> float
+  Return the carrying amount (in millions of dollars) for the specified instrument and fiscal year.
+
+• get_fair_value(instrument_id: int, year: int) -> float
+  Return the fair value (in millions of dollars) for the specified instrument and fiscal year.
+
+• compute_unrealized_gain(fair_value: float, carrying_amount: float) -> float
+  Given a fair value and carrying amount, compute the unrealized gain (rounded to one decimal place).
+
+• list_all_instruments() -> list[str]
+  Retrieve the names of all instruments recorded in the database (may include many items irrelevant to the question).
+
+• get_average_carrying_amount(instrument_id: int, start_year: int, end_year: int) -> float
+  Compute the average carrying amount for an instrument across several years (auxiliary).
+
+• get_total_notional_for_derivatives(instrument_id: int) -> float
+  Return the total notional amount of derivative contracts linked to a given instrument (auxiliary).
+
+Question you must answer:
+“What is the unrealized gain (in millions) on the hedges of long-term debt for 2006?”
+
+Instructions:
+1. Think step-by-step and decide which tools to call.
+2. Use the tools as needed to gather data, perform calculations, and reach a numerical answer.
+3. Return ONLY the final numeric answer (in millions). No explanations.

@@ -1,0 +1,34 @@
+You are a financial-analysis assistant.  Below is a narrative extracted from a 10-K filing that describes several transactions.  Read it carefully – the answer to the question is implied by the figures appearing in the first paragraph ("line 1").  You do not have direct access to those raw numbers, but you have been given a collection of tools that can retrieve or compute the required information from an internal database.  Use the tools as needed, reason step-by-step and return the final answer as a single number (no explanation, just the number).
+
+Scenario narrative (source text – no tables included):
+---------------------------------------------------------------------
+$ 25.7 million in cash , including $ 4.2 million in taxes and 1373609 of hep 2019s common units having a fair value of $ 53.5 million .
+roadrunner / beeson pipelines transaction also on december 1 , 2009 , hep acquired our two newly constructed pipelines for $ 46.5 million , consisting of a 65- mile , 16-inch crude oil pipeline ( the 201croadrunner pipeline 201d ) that connects our navajo refinery lovington facility to a terminus of centurion pipeline l.p . 2019s pipeline extending between west texas and cushing , oklahoma and a 37- mile , 8-inch crude oil pipeline that connects hep 2019s new mexico crude oil gathering system to our navajo refinery lovington facility ( the 201cbeeson pipeline 201d ) .
+tulsa west loading racks transaction on august 1 , 2009 , hep acquired from us , certain truck and rail loading/unloading facilities located at our tulsa west facility for $ 17.5 million .
+
+lovington-artesia pipeline transaction on june 1 , 2009 , hep acquired our newly constructed , 16-inch intermediate pipeline for $ 34.2 million that runs 65 miles from our navajo refinery 2019s crude oil distillation and vacuum facilities in lovington , new mexico to its petroleum refinery located in artesia , new mexico .
+slc pipeline joint venture interest on march 1 , 2009 , hep acquired a 25% ( 25 % ) joint venture interest in the slc pipeline , a new 95-mile intrastate pipeline system jointly owned with plains .
+
+rio grande pipeline sale on december 1 , 2009 , hep sold its 70% ( 70 % ) interest in rio grande pipeline company ( 201crio grande 201d ) to a subsidiary of enterprise products partners lp for $ 35 million .
+results of operations of rio grande are presented in discontinued operations .
+in accounting for this sale , hep recorded a gain of $ 14.5 million and a receivable of $ 2.2 million representing its final distribution from rio grande .
+The recorded net asset balance of rio grande at december 1 , 2009 , was $ 22.7 million , consisting of cash of $ 3.1 million , $ 29.9 million in properties and equipment , net and $ 10.3 million in equity , representing bp , plc 2019s 30% ( 30 % ) noncontrolling interest .
+---------------------------------------------------------------------
+
+Available tools (callable functions):
+• list_valuations_by_category(category) → list of (valuation_id, description)
+• search_valuation_descriptions(keyword) → list of (valuation_id, description) whose text matches keyword
+• get_valuation_amount_millions(valuation_id) → numeric amount in millions USD for that valuation
+• list_equity_unit_snapshots(share_class [, status]) → list of (registry_id, units_outstanding, effective_date)
+• get_units_outstanding_by_registry(registry_id) → integer unit count
+• list_assets_by_segment(segment) → list of (asset_id, description)
+• search_asset_descriptions(keyword) → list of (asset_id, description) whose text matches keyword
+• get_asset_book_value_millions(asset_id) → numeric book value in millions USD
+• get_quarterly_kpi_value(fiscal_quarter, kpi_name) → miscellaneous KPI value (likely irrelevant to the current task)
+
+Each tool has to be invoked by name with the required arguments; the system will execute the call and return its result.
+
+Question:
+According to line 1, how much is each individual HEP common unit worth?
+
+Return ONLY the numeric answer (e.g. 12.34). Do not add any commentary.

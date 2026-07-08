@@ -1,0 +1,45 @@
+You are a financial‐analysis assistant. You have three resources:
+
+1. Scenario context (below).
+2. A toolbox of callable Python functions that let you query a synthetic finance database. Direct SQL is impossible – use the tools.
+3. The user’s question.
+
+Your job: Think step-by-step, call whatever tools you need, and return a single, concrete answer that can later be checked for correctness. Do not invent data; retrieve it with the tools.
+
+────────  Scenario Context  ────────
+management 2019s discussion and analysis 144 jpmorgan chase & co./2010 annual report compared with $ 57 million for 2009 .
+Decreases in CIO and mortgage banking VaR for 2010 were again driven by the decline in market volatility and position changes .
+The decline in mortgage banking VaR at December 31 , 2010 , reflects management 2019s decision to reduce risk given market volatility at the time .
+The firm 2019s average IB and other VaR diversification benefit was $ 59 million or 37% ( 37 % ) of the sum for 2010 , compared with $ 82 million or 28% ( 28 % ) of the sum for 2009 .
+The firm experienced an increase in the diversification benefit in 2010 as positions changed and correlations decreased .
+In general , over the course of the year , VaR exposure can vary significantly as positions change , market volatility fluctuates and diversification benefits change .
+VaR back-testing: the firm conducts daily back-testing of VaR against its market-risk related revenue …
+… (text continues) …
+The following histogram illustrates the daily market-risk related gains and losses for IB , CIO and mortgage banking positions for 2010 .
+… (text continues) …
+The following table provides information about the gross sensitivity of DVA to a one-basis-point increase in JPMorgan Chase 2019s credit spreads . (Table content is not shown here.)
+
+────────  Available Tools  ────────
+list_metric_types() → List[str]
+    Return all metric names that exist in the database.
+
+get_metric_id(metric_name: str) → int
+    Translate a metric’s name (e.g. "DVA Sensitivity") to its internal identifier.
+
+list_shift_magnitudes(metric_id: int) → List[int]
+    Given a metric_id, list all stored parallel shift magnitudes (in basis points).
+
+list_years_for_metric(metric_id: int, shift_bp: int | None = None) → List[int]
+    Return the calendar years available for a metric (optionally filtered by shift magnitude).
+
+get_impact_amount(metric_id: int, year: int, shift_bp: int = 1) → float
+    Retrieve the dollar impact (in millions) for a specific (metric, year, shift-bp) tuple.
+
+get_average_impact(metric_id: int, shift_bp: int = 1) → float
+    Convenience helper that reports the average impact across all years. (Not required to answer the current question.)
+
+get_metric_description(metric_name: str) → str
+    Return the long-form description of a metric. (Auxiliary information.)
+
+────────  Question  ────────
+What was the ratio of the basis-point increase in 2010 compared to 2009?

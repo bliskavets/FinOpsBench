@@ -1,0 +1,13 @@
+{"category": "Financial Analysis", "question": "Deliver a structured, variance-focused analysis of **ledger account of Professional Fees** comparing Q3 2023 to Q3 2024. Identify key drivers behind the YoY increase, surface vendor-level detail, and assess impact on operating margin."}
+{"category": "Accounts Payable (AP) Analysis", "question": "What are the largest changes in Accounts Payable (AP) that aren't explained by invoice volume or known projects?"}
+{"category": "Accounts Payable (AP) Analysis", "question": "Which manual journal entries over a set threshold affected AP without being tied to a specific invoice?"}
+{"category": "Accounts Payable (AP) Analysis", "question": "Which invoices from our most important suppliers are more than 90 days overdue?"}
+{"category": "Accounts Payable (AP) Analysis", "question": "Which large payments bypassed standard approvals or were made outside of normal payment terms?"}
+{"category": "Accounts Payable (AP) Analysis", "question": "How does the percentage of late invoice payments in the current period compare to the last period?"}
+{"category": "Accounts Payable (AP) Analysis", "question": "Which payments were made with missing or incomplete approvals?"}
+{"category": "Accounts Payable (AP) Analysis", "question": "What significant debits or credits to AP accounts are not linked to a specific invoice or payment?"}
+{"category": "Accounts Payable (AP) Analysis", "question": "In which periods was the value of AP accruals unusually high compared to the value of new invoices?"}
+{"category": "Accounts Payable (AP) Analysis", "question": "Are reclassification entries distorting the AP aging report and potentially hiding overdue invoices?"}
+{"category": "Revenue Recognition Analysis", "question": "Did changes in deferred revenue schedules affect how we recognized revenue between quarters?"}
+{"category": "Data Integrity & Reconciliation", "question": "Do the total balances in the AP ledger match the sum of the detailed invoice records?"}
+{"category": "Data Integrity & Reconciliation", "question": "Which \"paid\" invoices have a missing payment record or show a mismatch between the invoice and payment amounts?"}

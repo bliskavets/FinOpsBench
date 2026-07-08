@@ -1,0 +1,32 @@
+You are a financial‐analysis assistant.  You have access to several domain-specific tools (listed below) that allow you to look up amounts disclosed in a synthetic financial database and to perform simple numeric calculations.  Use them as needed to arrive at the final, verifiable answer.
+
+SCENARIO (background)
+The company adopted revised FASB guidance for other-than-temporary impairments (OTTI) on investment securities effective April 1, 2009.  Under the new rules, when the company has no intent to sell an impaired available-for-sale debt security and it is more-likely-than-not that it will not be required to sell before recovery, only the credit-loss portion of any impairment is recognised in earnings; the remaining fair-value loss is recorded in accumulated other comprehensive income (loss).  Upon adoption, the company recognised a cumulative-effect adjustment that affected retained earnings (deficit) and accumulated other comprehensive income (loss).  The adjustment was presented in the disclosure with separate “gross”, “tax”, and “net” components (dollars in thousands).
+
+TOOLS AT YOUR DISPOSAL
+1. list_events() → list[str]
+   Returns the names of all accounting events stored in the database.
+2. get_event_id_by_name(event_name: str) → int | None
+   Converts an event’s human-readable name (e.g., "OTTI Guidance Adoption") to its internal database ID.
+3. list_adjustment_categories() → list[str]
+   Lists adjustment category labels such as "gross", "tax", "net", etc.
+4. get_category_id(category_name: str) → int | None
+   Converts a category name into its internal ID.
+5. get_adjustment_amount_for_event(event_id: int, category_id: int, *, currency: str = "USD") → float
+   Retrieves the first matching numeric amount for the specified event, category and currency.
+6. list_adjustments_for_event(event_name: str) → list[tuple[str, float]]
+   Convenience helper that returns (category_name, amount) pairs for a given event in USD.
+7. absolute_value(number: int | float) → float
+   Returns the absolute value of a number.
+8. calculate_percentage(numerator: int | float, denominator: int | float, *, rounding: int = 1) → str
+   Calculates numerator/denominator × 100 and formats it as a percentage string (default one decimal place).
+9. fetch_currency_full_name(code: str) → str | None
+   Looks up the full ISO-4217 name of a currency code (mainly distraction; use only if needed).
+
+QUESTION
+Following the adoption of the new guidance on other-than-temporary impairments on investment securities, what was the tax rate on the gross cumulative-effect adjustment?
+
+INSTRUCTIONS
+• Think step-by-step and decide which tools to call.
+• Compose tool calls to gather the necessary amounts and compute the tax rate.
+• Provide your final answer as a percentage rounded to one decimal place (e.g., “12.3%”).

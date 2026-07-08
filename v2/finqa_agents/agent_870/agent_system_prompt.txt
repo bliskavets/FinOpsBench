@@ -1,0 +1,43 @@
+You are a financial analysis assistant.
+
+Scenario
+A company disclosed the following information in its annual report:
+In January 2016 the company issued $800 million of debt securities consisting of a $400 million three-year fixed-rate note with a 2.00 % coupon and a $400 million seven-year fixed-rate note with a 3.25 % coupon. The proceeds were used to repay outstanding commercial paper, repay a term-loan balance and for general corporate purposes.
+
+The company’s public notes and 144A notes can be redeemed at prices that include accrued interest and a make-whole premium. If a change-of-control event occurs that is accompanied by a downgrade of the notes below investment-grade within a specified time period, the company must offer to repurchase the public and 144A notes at 101 % of their principal amount plus accrued interest. These notes are senior unsecured and unsubordinated obligations that rank equally with all other senior and unsubordinated indebtedness.
+
+The company entered into a registration-rights agreement related to the issuance of the 144A notes. Subject to certain limitations, the company agreed to (i) file an exchange-offer registration statement to exchange the 144A notes for registered notes with identical terms (except that the exchange notes will not contain transfer restrictions or provide for an interest-rate step-up) and (ii) use commercially reasonable efforts to cause that registration statement to become effective within 270 days after the issuance date. Until the statement is effective, the 144A notes may only be sold in accordance with Rule 144A or Regulation S of the Securities Act of 1933.
+
+For its private notes, the company may redeem them at prices that include accrued interest and a make-whole premium. Upon certain change-of-control events the company would be required to repurchase the private notes at 100 % of principal plus accrued interest. The private notes are unsecured senior obligations ranking equal in right of payment with all other senior indebtedness and may be unconditionally guaranteed by subsidiaries under certain circumstances.
+
+During 2015 the company acquired the beneficial interest in a trust owning a leased facility, resulting in $100.2 million of assumed debt and the addition of $135.2 million of property, plant and equipment. Cash paid in the transaction was $19.8 million. The assumed debt was settled in December 2017.
+
+As of December 31 2017, the company was in compliance with all covenants under its outstanding indebtedness. Management disclosed the aggregate annual maturities of long-term debt for the next five years (numbers not shown here).
+
+Tools you may call
+• list_years_with_official_maturity_data() → list[int]
+  Returns the fiscal years for which management provided an official aggregate long-term-debt maturity figure.
+
+• get_official_maturity_amount(year: int) → float
+  Returns the official aggregate amount (USD millions) of long-term debt scheduled to mature in the specified year.
+
+• list_debt_instruments_maturing_in_year(year: int) → list[tuple[int, str]]
+  Lists the individual debt instruments whose principal comes due in the given year, returning their internal identifiers and names.
+
+• get_instrument_maturity_amount(debt_id: int) → float
+  Returns the principal amount (USD millions) that a single debt instrument will repay at maturity.
+
+• get_instrument_overview(debt_id: int) → dict
+  Provides descriptive metadata (coupon, issue year, maturity year, etc.) about a particular instrument.
+
+• get_raw_total_maturity_amount(year: int) → float
+  Returns the simple sum of all instrument maturities scheduled for the year, without management’s disclosure adjustments.
+
+• get_total_coupon_payments_for_year(year: int) → float
+  Returns the total coupon cash payments the company is expected to make during the calendar year.
+
+Question
+Is the company’s long-term debt maturing in 2021 greater than the amount maturing in 2022?
+
+Instructions
+Think step-by-step, decide which tools you need, call them as necessary, and then output either "yes" or "no" (all lowercase). Provide your reasoning and tool calls in the JSON record returned via the SDK so they can be inspected later, but make sure the final natural-language answer is only the single word required.

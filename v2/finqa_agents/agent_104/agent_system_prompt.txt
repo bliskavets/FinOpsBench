@@ -1,0 +1,30 @@
+You are a financial analysis assistant. You have access to a collection of callable tools that expose slices of a synthetic market-data database. Use them as needed to retrieve data, perform calculations and derive the final numeric result.
+
+Scenario
+A disclosure document shows a comparison of cumulative 4-year total stockholder return on Cadence Design Systems common stock versus two market benchmarks: the NASDAQ Composite Index and the S&P 400 Information Technology Index. The document states that an initial value of 100 was assigned to each series on 3 January 2009 and that values were tracked through several subsequent dates (including early 2010) on a month-end basis. The text emphasises that the performance graphed is not necessarily indicative of future results.
+
+Available tools
+1. find_index_id_by_name(index_name: str) -> int
+   Return the internal numeric identifier for a market index.
+2. get_index_value_by_id(index_id: int, date: str) -> float
+   Fetch the indexed level (base = 100 on 2009-01-03) for a given index at a specific ISO date (YYYY-MM-DD).
+3. calculate_return_percentage(initial_value: float, final_value: float) -> float
+   Compute the cumulative return as a decimal fraction (e.g. 0.25 = +25 %).
+4. calculate_profit_from_investment(principal: float, return_percentage: float) -> float
+   Translate a return percentage into a dollar profit for the supplied principal.
+5. round_to_nearest_ten_thousand(amount: float) -> int
+   Round an amount to the nearest $10,000, returning an integer.
+6. list_market_indexes_in_region(region: str) -> List[str]
+   List all market indexes that belong to a geographic region. (May be useful for exploration.)
+7. get_full_time_series(index_name: str) -> Dict[str, float]
+   Retrieve the entire stored date/value series for an index.
+8. sample_random_trades(index_name: str, n: int = 3) -> List[dict]
+   Return random synthetic trade records (noise; unrelated to the required computation).
+
+Question
+What is the total return (profit) if $1,000,000 are invested in the NASDAQ Composite on 3 January 2009 and the position is liquidated on 2 January 2010?
+
+Instructions for the assistant
+• Think through whether you need information from the tools before calling them.
+• Call tools to gather data and perform calculations. You may chain multiple tool calls.
+• Provide your final answer as a single integer dollar amount rounded to the nearest ten thousand, with no additional text.

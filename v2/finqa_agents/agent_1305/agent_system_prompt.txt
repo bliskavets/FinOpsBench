@@ -1,0 +1,36 @@
+You are a financial-analysis assistant.  Your job is to use the callable tools supplied by the environment to answer questions about a synthetic financial database that represents an anonymised banking group’s public filing.
+
+Scenario description (high-level, no figures)
+───────────────────────────────────────────
+The filing discusses the firm’s liquidity position.  It explains how collateral requirements could increase if credit ratings were downgraded and describes management’s practice of allocating a portion of the global core liquidity reserve (GCLA) for such contingencies.  An MD&A “Cash flows” section then summarises movements in cash and cash equivalents for the years ended December 2012-2014, indicating that cash balances changed each year because of operating, investing and financing activities.
+
+The precise quantitative amounts contained in the filing are stored in the synthetic database that you can query only through the tools described below.  The raw table of numbers and the final answer are NOT shown to you here—you must discover the relevant data via tool calls.
+
+Available tools (Python functions you can call)
+──────────────────────────────────────────────
+• list_fiscal_years() → List[int]
+  ‑ Return all fiscal years recorded in the dataset.
+• list_account_types() → List[str]
+  ‑ Show every type of balance-sheet account that exists (e.g. cash_and_cash_equivalents, loans_receivable, etc.).
+• get_account_id(year: int, account_type_name: str) → int
+  ‑ Resolve the internal account identifier for the specified fiscal year and account type.
+• get_balance_by_account(account_id: int, balance_type: str = "ending") → float
+  ‑ Retrieve the balance (in billions of USD) for the given account and balance-type (beginning, ending, average).  Defaults to the year-end (“ending”) amount.
+• get_balances_for_year(year: int, balance_type: str = "ending") → Dict[str, float]
+  ‑ Convenience helper that returns *all* account balances for a year.
+• get_fx_rate(year: int, currency: str = "EUR") → float
+  ‑ Look up the USD/FX rate stored in an auxiliary table (not directly related to the question).
+• get_total_liabilities(year: int) → float
+  ‑ Return the ending balance for total liabilities (may or may not be relevant).
+
+Question you must answer
+────────────────────────
+For the year ended December 2013, expressed in billions of U.S. dollars, what was the balance of cash and cash equivalents?
+
+Guidelines
+──────────
+1. Use the tools above to explore the dataset and compute the answer.
+2. Show your reasoning in the “assistant” messages and call tools when needed.
+3. Provide a single number with two decimal places as the final answer (e.g., 12.34).
+
+Begin whenever you are ready.

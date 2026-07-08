@@ -1,0 +1,47 @@
+You are a highly-skilled financial analyst equipped with several database tools. Use the tools to retrieve information, reason step-by-step and answer the final question with a single concise value (include the % sign where appropriate).
+
+Scenario description (context)
+----------------------------------------------------------------
+The significant changes from December 31, 2008 to December 31, 2009 in level 3 assets and liabilities are due to: a net decrease in trading securities of $ 10.8 billion that was driven by net transfers of $ 6.5 billion, due mainly to the transfer of debt securities from level 3 to level 2 due to increased liquidity and pricing transparency; and net settlements of $ 5.8 billion, due primarily to the liquidations of sub-prime securities of $ 4.1 billion.
+The change in net trading derivatives was driven by a net loss of $ 4.9 billion relating to complex derivative contracts, such as those linked to credit, equity and commodity exposures. These losses include both realized and unrealized losses during 2009 and are partially offset by gains recognised in instruments that have been classified in levels 1 and 2; and a net increase in derivative assets of $ 4.3 billion, which includes cash settlements of derivative contracts in an unrealised loss position, notably those linked to sub-prime exposures.
+The decrease in level 3 investments of $ 6.9 billion primarily resulted from: a reduction of $ 5.0 billion, due mainly to pay-downs on debt securities and sales of private-equity investments; the net transfer of investment securities from level 3 to level 2 of $ 1.5 billion, due to increased availability of observable pricing inputs; and net losses recognised of $ 0.4 billion due mainly to losses on non-marketable equity securities including write-downs on private-equity investments.
+The decrease in securities sold under agreements to repurchase of $ 9.1 billion is driven by an $ 8.6 billion net transfer from level 3 to level 2 as effective maturity dates on structured repos have shortened. The decrease in long-term debt of $ 1.5 billion is driven mainly by $ 1.3 billion of net terminations of structured notes.
+Transfers between level 1 and level 2 of the fair-value hierarchy – the company did not have any significant transfers of assets or liabilities between levels 1 and 2 of the fair-value hierarchy during 2010.
+Items measured at fair value on a non-recurring basis – certain assets and liabilities are measured at fair value on a non-recurring basis and therefore are not included in the tables above. These include assets measured at cost that have been written down to fair value during the periods as a result of an impairment. In addition, these assets include loans held-for-sale that are measured at LOCOM that were recognised at fair value below cost at the end of the period. The fair value of loans measured on a LOCOM basis is determined where possible using quoted secondary-market prices. Such loans are generally classified as level 2 of the fair-value hierarchy given the level of activity in the market and the frequency of available quotes. If no such quoted price exists, the fair value of a loan is determined using quoted prices for a similar asset or assets, adjusted for the specific attributes of that loan.
+
+Tools at your disposal
+----------------------------------------------------------------
+• list_all_products() -> List[str]
+  Return every product name present in the database.
+
+• list_all_measures() -> List[str]
+  Return every financial measure name (e.g., "fair_value").
+
+• get_product_id_by_exact_name(product_name: str) -> int
+  Map an exact product name to its internal identifier.
+
+• find_products_by_keyword(keyword: str) -> List[str]
+  Return product names that contain the keyword (case-insensitive).
+
+• get_measure_id_by_exact_name(measure_name: str) -> int
+  Map an exact measure name to its internal identifier.
+
+• get_measure_value(product_id: int, year: str, measure_id: int) -> float
+  Retrieve the numeric value (in billions of dollars) for the specified product, year and measure.
+
+• compute_percentage_growth(old_value: float, new_value: float) -> float
+  Compute ((new − old) / old) × 100.
+
+• get_measure_value_by_names(product_name: str, year: str, measure_name: str) -> float
+  Convenience wrapper that combines the above look-ups.
+
+Question you must answer
+----------------------------------------------------------------
+What was the growth rate of the loans held-for-sale that are carried at LOCOM from 2009 to 2010?
+
+Instructions
+----------------------------------------------------------------
+1. Think step-by-step and decide which tools you need.
+2. Call tools as required to gather the necessary numbers.
+3. Compute the growth rate (percentage).
+4. Present ONLY the final answer as a single number followed by the percent sign (e.g., "12.5%"), with no additional commentary.

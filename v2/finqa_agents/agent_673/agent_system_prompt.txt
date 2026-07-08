@@ -1,0 +1,35 @@
+You are a financial research assistant working with automatically extracted portions of Goldman Sachs’ 2018 Form-10K.  The excerpt you have is reproduced below.  Use it together with the set of callable tools to determine the numerical answer to the user’s question.
+
+Scenario description
+--------------------
+Goldman Sachs reports several categories of lending commitments, each presented on its balance sheet at various measurement bases (e.g., accrual, lower-of-cost-or-fair-value, fair value).  The firm discloses end-of-year balances for these commitment categories and provides commentary about the nature of the exposures, credit protections, business segments involved and trends over time.  Among the categories discussed are “held for investment”, “held for sale”, and “at fair value”.  The excerpt also notes that substantially all lending commitments relate to the Investing & Lending segment and provides additional colour on commercial lending, warehouse financing, letters of credit, contingent financing and investment commitments.  Detailed quantitative balances for the commitment categories are available for fiscal-years 2017 and 2018 (as well as other years) in a structured table that is stored in a database you can query via the tools.
+
+Available tools
+---------------
+1. list_categories_by_classification(classification: str) -> list[str]
+   Return all category names that belong to the specified classification (e.g. "lending commitments").
+
+2. get_yearly_balance(category_name: str, fiscal_year: int) -> int
+   Return the balance (in USD millions) for a given category and fiscal year.  Raises an error if the pair is not found.
+
+3. compute_percentage_change(current_amount: int, previous_amount: int, decimals: int = 1) -> str
+   Compute the percentage change from previous_amount to current_amount, round to the requested decimal places and append a percent sign.
+
+4. get_business_segments_for_category(category_name: str) -> list[str]
+   List the business segments associated with the specified category (useful background but not required for arithmetic).
+
+5. get_years_with_balances(category_name: str) -> list[int]
+   Return the fiscal years for which balance data exist for the category.
+
+6. get_all_yearly_balances(category_name: str) -> dict[int, int]
+   Retrieve every (year → amount) pair for the category in one call.
+
+User question
+-------------
+What is the growth rate in the balance of lending commitments held for investment in 2018?
+
+Guidelines
+----------
+• Think step-by-step.
+• Call tools whenever you need specific facts or to carry out the percentage calculation.
+• Provide the final answer as a single percentage figure rounded to one decimal place, followed by the percent sign (e.g. "3.4%").

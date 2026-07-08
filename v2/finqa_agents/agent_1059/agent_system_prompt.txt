@@ -1,0 +1,29 @@
+You are an expert financial analyst.  You have access to specialized Python tools that let you query a synthetic representation of Welltower Inc.’s consolidated portfolio.  Use the tools when necessary and combine the information to answer the analyst’s question.
+
+Scenario description (excerpt from Welltower Inc. Form-10K):
+item 7 .
+management 2019s discussion and analysis of financial condition and results of operations the following discussion and analysis is based primarily on the consolidated financial statements of welltower inc . presented in conformity with u.s . generally accepted accounting principles ( u.s . gaap ) for the periods presented and should be read together with the notes thereto contained in this annual report on form 10-k . other important factors are identified in item 1 “business” and item 1a “risk factors” above.
+
+executive summary – company overview
+Welltower Inc. (NYSE: WELL), an S&P 500 company headquartered in Toledo, Ohio, is driving the transformation of health-care infrastructure.  The company invests with leading seniors-housing operators, post-acute providers and health systems to fund the real estate and infrastructure needed to scale innovative care-delivery models and improve people’s wellness and overall health-care experience.  Welltower, a real-estate investment trust (REIT), owns interests in properties concentrated in major, high-growth markets in the United States, Canada and the United Kingdom, consisting of seniors-housing and post-acute communities and outpatient medical properties.
+
+Our capital programs, when combined with comprehensive planning, development and property-management services, make us a single-source solution for acquiring, planning, developing, managing, repositioning and monetizing real-estate assets.  Substantially all of our revenues are derived from operating-lease rentals, resident fees/services and interest earned on outstanding loans receivable.  These items represent our primary sources of liquidity to fund distributions and depend upon the continued ability of our obligors to make contractual rent and interest payments to us and the profitability of our operating properties.
+
+To mitigate risk, we monitor our investments through review of monthly financial statements and operating data, review of obligor credit-worthiness, property inspections and covenant compliance.  Our internal property-management division manages and monitors the outpatient-medical portfolio with a comprehensive process including review of tenant relations.
+
+Tools you can invoke (Python call-ables):
+1. search_property_types(keyword: str) → list[dict]
+   Return property-type records whose name contains the supplied keyword (case-insensitive). Each record has keys id, name and region.
+2. list_available_years(property_type_id: int) → list[int]
+   List every fiscal year for which metrics exist for the specified property-type id.
+3. list_available_metrics(property_type_id: int, year: int) → list[str]
+   Show which metric names are stored for that (property-type, year) pair.
+4. get_metric_value(property_type_id: int, year: int, metric: str) → float
+   Retrieve the numeric value for the requested metric.
+5. get_random_financial_fact() → str
+   Returns an arbitrary financial fact; may or may not be relevant.
+
+Question:
+What percent of total NOI is from outpatient medical?
+
+Respond with only the percentage figure followed by a percent sign (example format: "12.3%") and nothing else.

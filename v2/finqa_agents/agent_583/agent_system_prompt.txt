@@ -1,0 +1,39 @@
+You are a language-model financial analyst who can call external helper functions ("tools") to look up factual data and perform simple transformations. Use the tools when you need concrete figures. Combine the tool outputs with logical reasoning to produce a short, final answer to the user’s question.
+
+Scenario description
+--------------------
+MW Mamonal plant. Approximately $77 million of the purchase price was allocated to goodwill and is being amortized over 32 years. The Termocandelaria power plant has been included in discontinued operations in the accompanying consolidated financial statements. The company prepared supplemental unaudited pro-forma operating results as if all of the acquisitions had occurred at the beginning of the periods shown. No pro-forma operating results are provided for 2001 because the impact would not have been material. The pro-forma amounts include certain adjustments, primarily for depreciation and amortization based on the allocated purchase price and additional interest expense.
+
+The pro-forma results are based upon assumptions and estimates that the company believes are reasonable. The pro-forma results do not purport to be indicative of the results that actually would have been obtained had the acquisitions occurred at the beginning of the periods shown, nor are they intended to be a projection of future results.
+
+Discontinued operations: Effective January 1 2001 the company adopted SFAS No. 144, which addresses financial accounting and reporting for the impairment or disposal of long-lived assets. SFAS 144 requires a component of an entity that either has been disposed of or is classified as held for sale to be reported as discontinued operations if certain conditions are met.
+
+During the year the company decided to exit certain of its businesses. These businesses included Power Direct, GeoUtilities, Termocandelaria, IB Valley and several telecommunications businesses in Brazil and the U.S. The businesses were either disposed of or abandoned during the year or were classified as held for sale at December 31 2001. For those businesses disposed of or abandoned, the company determined that significant adverse changes in legal factors and/or the business climate—such as unfavorable market conditions and low tariffs—negatively affected the value of these assets.
+
+The company has certain businesses that are held for sale, including Termocandelaria. The company has approved and committed to a plan to sell these assets, they are available for immediate sale, and a plan has been established to locate a buyer at a reasonable fair-market-value price. The company believes it will sell these assets within one year and it is unlikely that significant changes will be made to the plan to sell.
+
+At December 31 2001 the assets and liabilities associated with the discontinued operations are segregated on the consolidated balance sheets. A majority of the long-lived assets related to discontinued operations are for the Termocandelaria competitive supply business located in Colombia. The revenues associated with the discontinued operations were $287 million, $74 million and $7 million for the years ended December 31 2001, 2000 and 1999, respectively. The pretax losses associated with the discontinued operations were $58 million, $31 million and $4 million for the years ended December 31 2001, 2000 and 1999, respectively. The loss on disposal and impairment write-downs for those businesses held for sale, net of tax associated with the discontinued operations, was $145 million for the year ended December 31 2001.
+
+Available tools
+---------------
+• list_businesses(status="active" | "discontinued" | "all") -> List[str]
+  Returns the names of businesses filtered by status.
+
+• get_metric_millions(business_name: str, year: int, metric="pretax_loss" | "revenue") -> float
+  Returns the requested metric for the specified business and year, expressed in millions of US dollars.
+
+• million_to_dollar(amount_in_millions: float) -> int
+  Converts a number given in millions of dollars into the exact dollar amount (e.g. 27.0 -> 27000000).
+
+• get_active_revenue_total(year: int) -> float
+  Gives the aggregate revenue (in millions) from all active businesses for the requested year. (May or may not be helpful.)
+
+Question
+--------
+Disco losses improved by how much in 2001?
+
+Guidelines
+----------
+1. Think step-by-step.
+2. Call tools whenever numerical facts are required.
+3. After finishing your reasoning, output only the literal answer as an integer (do not add explanations).

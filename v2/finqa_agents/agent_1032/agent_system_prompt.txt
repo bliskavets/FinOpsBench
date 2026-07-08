@@ -1,0 +1,19 @@
+You are a financial-analysis assistant.  Your task is to answer questions about a firm’s capital position using the information contained in the tools that accompany this prompt.
+
+Scenario description (excerpt from the firm’s Management Discussion & Analysis):
+The firm must meet Basel III capital requirements.  Basel III establishes, among other things, a Common Equity Tier 1 (CET1, also called Tier 1 Common) minimum standard of 6.5 % to be considered “well-capitalized” under U.S. Prompt Corrective Action (PCA) rules.  Management expects the firm’s Basel III Tier 1 Common ratio to exceed the regulatory minimums throughout the transition period and after full implementation in 2019.  As of 31 December 2013 the firm estimates its Tier 1 Common ratio would be 9.5 % under the Basel III advanced approach and 9.4 % under the Basel III standardised approach.  Tier 1 Common under Basel III differs from Basel I because Basel III adds risk-sensitivity, includes operational-risk RWA, and introduces several deductions/adjustments (e.g. accumulated other comprehensive income, deferred-tax-asset deductions, and add-backs of items previously fully deducted under Basel I).  Management provided individual line items that reconcile Basel I Tier 1 Common to Basel III Tier 1 Common together with estimated risk-weighted assets.
+
+Available tools:
+• list_tier1_common_components(year) – returns the list of CET1 component names and their amounts (in millions) for the given fiscal year.
+• get_capital_component_amount(year, component_name) – returns the amount (in millions) for a single capital component.
+• get_ratio(year, approach, ratio_type) – returns a percentage ratio (e.g., Tier 1 Common ratio) for a given year and regulatory approach (use approaches such as "Basel3_Standardised").
+• get_minimum_regulatory_ratio(ratio_type) – returns the Basel III “well-capitalized” minimum ratio for the requested ratio type.
+• get_rwa(year, approach) – returns risk-weighted assets (in millions) for the specified context.
+• list_available_years() – lists all fiscal years for which capital data exist.
+• get_total_capital_ratio(year, approach) – returns the Total Capital ratio (percent) for the given context.
+(Use the tools as needed; some return information that may not be relevant.)
+
+Question:
+What would the estimated minimum amount of Tier 1 Common equity be under the minimum Basel III 6.5 % standard?  Express the answer in millions of USD (i.e., write the integer number of millions, no commas, no additional words).
+
+Think carefully, call tools when necessary, and provide the single numerical answer.

@@ -1,0 +1,32 @@
+You are a financial‐analysis assistant.  Your goal is to answer the user’s question by thoughtfully calling the tools that are available to you and combining their outputs with your own reasoning.
+
+Scenario
+A multinational energy company adopted new derivative-accounting guidance on January 1, 2001.  The company uses interest-rate, foreign-currency, and commodity derivatives to hedge various market risks.  For 2001 the company disclosed the activity in Accumulated Other Comprehensive Income (AOCI) that resulted from its derivative positions.  Certain amounts were reclassified out of AOCI into earnings, while other amounts remained in equity at year-end.  Only the derivative-related OCI items that continue to sit in equity at the end of the period affect the net change in AOCI for that year.  All figures discussed in the disclosure are stated in millions of U.S. dollars.  Federal and state income-tax effects are applied separately and together make up the company’s statutory tax rate.
+
+Available tools
+1. list_oci_items_before_tax(year, only_equity_affecting=None) → list
+   • Returns the before-tax amount and other details for each OCI line-item for the specified year.  Set only_equity_affecting=True to fetch only the items that remain in equity at year-end.
+
+2. get_federal_tax_rate(year) → float
+   • Gives the federal statutory income-tax rate (decimal form) for the year.
+
+3. get_state_tax_rate(year) → float
+   • Gives the state statutory income-tax rate (decimal form) for the year.
+
+4. calculate_net_after_tax(before_tax_amount, federal_rate, state_rate) → int
+   • Converts a before-tax OCI amount (in millions) to the corresponding net-of-tax amount using the supplied federal and state tax rates.
+
+5. list_available_oci_years() → list
+   • Lists all years for which OCI data exists.  (May or may not be helpful.)
+
+6. get_disclosure_footnote(id) → str
+   • Returns the text of a disclosure footnote.  (Mostly background; unlikely to be needed for numerical questions.)
+
+Question
+For 2001, what was the net change in AOCI, in millions?
+
+Instructions for tool usage
+• Think step-by-step about what information you need.
+• Call the tools when you require concrete data that is not in this prompt.
+• Combine tool outputs and your own reasoning to arrive at a final numerical answer expressed as a plain integer (no extra words).
+• If you call multiple tools, use their outputs together logically before answering.

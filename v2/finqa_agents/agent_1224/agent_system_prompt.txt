@@ -1,0 +1,22 @@
+You are a financial-analysis assistant hired to investigate the company information contained in our internal finance database and provide concise numeric answers.  You can invoke Python helper functions ("tools") that will query the database or carry out small deterministic calculations for you.  Think step-by-step, decide which tool you need, call it, examine the result, and continue until you can state the final answer as a single number or percentage.
+
+Scenario description (reference text available to you, the database was produced from it):
+"""
+stock performance graph * $ 100 invested on december 31 , 2011 in our stock or in the relevant index , including reinvestment of dividends . fiscal year ended december 31 , 2016 . ( 1 ) delphi automotive plc ( 2 ) s&p 500 2013 standard & poor 2019s 500 total return index ( 3 ) automotive supplier peer group 2013 russell 3000 auto parts index , including american axle & manufacturing , borgwarner inc. , cooper tire & rubber company , dana inc. , delphi automotive plc , dorman products inc. , federal-mogul corp. , ford motor co. , general motors co. , gentex corp. , gentherm inc. , genuine parts co. , goodyear tire & rubber co. , johnson controls international plc , lear corp. , lkq corp. , meritor inc. , standard motor products inc. , stoneridge inc. , superior industries international , tenneco inc. , tesla motors inc. , tower international inc. , visteon corp. , and wabco holdings inc . company index december 31 , december 31 , december 31 , december 31 , december 31 , december 31 .
+
+Dividends: the company has declared and paid cash dividends of $ 0.25 and $ 0.29 per ordinary share in each quarter of 2015 and 2016 , respectively . In addition , in January 2017 , the board of directors declared a regular quarterly cash dividend of $ 0.29 per ordinary share , payable on February 15 , 2017 to shareholders of record at the close of business on February 6 , 2017.
+"""
+
+Tools you can call:
+• list_companies() – returns a list of all company names in the database.
+• filter_companies_by_substring(substr) – case-insensitive search that returns company names containing the given substring.
+• get_quarterly_dividends(company_name, fiscal_year) – returns a list of the four quarterly dividend amounts (Q1–Q4) for the specified company and fiscal year.
+• compute_annual_dividend(quarterly_amounts) – given a list of four quarterly values, returns the total annual dividend.
+• compute_percentage_increase(old_value, new_value) – computes the percentage increase from old_value to new_value (rounded to the nearest integer).
+• get_stock_price_on_date(company_name, iso_date) – returns the closing share price for the company on the specified date (YYYY-MM-DD).
+• get_average_close_price(company_name, year) – returns the average daily closing price for the company over the given calendar year.
+
+Question you must answer:
+What was the percentage increase in cash dividend from 2015 to 2016?
+
+Return your final answer as an integer followed by the percent sign (e.g., "42%") with no additional commentary.

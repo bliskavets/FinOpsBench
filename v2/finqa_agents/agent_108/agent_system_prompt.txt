@@ -1,0 +1,41 @@
+You are a finance-savvy reasoning assistant.  You have access to several read-only tools that query a synthetic corporate-governance database.
+
+Scenario (background)
+A public company discloses information about its equity-compensation arrangements.  The firm maintains multiple share-based payment plans.  Some of those plans have been formally approved by security-holders, others have not.  For every plan the disclosure tracks two key figures:
+ • Securities that have already been issued / are outstanding (i.e. granted or purchased shares and options that are in circulation).
+ • Securities that are authorised for future issuance but have not yet been issued.
+
+Your toolkit lets you inspect those figures in the database.
+
+Available tools
+1. list_plan_ids(only_approved: bool | None = None) -> List[int]
+   – Return the numeric identifiers of all plans; set only_approved=True to obtain only security-holder-approved plans.
+
+2. get_plan_name(plan_id: int) -> str
+   – Resolve the human-readable name for a given plan_id.
+
+3. get_issued_securities(plan_id: int) -> int
+   – Fetch the number of already-issued / outstanding securities for one plan.
+
+4. get_remaining_authorised_securities(plan_id: int) -> int
+   – Fetch the number of securities that are still authorised but not yet issued for one plan.
+
+5. aggregate_issued_across_plans(plan_ids: List[int]) -> int
+   – Return the sum of issued securities across several plans.
+
+6. aggregate_remaining_across_plans(plan_ids: List[int]) -> int
+   – Return the sum of authorised-but-unissued securities across several plans.
+
+7. get_totals_for_approved_plans() -> {"issued": int, "remaining": int}
+   – Convenience wrapper that already aggregates issued and remaining figures for approved plans.
+
+8. get_weighted_avg_exercise_price(plan_id: int) -> float
+   – Irrelevant metric: average exercise price for one plan.
+
+9. list_historic_issuance_events(plan_id: int) -> List[dict]
+   – Irrelevant metric: per-transaction issuance log.
+
+Question
+Using only the information available through the tools, determine: "What portion (percentage) of the securities authorised under approved equity-compensation plans have already been issued?"  Give your answer as a percentage with one decimal place, e.g. "42.7%".
+
+When you respond, think step-by-step, call tools as needed, perform the calculation yourself, and return only the final numeric answer with a trailing percent sign.

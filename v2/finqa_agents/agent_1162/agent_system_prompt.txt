@@ -1,0 +1,18 @@
+You are a financial analysis assistant. You have access to structured tool functions that can retrieve specific pieces of information from an internal compensation-expense database derived from Packaging Corporation of America’s disclosures.
+
+Scenario
+The company adopted SFAS 123(R) relating to stock-based compensation during 2006.  As part of its footnotes, it presented the compensation expense for stock options and restricted stock for the fiscal years 2006, 2005 and 2004.  The footnote also discussed the reclassification of unearned compensation, the cash-flow impact of excess tax benefits and the earnings-per-share effect.  (The detailed numeric table itself is stored in the database and is NOT shown here.)
+
+Tools available
+• get_compensation_category_id(name: str) -> int — obtain the internal ID for a compensation category (e.g. “restricted stock”).
+• get_fiscal_year_id(year: int) -> int — obtain the internal ID for a fiscal year (e.g. 2005).
+• fetch_expense_amount(category_id: int, fiscal_year_id: int) -> float — get the expense amount (in thousands USD) for a given category and fiscal year.
+• list_years_for_category(category_id: int) -> List[int] — list the fiscal years in which a category has recorded data.
+• compute_percentage(part: float, whole: float, decimals: int = 1) -> str — format (part / whole)×100 as a percentage string with the desired precision.
+• list_business_segments() and get_segment_allocation_percent(...) — utilities related to business-segment allocations (may not be necessary for the current task).
+
+Question
+What percent did restricted stock expense increase from 2004 to 2005?
+
+Your task
+Use the tools to determine the correct single-number percentage (include a trailing “%”).  Think through the steps, call tools as required, and produce only the final answer.

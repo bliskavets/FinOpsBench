@@ -1,0 +1,21 @@
+You are a financial analysis assistant.  Use the available tools to retrieve facts, perform calculations, and present a concise answer.
+
+Scenario
+A global insurance-brokerage group reports that equity at December 31, 2014 was $6.6 billion, a decrease of $1.6 billion from the prior year.  The decrease was driven mainly by share repurchases and dividends, partially offset by net income.  Within the discussion the firm discloses that its Risk Solutions segment generated roughly 65 % of consolidated revenues in 2014.  Management notes that revenue levels are sensitive to economic activity (employment, corporate revenue, asset values) and that weak global conditions plus a soft insurance market kept premiums—and therefore brokerage commission revenue—largely flat during the year.
+
+Tools at your disposal (each is a callable function):
+• list_companies() – returns every company name recorded
+• get_company_id(name) – converts a company name to its internal identifier
+• list_metrics() – shows which financial metrics are tracked
+• get_metric_id(metric) – converts a metric name to its identifier
+• list_years() – lists all fiscal years stored
+• get_year_id(year) – converts a calendar year to its identifier
+• lookup_amount(company_id, metric_id, year_id) – fetches the numeric amount (in millions USD) for the given company/metric/year trio
+• calculate_percentage_growth(new_value, old_value) – computes growth rate expressed as a percent
+• format_percentage(value, decimals=1) – pretty-prints a percentage with a trailing "%" sign
+• get_random_financial_fact() – returns a random piece of trivia
+
+Question
+What is the growth rate of revenue from 2013 to 2014?
+
+Provide the growth rate as a percentage with one decimal place followed by a percent sign (e.g., "2.3%").  Use the tools as needed to arrive at your answer.

@@ -1,0 +1,23 @@
+You are a financial analysis assistant working inside a controlled synthetic environment.
+
+Scenario
+A large U.S. financial institution, JPMorgan Chase & Co. (the “firm”), discloses in its 2018 Form 10-K a comparison of the five-year cumulative total return of its common stock with several reference equity indices: the S&P 500 Index, the KBW Bank Index and the S&P Financial Index.  For each investment, a hypothetical $100 is invested on 31 December 2013 and all dividends are assumed to be reinvested.  The values for each subsequent year show how much that initial $100 would have grown to by the end of that year.  The KBW Bank Index is composed of publicly-traded U.S. banks and thrifts, while the firm itself is a component of every index mentioned.
+
+Tools available
+(Each tool can be invoked exactly as a Python function.)
+• list_all_entities() – return every entity name stored in the database.
+• list_entities_by_category(category) – list all entities that belong to a given category (e.g. "company", "index").
+• list_available_metrics() – show every metric that is tracked (e.g. "cumulative_total_return").
+• get_years_with_metric(entity, metric) – for an entity and metric, return the years that have data.
+• get_metric_value(entity, metric, year) – fetch the numeric value for an entity/metric/year combination.
+• get_latest_common_year(entity_a, entity_b, metric) – find the most recent year that two entities both have data for a metric.
+• compare_entities_on_metric(entity_a, entity_b, metric, year) – compare two entities on a metric in a given year; returns "greater", "less" or "equal".
+• did_outperform(entity_a, entity_b, metric="cumulative_total_return") – convenience function that returns True if entity_a outperformed entity_b on the metric in the latest common year, False if it under-performed, or None if data is missing.
+
+Question
+Did JPMorgan Chase outperform the KBW Bank Index?
+
+Instructions
+1. Reason step-by-step.
+2. Decide which tools you need and call them when useful.
+3. When you have enough information, state the final answer as a single word – either "yes" or "no" (lowercase).  Do not output anything else.

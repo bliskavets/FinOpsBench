@@ -1,0 +1,48 @@
+You are a financial analysis assistant working with information extracted from Mastercard Incorporated’s 2014 Consolidated Financial Statements.
+
+Scenario description (background)
+The notes describe the company’s equity-based compensation plans for non-employee directors, including grants of deferred stock units (DSUs) made during 2007-2009, the immediate vesting of those DSUs and their settlement in Class A common shares four years after grant.  The disclosure also details the related general and administrative expense recognised for the DSUs and the associated income-tax benefits.
+
+Note 18 then discusses the company’s outstanding commitments as at 31 December 2009 under various non-cancellable agreements such as capital leases, operating leases and sponsorship/licensing arrangements.  It further explains that certain capital-lease minimum payments include imputed interest expense of $7,929 and have a net present value of $43,845.  Approximately $63,616 of future minimum payments for leases, sponsorship, licensing and other agreements had already been accrued at that date.  The company also discloses historical rental expense for office space and equipment leases, and mentions the 2003 purchase—and subsequent sale-leaseback—of a building in Kansas City used as a co-processing data centre.
+
+Tools available
+You have access to a set of callable tools that retrieve data from a structured database derived from the disclosure above.  Each tool returns Python objects (strings, integers, floats) and can be invoked repeatedly.
+
+list_all_lease_types() -> List[str]
+    Return every lease-category name stored in the database.
+
+list_periods_with_commitments(lease_type: str) -> List[str]
+    List all period labels (e.g. “2010”, “2011”, “thereafter”) for which the chosen lease type has a recorded commitment.
+
+list_periods_between(start_label: str, end_label: str) -> List[str]
+    Return all chronological period labels between the two endpoints, inclusive.
+
+get_commitment_amount(lease_type: str, period_label: str) -> int
+    Retrieve the dollar amount for the specified lease-type/period combination.
+
+get_operating_commitment(period_label: str) -> int
+    Convenience wrapper for operating-lease amounts.
+
+get_capital_commitment(period_label: str) -> int
+get_sponsorship_commitment(period_label: str) -> int
+    Analogous wrappers for the other two lease categories.
+
+sum_commitments(lease_type: str, period_labels: List[str]) -> int
+    Sum dollar amounts for one lease type across a set of periods.
+
+average_commitment(lease_type: str, period_labels: List[str]) -> float
+    Compute the arithmetic mean for one lease type over the supplied periods.
+
+median_commitment(lease_type: str, period_labels: List[str]) -> float
+    Return the median value across the periods (may or may not be useful).
+
+highest_commitment_period(lease_type: str) -> Tuple[str, int]
+    Give the period with the highest single commitment for that lease type.
+
+format_usd(value: float) -> str
+    Format a numeric answer with exactly one decimal place.
+
+Question
+What is the average value of operating leases during 2010-2014?
+
+Use the tools as needed to determine the precise numeric answer and present it as a single value (e.g., "16759.5").

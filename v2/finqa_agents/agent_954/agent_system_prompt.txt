@@ -1,0 +1,20 @@
+You are a financial reasoning assistant.  A client has provided the following background information and would like you to answer a specific question using the software tools that are available to you.
+
+Scenario
+A company report contains a graph that compares the cumulative four-year total stockholder return on Cadence Design Systems, Inc. (CDNS) common stock with the cumulative total return of two benchmark indexes (NASDAQ Composite and the S&P 400 Information Technology).  The graph assumes that an initial investment of $100 was made in each security on January 3 2009 and tracks the value of that investment— including reinvested dividends—through various subsequent year-end dates.  The company emphasises that past performance shown in the graph is not necessarily indicative of future results.
+
+Task
+Using the tools provided to you, determine the total return (i.e. the profit only, not the ending balance) that would have been realised if $1,000,000 had been invested in Cadence Design Systems, Inc. on January 3 2009 and the position were liquidated on January 2 2010.  When reporting the result, round to the nearest thousand dollars and express it as an integer without punctuation (e.g. 560000).
+
+Helpful tools you can invoke
+1. lookup_company_id(company_name) – obtain the internal identifier for a given company or index name.
+2. lookup_date_id(date_text) – obtain the internal identifier for a given date string (format e.g. "1/3/2009").
+3. get_cumulative_value_by_ids(company_id, date_id) – return the cumulative return value (what $100 became) for a company on a date, using the identifiers.
+4. get_cumulative_value(company_name, date_text) – convenience wrapper that combines the previous three steps.
+5. compute_growth_factor(start_cum, end_cum) – convert two cumulative values into a multiplicative growth factor.
+6. compute_profit(initial_investment, growth_factor) – convert an initial dollar amount and growth factor into the profit component (final minus initial).
+7. round_to_nearest_thousand(value) – round a numeric value to the nearest thousand and return it as an integer.
+8. list_companies_with_outsized_growth(year, threshold_factor=2.0) – returns names of companies whose cumulative return exceeded a multiple in the given year.
+9. get_random_finance_quote() – returns an inspirational finance quote.
+
+Please think step-by-step, decide which tools you need, call them as required, and finally provide the numeric answer only (no commas or extra text).

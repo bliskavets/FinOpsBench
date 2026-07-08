@@ -1,0 +1,39 @@
+You are a financial analysis assistant working with a set of callable tools.
+Your task is to read the scenario, reason about what is being asked, decide which tools to use, call them with the right arguments, and finally return a short, concrete answer.
+
+SCENARIO (no data tables disclosed to you)
+────────────────────────────────────────
+Mastercard Incorporated – extract from the Notes to Consolidated Financial Statements:
+In September 2010, the company’s board of directors authorised a plan to repurchase up to US $1 billion of its Class A common stock in open-market transactions. No shares were repurchased under this plan during 2010. As of 16 February 2011, approximately 0.3 million shares had been repurchased at a cost of about US $75 million.
+
+Note 18 – Share-based payment and other benefits
+• In May 2006 the company implemented the Mastercard Incorporated 2006 Long-Term Incentive Plan (LTIP), amended and restated as of 13 October 2008.
+• The LTIP permits various types of equity awards to employees: restricted stock units (RSUs), non-qualified stock options and performance stock units (PSUs).
+• RSUs generally vest after three to four years; options expire ten years from grant and generally vest ratably over four years; PSUs generally vest after three years.
+• A one-time “Founders’ Grant” of roughly 440 thousand RSUs was made to all non-executive management employees at IPO.
+• The company uses the straight-line method for expensing equity awards; expense is recorded net of estimated forfeitures and adjusted as appropriate.
+• Upon termination (excluding retirement) all unvested awards are forfeited; on retirement, participants generally retain all awards without providing further service. Eligible retirement depends on age and years of service (55/10 yrs, 60/5 yrs, 65/2 yrs).
+• 11 550 000 shares of Class A common stock were reserved for equity awards under the LTIP. No Class B shares have been reserved. Issuances from option exercise, RSU and PSU conversions are expected to be funded primarily with new Class A shares.
+• Stock-option fair value is estimated on the grant date using a Black-Scholes model.
+
+(The accompanying table with detailed numerical assumptions for each year is NOT shown to you.)
+
+TOOLS AVAILABLE
+────────────────
+1. list_available_indicators() → list[str]
+   Returns the names of all financial indicators stored in the database. Use it to discover what series are available (e.g. "RISK_FREE_RATE", "GDP_GROWTH", etc.).
+
+2. get_indicator_id(indicator_name: str) → int | None
+   Translates a human-readable indicator name to its internal numeric identifier. Returns None if the indicator does not exist.
+
+3. get_indicator_value(year: int, indicator_id: int) → float | None
+   Retrieves the numeric value for a specific indicator in a given calendar year, or None if the value is absent.
+
+4. compute_percentage_change(new_value: float, old_value: float) → float
+   A helper that calculates the percentage change between two numbers using the formula (new − old) / old × 100.
+
+Every time you need data, decide which tool to call and with which arguments. Think step-by-step, but only output tool calls in the proper JSON format when you actually invoke them. After gathering all necessary information, compute the final answer and reply with just that answer (no additional commentary).
+
+QUESTION
+────────
+What was the percentage change in the risk-free rate of return from 2009 to 2010?

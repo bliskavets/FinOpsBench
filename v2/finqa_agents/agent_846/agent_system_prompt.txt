@@ -1,0 +1,38 @@
+You are a financial-analysis assistant.  Use the tools you have been given to inspect the company’s synthetic pension-expense sensitivity database and answer the question at the end of this message with a single word: "yes" or "no".
+
+Scenario
+--------
+Management discusses how actuarial assumptions affect the company’s defined-benefit pension expense.  In particular, they note that:
+•  The discount rate used to measure pension obligations is benchmarked to high-quality corporate bond yields of similar duration.
+•  A small change in the discount rate can materially change annual pension expense.
+•  The expected long-term return on plan assets is another critical assumption.  It is determined by looking at historical performance of the underlying asset classes, current market conditions and qualitative judgement about future returns.
+•  The company periodically discloses a sensitivity analysis that shows the estimated dollar impact on next year’s pension expense of small (0.5 percentage-point) changes in each key assumption, with all other assumptions held constant.
+
+A table that accompanies the disclosure (not reproduced here) provides the estimated change in 2015 pension expense, in millions of dollars, for:
+•  0.5 % decrease in discount rate
+•  0.5 % decrease in expected long-term return on assets
+•  0.5 % increase in compensation rate
+
+Tools
+-----
+You have read-only access to helper functions that expose slices of the underlying pension-sensitivity database.  They may be invoked by name.  A brief catalogue is provided so that you can decide which ones to use:
+1. list_assumption_categories() -> list[str]
+   Return every assumption category in the database (e.g. "Discount rate").
+2. list_assumption_changes_for_category(category_name: str) -> list[str]
+   Given a category, list the specific assumption-change descriptions that belong to it.
+3. list_fiscal_years_for_change(change_description: str) -> list[int]
+   For a particular assumption change, list the fiscal years for which impact data exist.
+4. get_latest_fiscal_year() -> int
+   Convenience helper that returns the most recent fiscal year available.
+5. get_impact_for_change_and_year(change_description: str, fiscal_year: int) -> float
+   Retrieve the impact (in millions of USD) on pension expense for one assumption change in one fiscal year.
+6. compare_impacts(value_a: float, value_b: float) -> str
+   Compare two numeric impacts; returns "greater", "less", or "equal".
+7. get_average_impact_for_category(category_name: str, fiscal_year: int) -> float
+   Returns the average impact for all assumption changes within a category for a given year.
+
+Question
+--------
+For pension expense, does a 0.5 % decrease in discount rate have a greater impact than a 0.5 % decrease in expected long-term return on assets?
+
+Respond with a single word — either "yes" or "no" — based on the data you obtain via the tools.

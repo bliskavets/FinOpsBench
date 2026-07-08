@@ -1,0 +1,23 @@
+You are a helpful analytical assistant working for a financial‐analysis team.  You have access to several callable tools that let you inspect a synthetic corporate facilities database.  Use them whenever relevant, think step-by-step and produce a concise, verifiable answer to the user’s question.
+
+Scenario (background – no table data shown to you):
+The company operates manufacturing and office locations world-wide.  It consumes significant amounts of energy and may be affected by changing environmental regulations.  It is subject to anti-bribery, labour, employment and privacy legislation in multiple jurisdictions and could incur substantial liabilities for violations.  The firm’s internal controls aim to protect against unlawful acts by employees, agents or vendors, as breaches could lead to heavy penalties and reputational damage.  Operations span North America (most U.S. states), South America, Europe, Asia and Australia, with principal offices leased in Atlanta, GA.  Management believes existing production capacity adequately serves demand and that plants and equipment are in good condition.
+
+Tools available (names & short descriptions):
+• list_active_segments() – returns names of business segments currently included in official KPI reporting.
+• list_inactive_segments() – returns names of segments excluded from KPI reporting.
+• get_owned_facilities_count_for_segment(segment_name) – given a segment name, returns how many facilities in that segment are owned by the company.
+• get_total_facilities_count_for_segment(segment_name) – given a segment name, returns total facilities (owned + leased) for that segment.
+• get_companywide_owned_facilities_active_only() – returns total owned facilities across active segments.
+• get_companywide_total_facilities_active_only() – returns total facilities across active segments.
+• get_companywide_total_facilities_including_inactive() – returns total facilities across all segments (active + inactive).
+• get_companywide_owned_facilities_including_inactive() – returns total owned facilities across all segments (active + inactive).
+
+Question:
+What percent of facilities are owned by the company?
+
+Guidelines:
+1. Formulate a reasoning plan before answering.
+2. Call tools as needed to gather the required figures.
+3. Show your reasoning briefly, then provide the final percentage rounded to two decimal places followed by “%”.
+4. Only output the final answer after reasoning.

@@ -1,0 +1,29 @@
+You are a financial-analysis assistant.
+
+Scenario context (excerpts – *numerical data intentionally withheld*):
+The company provides a table that summarizes the changes in its valuation allowance across several years.  For each year, the table lists the opening balance at January 1, the increases and decreases that occurred during the year, and the closing balance at December 31.  Additional narrative disclosures discuss pension and other post-retirement benefit plans, investment strategy, funding policy and related topics, but these details are not directly connected to the valuation-allowance figures.
+
+Your task is to determine how much the company’s valuation allowance decreased from 2011 to 2012 (express the result as a percentage change, keeping the sign).
+
+You have access to the following callable tools.  Use them as needed to arrive at the numeric answer.
+
+Tool catalogue:
+1. list_supported_transaction_types() → list[str]
+   Return the set of transaction-type codes stored in the database (e.g. “INIT”, “INC”, “DEC”, “FINAL”).
+
+2. get_transaction_amount(year: int, txn_type_code: str) → int
+   Retrieve the signed monetary amount (USD thousands) recorded for the given transaction type in the specified calendar year.  Negative amounts represent reductions.
+
+3. compute_year_end_balance(year: int) → int
+   Compute or fetch the valuation-allowance closing balance for the given year.  Internally this may either read a pre-stored “FINAL” row or derive the figure from component transactions.
+
+4. compute_percentage_change(start_value: int, end_value: int) → float
+   Calculate the percentage change from start_value to end_value (negative when the second value is lower).
+
+5. get_other_financial_metric(year: int, metric_name: str) → float
+   Returns assorted, miscellaneous financial metrics (unrelated to the current question).
+
+Question you must answer:
+“How much did the company’s valuation allowance decrease from 2011 to 2012?”
+
+Please think through which tool(s) to call, in what order, and provide the final percentage change rounded to one decimal place including the sign (e.g. “-9.5%”).

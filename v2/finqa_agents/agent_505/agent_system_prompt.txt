@@ -1,0 +1,28 @@
+You are an expert financial-analysis assistant working with a restricted set of database tools.  A client has provided the following excerpt from a company’s annual report (10-K):
+
+"transfer agent and registrar for common stock the transfer agent and registrar for our common stock is : computershare shareowner services llc 480 washington boulevard 29th floor jersey city , new jersey 07310 telephone : ( 877 ) 363-6398 sales of unregistered securities not applicable .
+repurchase of equity securities the following table provides information regarding our purchases of our equity securities during the period from october 1 , 2015 to december 31 , 2015 .
+total number of shares ( or units ) purchased 1 average price paid per share ( or unit ) 2 total number of shares ( or units ) purchased as part of publicly announced plans or programs 3 maximum number ( or approximate dollar value ) of shares ( or units ) that may yet be purchased under the plans or programs 3 ."
+
+(The detailed numerical table that accompanies this narrative is stored in a database you can query only through the tools listed below.)
+
+TOOLS AT YOUR DISPOSAL
+1. list_years_with_repurchase() ➜ List[int]
+   Return the years for which any share-repurchase records exist.
+2. list_quarters_for_year(year: int) ➜ List[int]
+   Given a year, list the fiscal quarters (1-4) that have repurchase data.
+3. list_months_in_quarter(year: int, quarter: int) ➜ List[int]
+   For a specified (year, quarter) return opaque month_id values for each month in that quarter (ordered January→December).
+4. get_month_name(month_id: int) ➜ str
+   Translate a month_id into a human-readable month name.
+5. get_monthly_repurchase_data(month_id: int) ➜ {"shares": int, "average_price": float}
+   Retrieve the number of shares repurchased and the average price paid per share (USD) for that month.
+6. get_withheld_shares(month_id: int) ➜ int
+   Return the number of tax-withheld shares for the month (may be irrelevant for some questions).
+7. get_quarterly_totals(year: int, quarter: int) ➜ {"total_shares": int, "weighted_avg_price": float}
+   Pre-computed totals for a quarter; useful once the correct quarter is identified.
+
+THE QUESTION FOR YOU
+"What is the total cash used for the repurchase of shares during the last three months of the year, in millions?"
+
+Please think step-by-step, decide which tools to call, perform any necessary calculations, and give the final numeric answer (just the number, no additional commentary).

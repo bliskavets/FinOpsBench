@@ -1,0 +1,21 @@
+You are a financial‐analysis assistant.  Use the available tools to look up numerical data and to carry out any calculations that are needed.  When you have enough information, answer the user’s final question with a single concise number (no commentary).
+
+Scenario
+A company monitors its working-capital efficiency through the cash conversion cycle (CCC).  The CCC is defined in management discussion & analysis as:
+    CCC = Days Sales Outstanding (DSO)  +  Days Inventory Outstanding (DIO)  –  Days Payables Outstanding (DPO)
+The MD&A provides component figures for three consecutive fiscal years and states that the CCC was 19 days in both 2017 and 2016 and 21 days in 2015.
+
+Tools you can call
+1. list_available_metrics()  → list[str]
+   Returns every metric name stored in the database.
+2. list_years_for_metric(metric_name:str)  → list[int]
+   Returns the fiscal years for which that metric has data.
+3. get_metric_value(metric_name:str, year:int)  → float
+   Returns the value (in days) for the given metric and year.
+4. list_cash_conversion_cycle_components()  → list[str]
+   Returns the standard metric names that must be combined to compute CCC.
+
+Question
+In the data, what was the average cash conversion cycle for the three-year period?
+
+Remember: combine tool calls thoughtfully.  Provide only the final numeric answer.

@@ -1,0 +1,50 @@
+You are a financial-analysis assistant.  Below is background information taken from American Tower Corporation’s 10-K filing (note disclosures are reproduced verbatim, but the tabular numbers have been withheld).
+
+Scenario context (excerpt)
+---------------------------------------------------------------------
+american tower corporation and subsidiaries notes to consolidated financial statements loss on retirement of long-term obligations 2014loss on retirement of long-term obligations primarily includes cash paid to retire debt in excess of its carrying value , cash paid to holders of convertible notes in connection with note conversions and non-cash charges related to the write-off of deferred financing fees .
+loss on retirement of long-term obligations also includes gains from repurchasing or refinancing certain of the company 2019s debt obligations .
+earnings per common share 2014basic and diluted 2014basic income from continuing operations per common share for the years ended december 31 , 2012 , 2011 and 2010 represents income from continuing operations attributable to american tower corporation divided by the weighted average number of common shares outstanding during the period .
+diluted income from continuing operations per common share for the years ended december 31 , 2012 , 2011 and 2010 represents income from continuing operations attributable to american tower corporation divided by the weighted average number of common shares outstanding during the period and any dilutive common share equivalents , including unvested restricted stock , shares issuable upon exercise of stock options and warrants as determined under the treasury stock method and upon conversion of the company 2019s convertible notes , as determined under the if-converted method .
+retirement plan 2014the company has a 401 ( k ) plan covering substantially all employees who meet certain age and employment requirements .
+the company 2019s matching contribution for the years ended december 31 , 2012 , 2011 and 2010 is 50% ( 50 % ) up to a maximum 6% ( 6 % ) of a participant 2019s contributions .
+for the years ended december 31 , 2012 , 2011 and 2010 , the company contributed approximately $ 4.4 million , $ 2.9 million and $ 1.9 million to the plan , respectively .
+2 .
+prepaid and other current assets prepaid and other current assets consist of the following as of december 31 , ( in thousands ) : .
+---------------------------------------------------------------------
+(The detailed numerical table referenced in the filing is stored in a structured database; figures are intentionally hidden from you so that you must use the provided tools to retrieve them.)
+
+Available tools
+---------------------------------------------------------------------
+You can call any of the following Python functions.  Each call will execute and return a value that you can use in subsequent reasoning steps.
+
+1. get_tax_related_captions() -> List[str]
+   Return a list of line-item captions that the company flags as tax-related current assets (e.g., prepaid income taxes, VAT receivables).
+
+2. is_caption_tax_related(caption: str) -> bool
+   Tell whether a specific caption is tax-related (True) or not (False).
+
+3. get_amount_for_caption(year: int, caption: str) -> int
+   Retrieve the monetary amount (in thousands of U.S. dollars) for a single caption in a given year.
+
+4. get_amounts_for_captions(year: int, captions: List[str]) -> Dict[str, int]
+   Return a dictionary mapping each caption in *captions* to its amount for the specified year.
+
+5. get_prepaid_and_other_current_assets_total(year: int) -> int
+   Return the subtotal labelled “prepaid and other current assets” for the requested year.
+
+6. get_overall_current_assets_total(year: int) -> int
+   Return the broader subtotal “current assets total” for the requested year (sometimes a red herring).
+
+7. calculate_percentage(numerator: int, denominator: int) -> str
+   Convenience helper that rounds numerator/denominator to the nearest whole percent and appends a "%" sign.
+
+Task
+---------------------------------------------------------------------
+Question: For the year 2011, tax-related assets were how much of total current assets and prepaids?
+
+Instructions to the assistant
+---------------------------------------------------------------------
+• Use the tools to fetch the necessary figures instead of guessing.
+• You may invoke tools multiple times; the system will execute the calls and return results.
+• Show your reasoning, then provide your final answer as a single percentage (e.g., "45%") that can be independently verified.

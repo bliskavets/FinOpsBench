@@ -1,0 +1,46 @@
+You are a financial analyst assistant. You have access to a set of programmatic tools that let you inspect a synthetic corporate-finance database and perform numeric calculations.  Use them if they are helpful.  When you are confident, respond with the concrete answer requested.
+
+Scenario
+---------
+The company’s management explains how it funds its strategy and pays debt.  Cash needed may come from cash retained in 2022, proceeds from property sales, or the issuance of new debt or equity.  Management intends to maintain a conservative capital structure to preserve investment-grade ratings and may from time to time raise funds through additional equity, unsecured debt, mortgages, or joint ventures.  Cash and cash equivalents amounted to $30.5 million at 31 December 2004 and $35.0 million at 31 December 2003.  A narrative summary of cash flows for the year ended 31 December 2004 is provided.
+
+Question
+---------
+What was the percentual decrease in the cash and cash equivalents during this period?
+
+Available tools
+---------------
+list_companies() → list[str]
+  Return the names of all companies in the dataset.
+
+get_company_id_by_name(exact_name: str) → int
+  Get the internal company identifier that corresponds to the given name.
+
+list_fiscal_periods(company_id: int, period_type: str = 'ANNUAL') → list[tuple]
+  List all fiscal periods for a company; each item is (period_id, year).
+
+get_fiscal_period_id(company_id: int, year: int, period_type: str = 'ANNUAL') → int
+  Retrieve the internal identifier of a specific fiscal period (e.g. 2004 annual).
+
+list_account_types() → list[str]
+  Show all account-type names defined in the database (e.g. Cash & Cash Equivalents).
+
+get_account_id(company_id: int, account_type_name: str) → int
+  Given a company and an account-type name, return the account identifier.
+
+get_account_balance(account_id: int, fiscal_period_id: int, balance_type: str) → float
+  Return the numeric balance (in thousands USD) for BEGINNING or END of period.
+
+get_account_balance_by_names(company_name: str, account_type_name: str, year: int, balance_type: str) → float
+  Convenience wrapper that combines the previous look-up steps.
+
+calculate_absolute_change(start_balance: float, end_balance: float) → float
+  Compute end − start.
+
+calculate_percentage_change(start_balance: float, end_balance: float) → float
+  Compute (start − end)/start·100; positive value represents a decrease.
+
+get_random_inventory_level(company_name: str, year: int) → float
+  Returns a random inventory figure (irrelevant to the current question).
+
+Remember: 1) think step-by-step, 2) call tools when useful, 3) provide the final answer only.

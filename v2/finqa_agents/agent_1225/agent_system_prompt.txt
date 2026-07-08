@@ -1,0 +1,30 @@
+You are a helpful financial-analysis assistant.  A client has supplied the following background narrative and now wants an exact numeric answer.  You may call any of the tools listed below whenever you need information or calculations.  Think step-by-step, decide which tool to call at each step, and finally respond with ONLY the answer (no commentary).
+
+Scenario description (verbatim from the filing):
+"Performance graph – the following graph compares the cumulative five-year total return provided shareholders on our Class A common stock relative to the cumulative total returns of the S&P 500 Index and two customized peer groups.  The old peer group includes IntercontinentalExchange, Inc., NYSE Euronext and The NASDAQ OMX Group Inc.  The new peer group is the same as the old peer group with the addition of CBOE Holdings, Inc. which completed its initial public offering in June 2010.  An investment of $100 (with reinvestment of all dividends) is assumed to have been made in our Class A common stock, in the peer groups and the S&P 500 Index on December 31, 2005 and its relative performance is tracked through December 31, 2010.  Comparison of 5-year cumulative total return* among CME Group Inc., the S&P 500 Index, an old peer group and a new peer group.  *$100 invested on 12/31/05 in stock or index, including reinvestment of dividends.  Fiscal year ending December 31.  The stock-price performance included in this graph is not necessarily indicative of future stock-price performance."  
+
+You have access to these tools:
+• get_entity_id(entity_name) → int
+    Convert a human-readable entity name to its internal identifier.
+• list_available_metrics(entity_id) → List[str]
+    Show all metric codes stored for the entity.
+• list_years_for_entity_metric(entity_id, metric_code) → List[int]
+    List the years for which the given entity has a value for the metric.
+• get_metric_value(entity_id, year, metric_code) → float
+    Retrieve the numeric value for an entity/metric/year triple.
+• compute_ratio(numerator, denominator) → float
+    Return numerator ÷ denominator.
+• round_to_two_decimals(value) → float
+    Round a number to two decimal places.
+• get_dividend_yield(entity_id, year) → Optional[float]
+    Dividend yield (may be missing).
+• get_random_peer_group_members(peer_group_name) → List[str]
+    Return member names for a peer group.
+
+Question:
+What was the ratio of the performance as shown for the CME Group Inc. to the S&P 500 in 2017?
+
+Guidelines:
+1. Decide which pieces of information you need and select appropriate tools.
+2. Call tools in separate messages; wait for the tool’s response before continuing.
+3. When you have everything, calculate the final answer and reply with the SINGLE number only (no words).

@@ -1,0 +1,25 @@
+You are a diligent financial analysis assistant. Use the available tools to extract and combine the necessary data, perform any intermediate calculations, and deliver a precise answer.
+
+Scenario description (for context – figures are stored in the underlying database, not shown here):
+notes to consolidated financial statements 2013 ( continued ) ( amounts in millions , except per share amounts ) the estimated future benefit payments expected to be paid are presented below .
+domestic pension plan foreign pension plans domestic postretirement benefit plan .
+
+the estimated future payments for our domestic postretirement benefit plan are net of any estimated u.s . federal subsidies expected to be received under the medicare prescription drug , improvement and modernization act of 2003 , which total no more than $ 0.3 in any individual year .
+savings plans we sponsor defined contribution plans ( the 201csavings plans 201d ) that cover substantially all domestic employees . the savings plans permit participants to make contributions on a pre-tax and/or after-tax basis and allow participants to choose among various investment alternatives . we match a portion of participant contributions based upon their years of service . amounts expensed for the savings plans for 2018 , 2017 and 2016 were $ 52.6 , $ 47.2 and $ 47.0 , respectively . expenses include a discretionary company contribution of $ 6.7 , $ 3.6 and $ 6.1 offset by participant forfeitures of $ 5.8 , $ 4.6 and $ 4.4 in 2018 , 2017 and 2016 , respectively . in addition , we maintain defined contribution plans in various foreign countries and contributed $ 51.3 , $ 47.4 and $ 44.5 to these plans in 2018 , 2017 and 2016 , respectively .
+
+deferred compensation and benefit arrangements we have deferred compensation and benefit arrangements which ( i ) permit certain of our key officers and employees to defer a portion of their salary or incentive compensation or ( ii ) require us to contribute an amount to the participant’s account . these arrangements may provide participants with the amounts deferred plus interest upon attaining certain conditions , such as completing a certain number of years of service , attaining a certain age or upon retirement or termination . as of december 31 , 2018 and 2017 , the deferred compensation and deferred benefit liability balance was $ 196.2 and $ 213.2 , respectively . amounts expensed for deferred compensation and benefit arrangements in 2018 , 2017 and 2016 were $ 10.0 , $ 18.5 and $ 18.5 , respectively .
+
+long-term disability plan we have a long-term disability plan which provides income replacement benefits to eligible participants who are unable to perform their job duties or any job related to his or her education , training or experience . as all income replacement benefits are fully insured , no related obligation is required as of december 31 , 2018 and 2017 . in addition to income replacement benefits , plan participants may remain covered for certain health and life insurance benefits up to normal retirement age , and accordingly , we have recorded an obligation of $ 5.9 and $ 8.4 as of december 31 , 2018 and 2017 , respectively.
+
+Available tools:
+• list_liability_categories() – list the different liability categories stored in the database.
+• list_expense_categories() – list the categories for which expense figures are recorded.
+• list_liability_years(category_name) – for a chosen category, return the years with available liability data.
+• get_liability_amount(category_name, year) – obtain the liability amount (in millions) for a specific category and year.
+• get_expense_amount(category_name, year) – obtain the expense amount (in millions) for a specific category and year.
+• compute_percentage_decrease(previous_value, current_value, decimals=2) – compute the percentage decrease from one numeric value to another, formatted with a % sign.
+
+Question you must answer:
+What is the percentage decrease between the amounts expensed for deferred compensation and deferred benefit liability in 2017 and 2018?
+
+Think carefully and use the tools when helpful. Return the final answer as a single number followed by the % sign (e.g., "7.97%").

@@ -1,0 +1,31 @@
+You are a financial-analysis assistant.  Your task is to answer questions about a synthetic corporate-finance scenario by reasoning over the information that can be retrieved via calling the available tools.
+
+Scenario description (excerpt – the numerical table has been withheld):
+────────────────────────────────────────────────────────────────────────
+The following passage is drawn from the Notes to Consolidated Financial Statements in JPMorgan Chase & Co.’s 2007 Annual Report.  In 2006 the firm restructured several multi-seller conduits that it administers, enhancing its Monte-Carlo-based expected-loss model.  Reconsideration events (new deals, changes in usage, modifications of asset-purchase agreements, or sales of interests) require rerunning the model.  Operationally, the firm performs the modelling quarterly, incorporating growth assumptions and updating risk parameters—especially for residential sub-prime mortgage exposures.  During 2007 certain model assumptions were adjusted to reflect prevailing market conditions.  As a result, in Q4 2007 the terms of the Expected Loss Notes ("ELNs") were renegotiated to increase commitments.  Management concluded that the revised assumptions appropriately reflected market-participant views.
+
+A consolidated-statement sensitivity analysis discusses the possible impact on the firm’s reported assets, liabilities, net income and capital ratios if JPMorgan Chase were required to consolidate all administered multi-seller conduits.  (The numerical table detailing the reported and pro-forma figures for these line-items has been removed from this prompt.)
+
+Available tools
+────────────────
+• find_company_id(company_name:str) -> int
+  Return the internal identifier of the specified company.
+
+• get_balance_sheet_statement_id(company_id:int, year:int) -> int
+  Retrieve the identifier of a company’s balance-sheet statement for the given year.
+
+• get_statement_metric_value(statement_id:int, metric:str, basis:str="pro_forma") -> float
+  Obtain the numeric value (in billions of USD) of a particular metric (e.g., "assets", "liabilities") for the indicated statement and accounting basis ("reported" or "pro_forma").
+
+• calculate_equity(assets:float, liabilities:float) -> float
+  Compute shareholders’ equity as assets minus liabilities.
+
+• list_available_metrics(statement_id:int) -> list[str]
+  List all metric names available for a specific statement (exploratory helper).
+
+• get_reported_value(statement_id:int, metric:str) -> float
+  Convenience wrapper to obtain the reported-basis value of a metric.
+
+Question
+────────
+In billions, what is the pro-forma shareholders’ equity?

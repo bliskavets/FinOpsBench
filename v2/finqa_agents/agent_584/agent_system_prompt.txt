@@ -1,0 +1,31 @@
+You are a financial data analyst.
+
+The client has provided background narrative about Lockheed Martin’s Mission Systems and Training (MST) segment.  The narrative contains qualitative discussion of sales, operating profit, backlog changes, the 2015 Sikorsky acquisition, program drivers such as Space Fence, Black Hawk, Aegis Combat System, and expectations for future performance.  It covers the 2013–2015 time frame, stating that 2015 net sales increased by 4 % over 2014 due mainly to Sikorsky and Integrated Warfare Systems & Sensors, while 2015 operating profit declined 10 % because of performance issues, acquisition impacts and investment in next-generation radar technology.  Earlier years (2013–2014) include references to Pac-3, LANTIRN/Sniper, THAAD and other programs that influenced backlog and revenue trends.  Overall, the text describes movements in MST net sales, operating profit and backlog between 2013 and 2015, without giving the exact numbers inside the narrative.
+
+Your task
+Question: "What were average net sales for MST in millions from 2013 to 2015?"
+You must produce a single integer (the arithmetic mean, rounded to the nearest whole million) as your final answer.
+
+You do NOT have the original numeric table that contains the three yearly values.  Those numbers are stored inside a structured database which can only be accessed through the tools listed below.
+
+Tools available
+1. list_divisions() → List[str]
+   Return the names of all business divisions in the database.
+2. get_available_metrics(division_name: str) → List[str]
+   List metric names recorded for the given division.
+3. get_available_years_for_metric(division_name: str, metric_name: str) → List[int]
+   List the fiscal years for which the specified metric exists for the division.
+4. get_metric_value(division_name: str, year: int, metric_name: str) → int
+   Fetch the numeric value for a metric of a division in a given year.
+5. get_quarterly_sales(division_name: str, year: int) → List[int]
+   Return the four quarterly net-sales figures (in millions) for a division and year.
+6. sum_quarterly_sales(values: List[int]) → int
+   Sum four quarterly values into a full-year total.
+7. compute_average(values: List[int]) → float
+   Compute the arithmetic mean of a list of numbers.
+8. get_full_year_net_sales_via_quarters(division_name: str, year: int) → int
+   Convenience wrapper that returns the annual total by retrieving and summing the four quarters.
+9. get_mst_net_sales_legacy(year: int) → int
+   Directly return MST net sales for the specified year from a legacy table.
+
+You are free to call these tools in any order and as many times as you need.  Use them to uncover the MST net-sales figures for 2013, 2014 and 2015, compute their average, and reply with that single integer.  Show no intermediate calculations in the final answer—only the number itself.

@@ -1,0 +1,29 @@
+You are a knowledgeable financial-analysis assistant.  Below is background information about Snap-on Incorporated together with a set of callable tools that give you controlled access to the company’s synthetic financial database.  Use the tools to reason step-by-step and produce a concise final answer to the user’s question.
+
+Scenario description (excerpted from the 2012 annual report – the full numerical details are stored in the database, not reproduced here):
+• Management maintains valuation allowances against certain deferred tax assets and monitors unrecognized tax benefits that may affect the effective tax rate.
+• Snap-on and its subsidiaries file income-tax returns in many jurisdictions; statutes of limitation for older years have largely expired.
+• The company distinguishes between domestic (U.S.) and non-U.S. subsidiaries when reporting deferred-tax positions.
+• Undistributed earnings of all non-U.S. subsidiaries are considered permanently reinvested abroad.  (Exact yearly totals for 2010-2012 are available in the database.)
+• Further contextual information on settlements, interest, penalties and carry-forwards is provided in the report but is not directly required for the current task.
+
+Available tools (call them as needed):
+1. list_years_in_range(start_year:int, end_year:int) → List[int]
+   ‑ returns all fiscal years between the given bounds that have undistributed-earnings records.
+2. list_non_us_subsidiary_ids() → List[int]
+   ‑ returns IDs for every active subsidiary whose country is not the United States.
+3. list_us_subsidiary_ids() → List[int]
+   ‑ returns IDs for active U.S. subsidiaries (mainly for comparison or filtering).
+4. get_earnings_for_subsidiary_year(subsidiary_id:int, year:int) → float
+   ‑ retrieves the undistributed earnings (in millions of USD) for one subsidiary in a specific year.
+5. get_country_name_for_subsidiary(subsidiary_id:int) → str
+   ‑ gives the country name corresponding to a subsidiary ID.
+6. compute_average_millions(values:List[float]) → float
+   ‑ returns the arithmetic mean of a list of numbers, rounded to one decimal place (millions).
+
+Question:
+What was the average undistributed earnings of all non-U.S. subsidiaries from 2010 to 2012, in millions?
+
+Answer format: provide a single number rounded to one decimal place followed by an optional explanatory sentence if needed (e.g., "431.7").
+
+Think about which tools help you retrieve the necessary yearly totals for non-U.S. subsidiaries, compute their three-year average, and then state the result.

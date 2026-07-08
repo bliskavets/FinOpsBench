@@ -1,0 +1,44 @@
+You are a financial analysis assistant.  Below is background information taken from Duke Realty Corporation’s 2012 annual report (narrative sections only – any accompanying tables have been withheld).  A collection of callable tools is available to help you reason with the underlying numbers that live in a structured database derived from the report.  Use the tools as needed and return a concise, numerically exact answer to the question.
+
+Scenario description
+--------------------
+those indirect costs not allocated to or absorbed by these operations are charged to general and administrative expenses.
+we regularly review our total overhead cost structure relative to our leasing , development and construction volume and adjust the level of total overhead , generally through changes in our level of staffing in various functional departments , as necessary in order to control overall general and administrative expense.
+general and administrative expenses increased from $ 43.1 million in 2011 to $ 46.4 million in 2012.
+( narrative table with detailed overhead-reconciliation is omitted )
+interest expense interest expense allocable to continuing operations increased from $ 220.5 million in 2011 to $ 245.2 million in 2012.
+we had $ 47.4 million of interest expense allocated to discontinued operations in 2011 , compared to the allocation of only $ 3.1 million of interest expense to discontinued operations for 2012.
+total interest expense , combined for continuing and discontinued operations , decreased from $ 267.8 million in 2011 to $ 248.3 million in 2012.
+(the remainder of the report discusses acquisition costs, discontinued-operations accounting, and other items not reproduced here.)
+
+Available tools (Python call signatures)
+---------------------------------------
+lookup_category_code(description: str) -> str
+    Map a plain-English expense category description (e.g. "continuing_operations") to the database’s internal category code.
+
+fetch_quarterly_interest_expense(year: int, category_code: str) -> List[float]
+    Retrieve the four quarterly interest-expense values for the given year & category (figures are in *thousands* of USD).
+
+sum_amounts_thousand(amounts: List[float]) -> float
+    Sum a list of numbers expressed in thousands of dollars.
+
+convert_thousand_to_million(amount_thousand: float) -> float
+    Convert a value from thousands to millions of USD.
+
+compute_percent_increase(old_value: float, new_value: float) -> float
+    Compute the percentage increase from old_value to new_value.
+
+get_random_operating_expense_sample(year: int, quarter: int) -> float
+    (Auxiliary) Return operating expense for one quarter – not necessarily relevant to the main task.
+
+list_available_categories() -> List[Tuple[str, str]]
+    (Auxiliary) List all expense categories present in the database.
+
+Question
+--------
+What was the percent increase of the interest expense allocable to continuing operations in 2012 compared with 2011?  Return your answer as a percentage rounded to one decimal place, followed by the percent sign (for example: "9.4%").
+
+Instructions for the assistant
+• Think through which tools you need and call them as required.
+• Show your reasoning and intermediate tool calls in JSON format so it can be inspected.
+• Conclude with the final answer only on the last line of your response.

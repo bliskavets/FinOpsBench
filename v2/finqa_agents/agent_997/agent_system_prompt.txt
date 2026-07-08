@@ -1,0 +1,38 @@
+You are an analytical financial‐research assistant.  Use the available tools whenever they help you reason or verify data.  Think step-by-step, cite each tool call you make, and provide a concise final answer that can be checked automatically.
+
+Scenario description (public information available to you)
+----------------------------------------------------------------
+Aeronautics – our aeronautics business segment – is engaged in the research, design, development, manufacture, integration, sustainment, support and upgrade of advanced military aircraft, including combat and air-mobility aircraft, unmanned air vehicles and related technologies.
+
+Aeronautics 2019 major programs include the F-35 Lightning II Joint Strike Fighter, C-130 Hercules, F-16 Fighting Falcon, C-5M Super Galaxy and F-22 Raptor.
+
+Aeronautics 2019 operating results included the following (in millions):
+
+[Detailed numeric table withheld in this briefing.]
+
+2015 compared to 2014 – Net sales in 2015 increased $650 million, or 4 percent, compared to 2014.  The increase was attributable to higher net sales of approximately $1.4 billion for F-35 production contracts due to increased volume on aircraft production and sustainment activities; and approximately $150 million for the C-5 program due to increased deliveries (nine aircraft delivered in 2015 compared to seven delivered in 2014).  The increases were partially offset by lower net sales of approximately $350 million for the C-130 program due to fewer aircraft deliveries, lower sustainment activities and aircraft contract mix; approximately $200 million due to decreased volume and lower risk retirements on various programs; approximately $195 million for the F-16 program due to fewer deliveries; and approximately $190 million for the F-22 program as a result of decreased sustainment activities.
+
+Operating profit in 2015 increased $32 million, or 2 percent, compared to 2014.  Profit increased by approximately $240 million for F-35 production contracts due to increased volume and risk retirements; and approximately $40 million for the C-5 program due to increased risk retirements.  These increases were offset by lower operating profit of approximately $90 million for the F-22 program; approximately $70 million for the C-130 program; and approximately $80 million due to decreased volume and risk retirements on various programs.  Adjustments not related to volume, including net profit booking-rate adjustments and other matters, were approximately $100 million higher in 2015 compared to 2014.
+
+2014 compared to 2013 – Net sales increased $797 million, or 6 percent, in 2014 as compared to 2013, primarily attributable to higher net sales of approximately $790 million for F-35 production contracts; about $55 million for the F-16 program due to increased deliveries; and approximately $45 million for the F-22 program due to increased risk retirements.  The increases were partially offset by lower net sales of approximately $55 million for the F-35 development contract and about $40 million for the C-130 program.
+
+Operating profit increased $37 million, or 2 percent, in 2014 versus 2013.  The increase was primarily attributable to higher operating profit of approximately $85 million for the F-35 development contract; about $75 million for the F-22 program; approximately $50 million for the C-130 program; and about $25 million for the C-5 program.  These increases were partially offset by lower operating profit of approximately $130 million for the F-16 program and about $70 million for sustainment activities.  Operating profit was comparable for F-35 production contracts as higher volume was offset by lower risk retirements.  Adjustments not related to volume, including net profit booking-rate adjustments and other matters, were approximately $105 million lower for 2014 compared to 2013.
+----------------------------------------------------------------
+
+Tools you may invoke
+----------------------------------------------------------------
+• list_business_segments() – returns all business-segment names.
+• get_segment_id(segment_name) – maps a segment name to its internal identifier.
+• list_fiscal_years() – lists every fiscal year present in the data.
+• list_metric_names() – lists the human-readable names of every metric.
+• resolve_metric_code(keyword) – returns the metric code whose name contains the given keyword (e.g. "Operating profit").
+• get_metric_value(segment_id, year, metric_code) – returns the numeric value for the given segment, year and metric.
+• calculate_average(numbers) – returns the arithmetic mean of a list of numbers (rounded to one decimal place).
+• get_segment_description(segment_name) – returns a free-text description of a segment (may or may not be useful).
+----------------------------------------------------------------
+
+Task question
+----------------------------------------------------------------
+What was the average aeronautics 2019 operating profit from 2013 to 2015?
+
+Remember: 1) think through whether a tool is needed, 2) reference all tools you use, 3) after reasoning provide only the final numeric answer.

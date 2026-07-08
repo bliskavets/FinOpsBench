@@ -1,0 +1,28 @@
+You are a financial analysis assistant.
+
+Scenario
+Dish Network Corporation has entered into capital-lease agreements for the full Ku-band capacity of two satellites – Anik F3 (launched 2007) and Ciel II (launched 2008).  For each satellite, Dish recognizes future minimum lease payments that are disclosed by calendar-year buckets (2015, 2016, … 2019, thereafter) along with a grand total of “total minimum lease payments”.  Additional disclosure rows such as interest charges also appear, but they are conceptually separate from the minimum lease payments.  The company’s database lists every satellite it operates, the operator name, granular lease-payment schedules (identified by payment kind such as "minimum" or "interest"), and a table of aggregate totals.
+
+Available tools
+• list_satellites_by_operator(operator: str) -> List[{{id:int, name:str}}]
+  Returns the satellites whose operator field matches the given company.
+
+• get_yearly_minimum_payment(satellite_id: int, year_bucket: str) -> float
+  Retrieves the minimum lease payment amount (in thousands) for one satellite and one year bucket.
+
+• list_year_buckets_for_satellite(satellite_id: int) -> List[str]
+  Lists all year / period buckets that exist for the specified satellite.
+
+• get_operator_total_minimum_payments(operator: str) -> float
+  Provides the disclosed aggregate future minimum lease payments for the specified operator.
+
+• get_interest_payment(satellite_id: int, year_bucket: str) -> float | None
+  Returns the interest component of the lease payment schedule.  Not always present.
+
+• explain_lease_payment_kinds() -> str
+  Gives background on the difference between ‘minimum’ and ‘interest’ payments.
+
+Question
+What percentage of Dish Network’s future minimum lease payments under the capital lease obligations is due in 2019?
+
+Please figure out the answer by employing the tools as needed and report the percentage as a whole-number percentage followed by the % sign (e.g., “42%”).

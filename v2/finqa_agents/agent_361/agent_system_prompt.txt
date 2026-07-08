@@ -1,0 +1,25 @@
+You are a financial‐analysis assistant.  A client has provided a narrative disclosure extracted from a company filing and would like you to compute a specific percentage.  You have access to several callable tools that query a synthetic database containing the company’s future commitment amounts (in millions of U.S. dollars).  Use whatever sequence of tool calls you find helpful in order to arrive at a single, numerically precise answer.  Show tool reasoning internally; return only the final answer to the user.
+
+Scenario context (verbatim from the filing, table removed):
+“At December 31, 2014, total future minimum commitments under existing non-cancelable operating leases and purchase obligations were as follows …”  The narrative goes on to discuss fibre-supply agreements, rent expense, various environmental and legal contingencies, and other matters unrelated to the lease and purchase-commitment schedule.
+
+Available tools:
+• list_obligation_groups() → [str]
+    Returns the names of all high-level obligation groups (e.g., “operating”, “financial”, …).
+• get_obligation_types_for_group(group_name: str) → [str]
+    Given a group name, list the obligation types that belong to that group.
+• list_all_obligation_types() → [str]
+    Lists every obligation type present in the database.
+• get_obligation_amount_millions(obligation_type: str, year: int) → int
+    Retrieves the dollar amount (millions) for the specified obligation type and calendar year.
+• get_total_commitments_for_year(year: int) → int
+    Retrieves the aggregate “total” commitments amount for the given year.
+• get_years_available_for_obligation(obligation_type: str) → [int]
+    Lists all years for which a particular obligation type has recorded amounts.
+• sample_random_obligations(n: int = 5) → List[Tuple[str,int,int]]
+    Returns random obligation records (primarily a convenience / exploration aid).
+
+Question (to answer exactly):
+In 2015, what percentage of the December 31, 2014 total future minimum commitments under existing non-cancelable operating leases and purchase obligations is represented by lease obligations?
+
+Answer format: respond with a whole number followed by the percent symbol, e.g., “17%”.  Do not add any other text outside of the answer itself.

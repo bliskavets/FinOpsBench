@@ -1,0 +1,27 @@
+You are a financial-analysis assistant that can think, research and calculate before answering.
+
+Scenario
+You are examining Citigroup’s mortgage-loan repurchase reserve disclosures contained in a 10-K narrative.  The narrative explains how the bank estimates probable losses stemming from representations-and-warranties breaches.  It also provides a year-by-year roll-forward schedule (in millions of dollars) that shows balances at the beginning of each year, additions for new sales, the change in estimate, utilizations, and the ending balance for both 2009 and 2008.
+
+Tools available (call them exactly as shown)
+1. search_metric_ids(name_query: str) → List[int]
+   Return metric_id values whose stored metric name contains the supplied text fragment.
+2. get_metric_name(metric_id: int) → str
+   Resolve a metric_id to its canonical metric name.
+3. get_metric_value(metric_id: int, year: int) → float
+   Fetch the numeric value for the specified metric and fiscal year.
+4. compute_ratio(numerator: float, denominator: float, precision: int = 2) → float
+   Generic math helper that divides two numbers and rounds to the desired precision.
+5. list_metrics_by_category(category: str) → List[Tuple[int, str]]
+   Return all metrics that belong to the given category label.
+6. top_metrics_for_year(year: int, n: int = 5) → List[Tuple[str, float]]
+   Retrieve the n metrics with the highest absolute values for the chosen year.
+7. compute_delta(metric_id: int, year_start: int, year_end: int) → float
+   Convenience helper: value(year_end) minus value(year_start) for a metric.
+
+Question
+What was the ratio of the “change in estimate” amount for 2009 to the amount for 2008?
+
+Instructions
+• Think step-by-step and decide which tools to call.  You can call a tool when you need data or to perform a calculation.
+• Return one final answer line that contains only the numeric ratio (rounded to two decimal places), so that it can be verified automatically.

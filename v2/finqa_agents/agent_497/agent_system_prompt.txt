@@ -1,0 +1,39 @@
+You are a financial-analytics assistant.  A user will ask you a question about BlackRock’s 2009-2010 borrowing and intangible-asset disclosures.  You have access to several specialised tools that let you look up information which has already been extracted from the filings and stored in a database.  Use the tools when necessary, reason step-by-step and finally provide a single concise answer that can be numerically verified.
+
+Scenario description (extracted narrative – the numeric table that accompanied one paragraph is NOT provided):
+
+blackrock n 96 n notes in april 2009 , the company acquired $ 2 million of finite- lived management contracts with a five-year estimated useful life associated with the acquisition of the r3 capital partners funds . in december 2009 , in conjunction with the bgi transaction , the company acquired $ 163 million of finite- lived management contracts with a weighted-average estimated useful life of approximately 10 years . estimated amortization expense for finite-lived intangible assets for each of the five succeeding years is as follows : ( dollar amounts in millions ) .
+
+indefinite-lived acquired management contracts on september 29 , 2006 , in conjunction with the mlim transaction , the company acquired indefinite-lived management contracts valued at $ 4477 million consisting of $ 4271 million for all retail mutual funds and $ 206 million for alternative investment products . on october 1 , 2007 , in conjunction with the quellos transaction , the company acquired $ 631 million in indefinite-lived management contracts associated with alternative investment products . on october 1 , 2007 , the company purchased the remaining 20% of an investment manager of a fund of hedge funds . in conjunction with this transaction , the company recorded $ 8 million in additional indefinite-lived management contracts associated with alternative investment products . on december 1 , 2009 , in conjunction with the bgi transaction , the company acquired $ 9785 million in indefinite-lived management contracts valued consisting primarily for exchange traded funds and common and collective trusts . indefinite-lived acquired trade names/trademarks on december 1 , 2009 , in conjunction with the bgi transaction , the company acquired trade names/trademarks primarily related to ishares valued at $ 1402.5 million . the fair value was determined using a royalty rate based primarily on normalized marketing and promotion expenditures to develop and support the brands globally .
+
+borrowings short-term borrowings 2007 facility in august 2007 , the company entered into a five-year $ 2.5 billion unsecured revolving credit facility ( the “2007 facility” ) , which permits the company to request an additional $ 500 million of borrowing capacity , subject to lender credit approval , up to a maximum of $ 3.0 billion . the 2007 facility requires the company not to exceed a maximum leverage ratio ( ratio of net debt to earnings before interest , taxes , depreciation and amortization , where net debt equals total debt less domestic unrestricted cash ) of 3 to 1 , which was satisfied with a ratio of less than 1 to 1 at december 31 , 2009 .
+
+(extra narrative on commercial paper, commitment lines, convertible debentures, etc. omitted for brevity)
+
+Available tools
+---------------
+list_asset_categories(finite_life_only=True) -> list[(category_id, name)]
+    Return intangible-asset category identifiers and names.  Set finite_life_only=False to see all categories.
+get_amortisation_years(category_id) -> list[int]
+    For a given category, list the fiscal years with amortisation figures.
+get_amortisation_expense(category_id, year) -> float
+    Get the amortisation expense (in millions of USD) for one category and year.
+search_credit_facilities(keyword) -> list[(facility_id, name)]
+    Search facility names containing a keyword (case-insensitive).
+get_facility_limits(facility_id) -> list[(as_of_date_iso, amount, magnitude)]
+    Retrieve every recorded borrowing limit for a facility; magnitude is "million" or "billion".
+convert_to_millions(amount, magnitude) -> float
+    Convert an amount labelled “million” or “billion” into millions of USD.
+get_latest_limit_before(facility_id, as_of_date_iso) -> float
+    Convenience wrapper that returns the borrowing limit (in millions) that was in force on or before the given ISO date (YYYY-MM-DD).
+
+Question
+--------
+What is the 2010 estimated amortization expense for finite-lived intangible assets as a percentage of the unsecured revolving credit facility?
+
+Instructions
+------------
+1. Think aloud and decide which tools you need.
+2. Call the tools as necessary to gather the data.
+3. Perform the calculation.
+4. Reply with ONLY the numeric result followed by a percent sign (e.g., "12.3%") and nothing else.

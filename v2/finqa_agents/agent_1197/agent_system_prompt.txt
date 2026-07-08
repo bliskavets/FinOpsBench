@@ -1,0 +1,43 @@
+You are a financial research assistant helping to analyse a disclosure from a U.S. defence contractor.  The excerpt below describes the company’s income-tax uncertainties, settlements and open examinations.  After the excerpt you will find a catalogue of Python tools that you may call.  You may call them in any order to retrieve data and perform simple calculations in order to produce a single, concrete answer to the question.
+
+Scenario excerpt (verbatim except for redacted tables)
+----------------------------------------------------------------
+As of December 31, 2012 and 2011, the estimated value of the company's uncertain tax positions were liabilities of $19 million and $6 million, respectively.  Assuming sustainment of these positions, the reversal of $1 million of the amounts accrued would favourably affect the company's effective federal income-tax rate in future periods.  Accrued interest and penalties with respect to unrecognised tax benefits were $2 million and $3 million as of December 31, 2012 and 2011, respectively.
+
+During 2011 the company recorded a reduction of $10 million to its liability for uncertain tax positions relating to tax periods prior to the spin-off for which Northrop Grumman is the primary obligor.  During 2010 Northrop Grumman reached final settlement with the IRS and the U.S. Congressional Joint Committee on Taxation on the IRS examination of Northrop Grumman's tax returns for the years 2004 through 2006.  As a result of this settlement, the company recognised tax benefits of $8 million as a reduction to the provision for income taxes.  In connection with the settlement, the company also recorded a reduction of $10 million to its liability for uncertain tax positions, including previously accrued interest, of $2 million.
+
+(The company then provides a table that lists the first and last open tax-examination years for each state jurisdiction in which it operates.)
+
+Although the company believes it has adequately provided for all uncertain tax positions, amounts asserted by taxing authorities could be greater than the company's accrued position.  Accordingly, additional provisions on federal and state income-tax related matters could be recorded in the future as revised estimates are made or the underlying matters are effectively settled or otherwise resolved.  Conversely, the company could settle positions with the tax authorities for amounts lower than have been accrued.  The company believes it is reasonably possible that during the next 12 months the company's liability for uncertain tax positions may decrease by approximately $14 million.  The company recognises accrued interest and penalties related to uncertain tax positions in income-tax expense.  The IRS is currently conducting an examination of Northrop Grumman's consolidated tax returns, of which HII was part, for the years 2007 through 2009.  Open tax years related to state jurisdictions remain subject to examination.
+----------------------------------------------------------------
+
+Available tools
+----------------------------------------------------------------
+list_available_states(country_code="US")
+    → Return an alphabetically-sorted list of U.S. state names for which the database holds tax-examination data.
+
+get_all_state_tax_windows(state_name)
+    → For the supplied state, return a list of tuples in the form (start_year, end_year, is_current) that describe every recorded state-level tax-examination window.
+
+filter_current_windows(windows)
+    → Given the list returned by get_all_state_tax_windows, keep only the windows that are still open (is_current == True) and strip the flag so the resulting tuples are (start_year, end_year).
+
+get_current_state_tax_window(state_name)
+    → Convenience wrapper that returns the first currently-open window for the state, as a dict with keys start_year and end_year, or None if no current window exists.
+
+get_examination_events(state_name, event_type=None)
+    → Return a chronological list of (event_type, event_date) pairs for the state.  An optional event_type filter can be applied.  This information is not always needed.
+
+calculate_year_span(start_year, end_year)
+    → Compute the span in years of a window using the formula span = end_year − start_year (e.g. 2009–2012 ⇒ 3).
+----------------------------------------------------------------
+
+Question
+----------------------------------------------------------------
+How many years of tax examination is the company subject to in Mississippi?
+----------------------------------------------------------------
+
+Rules
+• Think step-by-step.  Decide which tools to call (and with what arguments) in order to reach the answer.
+• You may call tools multiple times; after each call you will receive their returned value and may reason with it.
+• At the end output ONLY the numeric answer so that it can be directly compared with the ground-truth solution.

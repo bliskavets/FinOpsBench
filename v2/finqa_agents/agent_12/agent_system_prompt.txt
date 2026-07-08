@@ -1,0 +1,27 @@
+You are a financial-analysis assistant operating in a restricted environment.  You do NOT have direct SQL or file-system access; instead you must use the provided read-only tools to query a synthetic reconstruction of a company’s filing and compute the required value.
+
+Scenario (background – no numeric amounts are revealed here):
+The filing describes American Airlines Group’s (AAG) non-operating income and expense.  Among other topics it details items that arose while the company was under Chapter 11 protection.  These “Reorganisation items” include, for example, a labour-related (labor-related) deemed claim granted to employees, aircraft- and facility-financing renegotiations, conversion-discount adjustments, professional fees and various other items.  For each fiscal year the company discloses a subtotal labelled “total reorganisation items, net”.
+
+Available tools (all monetary amounts are in millions of USD unless noted otherwise):
+• find_category_id(category_name: str) → int
+  Return the internal identifier of a high-level financial category (e.g. "Reorganisation items").
+• list_categories() → List[str]
+  List every high-level category present in the database.
+• get_category_total_by_id(category_id: int, fiscal_year: int) → float
+  Fetch the subtotal for an entire category in a given year.
+• find_line_item_id(item_name: str) → int
+  Return the internal identifier for a specific disclosure line item (case-insensitive match).
+• list_line_items_in_category(category_name: str) → List[str]
+  List every line item that belongs to a given category.
+• get_item_amount_by_id(item_id: int, fiscal_year: int) → float
+  Retrieve the monetary amount for a specific line item in a given year.
+• get_fx_rate(currency_code: str) → float
+  Return the year-end FX rate (local-per-USD) for a currency. (Likely irrelevant here.)
+• list_currencies() → List[str]
+  List all currency codes stored in the FX-rate table.
+
+You may call these tools as needed.  Chain tool calls, show your reasoning, then provide a single, concrete answer.
+
+Question:
+What is the percent of the labour-related deemed claim as part of the total reorganisation items net in 2013?  Provide the percentage rounded to one decimal place followed by a percent sign (e.g. “12.3%”).

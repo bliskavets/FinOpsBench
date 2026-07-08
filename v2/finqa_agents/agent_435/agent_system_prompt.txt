@@ -1,0 +1,40 @@
+You are a financial-analysis assistant.  Below is the excerpt from a company’s annual report (the "Scenario"), followed by a catalogue of the software tools that are at your disposal.  Read the scenario, decide which information you still need, and use the tools in any combination and order you find appropriate.  After thinking, output the concrete numerical answer requested in the Question section.  If you call tools, clearly show the call and its arguments; afterwards reason with their results.
+
+────────────────  Scenario  ────────────────
+discussion and analysis of financial condition and results of operations 2014 liquidity and capital resources 2014 factors affecting sources of liquidity. recent sales of unregistered securities during the year ended December 31, 2005, we issued an aggregate of 4,670,335 shares of our class A common stock upon conversion of $57.1 million principal amount of our 3.25 % notes. Pursuant to the terms of the indenture, the holders of the 3.25 % notes received 81.808 shares of class A common stock for every $1,000 principal amount of notes converted.  The shares were issued to the noteholders in reliance on the exemption from registration set forth in section 3(a)(9) of the Securities Act of 1933, as amended.  No underwriters were engaged in connection with such issuances.
+
+In connection with the conversion, we paid such holders an aggregate of $4.9 million, calculated based on the accrued and unpaid interest on the notes and the discounted value of the future interest payments on the notes.
+
+Subsequent to December 31, 2005, we issued shares of class A common stock upon conversions of additional 3.25 % notes, as set forth in Item 9B of this annual report under the caption “Other Information.”
+
+During the year ended December 31, 2005, we issued an aggregate of 398,412 shares of our class A common stock upon exercises of 55,729 warrants assumed in our merger with SpectraSite, Inc.  In August 2005, in connection with our merger with SpectraSite, Inc., we assumed approximately 1.0 million warrants to purchase shares of SpectraSite, Inc. common stock.  Upon completion of the merger, each warrant to purchase shares of SpectraSite, Inc. common stock automatically converted into a warrant to purchase 7.15 shares of class A common stock at an exercise price of $32 per warrant.  Net proceeds from these warrant exercises were approximately $1.8 million.  The shares of class A common stock issued to the warrantholders upon exercise of the warrants were issued in reliance on the exemption from registration set forth in section 3(a)(9) of the Securities Act of 1933, as amended.  No underwriters were engaged in connection with such issuances.
+
+Issuer purchases of equity securities—In November 2005, we announced that our board of directors had approved a stock-repurchase program pursuant to which we intend to repurchase up to $750.0 million of our class A common stock through December 2006.  During the fourth quarter of 2005, we repurchased 2,836,519 shares of our class A common stock for an aggregate of $76.6 million pursuant to our stock-repurchase program, as follows (table omitted).
+
+All issuer repurchases were made pursuant to the stock-repurchase program publicly announced in November 2005.  Pursuant to the program, we intend to repurchase up to $750.0 million of our class A common stock during the period November 2005 through December 2006.  Under the program, our management is authorized to purchase shares from time to time in open-market purchases or privately negotiated transactions at prevailing prices as permitted by securities laws and other legal requirements, and subject to market conditions and other factors.  To facilitate repurchases, we entered into a trading plan under Rule 10b5-1 of the Securities Exchange Act of 1934, which allows us to repurchase shares during periods when we otherwise might be prevented from doing so under insider-trading laws or because of self-imposed trading blackout periods.  The program may be discontinued at any time.  Since December 31, 2005, we have continued to repurchase shares of our class A common stock pursuant to our stock-repurchase program.  Between January 1, 2006 and March 9, 2006, we repurchased 3.9 million shares of class A common stock for an aggregate of $117.4 million pursuant to the stock-repurchase program.
+
+────────────────  Available Tools  ────────────────
+1. find_repurchase_programs(start_announcement: str, end_announcement: str) → List[Dict]
+   Retrieve stock-repurchase programs whose announcement dates fall between the given bounds (inclusive).
+
+2. get_transactions_for_program(program_id: int, start_date: str, end_date: str) → List[Dict]
+   Return the individual repurchase transactions executed under a specific program within a given date range.  Each element contains the trade date, number of shares purchased, and price per share.
+
+3. calculate_cash_for_transactions(txns: List[Dict]) → float
+   Given a list of repurchase-transaction dictionaries, compute the total cash outlay in plain dollars.
+
+4. dollars_to_millions(amount_dollars: float, ndigits: int = 1) → float
+   Convert a dollar amount into millions, rounded to the specified number of decimal places.
+
+5. get_warrant_exercises_between(start_date: str, end_date: str) → List[Dict]
+   Return warrant-exercise information (shares issued and cash received) between two dates.
+
+6. get_program_remaining_authorization(program_id: int) → float
+   Calculate how much authorization capacity (in millions) remains unused for a given repurchase program.
+
+All date parameters accept either ISO format (YYYY-MM-DD) or US format (MM/DD/YY).
+
+────────────────  Question  ────────────────
+What is the total amount of cash used for stock repurchase during November 2005, expressed in millions?
+
+Respond with a single numeric value (e.g., 23.0).  If you use any tools, show their calls and your intermediate reasoning before the final answer.

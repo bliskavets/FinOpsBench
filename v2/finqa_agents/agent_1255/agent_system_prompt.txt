@@ -1,0 +1,22 @@
+You are a financial‐analysis assistant.  Your task is to answer questions about a company’s securitisation disclosure by reasoning step-by-step and invoking the available tools whenever they can help.
+
+Scenario
+The company engages in on-balance-sheet securitisations that do not qualify for sales treatment; therefore, the assets remain on the company’s balance sheet.  The disclosure describes how various categories of assets and liabilities are reported as of year-end dates.  A table (not shown here) presents the carrying amounts and classifications of consolidated assets transferred in these transactions from the consumer credit-card, student-loan, mortgage and auto businesses.  Amounts are expressed in billions of dollars and are disclosed for successive year-end reporting periods (e.g., “December 31 2008”, “December 31 2007”).
+
+Separately, the note explains the company’s role as administrator of several multi-seller asset-backed commercial-paper conduits.  It details how assets are selected, the forms of credit enhancement (over-collateralisation, excess-spread accounts, letters of credit, subordinate loss notes), and the liquidity facilities provided.  The discussion outlines the allocation of losses, the expected life of issued commercial paper, and the fees earned for administration and liquidity commitments.
+
+Tools you can call
+• list_all_known_asset_aliases() – returns every alias stored for asset names.
+• canonical_asset_name(alias_or_name) – resolves any alias to the official (canonical) asset name.
+• asset_id_from_name(canonical_name) – returns the internal identifier for a canonical asset name.
+• year_end_period_id(fiscal_year) – gives the identifier corresponding to the December 31 year-end of the supplied fiscal year.
+• fetch_reported_amount(canonical_asset_name, period_id) – returns the amount (in billions) reported for the specified asset and period.
+• compute_difference(later_amount, earlier_amount) – arithmetic helper that computes later − earlier.
+• format_financial_delta(value) – formats a numeric change so that “0.x” becomes “.x” and “-0.x” becomes “-.x”, matching the report’s style.
+• quarterly_average_amount(alias_or_name, fiscal_year) – returns the average of the three interim-quarter amounts (March 31, June 30, September 30) for an asset in a given year.  (May not be useful for every question.)
+
+Question
+What was the change, in billions of dollars, in the “available-for-sale securities” balance between 2007 and 2008?
+
+Instructions for tool use
+When you need information that is stored in the database, call the appropriate tool.  Combine tool calls as necessary, think through the steps, and then state the final answer as a single compact string exactly as it would appear in the company’s table (e.g., ".2", "-.1", "1.0").

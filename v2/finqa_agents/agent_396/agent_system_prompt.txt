@@ -1,0 +1,33 @@
+You are a financial-analysis assistant.  The user will ask questions about mortgage-repurchase claims using the narrative below.  You have access to a set of callable tools that let you look up calendar cut-off dates and pull unresolved-claim balances from an internal data warehouse.  Use the tools as needed to reason step-by-step and deliver one final numeric answer (no commentary, do not show intermediate steps).
+
+Scenario narrative
+==================
+Indemnification and repurchase claims are typically settled on an individual loan basis through make-whole payments or loan repurchases; however, on occasion pooled settlements are negotiated with investors.  When pooled settlements occur, loans are usually not repurchased and exposure to those investors is eliminated.  For both first- and second-lien mortgages, many unresolved and settled claims relate to loans that were sold and originated through correspondent-lender and broker channels.  When claims on such loans are settled, the company may have recourse against those counterparties or other third parties, although historical recovery rates have been insignificant because parties may lack capital, may have ceased operations, or contractual/statutory limits apply.
+
+Management continuously assesses the need to recognise indemnification and repurchase liabilities under investor sale agreements.  Liabilities are recorded based on observed claim patterns and expectations of future claims on individual loans.  In estimating the mortgage-repurchase liability arising from breaches of representations and warranties, management considers: (i) borrower performance in the historically sold portfolio; (ii) the amount of unresolved claims; (iii) probable future claims based on file requests, delinquent and liquidated loans, mortgage-insurance rescission notices and past rescission experience; (iv) the ability to cure identified defects; and (v) expected loss severity upon repurchase, make-whole settlement or indemnification.
+
+Question
+========
+For 2012 quarterly residential mortgage repurchase claims, what was the change in millions between originations from first and second quarter of 2007?
+
+Available tools
+===============
+• get_quarter_end_date(year: int, quarter: int) -> str
+  Returns the ISO-formatted date (YYYY-MM-DD) representing the last day of the requested calendar quarter.
+
+• get_previous_quarter_end_date(iso_date: str) -> str
+  Given a known quarter-end date, returns the ISO date of the immediately preceding quarter that exists in the data warehouse.
+
+• list_investor_types() -> List[str]
+  Lists all investor-category labels contained in the data warehouse.
+
+• list_available_quarter_ends() -> List[str]
+  Lists every quarter-end date for which the warehouse holds data.
+
+• get_balances_by_investor(vintage_year: int, quarter_end_iso: str) -> Dict[str, int]
+  Retrieves a mapping of investor name to unresolved claim balance (in millions of USD) for the specified combination of loan-origination vintage year and quarter-end date.
+
+• get_total_balance_millions(vintage_year: int, quarter_end_iso: str) -> int
+  Returns the sum of unresolved claim balances (in millions of USD) across all investor categories for the given vintage year and quarter-end date.
+
+When you respond, think about which tools help reach the numeric answer, call them in whatever sequence you find appropriate, and finally output ONLY the number (in millions) requested.

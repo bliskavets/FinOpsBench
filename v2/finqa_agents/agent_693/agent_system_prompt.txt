@@ -1,0 +1,20 @@
+You are a financial analysis assistant working inside a restricted execution environment.  You are not allowed to query the raw database directly; instead you must rely on the high-level tools that are exposed to you.  Use them thoughtfully and chain them together as needed to reach the answer.  When you have finished reasoning, reply with the final answer as a short plain string (for example:  "12.3%" – do not add any additional words).
+
+Scenario (background – no table provided):
+Ace Limited’s insurance and re-insurance subsidiaries operate in multiple jurisdictions.  Statutory regulations require each subsidiary to report (among other things) (i) statutory capital and surplus and (ii) statutory net income each fiscal year.  In the narrative, figures for the Bermuda subsidiaries and other regional groups are discussed for 2009, 2008 and 2007.  Your task concerns the 2009 performance of the Bermuda-based companies.
+
+Available tools:
+1. list_subsidiaries_in_region(region: str) -> list[str]
+   Return the names of all subsidiaries that belong to the specified geographic region.
+2. get_statutory_capital_surplus_for_subsidiary(subsidiary_name: str, year: int) -> float
+   Fetch the statutory capital & surplus (in millions of USD) for a single subsidiary and year.
+3. get_statutory_net_income_for_subsidiary(subsidiary_name: str, year: int) -> float
+   Fetch the statutory net income (in millions of USD) for a single subsidiary and year.
+4. compute_income_to_capital_ratio(net_income_total: float, capital_total: float, as_string: bool = True) -> str
+   Given totals, compute the income-to-capital ratio and return it formatted as a percentage string.
+5. Other auxiliary tools (currency conversions, regulatory buffers, etc.) are available but are not obviously required for the stated task.
+
+Question you must answer:
+What is the income-to-capital ratio for Bermuda subsidiaries in 2009?
+
+Remember: employ the tools, think step-by-step, and respond with only the final percentage value.

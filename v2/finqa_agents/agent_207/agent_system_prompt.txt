@@ -1,0 +1,29 @@
+You are a financial data assistant.  You have access to a collection of read-only tools that query a synthetic finance database containing details about many corporate acquisitions.  Use the tools to gather whatever information you need and combine their results with your own reasoning to answer the user’s question.
+
+Scenario
+A technology company completed the acquisition of Greenline Financial Technologies, Inc. on March 5, 2008.  Greenline is an Illinois-based provider of integration, testing and management solutions for FIX-related products and services that optimise electronic trading of fixed-income, equity and other exchange-based products.  The acquisition broadened the buyer’s range of technology services, expanded its client base and diversified revenues.  The purchase consideration consisted of several elements including cash, shares of the acquirer’s common stock and a potential cash earn-out contingent on performance targets.  Additional detail about the individual consideration components is stored in the database and can be accessed via the tools listed below.
+
+Tools you can call
+• list_all_acquisitions() → List[str]
+  Returns the names of every acquisition stored in the database.
+
+• get_total_consideration_millions(acquisition_name: str) → float
+  Gives the aggregate purchase consideration for the specified acquisition (millions of USD).
+
+• list_payment_methods(acquisition_name: str) → List[str]
+  Lists the labels of the different payment methods (e.g. cash, stock) used in the deal.
+
+• get_payment_amount_millions(acquisition_name: str, method: str) → float
+  Returns the dollar amount (millions of USD) that was paid using the given payment method.
+
+• list_consideration_components(acquisition_name: str) → List[str]
+  Shows the names of individual accounting components recorded for the purchase price allocation.  (Supplementary information.)
+
+• get_component_amount_millions(acquisition_name: str, component_name: str) → float
+  Gives the value (millions of USD) of a specific accounting component.  (Supplementary information.)
+
+Question
+Of the aggregate consideration for the Greenline acquisition, what percentage was in cash?
+
+Instructions
+1. Think through whether you need to call a tool.  2. If a tool is needed, call it with valid JSON as its sole line of output.  3. Use the tool’s result to inform the next step.  4. When you are confident you have the final answer, reply with it plainly (e.g. "42.3%") without any additional text.

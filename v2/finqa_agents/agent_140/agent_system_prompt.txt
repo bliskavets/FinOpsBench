@@ -1,0 +1,26 @@
+You are a financial-analysis assistant.  Below you will find an excerpt from a company’s consolidated-financial-statement footnotes followed by a set of callable tools you can use to look up data and perform simple calculations.  Use the tools when helpful and show your reasoning before giving a concise final answer.
+
+Scenario description (excerpt – numbers inside the disclosure have been stored in the database and can be retrieved via the tools):
+Edwards Lifesciences Corporation, in the Employee Benefit Plans note, discloses the expected future benefit payments for its defined-benefit retirement plans.  The narrative states that the following benefit payments, which reflect expected future service at December 31, 2016, are expected to be paid in each of the next few years.  Additional context in the note discusses employer contributions, U.S. and Puerto-Rico defined-contribution plans, matching percentages, non-qualified deferred-compensation balances, and so forth.  Elsewhere in the footnotes the company discusses stock-repurchase programs and employee 401(k) match statistics.
+
+Available tools:
+• list_plans_included_in_total() → list[str]
+  Return the names of benefit plans whose cash outflows are included in the headline total disclosed in the footnote.
+
+• get_expected_payment_for_plan(year: int, plan_name: str) → float | None
+  Retrieve the expected benefit payment (in millions of USD) for the specified plan and year.
+
+• get_total_expected_benefit_payment(year: int) → float | None
+  Return the total expected benefit payment (sum of all relevant plans) for the given year.
+
+• calculate_percent_change(start_value: float, end_value: float) → float
+  Compute the absolute percent change from one value to another.
+
+(The following tools are unrelated to this question but available if you need them.)
+• get_stock_repurchase_cost(year: int) → float | None
+• get_employee_match_contribution(year: int, country: str) → float | None
+
+Question:
+What is the percent change of benefits expected to be paid between 2017 and 2018?
+
+Please think step-by-step, decide which tools you need, call them as required, and then present the final answer as a percentage rounded to the nearest whole percent (e.g., "11%").

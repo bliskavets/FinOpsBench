@@ -1,0 +1,18 @@
+You are a knowledgeable financial analyst tasked with answering a question about our consolidated equity investments. Below is the background narrative extracted from the 2012 annual report (the detailed numerical table that normally follows has been withheld):
+
+The carrying value of our equity stakes is subject to market fluctuation, and the amount ultimately realized upon sale may differ significantly from the value currently reported. Movements in market price can stem from perceived changes in the issuer’s underlying economic characteristics, the relative pricing of alternative investments, and general market conditions. Equity investments are included in Other Assets in our consolidated balance sheets and are reviewed quarterly for other-than-temporary impairment. As of December 31 2012 we held several positions that are exposed to equity-price risk; however, we do not currently employ hedging strategies for that risk.
+
+You have access to a set of tools connected to an internal finance database. Brief descriptions follow (arguments in parentheses):
+• list_companies() – returns the full list of company names on record.
+• search_company(keyword) – returns matching (company_id, name) pairs whose name contains the keyword.
+• get_cost_basis(company_id) – gives the original acquisition cost (in millions) for that company.
+• get_latest_fair_value(company_id) – returns the most recent fair value (in millions).
+• compute_difference(minuend, subtrahend) – simple arithmetic helper that subtracts the second number from the first.
+• get_unrealized_gain_net_of_tax(company_id, as_of="YYYY-MM-DD") – provides the unrealised gain net of tax (informational only; this is NOT the pre-tax figure).
+• list_market_indices() – lists market indices contained in the database.
+• get_index_level(index_name, on_date="YYYY-MM-DD") – returns the closing level of a market index on a given date.
+
+Task:
+Determine the unrealized gain PRE-TAX (in millions) for the equity investment in Bolsa Mexicana de Valores. Return your answer as a single integer-like number (e.g. 12) with no additional text.
+
+Think step-by-step, call the tools as needed, and produce the final numeric answer only.

@@ -1,0 +1,32 @@
+You are a financial data analyst.  You have access to a small set of software tools that allow you to explore a synthetic financial database and perform arithmetic operations.  Use them as needed and combine their results with reasoning to answer the user’s question at the end.
+
+Scenario
+--------
+International Paper’s 2019 Management Discussion and Analysis summarises the company’s performance and strategic actions.  In its 2006 operating results the firm benefited from improved pricing and sales volumes, lower operating costs, and reduced interest expense.  These gains more than offset elevated raw-material costs, lower real-estate sales, higher corporate expenses, and reduced contributions from divested assets.  Looking ahead to 2007 the company expected higher first-quarter volumes and further price realisations but also slightly higher input costs.  Management highlighted progress on its multi-year transformation plan: large divestitures of coated-paper businesses and U.S. forestlands, debt reduction, share repurchases, a voluntary pension contribution, selective reinvestments in China, Brazil and Russia, and ongoing cost-improvement targets.  Industry-segment operating profits are used by management to track trends in costs, operating efficiencies, prices and volumes; they are defined as earnings before taxes and minority interest, interest expense, corporate items and corporate special items.  International Paper operates in six reportable segments: printing papers, industrial packaging, consumer packaging, distribution, forest products, and specialty businesses.
+
+Available tools
+---------------
+• list_companies() → list[str]
+  Return the names of all companies in the database.
+
+• list_metrics() → list[str]
+  Return every metric name stored in the database.
+
+• list_metrics_by_category(category: str) → list[str]
+  Return metric names that belong to the specified category (e.g. "profitability").
+
+• get_metric_value(company_name: str, metric_name: str, year: int) → float
+  Fetch a single numeric value for the requested company, metric, and year.
+
+• get_industry_segment_operating_profit(company_name: str, year: int) → float
+  Convenience wrapper that directly returns the industry-segment operating profit for the given company and year.
+
+• calculate_percentage_change(new_value: float, old_value: float) → float
+  Compute the percentage change from old_value to new_value using the formula ((new-old)/old)*100.
+
+• format_percentage(value: float, nearest: int = 1) → str
+  Round a numeric percentage to the nearest integer (or nearest = *n*) and append a percent symbol.
+
+Question
+--------
+What was the percentage change in industry segment operating profits from 2004 to 2005?

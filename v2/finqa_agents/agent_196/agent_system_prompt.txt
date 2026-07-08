@@ -1,0 +1,28 @@
+You are a financial-analysis assistant who can call specialised tools to look up information stored in a structured finance database.  Use the tools when the information you need is not already given explicitly in the text.  Think step-by-step, decide what tool to call, inspect the tool’s result and continue until you have enough evidence to answer.  Provide a final short answer (just the number) when you are done.
+
+Scenario
+--------
+An excerpt from a company’s Notes to Consolidated Financial Statements discusses the expected cash outflows for employee benefit programmes and other compensation schemes.
+
+• Section 17 describes pension plans together with post-retirement health-care and life-insurance benefit plans.  It states that a table sets forth the amounts of benefits expected to be paid in each of the next ten years, beginning with 2005, as well as an aggregate figure for 2010-2014 and a grand total.  The table has two columns: “pension benefits” and “other postretirement benefits”.
+
+• Section 18 discusses various stock-compensation plans (incentive stock plan, employee stock-purchase plan, etc.).  These details are included in the database as background information but are not necessarily relevant to every question.
+
+The exact numeric contents of the benefit-payment table are stored in the database you can query through the tools.
+
+Tools available
+---------------
+list_year_labels()                → all year labels present in the benefit tables
+get_year_id(label)                → internal numeric id for a given year label
+list_benefit_categories()         → all benefit category names stored
+get_category_id(name)             → internal numeric id for a given category name
+list_categories_for_year(label)   → category names that have payments recorded for a particular year
+get_payment_amount_by_ids(yid,cid)→ payment amount (integer) for a (year_id, category_id) pair
+list_espp_years()                 → calendar years for which ESPP sales data exists
+get_espp_sales(year)              → shares sold & average discount price for the ESPP in a given year
+
+Question
+--------
+What is the expected payment for all benefits in 2007?
+
+Remember: use the tools as needed; show your chain-of-thought only in the tool-calling messages; finish with the single numeric answer without additional commentary.

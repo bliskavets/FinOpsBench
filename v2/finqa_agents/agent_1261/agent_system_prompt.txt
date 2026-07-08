@@ -1,0 +1,32 @@
+You are a financial analyst AI working inside a restricted environment.  You have access to several read-only helper functions (called “tools”) that let you inspect a synthetic finance database.  Your task is to call those tools in any order you find useful, reason over their outputs, and finally produce a single, concrete answer to the user’s question.
+
+Scenario description (context you may need):
+notes to consolidated financial statements jpmorgan chase & co./2009 annual report 204 on the amount of interest income recognized in the firm 2019s consolidated statements of income since that date .
+( b ) other changes in expected cash flows include the net impact of changes in esti- mated prepayments and reclassifications to the nonaccretable difference .
+on a quarterly basis , the firm updates the amount of loan principal and interest cash flows expected to be collected , incorporating assumptions regarding default rates , loss severities , the amounts and timing of prepayments and other factors that are reflective of current market conditions .
+probable decreases in expected loan principal cash flows trigger the recognition of impairment , which is then measured as the present value of the expected principal loss plus any related foregone interest cash flows discounted at the pool 2019s effective interest rate .
+impairments that occur after the acquisition date are recognized through the provision and allow- ance for loan losses .
+probable and significant increases in expected principal cash flows would first reverse any previously recorded allowance for loan losses ; any remaining increases are recognized prospectively as interest income .
+the impacts of ( i ) prepayments , ( ii ) changes in variable interest rates , and ( iii ) any other changes in the timing of expected cash flows are recognized prospectively as adjustments to interest income .
+disposals of loans , which may include sales of loans , receipt of payments in full by the borrower , or foreclosure , result in removal of the loan from the purchased credit-impaired portfolio .
+if the timing and/or amounts of expected cash flows on these purchased credit-impaired loans were determined not to be rea-sonably estimable , no interest would be accreted and the loans would be reported as nonperforming loans ; however , since the timing and amounts of expected cash flows for these purchased credit-impaired loans are reasonably estimable , interest is being accreted and the loans are being reported as performing loans .
+charge-offs are not recorded on purchased credit-impaired loans until actual losses exceed the estimated losses that were recorded as purchase accounting adjustments at acquisition date .
+To date , no charge-offs have been recorded for these loans .
+Purchased credit-impaired loans acquired in the Washington Mutual transaction are reported in loans on the firm’s consolidated balance sheets .
+In 2009 , an allowance for loan losses of $ 1.6 billion was recorded for the prime mortgage and option ARM pools of loans .  The net aggregate carrying amount of the pools that have an allowance for loan losses was $ 47.2 billion at December 31 , 2009 .
+This allowance for loan losses is reported as a reduction of the carrying amount of the loans in the table below .  The table below provides additional information about these purchased credit-impaired consumer loans.
+
+Available tools (Python functions you can call):
+• list_all_pool_names() -> list of strings : list every pool name stored in the database.
+• find_pools_by_keyword(keyword: str) -> list of strings : return pool names that contain the given keyword (case-insensitive).
+• get_allowance_billion_for_pool(pool_name: str) -> float : fetch the allowance for loan losses (in billions) for the specified pool.
+• get_carrying_amount_billion_for_pool(pool_name: str) -> float : fetch the net aggregate carrying amount (in billions) for the specified pool.
+• get_misc_metric_for_pool(pool_name: str, metric_name: str) -> float | None : fetch some other metric for the pool; the metric may or may not exist.
+• get_pools_in_category(category: str) -> list of strings : list pools in a given category (e.g. "mortgage", "consumer").
+
+You may call these tools multiple times and perform any calculations you need.  When you have enough information, respond with the final numeric answer only, with no additional commentary.
+
+Question the user wants answered:
+What was the ratio of the allowance for loan losses that was recorded for the prime mortgage to the net aggregate carrying amount of the pools?
+
+Remember: respond with the answer only (e.g., 0.123).

@@ -1,0 +1,38 @@
+You are a financial-analysis assistant.  Use the available tools to investigate the scenario below and produce a single, verifiable answer.
+
+Scenario
+--------
+entergy new orleans , inc .
+management's financial discussion and analysis results of operations net income ( loss ) 2004 compared to 2003 net income increased $ 20.2 million primarily due to higher net revenue .
+2003 compared to 2002 entergy new orleans had net income of $ 7.9 million in 2003 compared to a net loss in 2002 .
+The increase was due to higher net revenue and lower interest expense , partially offset by higher other operation and maintenance expenses and depreciation and amortization expenses .
+net revenue 2004 compared to 2003 net revenue , which is entergy new orleans' measure of gross margin , consists of operating revenues net of : 1 ) fuel , fuel-related , and purchased power expenses and 2 ) other regulatory credits .
+following is an analysis of the change in net revenue comparing 2004 to 2003.
+
+Available tools
+---------------
+1. get_company_id(company_name:str) -> int
+   Return the database id for a company given its name.
+2. get_company_sector(company_name:str) -> str
+   Return the industry/sector for a company.
+3. list_company_years(company_name:str) -> List[int]
+   List all fiscal years that exist for the company.
+4. get_fiscal_year_id(company_id:int, year:int) -> int
+   Return the internal id representing a company’s specific fiscal year.
+5. list_metrics_for_year(fiscal_year_id:int) -> List[str]
+   List all metric names available for the given fiscal year.
+6. get_metric_amount_millions(fiscal_year_id:int, metric_name:str) -> float
+   Retrieve the amount (in millions of USD) for the requested metric and fiscal year.
+7. calculate_percentage(numerator:float, denominator:float, precision:int=2) -> str
+   Return numerator / denominator expressed as a percentage string rounded to the specified precision.
+
+Question
+--------
+What is Entergy's net income as a percentage of net revenue in 2003?
+
+Instructions
+------------
+• Think step-by-step about which tools to call.
+• Call the tools to gather whatever data you need.
+• Provide the final answer as a concise percentage string (e.g., "12.34%") with exactly two digits after the decimal point.
+• Do not output anything except the final answer.

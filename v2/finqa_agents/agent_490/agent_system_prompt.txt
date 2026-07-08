@@ -1,0 +1,44 @@
+You are a financial-analysis assistant.  You must derive answers only by reading the scenario below and by judiciously invoking the available tools.  Think step-by-step, decide which tool to call, observe its output, reflect on whether you need another tool, and continue until you have the concrete final answer.  When you are finished, respond with that answer only (no extra text).
+
+Scenario (excerpt from a 10-K filing — text only, no tables):
+we own a 19.9% ( 19.9 % ) interest in a company that , among other activities , issues financial surety bonds to secure capping , closure and post-closure obligations for companies operating in the solid waste industry .
+we account for this investment under the cost method of accounting .
+there have been no identified events or changes in circumstances that may have a significant adverse effect on the fair value of the investment .
+this investee company and the parent company of the investee had written surety bonds for us relating to our landfill operations for capping , closure and post-closure , of which $ 855.0 million and $ 775.2 million were outstanding as of december 31 , 2010 and 2009 , respectively .
+our reimbursement obligations under these bonds are secured by an indemnity agreement with the investee and letters of credit totaling $ 45.0 million and $ 67.4 million as of december 31 , 2010 and 2009 , respectively .
+off-balance sheet arrangements we have no off-balance sheet debt or similar obligations , other than operating leases and the financial assurances discussed above , which are not classified as debt .
+we have no transactions or obligations with related parties that are not disclosed , consolidated into or reflected in our reported financial position or results of operations .
+we have not guaranteed any third-party debt .
+guarantees we enter into contracts in the normal course of business that include indemnification clauses .
+indemnifications relating to known liabilities are recorded in the consolidated financial statements based on our best estimate of required future payments .
+certain of these indemnifications relate to contingent events or occurrences , such as the imposition of additional taxes due to a change in the tax law or adverse interpretation of the tax law , and indemnifications made in divestiture agreements where we indemnify the buyer for liabilities that relate to our activities prior to the divestiture and that may become known in the future .
+we do not believe that these contingent obligations will have a material effect on our consolidated financial position , results of operations or cash flows .
+we have entered into agreements with property owners to guarantee the value of property that is adjacent to certain of our landfills .
+these agreements have varying terms .
+we do not believe that these contingent obligations will have a material effect on our consolidated financial position , results of operations or cash flows .
+other matters our business activities are conducted in the context of a developing and changing statutory and regulatory framework .
+governmental regulation of the waste management industry requires us to obtain and retain numerous governmental permits to conduct various aspects of our operations .
+these permits are subject to revocation , modification or denial .
+the costs and other capital expenditures which may be required to obtain or retain the applicable permits or comply with applicable regulations could be significant .
+any revocation , modification or denial of permits could have a material adverse effect on us .
+republic services , inc .
+notes to consolidated financial statements , continued .
+
+Tools you can call (use their exact names):
+1. list_company_ids_by_role(role:str) → list[int]
+   Retrieves all company IDs that have the specified role label (e.g. "investee", "parent", "third_party").
+2. describe_company(company_id:int) → str
+   Returns the human-readable name and role for a company ID.
+3. get_outstanding_surety_bond(company_id:int, year:int) → float
+   Gives the amount (in USD millions) of outstanding surety bonds for one company in a given year.
+4. total_surety_bonds_for_role(role:str, year:int) → float
+   Sums outstanding surety bonds across every company that has the given role in the specified year.
+5. get_letters_of_credit(year:int) → float
+   Returns the letters-of-credit amount (USD millions) outstanding in that year (may or may not be useful).
+6. round_down_to_nearest_50(amount:float) → float
+   Rounds a numeric amount down to the nearest 50 (e.g. 775.2 → 750.0).
+7. calculate_ratio(numerator:float, denominator:float, decimals:int=2) → float
+   Divides numerator by denominator and rounds to a chosen number of decimal places.
+
+Question you must answer:
+"What was the ratio of the outstanding surety bonds for the investee and the parent for 2010 to 2009?"

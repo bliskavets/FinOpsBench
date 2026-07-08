@@ -1,0 +1,154 @@
+import sqlite3
+from pathlib import Path
+from typing import List, Tuple, Dict
+
+"""
+This module exposes high-level read-only helpers ("tools") that an agent can
+invoke to reason about the augmented synthetic_finance.db created by
+synthetic_db_generator_augmented.py.
+
+The raw SQL schema is intentionally *hidden* from the agent; only these helper
+functions constitute the public API surface.  All monetary amounts are stored
+and returned in **billions of US-dollars**.
+"""
+
+###############################################################################
+# Configuration & low-level helper (NOT exposed to the agent)                 #
+###############################################################################
+
+_DB_PATH = Path("synthetic_finance.db")
+
+
+def _run_query(sql: str, params: Tuple = ()) -> List[Tuple]:
+    """Execute a *read-only* query against the sqlite database and return rows."""
+    if not _DB_PATH.exists():
+        raise FileNotFoundError(
+            f"Expected database at '{_DB_PATH.absolute()}', but it does not exist. "
+            "Did you run the synthetic_db_generator_augmented.py script?"
+        )
+    conn = sqlite3.connect(str(_DB_PATH))
+    cur = conn.cursor()
+    cur.execute(sql, params)
+    rows = cur.fetchall()
+    conn.close()
+    return rows
+
+###############################################################################
+# Public tool surface                                                         #
+###############################################################################
+
+# --------------------------------------------------------------------------- #
+# 1. Discovery helpers                                                        #
+# --------------------------------------------------------------------------- #
+
+def list_metric_categories() -> List[str]:
+    """Return the *names* of all metric categories present in the database.
+
+    Example return value: ["securitization", "liquidity", "capital"]
+    """
+    rows = _run_query("SELECT category_name FROM metric_category ORDER BY category_name")
+    return [r[0] for r in rows]
+
+
+def get_metrics_by_category(category_name: str) -> List[str]:
+    """Given a *category name* (case-insensitive), return the metric names that
+    belong to that category – sorted alphabetically.
+    """
+    rows = _run_query(
+        """
+        SELECT m.metric_name
+        FROM metric m
+        JOIN metric_category c USING (category_id)
+        WHERE LOWER(c.category_name) = LOWER(?)
+        ORDER BY m.metric_name
+        """,
+        (category_name,),
+    )
+    return [r[0] for r in rows]
+
+
+# --------------------------------------------------------------------------- #
+# 2. Temporal helpers                                                         #
+# --------------------------------------------------------------------------- #
+
+def get_years_for_metric(metric_name: str) -> List[int]:
+    """Return the list of years for which *metric_name* has stored amounts."""
+    rows = _run_query(
+        """
+        SELECT y.year_value
+        FROM metric_amounts ma
+        JOIN metric m  USING (metric_id)
+        JOIN years  y  USING (year_id)
+        WHERE LOWER(m.metric_name) = LOWER(?)
+        ORDER BY y.year_value
+        """,
+        (metric_name,),
+    )
+    return [int(r[0]) for r in rows]
+
+
+# --------------------------------------------------------------------------- #
+# 3. Numeric retrieval                                                         #
+# --------------------------------------------------------------------------- #
+
+def fetch_metric_amount(metric_name: str, year: int) -> float:
+    """Return the numeric *amount (in billions)* for the given metric & year.
+
+    Raises ValueError if the (metric, year) pair is absent.
+    """
+    rows = _run_query(
+        """
+        SELECT ma.amount_bil
+        FROM metric_amounts ma
+        JOIN metric m  USING (metric_id)
+        JOIN years  y  USING (year_id)
+        WHERE LOWER(m.metric_name) = LOWER(?)
+          AND y.year_value = ?
+        """,
+        (metric_name, year),
+    )
+    if not rows:
+        raise ValueError(f"No amount found for metric '{metric_name}' in year {year}")
+    return float(rows[0][0])
+
+
+# --------------------------------------------------------------------------- #
+# 4. Supplementary (distractor) utilities                                      #
+# --------------------------------------------------------------------------- #
+
+def describe_metric(metric_name: str) -> str:
+    """Return a short textual description for *metric_name* if available.
+    This helper is *not required* for solving the main task – it solely increases
+    the tool surface and may mislead less disciplined agents.
+    """
+    custom: Dict[str, str] = {
+        "proceeds from new securitizations": (
+            "Cash raised by issuing new securitisation vehicles during the year."
+        ),
+        "proceeds from resecuritizations": (
+            "Cash generated by restructuring and re-packing existing asset pools."
+        ),
+    }
+    return custom.get(metric_name.lower(), "No detailed description available for this metric.")
+
+
+def get_quarterly_total(metric_name: str, year: int) -> float:
+    """Return the *sum* of all four quarters for a metric in a given year.
+    This accesses the `quarterly_summaries` table – entirely irrelevant for the
+    answer, yet perfectly valid for an agent to call.
+    """
+    rows = _run_query(
+        """
+        SELECT SUM(qs.amount_bil)
+        FROM quarterly_summaries qs
+        JOIN metric m USING (metric_id)
+        WHERE LOWER(m.metric_name) = LOWER(?) AND qs.year = ?
+        GROUP BY qs.year, m.metric_id
+        """,
+        (metric_name, year),
+    )
+    if not rows:
+        raise ValueError(
+            f"No quarterly data available for metric '{metric_name}' in year {year}"
+        )
+    return float(rows[0][0])

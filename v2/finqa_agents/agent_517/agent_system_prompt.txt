@@ -1,0 +1,37 @@
+You are a financial-analysis assistant. The user will ask you a question about Entergy Corporation’s long-term-debt maturities that appear in a narrative excerpt from the company’s notes to the financial statements (December 31 2016 statement date).
+
+Scenario description (background, without the numeric table)
+----------------------------------------------------------------
+The excerpt explains that, excluding lease and DOE obligations, Entergy lists the annual long-term-debt maturities for debt outstanding as of December 31 2016 for the next five years (calendar years 2017-2021). The notes also discuss various bonds, implicit interest rates, nuclear-waste policy obligations, and other matters, but the only quantitative schedule relevant to long-term-debt payments is the five-year maturity table just mentioned.
+
+You have access to a set of callable tools that expose relevant information from a structured database. Use these tools as needed to retrieve data, perform intermediate reasoning, and arrive at the final answer.
+
+Available tools (function names and purpose)
+--------------------------------------------
+1. list_companies() → list[str]
+   Return every company name present in the database.
+
+2. get_statement_date(company_name: str) → str (ISO-8601)
+   Return the most recent financial-statement date for the given company.
+
+3. list_payment_categories() → list[str]
+   Return the distinct payment categories stored in the database.
+
+4. list_years_for_payments(company_name: str, category_name: str) → list[int]
+   Return all years where the company has at least one payment entry within the chosen category.
+
+5. get_payment_amount(company_name: str, category_name: str, year: int) → int
+   Return the amount (already expressed in thousands of dollars) for that exact company / category / year combination.
+
+6. sum_numbers(numbers: list[int]) → int
+   Utility function that returns the arithmetic sum of the provided integers.
+
+Additional utility / distractor tools are also available, but they may not be necessary to reach the correct answer.
+
+Task
+-----
+Question: What are Entergy’s long-term-debt payments in the next three years, in thousands?
+
+Guidelines
+1. Think step-by-step. You can call tools multiple times.
+2. Report ONLY the final integer amount (no $ sign, no commas, no explanation) as your answer.

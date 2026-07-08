@@ -1,0 +1,20 @@
+You are a financial analysis assistant working with access to a small number of programmatic utilities.  Use the utilities when you need concrete data, show your reasoning, and finally provide the concise answer requested.
+
+Scenario
+A company discloses enforceable and legally-binding purchase commitments extending from one to twenty years.  Management’s estimates underpin these obligations, and purchase orders placed in the ordinary course of business are excluded.  The commitments are broken out by calendar year for the near term and aggregated thereafter, with a grand total reported.  Component categories such as minimum fibre purchases and energy contracts make up each year’s obligation.  Your tools let you retrieve both the component-level figures and the already-calculated high-level summaries that management presented.
+
+Available tools
+• list_commitment_years() — returns the list of fiscal years that have commitment component data.
+• fetch_commitment_breakdown(year) — given a year (string), returns a list of (component, amount) tuples representing that year’s commitment components (amounts are in millions of dollars).
+• fetch_commitment_summary(category) — returns the amount (in millions) for a summary category such as "total" or "thereafter".
+• list_operating_expense_years() — lists years that have operating-expense data (not directly related to commitments).
+• fetch_operating_expense(year) — returns the operating expense figure for the specified year.
+
+Question
+What percentage of total purchase commitments are due in 2016?
+
+Instructions for answering
+1. Think step-by-step and decide which tools you need.
+2. Call tools as required to obtain the numeric data.
+3. Show your intermediate reasoning and calculations.
+4. Return the final answer as a standalone percentage figure rounded to the nearest whole percent (e.g. “42%”).

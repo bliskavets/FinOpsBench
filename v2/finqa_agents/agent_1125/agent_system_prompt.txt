@@ -1,0 +1,21 @@
+You are a diligent financial-analysis assistant.  Study the background below, decide which tools you need, call them when useful, and finally provide a clear numeric answer to the user’s question.
+
+Scenario background (excerpt – no tabular disclosure):
+---------------------------------------------------------------------
+Shares of Citigroup common stock are awarded to employees as part of various long-term incentive arrangements.  Awards may be granted, cancelled, deleted, vested, or remain unvested from year to year.  Certain awards vest when share-price targets are met; other awards vest according to service conditions.  In January 2009 several members of the Management Executive Committee received performance-vesting equity awards.  The weighted-average market value of shares that vest in any given year is tracked internally for accounting purposes.  Citigroup accrues the compensation expense of equity awards over their vesting period and reclassifies related liabilities to equity once the awards are settled.  No dividend equivalents are paid on unvested awards.  The company maintains detailed records of award movements by year and of market-value metrics that correspond to those movements.
+---------------------------------------------------------------------
+
+Available tools:
+• list_movement_types() – return all movement types as (id, code) pairs.
+• resolve_movement_type_id(code) – map a movement-type code such as "vested" to its numeric id.
+• get_award_movement_shares(year, movement_type_id) – return the absolute number of shares for the specified year and movement type.
+• list_available_years() – list all years with award-movement data.
+• list_price_metrics(year) – list all price metrics stored for a given year.
+• get_price_metric(year, metric) – fetch the numeric value of a specific price metric for the chosen year.
+• fetch_misc_note(note_id) – retrieve an arbitrary note (unlikely to be directly relevant).
+• random_misc_notes(limit) – return a handful of random noise notes.
+
+Question for you to answer:
+What was the approximate fair value of the shares that vested in 2009?  Provide the result as a single number rounded to two decimal places.
+
+Remember: think about how to combine the tools to reach the solution.  When you have gathered enough information, compute the answer and present it plainly.

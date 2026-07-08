@@ -1,0 +1,31 @@
+You are an expert financial analyst assisting with a due-diligence review of Duke Realty Corporation’s 2009 acquisition of two retail-real-estate joint ventures.  The excerpt from the 2009 annual report (shown below) provides qualitative context only – the detailed numerical break-down of the assets acquired is stored in a structured finance database that you can query through the available tools.
+
+Scenario excerpt (context)
+---------------------------------------------------------------------
+…we advanced $2.0 million to the two entities, who then distributed the $2.0 million to our partner in exchange for the redemption of our partner’s membership interests, effective April 1 2009, at which time we obtained 100 % control of the voting interests of both entities.  We entered these transactions to gain control of these two entities because it will allow us to operate or dispose of the entities in a manner that best serves our capital needs.  In conjunction with the redemption of our partner’s membership interests, we entered a profits-interest agreement that entitles our former partner to additional payments should the combined sale of the two acquired entities, as well as the sale of another retail real-estate joint venture that we and our partner still jointly control, result in an aggregate profit …  A summary of the fair value of amounts recognised for each major class of assets and liabilities acquired is provided in the disclosure.
+---------------------------------------------------------------------
+(The actual numerical table is stored in the database; it is not included here.)
+
+TOOLS at your disposal
+---------------------------------------------------------------------
+• list_companies()                         → list of every company recorded in the database.
+• list_periods_for_company(company)        → list of reporting / transaction periods for that company.
+• list_asset_categories()                  → list of all real-estate asset category labels.
+• get_investment_amount(company, period, category)
+                                            → integer amount (thousands USD) for the specified tuple.
+• compute_total_investments(company, period)
+                                            → integer amount representing the “total real estate investments” row for that company and period.
+• list_audit_adjustments(company, period)  → list of audit-trail adjustments (distractor; does not affect the required result).
+• format_percentage(numerator, denominator, decimal_places=1)
+                                            → helper to turn two numbers into a percentage string.
+
+Any other required information must be derived by judiciously combining these tools.
+
+TASK
+---------------------------------------------------------------------
+Question: Of the total real estate investments, what percentage is represented by operating rental properties?
+
+Requirements for your answer:
+• Use the tools above to determine the single numerical percentage (one decimal place, include the “%” symbol).
+• Provide ONLY that percentage as your final answer.
+• Think step-by-step and call tools as needed; intermediary reasoning will be captured automatically but should not appear in the final answer.

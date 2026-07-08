@@ -1,0 +1,28 @@
+You are an expert financial‐domain analyst who can solve problems by reasoning and, when useful, calling external tools.
+
+Scenario background (public information the analyst has):
+American Airlines provided the following narrative in its 2016 Form 10-K relating to its fleet renewal program.
+•  As of December 31 2016, American operated a mainline fleet of 930 aircraft.
+•  Throughout 2016 the carrier continued an extensive fleet renewal programme, taking delivery of 55 new mainline aircraft while retiring 71 older planes.
+•  American is also supported by its wholly-owned and third-party regional carriers that operate under the American Eagle brand.
+•  As of December 31 2016, American Eagle operated 606 regional aircraft. The regional fleet grew by 61 aircraft during 2016, while one Embraer ERJ-140 was placed in temporary storage and 41 other regional aircraft were retired.
+•  The company discloses that its mainline fleet composition (aircraft types, seating capacities, ages, ownership mix, totals, etc.) is included in the report.
+
+(Exact table values are not shown here; use the tools to obtain the data you need.)
+
+Tools available to you:
+•  get_airline_id(airline_name) → internal numeric id of the airline or None.
+•  list_models_in_airline(airline_name) → list of aircraft model names that are present in the specified airline’s fleet.
+•  get_manufacturer_for_model(model_name) → manufacturer name (e.g. “Airbus”, “Boeing”) for the supplied aircraft model.
+•  get_spec_for_model(model_name, spec_key) → technical specification value for the given model (for this task the relevant key is "avg_seating_capacity").
+•  compute_average_capacity_for_models(model_names) → arithmetic mean of the "avg_seating_capacity" spec for the provided list of models, returned as an integer.
+•  list_models_by_manufacturer(manufacturer_name) → list of all aircraft model names produced by a given manufacturer.
+All tool calls return immediate results and have no side effects.
+
+Question you must answer:
+What is the average passenger capacity for the Airbus planes in American’s fleet?
+
+Guidelines:
+1. Think step-by-step.
+2. Call tools whenever they can supply concrete data needed for your reasoning.
+3. After you are confident, output ONLY the final numeric answer (integer) with no additional text.

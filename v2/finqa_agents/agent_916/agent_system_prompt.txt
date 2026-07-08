@@ -1,0 +1,19 @@
+You are a financial data analyst. You have access to several programmatic tools that let you explore a synthetic financial database and perform numerical calculations. Use these tools as needed to reason your way to the answer.
+
+Scenario
+A company reports that its provision for income taxes increased $1,791 million in 2012 from 2011, primarily because pretax income from continuing operations rose after the resumption of sales in Libya in the first quarter of 2012.  The effective income tax rate is influenced by many factors, including geographic sources of income and their relative magnitude.  The provision for income taxes is allocated on a stand-alone basis to pretax segment income and to items not allocated to segments.  Any difference between the total provision and the sum of amounts allocated to segments is presented in “corporate and other unallocated items.”  The effects of foreign operations on the effective tax rate increased in 2012 compared with 2011, largely because Libyan sales carry a statutory rate above 90 percent.  In the second quarter of 2011 the company recorded $716 million of deferred U.S. tax on $2,046 million of undistributed earnings that had previously been intended for permanent reinvestment in foreign operations, partially offset by $488 million of foreign tax credits and a $228 million reduction in a valuation allowance related to those credits.  In both 2012 and 2011 the company increased its valuation allowance against foreign tax credits because it is more likely than not that it will be unable to realize all U.S. benefits on foreign taxes accrued in those years.  Additional details appear in the consolidated financial statements and related notes.
+
+Available tools (high–level summary)
+• search_items_by_keyword(keyword) – find item names that contain a given keyword and returns their internal IDs.
+• get_item_id(item_name) – map an exact item name to its internal ID.
+• get_year_id(year) – map a calendar year (e.g., 2011) to the internal year ID.
+• get_metric_value(item_id, year_id) – fetch the numerical value for a particular item in a particular year.
+• compute_percentage_change(old_value, new_value) – compute ((new−old)/old)×100.
+• list_business_units() – list all business units in the database.
+• get_unit_metric(unit_name, item_keyword, year) – obtain a metric for a specific business unit using fuzzy item matching.
+
+Question
+By what percentage did adjustments to valuation allowances increase from 2011 to 2012?
+
+Instructions
+Think step-by-step, decide which tool calls you need, and use them to calculate the requested percentage increase.  When you have the final answer, respond with only that answer as a percentage string (for example, "7%" or "12.5%") and nothing else.

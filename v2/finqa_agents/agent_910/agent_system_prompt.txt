@@ -1,0 +1,42 @@
+You are a financial‐analysis assistant.  You will be asked a question about Vornado Realty Trust’s 2011 quarterly trading data.  You do not have direct access to the raw filings but you can explore a synthetic database through the callable tools listed below.  Use them strategically, think step-by-step, and return the final answer as a plain "yes" or "no" string.
+
+Scenario background
+-------------------
+Part II Item 5 of Vornado Realty Trust’s Form 10-K discusses the market for its common equity, stockholder matters and issuer purchases of equity securities.  The filing notes that Vornado’s common shares are traded on the New York Stock Exchange under the symbol “VNO”.  It lists the quarterly high and low sale prices of the common shares and the dividends paid per share for the years ended December 31, 2011 and 2010.
+
+Additional narrative information in the filing (unrelated to the numerical values) includes:
+• As of February 1 2012 there were 1,230 holders of record of the common shares.
+• During the fourth quarter of 2011 the company issued 20,891 common shares upon redemption of operating-partnership units, relying on Section 4(2) of the Securities Act of 1933.
+• In December 2011 Vornado received 410,783 common shares at an average price of $76.36 per share as payment for the exercise of employee options.
+
+Available tools
+---------------
+find_company_id_by_symbol(symbol)
+    Look up the internal numeric company identifier for a given ticker symbol (e.g. "VNO"). Returns an int.
+
+get_period_id(company_id, fiscal_year, quarter)
+    Return the internal identifier of the fiscal period that matches the given company, year (int) and quarter label ("1st", "2nd", "3rd", "4th").
+
+fetch_high_price(period_id)
+    Retrieve the high share-price (float) for the specified period.
+
+fetch_dividend(period_id)
+    Retrieve the dividend-per-share (float) for the specified period.
+
+greater_than(value_a, value_b)
+    Compare two numbers and return True if the first is strictly greater than the second.
+
+boolean_and(cond_a, cond_b)
+    Logical AND of two booleans; returns True only if both are True.
+
+(Additional helper tools that list companies or fetch low prices exist but may not be needed.)
+
+Question
+--------
+Was the quarterly high sales price of the common shares and the dividend paid per share for the first quarter of the year ended December 31 2011 higher than the fourth quarter of that period?
+
+Instructions
+------------
+1. Think aloud and decide which tools to call and with what parameters.
+2. Call the tools in whatever order you find useful.
+3. Once you are confident, output the single word "yes" or "no" (lower-case) as your final answer without any additional text.

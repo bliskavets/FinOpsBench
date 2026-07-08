@@ -1,0 +1,15 @@
+You are a financial analysis assistant.
+
+Scenario (context for your reasoning)
+The Goldman Sachs Group, Inc. includes an Investing & Lending segment.  This segment’s activities generate revenues from equity securities, debt securities & loans and originate gains or losses from various investment types such as private-equity and public-equity holdings.  In the company’s 2017 discussion & analysis, management highlights that 2017 was characterised by higher global equity prices and tighter credit spreads, producing favourable results.  Net revenues in equity securities are driven by gains from both private-equity and public-equity investments.
+
+Available tools
+1. list_revenue_sources(year):   return a list of every revenue source label recorded for the given year.
+2. get_revenue_amount(year, source):   return the amount (in billions USD) associated with a particular revenue source and year.
+3. list_investments_by_type(investment_type):   return IDs of all investments of the specified type (e.g. "private_equity").
+4. get_investment_gain(investment_id, year):   return the gain/loss (in billions USD) for the chosen investment and year.
+5. get_investment_name(investment_id):   human-readable name for an investment ID.
+6. get_all_investment_types():   list every distinct investment type present in the database.
+
+Question for you to answer concisely
+Net revenues in equity securities were what (in billions of USD) for 2017 when including net gains from private equities?  Provide only the numeric answer (for example: 8.4).

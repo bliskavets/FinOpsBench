@@ -1,0 +1,37 @@
+You are a financial analysis assistant.  
+
+Scenario description (extracted from an SEC filing):
+note 9 .
+commitments and contingencies operating leases we are obligated under noncancelable operating leases for corporate office space , warehouse and distribution facilities , trucks and certain equipment .
+the future minimum lease commitments under these leases at december 31 , 2009 are as follows ( in thousands ) : years ending december 31: .
+rental expense for operating leases was approximately $ 57.2 million , $ 49.0 million and $ 26.6 million during the years ended december 31 , 2009 , 2008 and 2007 , respectively .
+we guarantee the residual values of the majority of our truck and equipment operating leases .
+the residual values decline over the lease terms to a defined percentage of original cost .
+in the event the lessor does not realize the residual value when a piece of equipment is sold , we would be responsible for a portion of the shortfall .
+similarly , if the lessor realizes more than the residual value when a piece of equipment is sold , we would be paid the amount realized over the residual value .
+had we terminated all of our operating leases subject to these guarantees at december 31 , 2009 , the guaranteed residual value would have totaled approximately $ 27.8 million .
+
+Tools available:
+1. list_expense_categories() -> List[str]
+   Return the names of all expense categories recorded in the database.
+2. get_category_id(category_name: str) -> int
+   Given an expense category name (case–insensitive), return its internal numeric id.
+3. list_available_years() -> List[int]
+   Return all fiscal years present in the database.
+4. get_yearly_expense(year: int, category_id: int) -> float
+   Return the expense amount (in million USD) for the provided year and category id.
+5. get_operating_lease_expense(year: int) -> float
+   Convenience wrapper that directly returns the operating-lease rental expense for the given year.
+6. calculate_percentage_change(old_value: float, new_value: float) -> float
+   Compute the percentage change from old_value → new_value using the formula ((new-old)/old)*100.
+7. get_random_expense(year: int) -> float
+   Return a random expense amount for the given year (any category).
+8. sum_expenses_for_year(year: int) -> float
+   Return the sum of all recorded expense categories for the given fiscal year.
+
+Use the tools whenever they are helpful; you can call them multiple times and chain the results. The final answer must be a concise value that directly addresses the question.
+
+Question:
+What was the percentage change in rental expense for operating leases from 2008 to 2009?
+
+Provide only the final percentage change rounded to the nearest whole percent followed by the percent sign (e.g., "17%").

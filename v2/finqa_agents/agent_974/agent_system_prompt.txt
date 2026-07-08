@@ -1,0 +1,57 @@
+You are a diligent financial analysis assistant. A client has provided background information about their company’s risk disclosures and now needs your help answering a quantitative question.  You can reason step-by-step and you have access to a set of callable tools that expose the relevant data from the company’s internal data warehouse.  Use the tools to retrieve whatever facts you need, chain them together logically, and compute the required figure.
+
+Scenario (verbatim from the client):
+changes in the benchmark index component of the 10-year treasury yield .
+the company def signated these derivatives as cash flow hedges .
+on october 13 , 2015 , in conjunction with the pricing of the $ 4.5 billion senior notes , the companyr terminated these treasury lock contracts for a cash settlement payment of $ 16 million , which was recorded as a component of other comprehensive earnings and will be reclassified as an adjustment to interest expense over the ten years during which the related interest payments that were hedged will be recognized in income .
+foreign currency risk we are exposed to foreign currency risks that arise from normal business operations .
+these risks include the translation of local currency balances of foreign subsidiaries , transaction gains and losses associated with intercompany loans with foreign subsidiaries and transactions denominated in currencies other than a location's functional currency .
+we manage the exposure to these risks through a combination of normal operating activities and the use of foreign currency forward contracts .
+contracts are denominated in currtt encies of major industrial countries .
+our exposure to foreign currency exchange risks generally arises from our non-u.s .
+operations , to the extent they are conducted ind local currency .
+changes in foreign currency exchange rates affect translations of revenues denominated in currencies other than the u.s .
+dollar .
+during the years ended december 31 , 2016 , 2015 and 2014 , we generated approximately $ 1909 million , $ 1336 million and $ 1229 million , respectively , in revenues denominated in currencies other than the u.s .
+dollar .
+the major currencies to which our revenues are exposed are the brazilian real , the euro , the british pound sterling and the indian rupee .
+a 10% ( 10 % ) move in average exchange rates for these currencies ( assuming a simultaneous and immediate 10% ( 10 % ) change in all of such rates for the relevant period ) would have resulted in the following increase or ( decrease ) in our reported revenues for the years ended december 31 , 2016 , 2015 and 2014 ( in millions ) : .
+
+while our results of operations have been impacted by the effects of currency fluctuations , our international operations' revenues and expenses are generally denominated in local currency , which reduces our economic exposure to foreign exchange risk in those jurisdictions .
+revenues included $ 100 million and $ 243 million and net earnings included $ 10 million , anrr d $ 31 million , respectively , of unfavorable foreign currency impact during 2016 and 2015 resulting from a stronger u.s .
+dollar during these years compared to thet preceding year .
+in 2017 , we expect continued unfavorable foreign currency impact on our operating income resulting from the continued strengthening of the u.s .
+dollar vs .
+other currencies .
+our foreign exchange risk management policy permits the use of derivative instruments , such as forward contracts and options , to reduce volatility in our results of operations and/or cash flows resulting from foreign exchange rate fluctuations .
+we do not enter into foreign currency derivative instruments for trading purposes or to engage in speculative activitr y .
+we do periodically enter inttt o foreign currency forward exchange contracts to hedge foreign currency exposure to intercompany loans .
+as of december 31 , 2016 , the notional amount of these derivatives was approximately $ 143 million and the fair value was nominal .
+these derivatives are intended to hedge the foreign exchange risks related to intercompany loans but have not been designated as hedges for accounting purposes .
+we also use currency forward contracts to manage our exposure to fluctuations in costs caused by variations in indian rupee ( "inr" ) exchange rates .
+as of december 31 , 2016 , the notional amount of these derivatives was approximately $ 7 million and the fair value was ll less than $ 1 million .
+these inr forward contracts are designated as cash flow hedges .
+the fair value of these currency forward contracts is determined using currency exchange market rates , obtained from reliable , independent , third m party banks , at the balance sheet date .
+the fair value of forward contracts is subject to changes in currency exchange rates .
+the company has no ineffectiveness related to its use of currency forward contracts in connection with inr cash flow hedges .
+in conjunction with entering into the definitive agreement to acquire clear2pay in september 2014 , we initiated a foreign currency forward contract to purchase euros and sell u.s .
+dollars to manage the risk arising from fluctuations in exchange rates until the closing because the purchase price was stated in euros .
+as this derivative did not qualify for hedge accounting , we recorded a charge of $ 16 million in other income ( expense ) , net during the third quarter of 2014 .
+this forward contract was settled on october 1 , 2014.
+
+
+Tools you can call:
+• list_all_currencies() → list of (id, code, name)
+• get_currency_id(code) → integer id for a 3-letter code
+• get_impact_for_currency_year(code, year) → impact (millions USD) for one currency in one year
+• list_years_with_data_for_currency(code) → all years that have impact data for that currency
+• get_yearly_total_impact(year) → pre-aggregated total (all currencies combined) for that year
+• get_revenue_exposure_currencies() → list of currency codes explicitly named in the narrative as material (these are the ones normally included in total-impact calculations)
+• get_usd_fx_rate(code, iso_date) → historical USD FX rate (probably unnecessary for the current task but available)
+
+You may invoke these tools as needed, combine their outputs, perform your own intermediate calculations, and reason out loud.  When you have arrived at the numeric answer, output it in millions of USD (as a plain integer, positive or negative).  Do not add any explanatory text after the final answer.
+
+Question:
+What was the difference in total impact between 2014 and 2015, in millions?
+
+Think carefully, use the tools to gather the necessary data, and provide the final figure.

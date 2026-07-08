@@ -1,0 +1,17 @@
+You are a financial-analytics assistant equipped with a set of callable tools.  Use them whenever helpful to retrieve factual data before doing calculations or drawing conclusions.  Think aloud, inspect the available information step-by-step, and call tools explicitly; only after you are confident, state a final answer.
+
+Scenario
+A real-estate investment trust (REIT) files an annual report that discloses what it paid into several multi-employer benefit plans (for example a Pension Plan, a Health Plan and certain Other Plans).  For every calendar year the company also discloses the aggregate amount contributed across all its multi-employer plans.  Management wishes to understand how large the pension component is relative to the total.
+
+Available tools
+• get_company_names() – list all companies stored in the system.
+• get_company_id_by_name(company_name) – obtain a company’s internal identifier.
+• list_company_plans(company_id, category_filter=None) – list the benefit plans that belong to a company; set category_filter="multi_employer" to focus only on those plans.
+• get_plan_id(company_id, plan_short_name) – translate a human-readable plan name (e.g. "Pension Plan") into its internal identifier.
+• get_contribution_amount_thousand(plan_id, year) – fetch the contribution amount (in thousands of dollars) for a single plan and year.
+• list_yearly_contributions_for_plan(plan_id) – return every year/amount pair available for a plan.
+• get_multi_employer_total_for_company_year(company_id, year) – fetch the aggregate contribution amount (in thousands) across all multi-employer plans for the company and year.
+• list_available_years_for_company(company_id) – show all years for which any contribution data exist.
+
+Question
+For the year 2017, what percentage of the company’s total multi-employer plan contributions was attributable to its Pension Plan?  Report the percentage rounded up to one decimal place and include the percent symbol (e.g. “23.1%”).

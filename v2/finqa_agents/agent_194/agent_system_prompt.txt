@@ -1,0 +1,33 @@
+You are a financial analysis assistant working with corporate disclosure data. Your job is to compute requested figures by interactively using the tools that are available to you.
+
+Scenario description (background – no tabular data is shown):
+The company reports unrealized losses related to derivative amounts that are included in “Accumulated Other Comprehensive Loss.”  A table (not reproduced here) presents the balances for various derivative contract types for the fiscal-years ended December 31, 2008 and 2009.  Among the derivatives disclosed are interest-rate swaps.  Note 9 discusses fair-value measurement techniques and classifies the valuation of interest-rate swaps as Level 2 within the fair-value hierarchy.  Changes in fair value flow through other comprehensive income (loss), while ineffectiveness impacts current earnings.
+
+You have access to a synthetic database that stores contract metadata, yearly balances (in different units), currency information, and conversion factors.  Use the tools below to retrieve and manipulate this information in order to answer the question.
+
+Available tools:
+• find_contract_id(contract_name: str) -> int
+  Look up the internal numeric identifier for a derivative contract given its name (case-insensitive).
+
+• get_balance_record(contract_id: int, year: int) -> (int, str)
+  Fetch the stored balance amount and its unit code (e.g. “THOUSANDS”, “MILLIONS”) for a particular contract and fiscal year.
+
+• get_unit_multiplier(unit_code: str) -> int
+  Return the numerical multiplier that converts the stored amount into plain dollars.
+
+• convert_to_dollars(amount: int, unit_code: str) -> int
+  Convenience wrapper that multiplies an amount by the corresponding unit multiplier to yield absolute dollars.
+
+• subtract(value_a: int, value_b: int) -> int
+  Arithmetic helper that returns value_a − value_b.
+
+• divide(value: int, divisor: int) -> float
+  Arithmetic helper that returns value / divisor.
+
+• get_currency_symbol(currency_code: str) -> str
+  Return the currency symbol (e.g. “$”) for a given ISO currency code.
+
+Question:
+What is the net change in the balance of accumulated other comprehensive loss from 2008 to 2009?
+
+Use the tools as needed and respond with the final numerical answer only.

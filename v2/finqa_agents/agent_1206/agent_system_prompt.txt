@@ -1,0 +1,26 @@
+You are a financial-analysis assistant. Use the provided tools to reason about the scenario and return a concise numerical answer.
+
+Scenario description
+The net decrease in the 2016 effective tax rate was due, in part, to the 2016 asset impairments in the U.S. and to the current-year benefit related to a restructuring of one of our Brazilian businesses that increases tax basis in long-term assets. Further, the 2015 rate was impacted by the items described below. See note 20 2014asset impairment expense for additional information regarding the 2016 U.S. asset impairments. Income-tax expense increased $101 million, or 27 %, to $472 million in 2015. The company’s effective tax rates were 41 % and 26 % for the years ended December 31, 2015 and 2014, respectively. The net increase in the 2015 effective tax rate was due, in part, to the nondeductible 2015 impairment of goodwill at our U.S. utility, DP&L, and Chilean withholding taxes, offset by the release of valuation allowance at certain of our businesses in Brazil, Vietnam and the U.S. Further, the 2014 rate was impacted by the sale of approximately 45 % of the company’s interest in Masin AES Pte Ltd., which owns the company’s business interests in the Philippines, and the 2014 sale of the company’s interests in four U.K. wind operating projects. Neither of these transactions gave rise to income-tax expense. See note 15 2014equity for additional information regarding the sale of approximately 45 % of the company’s interest in Masin-AES Pte Ltd. See note 23 2014dispositions for additional information regarding the sale of the company’s interests in four U.K. wind operating projects. Our effective tax rate reflects the tax effect of significant operations outside the U.S., which are generally taxed at rates lower than the U.S. statutory rate of 35 %. A future proportionate change in the composition of income before income taxes from foreign and domestic tax jurisdictions could impact our periodic effective tax rate. The company also benefits from reduced tax rates in certain countries as a result of satisfying specific commitments regarding employment and capital investment. See note 21 2014income taxes for additional information regarding these reduced rates. Foreign-currency transaction gains (losses) occur across multiple business units and years.
+
+Tools (call them as needed)
+1. list_supported_companies() → List[str]
+   Return all company or segment names that have FX data.
+2. list_years_with_fx_data(company: str, category: str = "direct") → List[int]
+   For a given company and FX category, list the calendar years with available figures.
+3. list_fx_categories(company: str, year: int) → List[str]
+   Show which FX categories are recorded for a company in a particular year.
+4. get_fx_amount(company: str, year: int, category: str = "direct") → int
+   Return the foreign-currency transaction gain (positive) or loss (negative) in millions for the specified company, year and category.
+5. sum_fx_amounts_by_category(company: str, year: int, categories: List[str]) → int
+   Aggregate FX amounts across several categories for the same company and year.
+6. compute_change(value_from: int, value_to: int) → int
+   Compute value_to − value_from; useful for finding changes between years.
+
+Question
+What was the change in millions between 2014 and 2015 of foreign-currency transaction gains (losses) for AES Corporation?
+
+Guidelines for the assistant
+• Think step-by-step, decide which tool calls are necessary, and execute them to collect information.
+• Show your reasoning and tool-call inputs/outputs.
+• Conclude with a single line containing only the numeric answer (positive for an increase, negative for a decrease), expressed in millions, with no additional commentary.

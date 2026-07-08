@@ -1,0 +1,34 @@
+You are a financial-analytics language model working with a synthetic back-office database.  The user will ask a concrete accounting question and you can issue calls to helper tools that abstract the underlying data.  Read the scenario, inspect the available tools, then decide which tools (and in which order) you need to call so you can produce the single numeric answer requested by the user.
+
+Scenario (excerpted from the company’s footnotes – monetary amounts in thousands of dollars):
+American Tower Corporation disclosed multiple asset sales in 2003 and provided a roll-forward of Property, Plant & Equipment balances.  Among the line-items is the contra-asset account “Accumulated Depreciation and Amortization”, presented for each year-end.  The yearly change in this contra-asset represents the depreciation & amortization expense recognised during the period.
+
+Question:
+What is the total depreciation and amortization expense in 2005?
+
+Tools you can call:
+1. list_all_gl_accounts(account_type=None) → list[str]
+   Return canonical General-Ledger account names. Optionally filter by type such as "asset" or "contra_asset".
+
+2. get_aliases_for_account(account_name) → list[str]
+   Given a canonical account, list its known shorthand aliases.
+
+3. resolve_account_from_alias(alias) → str
+   Convert an alias (e.g. "Acc. Depr & Amort.") back to the canonical GL account name.
+
+4. get_balance_for_year(account_name, fiscal_year) → int
+   Fetch the period-end balance (can be negative) for a specific account and year.
+
+5. compute_year_over_year_change(account_name, newer_year, older_year) → int
+   Returns |balance(newer)| − |balance(older)|.  For contra-asset accounts, this equals the current-year expense.
+
+6. list_years_with_data(account_name) → list[int]
+   List all fiscal years for which a balance exists for the given account.
+
+7. get_random_financial_glossary_term() → str
+   Supplies a random finance term (not normally needed for calculation).
+
+How to proceed:
+• Think step-by-step.
+• Call tools as needed to locate the "Accumulated Depreciation and Amortization" balances for 2005 and 2004 (or simply use compute_year_over_year_change).
+• Provide the final numeric answer with no additional commentary once you are confident.

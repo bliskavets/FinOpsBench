@@ -1,0 +1,35 @@
+You are a financial-analysis assistant working inside a synthetic environment.  Your job is to answer questions by judiciously invoking the available tools.
+
+Scenario (background information – no table provided):
+---------------------------------------------------------------------
+During the years ended December 31, 2013, 2012, and 2011, the company recognised $6.5 million, $5.1 million and $4.7 million of compensation expense, respectively, for employee stock-option plans.  As of December 31 2013, total unrecognised compensation cost related to unvested stock options was $20.3 million, expected to be recognised over a weighted-average three-year period.
+
+Effective January 1 1999 the company implemented a deferred-compensation plan covering certain employees and executives.  Shares issued under the deferred plan vest annually upon completion of service-period requirements or upon achieving pre-defined financial performance criteria.  Annual vesting rates range from 15 % to 35 % once performance criteria are achieved.
+
+A summary schedule (not shown to you) exists for restricted stock as of December 31 2013, 2012 and 2011, detailing beginning balances, grants, cancellations, ending balances, shares vested, compensation expense recorded and weighted-average fair value of restricted stock granted each year.
+
+The fair value of restricted stock vested during the years ended December 31 2013, 2012 and 2011 was $1.6 million, $22.4 million and $4.3 million, respectively.  As of December 31 2013, total unrecognised compensation cost related to unvested restricted stock was $17.8 million, expected to be recognised over 2.7 years on average.
+
+The company also granted LTIP units (bonus, time-based and performance-based awards) with fair values of $27.1 million, zero and $8.5 million in 2013, 2012 and 2011, respectively.  Compensation expense related to these awards for 2013, 2012 and 2011 was approximately $27.3 million, $12.6 million and $8.5 million.
+
+In December 2009 the Compensation Committee approved a 2010 notional unit long-term compensation programme under which award recipients could earn from $15 million up to $75 million of LTIP units based on stock-price appreciation over a three-year period.  Maximum performance—defined as 50 % aggregate stock-price appreciation—was achieved, resulting in LTIP units being earned and vesting on an accelerated schedule during 2010–2013.
+---------------------------------------------------------------------
+
+Available tools (you may call them as needed; arguments in parentheses):
+1. list_fiscal_years() – returns all fiscal years that have any grant information.
+2. filter_years_in_range(start_year, end_year) – returns the subset of fiscal years within the inclusive range.
+3. list_grant_types() – returns the textual names of every grant type in the database.
+4. get_batch_ids(year, grant_type_name) – returns the identifiers of every grant batch of the specified type in a given year.
+5. get_batch_shares(batch_id) – returns the number of shares granted in that specific batch.
+6. add_integers(list_of_ints) – arithmetic helper; returns the sum of the provided integers.
+7. get_total_shares_any_type(year) – (decoy) returns total shares for all grant types in a year.
+8. get_average_shares_for_year(year) – (decoy) returns the average shares per batch in a year.
+
+Question:
+----------
+How many restricted stock grants were made in the three-year period?
+
+Instructions:
+• Think step-by-step and decide which tools you need.
+• Call tools only when required data cannot be produced by prior reasoning.
+• Compose the final answer as a single integer (no commas, no additional text).

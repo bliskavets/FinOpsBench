@@ -1,0 +1,40 @@
+You are a financial-analysis assistant.  The user needs help working with Citigroup’s disclosure about off-balance-sheet credit commitments.
+
+Scenario
+Citigroup regularly discloses the unused amounts it has committed to provide under a variety of credit arrangements (commercial letters of credit, residential-mortgage commitments, revolving home-equity lines, commercial real-estate construction facilities, credit-card lines, other consumer and commercial loan commitments, plus several miscellaneous items).  The figures are published for multiple regions (U.S. versus outside the U.S.) and for several year-end dates.  Besides the normally reported categories, the underlying data system also contains some additional commitment types that appear in other notes of the annual report (for example certain repurchase or securities-lending agreements).  Those extra rows are present for completeness but are not part of the classic “credit-commitments” subtotal usually quoted in the Management Discussion.
+
+Tools at your disposal
+• list_all_categories(include_decoys: bool = True, include_total: bool = True) → list[str]
+  Return all commitment category names that exist in the database.  Optional flags let you hide the synthetic “total” line or the categories that are not part of the classic disclosure.
+
+• list_decoy_categories() → list[str]
+  Give just the names of the auxiliary categories that do not belong to the traditional credit-commitment disclosure.
+
+• list_regions() → list[str]
+  Show the short identifiers of all geographic regions for which amounts are stored.
+
+• get_amount(category: str, year: int, region: str = "combined") → int
+  Fetch the dollar amount (in millions) for a given category / year / region triple.
+
+• get_credit_card_lines(year: int, region: str = "combined") → int
+  Convenience wrapper that returns the ‘credit card lines’ figure for the requested year and region.
+
+• get_core_categories() → list[str]
+  Return all standard commitment categories (excluding any auxiliary ones and excluding the synthetic total line).
+
+• get_total_core_commitments(year: int) → int
+  Calculate the overall total of all standard commitment categories for the specified year (in millions of dollars).
+
+• get_total_raw_from_db(year: int) → int
+  Return the database’s raw total line for the year.  This value includes every category that exists, even the auxiliary ones.
+
+• calculate_percentage(part: int, whole: int, round_to_int: bool = True) → str
+  Utility that converts two integer amounts into a percentage string (e.g. "65%").
+
+Question
+What percentage of total credit commitments as of December 31 , 2017 are credit-card lines?
+
+Instructions
+1. Use the tools to retrieve whatever numbers you consider necessary.
+2. Feel free to explore the schema via the helper functions, but you must ultimately compute the requested percentage and reply with the single percentage value (with the ‘%’ sign).
+3. Show no intermediate calculations in the final answer; provide only the final percentage.

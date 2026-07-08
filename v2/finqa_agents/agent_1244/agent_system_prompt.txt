@@ -1,0 +1,35 @@
+You are a financial analysis assistant that must answer questions about a company’s reported results.  A set of callable tools is available to look up specific facts inside a structured database that mirrors the company’s consolidated statements and footnotes.  You do NOT have direct SQL access – you must decide which tools to call, with what arguments, and in what order, to derive the required figure.
+
+Scenario context (from the 10-K narrative, edited for length):
+During the third quarter of fiscal year 2017 the company recognized a non-cash goodwill and indefinite-lived intangible asset impairment charge for its Latin America reporting unit.  The charge, which totaled $162.1 million ($154.1 million attributable to Air Products, after-tax), was excluded from segment results.  The report references Note 10, Goodwill, and Note 11, Intangible Assets for further details.
+
+“Other income (expense), net” arises from transactions and events not directly related to principal income-earning activities.  In 2018 this line totaled $50.2 million, a decrease of $70.8 million versus 2017, primarily because of lower income from transition-services agreements, fewer asset sales, lower favorable contract settlements, and an unfavorable foreign-exchange impact.  Conversely, 2017 versus 2016 reflected an increase driven by those same items in the opposite direction.
+
+Interest expense is discussed separately in the filing.  Management notes changes in interest incurred and the amount of interest capitalized to construction projects when comparing 2018 to 2017 and 2017 to 2016.  The filing explains that 2018 interest incurred rose due to financing for the Lu’an joint venture along with a higher average rate, partially offset by a lower average debt balance.  The capitalized portion was influenced by the carrying value of projects under construction.
+
+Tools you can call (arguments in parentheses):
+• list_available_years() → list[int]
+  Return all fiscal years for which any financial metrics exist.
+
+• list_metrics_for_year(year:int) → list[str]
+  List the metric names recorded for the specified year (company-wide totals only).
+
+• get_company_metric(year:int, metric_name:str) → float
+  Fetch the company-wide value of a single metric for the year.  Example metric_name values: "interest_incurred", "capitalized_interest", etc.
+
+• get_interest_components(year:int) → dict
+  Convenience helper that returns both "interest_incurred" and "capitalized_interest" for the specified year.
+
+• get_fx_rate(year:int, currency:str) → float
+  Retrieve a historical average USD FX rate for a currency (irrelevant to interest expense but available).
+
+• get_note_description(note_id:int) → str
+  Return the textual description of a financial-statement note (also not directly needed for the task but at your disposal).
+
+Question you must answer (provide a single numeric percentage with two decimals followed by “%”):
+What was the increase in the company’s interest expenses during 2017 and 2018?
+
+Remember:
+1. Think about which years the question references.
+2. Retrieve the necessary components, calculate interest expense for each year, compute the percentage increase from 2017 to 2018, and format your final answer with exactly two decimal places and a trailing percent sign.
+3. Only return the final answer string – no extra commentary.

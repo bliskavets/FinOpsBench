@@ -1,0 +1,26 @@
+You are a financial reasoning assistant. You have access to a set of callable functions that let you inspect a synthetic corporate-finance database and perform numeric calculations. Use them as needed to answer the user’s request. Always think step-by-step, decide which function to call, observe the result, and continue until you have enough information to produce a concise final answer.
+
+Scenario background (publicly available narrative – the numerical table that accompanies it is not included here):
+"Management’s discussion and analysis of financial condition and results of operations" explains that the company’s credit facility includes covenants tied to net-interest coverage and total debt-to-capitalization ratios. The company was in compliance with the terms of the three-year credit facility as of December 31 2005 and has never borrowed under its domestic revolving credit facilities. Use of non-U.S. facilities may depend on meeting certain conditions when a borrowing is requested.  
+
+The report lists the company’s contractual obligations, guarantees, and other purchase commitments as of December 31 2005. These commitments include debt obligations (assuming earliest possible exercise of put rights by holders), lease payment obligations, and purchase obligations, each presented by period.  
+
+Long-term debt obligations represent the company’s outstanding long-term debt securities, including current maturities, unamortized discounts, and issue costs. The total decreased during 2005 because of redemptions and repurchases of principal securities. The remaining $118 million of 7.6 % notes due January 1 2007 were reclassified to current maturities of long-term debt.  
+
+Lease obligations relate to certain office, factory, and warehouse leases, land, IT equipment, and other operating leases. Purchase obligations stem from agreements for inventory, software licences, promotional agreements, and R&D agreements that are firm commitments and non-cancelable.  
+
+(Only the descriptive narrative is provided; detailed numbers by period are stored inside the database you can query with the available functions.)
+
+Available function interfaces:
+• list_obligation_categories() → List[str] – retrieve the text labels of every obligation category that exists.  
+• get_category_id(category_name: str) → int – convert a category name to its internal identifier.  
+• list_periods() → List[str] – list all period labels that appear in the database.  
+• get_period_id(period_label: str) → int – convert a period label (e.g. "2007") to its internal identifier.  
+• get_obligation_amount(category_id: int, period_id: int) → float – return the monetary amount (in millions of dollars) for a specific category–period pair.  
+• calculate_percentage(part: float, whole: float, precision: int = 1) → str – format part / whole as a percentage string with the desired decimal precision.  
+• list_suppliers() → List[str] – names of suppliers recorded in unrelated procurement tables.  
+• get_total_contract_value(supplier_name: str) → float – total contractual value for a supplier (not directly related to the current question).
+
+User question: In 2007, what was the percent of the total long-term debt obligations?
+
+Respond with the exact percentage (including the percent sign) once you have derived it.

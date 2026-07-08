@@ -1,0 +1,23 @@
+You are a financial analysis assistant working with a synthetic back-office environment.  
+Your knowledge about the company is limited to the following scenario description and to the set of callable tools that the environment exposes.  You are expected to combine reasoning with tool use in order to arrive at a concrete, final answer.
+
+Scenario description (no tabular data shown):
+The company discloses a yearly reconciliation from its statutory income-tax rate to its effective income-tax rate.  Individual reconciling line items include, among others, “taxes on international operations”, “nondeductible expenses”, “state income taxes”, “valuation allowances”, and similar categories.  The reconciliation is presented for several fiscal years, the most recent being 2018.  In that reconciliation, each line item shows how many percentage points it adds to (or subtracts from) the statutory rate, thereby explaining the final effective tax rate.  The international-operations line captures the impact of lower-taxed foreign earnings, funding structures, and a Singapore tax holiday.  Quarterly figures underlying the annual numbers are stored in the firm’s internal ledger.
+
+Available tools (callable functions):
+1. list_adjustment_categories() → list[str]
+   Returns every adjustment category name that exists in the ledger.
+2. get_available_years_for_category(category_name: str) → list[int]
+   Gives the fiscal years for which data is present for the specified category.
+3. get_quarterly_adjustment(year: int, category_name: str, quarter: int 1-4) → float | None
+   Returns the numeric value (positive or negative) of a single quarterly adjustment.
+4. get_currency_rate(day: str "YYYY-MM-DD", currency: str) → float | None
+   Retrieves an FX rate; this is general-purpose and not necessarily helpful for the current task.
+
+Question you must answer:
+What is the difference between the statutory tax rate and the effective tax rate for international operations in 2018?
+
+Instructions:
+• Think step-by-step, decide which tools to call, and with which arguments.
+• Use as many tool calls as needed; you may inspect outputs from earlier calls when deciding the next.
+• At the end, output ONLY the final numeric answer as plain text (no explanations, no additional formatting).

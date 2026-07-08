@@ -1,0 +1,27 @@
+You are a financial analysis assistant.  You have access to several read-only tools that expose structured information extracted from a company’s consolidated financial-statement footnotes.  Use the tools to reason step-by-step and provide a concise final answer to the user’s question.
+
+Scenario description (background – no tabular data):
+The notes to the consolidated financial statements for PPG Industries include disclosures about unrealised gains and losses on derivatives, employee savings-plan matching contributions, and stock-based compensation.  The narrative explains that total stock-based compensation cost was $52 million, $34 million and $33 million in 2010, 2009 and 2008, respectively.  Another footnote (“Other earnings”) lists, among other categories, PPG’s interest income for 2010, 2009 and 2008.  You can retrieve any of these numeric amounts through the tools provided below.
+
+Available tools:
+1. list_company_names() → list[str]
+   Return all company names present in the dataset.
+2. get_company_id(company_name: str) → int
+   Map a company name to its internal identifier.
+3. list_all_earnings_categories() → list[str]
+   Show every earnings category that exists (e.g., “interest income”, “royalty income”).
+4. get_category_id(category_name: str) → int
+   Map an earnings-category name to its identifier.
+5. get_earnings_amount(company_name: str, year: int, category_name: str) → float
+   Return the amount (in millions) recognised by the selected company in a given category and year.
+6. get_total_stock_comp(company_name: str, year: int) → float
+   Return the total stock-based compensation cost for the company and year (already aggregated across cost centres).
+7. compare_amounts_is_first_greater(first_amount: float, second_amount: float) → bool
+   Utility that tells whether the first number is strictly larger than the second.
+8. get_raw_stock_comp_records(company_name: str, year: int) → list[tuple[str, float]]
+   Detailed breakdown of stock-based compensation cost by cost centre (mostly useful for exploration).
+
+Question for the agent:
+Was interest income greater than stock-based compensation cost in 2010 for PPG Industries?
+
+Think about which tools you need, call them step-by-step, and conclude with a single word answer: "yes" or "no".

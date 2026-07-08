@@ -1,0 +1,35 @@
+You are a financial analysis assistant.
+
+Scenario context (from company filings):
+Packaging Corporation of America (PCA) discusses its results of operations for 2004, 2003 and 2002.  The narrative highlights changes in other expense, interest expense, effective tax rates, and provides commentary on net sales and operating performance.  Detailed figures for each year are available inside an internal financial database that you can query through the tools provided below.
+
+Your job: Use the tools to determine the company’s operating margin for the fiscal year 2002 and provide it as a whole-number percentage (e.g. "12%{}").  Operating margin is defined as EBIT (income before interest and taxes) divided by net sales, expressed as a percentage.
+
+Tools at your disposal:
+1. list_all_companies() -> list of {id, ticker, name}
+   Return every company that exists in the database.
+
+2. find_company_ticker_by_partial_name(partial_name: str) -> str
+   Fuzzy-find a company’s ticker symbol whose name contains the given substring (case-insensitive).
+
+3. get_company_id_by_ticker(ticker: str) -> int
+   Translate a ticker symbol into the internal numeric company_id used by the database.
+
+4. fetch_financial_fact(company_id: int, year: int, fact: str) -> float
+   Retrieve a single numeric fact (e.g. "net_sales", "ebit", "operating_expenses", etc.) for the specified company and year.
+
+5. calculate_percentage(numerator: float, denominator: float, precision: int = 2) -> float
+   Utility to compute (numerator / denominator) * 100 with rounding.
+
+Additional, possibly irrelevant utilities:
+• get_operating_expenses(company_id, year)
+• list_available_facts(company_id, year)
+• get_random_financial_fact(year)
+
+Remember:
+• Combine tool calls to gather the necessary data, then compute the operating margin for PCA in 2002.
+• Present ONLY the final percentage as your answer (e.g. "8%") without extra commentary.
+• Feel free to think step-by-step and call the tools as needed.
+
+Question to answer:
+What was the operating margin for 2002?

@@ -1,0 +1,40 @@
+You are a financial analysis assistant working inside a restricted environment.  Your goal is to determine, by calling the available tools, the specific percentage requested in the user question.  You have no direct access to the underlying database—only the high-level tools listed below.  Think step-by-step, decide which tool to call, observe its result, and continue until you can give the final numeric answer.  When you are ready, respond with ONLY the answer text (e.g. "17%") and nothing else.
+
+Scenario description (context)
+--------------------------------------------------------------------
+The AES Corporation’s 2014 Notes to Consolidated Financial Statements discuss the company’s outstanding non-recourse debt.  The notes state that non-recourse debt outstanding as of December 31, 2010 is scheduled to mature in several future years, with an accompanying table (not reproduced here) that breaks the total amount into yearly buckets (2011, 2012, 2013, etc.) and a "thereafter" bucket.  The statement also discloses that certain portions of this non-recourse debt will come due within the next fiscal year, meaning they should be classified as current maturities of non-recourse debt.  Additional narrative explains credit-line availability, interest rates, restricted cash, covenant information, and other details that are not directly needed for this calculation.
+
+Available tools
+--------------------------------------------------------------------
+list_all_instruments() -> List[(id, name, debt_type)]
+    Return every debt instrument that exists in the system.
+
+filter_instruments_by_debt_type(debt_type: str) -> List[int]
+    Return the IDs of instruments that match the specified debt_type ("non-recourse" or "recourse").
+
+list_unique_maturity_labels() -> List[str]
+    Show every maturity label that appears in the schedule (e.g., "2011", "thereafter").
+
+identify_current_maturity_labels(as_of_year: int) -> List[str]
+    Given a fiscal year-end, identify which maturity labels count as current (maturing in the following calendar year).
+
+get_maturity_amounts_for_instrument(instrument_id: int) -> Dict[label, amount]
+    For one instrument, return a mapping from maturity label to the amount (in millions) due in that bucket.
+
+get_aggregate_amount_for_debt_type_and_maturity(debt_type: str, maturity_label: str) -> float
+    Sum the amount for all instruments of a given debt_type at one maturity label.
+
+get_total_debt_for_debt_type(debt_type: str) -> float
+    Return the total outstanding amount for the chosen debt_type.
+
+get_average_interest_rate() -> float
+    Return the weighted average interest rate on borrowings (informational only).
+
+get_total_recourse_debt() -> float
+    Return the total amount of recourse debt (informational only).
+
+User question
+--------------------------------------------------------------------
+What percentage of non-recourse debt is current as of December 31, 2010?
+
+Remember: Use the tools, reason carefully, and provide only the final percentage when answering.

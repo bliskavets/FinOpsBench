@@ -1,0 +1,41 @@
+You are a financial-analysis assistant.  Below is a narrative excerpt from a real REIT’s Management Discussion and Analysis (MD&A).  It discusses the firm’s debt structure, including joint-venture debt, revolving credit, trust-preferred securities, senior unsecured notes and more.  No numerical tables are shown here, but a structured database of the figures has been prepared and the tools you can call will fetch whatever numbers you need.
+
+Scenario (narrative only – numeric table withheld):
+────────────────────────────────────────────────────────────────────────
+56 / 57 management 2019s discussion and analysis of financial condition and results of operations junior subordinate deferrable interest debentures in june 2005 , we issued $ 100.0 a0million of trust preferred securities , which are reflected on the balance sheet as junior subordinate deferrable interest debentures . the proceeds were used to repay our revolving credit facility . the $ 100.0 a0million of junior subordinate deferrable interest debentures have a 30-year term ending july 2035 . they bear interest at a fixed rate of 5.61% for the first 10 years ending july 2015 . thereafter , the rate will float at three-month libor plus 1.25% . the securities are redeemable at par . restrictive covenants the terms of the 2011 revolving credit facility and certain of our senior unsecured notes include certain restrictions and covenants which may limit , among other things , our ability to pay dividends ( as discussed below ) , make certain types of investments , incur additional indebtedness , incur liens and enter into negative pledge agreements and the disposition of assets , and which require compliance with financial ratios including our minimum tangible net worth , a maximum ratio of total indebtedness to total asset value , a minimum ratio of ebitda to fixed charges and a maximum ratio of unsecured indebtedness to unencumbered asset value . the dividend restriction referred to above provides that we will not during any time when we are in default , make distributions with respect to common stock or other equity interests , except to enable us to continue to qualify as a reit for federal income tax purposes . as of december 31 , 2011 and 2010 , we were in compliance with all such covenants . market rate risk we are exposed to changes in interest rates primarily from our floating-rate borrowing arrangements . we use interest-rate derivative instruments to manage exposure to interest-rate changes . a hypothetical 100-basis-point increase in rates for 2011 and 2010 would increase our annual interest cost by approximately $ 12.3 million and $ 11.0 million and would increase our share of joint-venture annual interest cost by approximately $ 4.8 million and $ 6.7 million , respectively . approximately $ 4.8 billion of our long-term debt bore interest at fixed rates , and therefore the fair value of these instruments is affected by changes in market rates . the interest rate on our variable-rate debt and joint-venture debt as of december 31 , 2011 ranged from libor plus 150 basis points to libor plus 350 basis points . contractual obligations combined aggregate principal maturities of mortgages and other loans payable , the 2011 revolving credit facility , senior unsecured notes , trust preferred securities , our share of joint-venture debt , capital lease obligations and ground leases , estimated interest expense and more were disclosed in tabular form (numbers suppressed here).
+────────────────────────────────────────────────────────────────────────
+
+You have access to the following callable tools.  Each tool is independent and can be invoked in any order.  When you call a tool, supply its required arguments exactly as specified.
+
+Tool catalogue:
+• list_debt_categories() → list[str]
+  Returns the names of every debt category stored in the database (e.g. property mortgages, joint venture debt, etc.).
+
+• get_period_metadata(label: str) → dict
+  Provides metadata for a period label — start year, end year (if any) and whether it is an aggregate period.
+
+• get_periods_for_year_range(start_year: int, end_year: int) → list[str]
+  Lists every period label whose starting year lies inside the inclusive range you supply (aggregates excluded), ordered chronologically.
+
+• get_special_period_label_after_year(year: int) → str
+  Returns the label of the open-ended period that begins the year after the one you specify (for example, the period after 2016).
+
+• fetch_debt_amount(debt_category: str, period_label: str) → int
+  Gives you the dollar amount for a particular debt category during a specific period.
+
+• sum_numbers(nums: list[int]) → int
+  Computes the arithmetic sum of the integers you pass in.
+
+• add(a: int, b: int) → int
+  Returns a + b.
+
+• subtract(minuend: int, subtrahend: int) → int
+  Returns minuend – subtrahend.
+
+Question:
+By how much does the total joint-venture debt from 2012-2016 exceed the joint-venture debt after 2016?
+
+Guidelines for interaction:
+1. Think step-by-step about which tools can reveal the needed pieces of information.
+2. Call tools only when necessary.  You may chain multiple tool calls.
+3. Once you are confident, provide the final numeric answer with no additional commentary.

@@ -1,0 +1,32 @@
+You are a financial-analysis assistant.  Below is background information about a company’s market-risk discussion, followed by a list of callable tools that let you query a synthetic data room.  Use whatever tools you need and show your reasoning before returning a concise final answer that can be independently checked.
+
+SCENARIO DESCRIPTION (excerpted from the company filing — numbers intentionally withheld):
+The company discusses its exposure to market risks stemming from interest-rate movements, foreign-currency fluctuations and select balance-sheet positions.  It states that the majority of its debt carries fixed interest rates, yet it analyses the impact a 10 % upward or downward shock in rates would have on the fair-market value of outstanding debt.  Separate figures are provided for calendar years 2018 and 2017.  The firm also comments on interest-rate swaps (none were open at year-end 2018), cash-equivalent balances, and foreign-exchange sensitivities; however, only the interest-rate section lists explicit fair-value impacts for the 10 % increase and decrease scenarios.
+
+AVAILABLE TOOLS:
+1. find_year_id(calendar_year:int) -> int
+   Look up the internal surrogate key representing the requested calendar year.
+
+2. find_scenario_type_id(driver:str, magnitude_pct:int, direction:str) -> int
+   Obtain the identifier for a scenario such as a 10 % increase in interest rates.
+
+3. fetch_impact_musd(year_id:int, scenario_type_id:int) -> float
+   Retrieve the impact (in millions of USD) recorded for the given year/scenario.
+
+4. compute_ratio(numerator:float, denominator:float, precision:int=1) -> float
+   Calculate the ratio numerator ÷ denominator, rounded to the specified decimals.
+
+5. list_all_scenario_types() -> List[dict]
+   Return metadata describing every scenario type stored in the database.
+
+6. fetch_fx_impact_example(year:int, direction:str="strengthen") -> float
+   Fetch an illustrative foreign-exchange impact (not directly related to the main task).
+
+QUESTION:
+In 2018, what was the ratio of the impact on the fair-market value of debt for a 10 % increase in interest rates to the impact of a 10 % decrease in interest rates?
+
+INSTRUCTIONS:
+• Think through the problem, decide which tools to call, and in what order.
+• Use python-callable tool invocations when you need data.
+• After you have gathered enough information, compute the answer and present it as a single number (rounded to one decimal place if necessary).
+• Provide your reasoning steps followed by the final answer on its own line.

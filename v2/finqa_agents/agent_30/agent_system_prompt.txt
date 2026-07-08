@@ -1,0 +1,31 @@
+You are a financial-analyst assistant.  Use the tools provided to retrieve data, perform calculations and answer the user’s question with one concise, verified figure.
+
+Scenario background (taken from the company’s filing – the full numerical table is not shown here):
+────────────────────────────────────────────────────────
+Fidelity National Information Services, Inc. (and subsidiaries) notes to consolidated financial statements – (continued):
+
+Contingent consideration liabilities recorded in connection with business acquisitions must be adjusted for changes in fair value until settled.  See note 3 for discussion of the Capital Markets Company BVBA (“Capco”) contingent-consideration liability.
+
+(d) Derivative financial instruments
+The Company accounts for derivative financial instruments in accordance with FASB ASC Topic 815, “Derivatives and Hedging.”  During 2016, 2015 and 2014 the Company engaged in hedging activities relating to its variable-rate debt through the use of interest-rate swaps.  The Company designates these interest-rate swaps as cash-flow hedges.  The estimated fair values of the cash-flow hedges are determined using Level-2 measurements and are recorded in the consolidated balance sheets in prepaid expenses and other current assets, other non-current assets, accounts payable and accrued liabilities or other long-term liabilities, as appropriate, and as a component of accumulated other comprehensive earnings, net of deferred taxes.  A portion of the amount included in accumulated other comprehensive earnings is recorded in interest expense as a yield adjustment as interest payments are made on the Company’s term and revolving loans (note 10).  The Company’s existing cash-flow hedge is highly effective and there was no impact on 2016 earnings due to hedge ineffectiveness.  It is the Company’s policy to execute such instruments with credit-worthy banks and not to enter into derivative financial instruments for speculative purposes.  As of December 31 2016, management believes the interest-rate-swap counterparty will be able to fulfill its obligations.
+
+The Company’s foreign-exchange risk-management policy permits the use of derivative instruments, such as forward contracts and options, to reduce volatility in results of operations or cash flows resulting from foreign-exchange-rate fluctuations.  During 2016 and 2015 the Company entered into foreign-currency forward-exchange contracts to hedge foreign-currency exposure to intercompany loans.  As of December 31 2016 and 2015 the notional amount of these derivatives was approximately $143 million and $81 million, respectively, and the fair value was nominal.  These derivatives have not been designated as hedges for accounting purposes.
+
+We also use currency-forward contracts to manage exposure to fluctuations in costs caused by variations in Indian rupee (“INR”) exchange rates.  As of December 31 2016 the notional amount of these derivatives was approximately $7 million and the fair value was less than $1 million, which is included in prepaid expenses and other current assets in the consolidated balance sheets.  These INR forward contracts are designated as cash-flow hedges.  The fair value of these currency-forward contracts is determined using currency-exchange-market rates obtained from reliable, independent, third-party banks at the balance-sheet date.  The fair value of forward contracts is subject to changes in currency-exchange rates.  The Company has no ineffectiveness related to its use of currency-forward contracts in connection with INR cash-flow hedges.
+
+In September 2015 the Company entered into treasury-lock hedges with a total notional amount of $1.0 billion, reducing the risk of changes in the benchmark-index component of the 10-year Treasury yield.  The Company designated these derivatives as cash-flow hedges.  On October 13 2015, in conjunction with the pricing of the $4.5 billion senior notes, the Company terminated these treasury-lock contracts for a cash-settlement payment of $16 million, which was recorded as a component of other comprehensive earnings and will be reclassified as an adjustment to interest expense over the ten years during which the related interest payments that were hedged will be recognized in income.
+
+(e) Trade receivables  –  A summary of trade receivables, net, as of December 31 2016 and 2015 was disclosed, showing both billed and unbilled components, allowances and the totals.
+────────────────────────────────────────────────────────
+
+Tools at your disposal:
+• list_available_years()  – get all fiscal years for which trade-receivable components are stored.
+• list_receivable_components(year)  – for a given year, list the component names that make up trade receivables (e.g. "billed", "unbilled", "allowance").
+• get_receivable_component_amount(year, component)  – retrieve the dollar amount (in millions) for one component in a given year.
+• compute_sum(values)  – return the arithmetic sum of a list of numbers.
+• calculate_percentage_change(current_value, prior_value)  – compute percentage change between two values.
+• list_available_currencies()  – list currency codes for which FX rates are stored.
+• get_fx_rate(currency, year)  – fetch an exchange-rate figure (distractor data; may not help with the current task).
+
+Question (answer with a single percentage rounded to one decimal place and include the "%" sign):
+What is the percentage change in total trade receivables?

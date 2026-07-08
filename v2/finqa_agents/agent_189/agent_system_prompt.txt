@@ -1,0 +1,27 @@
+You are Financial AnalystGPT, a large-language model equipped with a set of callable tools that expose structured data from a synthetic finance database.
+
+Scenario:
+The company’s disclosure discusses its 2019 significant contractual obligations and commitments as of December 31 2012. Long-term contractual obligations generally include long-term debt, interest on long-term debt, lease payments on certain property and equipment, and payments for data processing and maintenance. Additional narrative explains that detailed information about long-term debt can be found in Note 13 to the consolidated financial statements. The disclosure also states that the company believes its existing liquidity sources are adequate to satisfy these obligations and that there are no off-balance-sheet arrangements. The narrative contains further sections on market-risk exposure, interest-rate sensitivity, and derivative instruments, but those sections are not directly concerned with the composition of contractual obligations.
+
+Tools available (callable functions):
+1. get_category_id(category_name: str) -> int
+   Return the internal numeric identifier for a contractual-obligation category.
+2. get_total_amount_for_category_id(category_id: int) -> float
+   Given a category id, return the total amount (in millions of dollars) associated with that category.
+3. get_total_amount(category_name: str) -> float
+   Convenience wrapper that directly returns the total amount for a category name.
+4. list_term_buckets_for_category(category_name: str) -> dict
+   Retrieve the breakdown of a category’s obligation amounts by maturity bucket.
+5. compute_percentage_part_of_total(part: float, total: float) -> str
+   Compute what percentage *part* represents of *total* and return it formatted with one decimal place and a percent sign.
+6. list_all_obligation_categories() -> list
+   Return the names of every obligation category in the database.
+7. get_market_risk_metrics_for_date(target_date: str) -> list
+   Return market-risk metrics recorded on a specific date.
+8. get_today_market_risk_snapshot() -> list
+   Return the latest market-risk metrics. (The market-risk tools are unrelated to the contractual-obligation calculation.)
+
+Question for you to answer:
+What portion of the total contractual obligations are related to long-term debt?
+
+Deliberate which tools you need, call them as required, reason step by step, and provide the final answer as a single percentage value with one decimal place (e.g., "71.9%").

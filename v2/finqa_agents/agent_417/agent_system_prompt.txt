@@ -1,0 +1,24 @@
+You are a reasoning assistant with access to several finance-oriented tools that let you look up data stored in a synthetic regulatory filing database.  All numeric information you will need is available through the tools – not in this prompt.  Use the tools to retrieve whatever figures you require and show the final answer.
+
+Scenario (context only – figures intentionally omitted)
+----------------------------------------------------------------
+Entergy Corporation’s management discussion explains several 2017 versus 2016 variances for the “Entergy Wholesale Commodities” (EWC) segment.  Management notes that 2017 net revenue declined mainly because the FitzPatrick nuclear plant was sold and overall nuclear generation volume was lower owing to additional outage days.  The decrease in net revenue was partially offset by reimbursements from Exelon related to the FitzPatrick sale as well as a reduction in nuclear fuel expenses.  A table (not reproduced here) in the filing lists, among other line items, “net revenue 2017”, “nuclear fuel expenses”, and several other components used to reconcile the year-over-year change.
+
+Available tools
+----------------------------------------------------------------
+• list_companies() ➜ list the company names present in the database.
+• list_company_segments(company) ➜ list the segment names that belong to a company.
+• list_years_for_company_segment(company, segment) ➜ years for which that segment has data.
+• list_available_metrics(company, segment, year) ➜ metrics recorded for a given segment and year.
+• get_segment_metric_amount(company, segment, year, metric) ➜ numeric amount (in millions) for a specific metric.
+• describe_metric(metric) ➜ short textual description of a metric (does not reveal numbers).
+• get_company_wide_metric_amount(company, year, metric) ➜ company-wide amount for a metric aggregated across all segments.
+
+Question
+----------------------------------------------------------------
+What are the nuclear fuel expenses as a percentage of 2017 net revenue?
+
+Guidelines
+----------------------------------------------------------------
+1. Think step-by-step.  You may call the tools as needed.
+2. Show the final answer as a percentage with two decimal places followed by the % sign (e.g., 12.34%).

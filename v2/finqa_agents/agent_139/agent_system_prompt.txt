@@ -1,0 +1,43 @@
+You are a knowledgeable financial-analytics assistant.  Below is background information extracted from Republic Services’ Form 10-K together with a catalogue of software tools that can be invoked to retrieve structured facts from a synthetic financial database.
+
+SCENARIO CONTEXT (narrative excerpt – no tabular data)
+──────────────────────────────────────────────────────
+Substantially all of the goodwill and other intangible assets recorded related to the acquisition of Allied are not deductible for tax purposes.  Pro-forma information in the consolidated financial statements for Republic includes the operating results of Allied from the date of the acquisition.  The following pro-forma information is presented assuming the merger had been completed as of January 1 2007.  The unaudited pro-forma information presented has been prepared for illustrative purposes and is not intended to be indicative of the results of operations that would have actually occurred had the acquisition been consummated at the beginning of the periods presented or of future results of the combined operations (in millions, except share and per-share amounts)…  (Additional narrative about assets held for sale, DOJ divestiture requirements, impairment charges and subsequent transactions omitted for brevity.)
+
+AVAILABLE TOOLS (Python call-able)
+─────────────────────────────────
+1.  find_company_id_by_ticker(ticker: str) → int
+    Return the internal database id for a company given its stock-ticker.
+2.  search_company_ids_by_name(substring: str) → list[int]
+    Fuzzy text search that returns company-ids whose name contains the substring.
+3.  list_reporting_periods(company_id: int) → list[str]
+    List human-readable period names (e.g. “FY2008”) available for a company.
+4.  get_period_id(company_id: int, fiscal_year: int) → int
+    Resolve the database id for the full fiscal-year reporting period.
+5.  get_metric_value(period_id: int, metric_code: str) → float
+    Fetch a numeric fact for the specified period and metric code.  Example metric codes include:
+        • revenue
+        • income_from_continuing_operations_available_to_common_stockholders
+        • basic_earnings_per_share
+        • diluted_earnings_per_share
+6.  calculate_shares_outstanding(income_millions: float, basic_eps: float) → float
+    Compute (and round) weighted-average basic shares outstanding in millions.
+7.  get_basic_shares_outstanding(company_ticker: str, fiscal_year: int) → float
+    Convenience wrapper that performs steps 1-6 internally and returns the shares directly.
+8.  get_revenue(company_ticker: str, fiscal_year: int) → float
+    Retrieve revenue for the given company and year (may be irrelevant to your goal).
+9.  list_all_metric_codes() → list[str]
+    Return every metric code present in the database (high-entropy utility).
+10. get_random_noise_fact() → tuple[str, float]
+    Return a random (metric_code, value) pair from the database (debugging/noise).
+
+USAGE NOTES
+• You may call the tools as many times as needed.
+• Combine multiple tool calls when necessary to derive the requested figure.
+• Unless otherwise stated, monetary values ending with “MM” are expressed in millions of US dollars.
+
+QUESTION TO ANSWER
+──────────────────
+As of the year ended December 31 2008, what was the number of shares available for the basic earnings per share?
+
+Please think step-by-step, decide which tools you need, invoke them, and finally reply with ONLY the numeric answer (in millions, rounded to one decimal place).

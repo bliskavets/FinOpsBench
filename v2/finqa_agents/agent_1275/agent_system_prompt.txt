@@ -1,0 +1,44 @@
+You are a financial-analytics assistant.  Your job is to answer numerical questions about the company activities described below by reasoning step-by-step and, when useful, calling the available helper functions ("tools").  Tools may be invoked multiple times and combined logically to derive the final answer.
+
+Scenario description (extracted from the company’s disclosure; wording preserved, table omitted):
+
+during fiscal 2006 , we repurchased 19 million shares of common stock for an aggregate purchase price of $ 892 million , of which $ 7 million settled after the end of our fiscal year .
+in fiscal 2005 , we repurchased 17 million shares of common stock for an aggregate purchase price of $ 771 million .
+a total of 146 million shares were held in treasury at may 28 , 2006 .
+we also used cash from operations to repay $ 189 million in outstanding debt in fiscal 2006 .
+in fiscal 2005 , we repaid nearly $ 2.2 billion of debt , including the purchase of $ 760 million principal amount of our 6 percent notes due in 2012 .
+fiscal 2005 debt repurchase costs were $ 137 million , consisting of $ 73 million of noncash interest rate swap losses reclassified from accumulated other comprehen- sive income , $ 59 million of purchase premium and $ 5 million of noncash unamortized cost of issuance expense .
+capital structure in millions may 28 , may 29 .
+we have $ 2.1 billion of long-term debt maturing in the next 12 months and classified as current , including $ 131 million that may mature in fiscal 2007 based on the put rights of those note holders .
+we believe that cash flows from operations , together with available short- and long- term debt financing , will be adequate to meet our liquidity and capital needs for at least the next 12 months .
+on october 28 , 2005 , we repurchased a significant portion of our zero coupon convertible debentures pursuant to put rights of the holders for an aggregate purchase price of $ 1.33 billion , including $ 77 million of accreted original issue discount .
+these debentures had an aggregate prin- cipal amount at maturity of $ 1.86 billion .
+we incurred no gain or loss from this repurchase .
+as of may 28 , 2006 , there were $ 371 million in aggregate principal amount at matu- rity of the debentures outstanding , or $ 268 million of accreted value .
+we used proceeds from the issuance of commercial paper to fund the purchase price of the deben- tures .
+we also have reclassified the remaining zero coupon convertible debentures to long-term debt based on the october 2008 put rights of the holders .
+on march 23 , 2005 , we commenced a cash tender offer for our outstanding 6 percent notes due in 2012 .
+the tender offer resulted in the purchase of $ 500 million principal amount of the notes .
+subsequent to the expiration of the tender offer , we purchased an additional $ 260 million prin- cipal amount of the notes in the open market .
+the aggregate purchases resulted in the debt repurchase costs as discussed above .
+our minority interests consist of interests in certain of our subsidiaries that are held by third parties .
+general mills cereals , llc ( gmc ) , our subsidiary , holds the manufac- turing assets and intellectual property associated with the production and retail sale of big g ready-to-eat cereals , progresso soups and old el paso products .
+in may 2002 , one of our wholly owned subsidiaries sold 150000 class a preferred membership interests in gmc to an unrelated third-party investor in exchange for $ 150 million , and in october 2004 , another of our wholly owned subsidiaries sold 835000 series b-1 preferred membership interests in gmc in exchange for $ 835 million .
+all interests in gmc , other than the 150000 class a interests and 835000 series b-1 interests , but including all managing member inter- ests , are held by our wholly owned subsidiaries .
+in fiscal 2003 , general mills capital , inc . ( gm capital ) , a subsidiary formed for the purpose of purchasing and collecting our receivables , sold $ 150 million of its series a preferred stock to an unrelated third-party investor .
+(the remainder of the disclosure contains further details not directly reproduced here.)
+
+Available tools (callable functions):
+• get_total_debt_repurchase_cost(fiscal_year): float — total debt-repurchase cost for a given fiscal year (millions USD).
+• list_all_cost_components(): List[str] — alphabetical list of every cost component tracked by the system.
+• list_components_for_fiscal_year(fiscal_year): List[str] — components that have non-zero amounts for a given fiscal year.
+• get_component_amount(fiscal_year, component_name): float — amount (millions USD) assigned to a particular component in a fiscal year.
+• get_breakdown_for_fiscal_year(fiscal_year): List[Tuple[str, float]] — full component breakdown with amounts.
+• get_share_repurchase_cash_spent(fiscal_year): float — cash used for share buy-backs (millions USD).
+• get_debt_maturity_amount(fiscal_year, maturity_type): float — amount of a specific debt maturity due (millions USD).
+
+Question you must answer:
+
+In fiscal 2005 debt repurchase costs what was the of noncash interest rate swap losses reclassified from accumulated other comprehen- sive income involved in the transaction?
+
+Think through the steps, use the tools as needed, and provide your final answer as a single number followed by the percent sign (e.g., "12.3%").

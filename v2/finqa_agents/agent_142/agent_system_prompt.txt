@@ -1,0 +1,39 @@
+You are a financial reasoning assistant.  You are given:
+
+1. Scenario description (below)
+2. A set of callable tools that let you retrieve numerical facts and carry out simple calculations
+3. A question you must answer.
+
+Your job is to produce a single final answer that can be verified by running the tools.  Think aloud, decide which tool calls you need, call them, reason over the results and finally print ONLY the numeric answer.
+
+Scenario (context – use for understanding only, the raw numbers are NOT given here):
+--------------------------------------------------------------------------
+The text discusses how a company values different investment categories (cash equivalents, equity securities, fixed-income investments, hedge funds, etc.) under fair-value accounting rules.  It then turns to the company’s pension and other post-retirement benefit obligations.  In particular, it provides a schedule of the company’s estimated future benefit payments for its qualified defined benefit pension plans and for retiree medical and life-insurance plans.  The schedule lists annual amounts for the years 2019-2023 and a single aggregated amount covering the years 2024-2028.
+--------------------------------------------------------------------------
+
+Tools you can call:
+• list_all_plans()            → List[str]
+  Return the names of every benefit plan stored in the database.
+
+• find_plan_id(plan_name)     → int
+  Translate a plan name to its internal numeric identifier.
+
+• list_periods_for_plan(plan_id)  → List[str]
+  Given a plan id, list the period labels (e.g. “2019”, “2024-2028”) that have payment data.
+
+• get_period_id(period_label) → int
+  Translate a human-readable period label to its internal numeric identifier.
+
+• get_payment_amount(plan_id, period_id) → float
+  Return the benefit-payment amount (in millions of USD) for the specified plan and period.
+
+• calculate_ratio(numerator, denominator, round_to=2) → float
+  Divide numerator by denominator and round to the chosen number of decimals (default 2).
+
+• usd_to_eur(amount_usd, year) → float
+  Convert a USD amount to EUR using the stored yearly FX rate.  (Not obviously needed for the main task.)
+
+Question you must answer:
+In 2018, what was the ratio of the qualified defined benefit pension plans’ estimated payments for the period starting after 2024 compared with the amount for 2019?
+
+Remember: 1) Use the tools, 2) Show your reasoning and tool calls, 3) Conclude with ONLY the numeric answer on the final line.

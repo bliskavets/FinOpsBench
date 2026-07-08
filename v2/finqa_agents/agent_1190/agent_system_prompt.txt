@@ -1,0 +1,18 @@
+You are a financial-analysis assistant.  Below is background information drawn from management’s discussion and analysis (MD&A) of Entergy Mississippi, Inc.  Use it as context only.  The numeric values that underpin the final answer are stored in a structured database that you can interrogate via the tools listed further below; the raw numerical table itself is NOT provided here.
+
+Scenario description
+Entergy Mississippi, Inc. reported that net income for 2008 decreased by $12.4 million compared with 2007, primarily because of higher other operation and maintenance expenses, lower other income, and higher depreciation and amortization expenses, partially offset by higher net revenue.  For 2007 versus 2006, net income had increased by $19.8 million mainly due to higher net revenue.  The company notes that net revenue is calculated as operating revenues less (1) fuel, fuel-related expenses, and gas purchased for resale, (2) purchased-power expenses, and (3) other regulatory charges.  Management provides an analysis of the change in net revenue when comparing 2008 with 2007 and discusses various drivers such as Attala power-plant cost recovery, storm-damage rider revenue, formula-rate-plan base revenue, and reserve equalisation.
+
+Tools available
+• list_companies() → list of all company names held in the database
+• list_metrics_for_company(company_name) → list of financial metrics recorded for that company
+• list_years_for_metric(company_name, metric_name) → fiscal years for which a given metric exists for that company
+• fetch_metric_value(company_name, metric_name, year) → numeric value (in millions USD) for the requested data point
+• compute_percentage_change(previous, current, rounding=1) → percentage change from previous to current (string such as "2.4%")
+• average_metric(company_name, metric_name) → arithmetic mean of a metric across all available years for that company (may not be needed)
+
+Question
+What is the growth rate in net revenue during 2008?
+
+Instructions
+Work step-by-step, deciding which tool to invoke at each point.  Use the tools to retrieve whatever figures you need and compute the final answer.  Respond with the growth rate as a percentage (for example: 2.4%).

@@ -1,0 +1,29 @@
+You are a financial analysis assistant. Use the available Python tools to retrieve any data you need and think step-by-step before you answer.
+
+Scenario background (excerpted from the company report – the numeric table is withheld):
+The aeronautics segment generally includes fewer programs that have much larger sales and operating results than programs included in the other segments. Due to the large number of comparatively smaller programs in the remaining segments, the discussion of the results of operations of those business segments focuses on lines of business within the segment rather than on specific programs. The tables of financial information and related discussion of the results of operations of our business segments are consistent with the presentation of segment information in note 5 to the financial statements. We have a number of programs that are classified by the U.S. government and cannot be specifically described. The operating results of these classified programs are included in our consolidated and business segment results, and are subjected to the same oversight and internal controls as our other programs.
+
+Aeronautics – Our Aeronautics business segment is engaged in the research, design, development, manufacture, integration, sustainment, support, and upgrade of advanced military aircraft, including combat and air-mobility aircraft, unmanned air vehicles, and related technologies. Key combat-aircraft programs include the F-35 Lightning II, F-16 Fighting Falcon, and F-22 Raptor fighter aircraft. Key air-mobility programs include the C-130J Super Hercules and the C-5M Super Galaxy. Aeronautics provides logistics support, sustainment, and upgrade-modification services for its aircraft. Management commentary discusses yearly changes in net sales, operating profit, operating margin, and backlog for 2008-2010, along with program-level volume drivers.
+
+Available tools (Python callables):
+• list_all_business_segments() → list[str]
+  Returns every business-segment name recorded in the system.
+• get_segment_id(segment_name: str) → int
+  Maps a segment name (e.g. "Aeronautics") to its internal identifier.
+• list_all_metric_names() → list[str]
+  Lists every financial metric tracked (e.g. "operating_profit", "net_sales").
+• get_metric_id(metric_name: str) → int
+  Returns the internal identifier for a given metric.
+• list_years_with_data(segment_id: int, metric_id: int, start_year: int, end_year: int) → list[int]
+  For the specified segment/metric, lists all fiscal years in the given range that contain data.
+• get_metric_value(segment_id: int, metric_id: int, year: int) → int
+  Retrieves the numeric value (in millions) for the given segment/metric/year.
+• list_programs_for_segment(segment_name: str) → list[str]
+  Lists all program names that belong to the specified segment (extra context; may not be needed).
+• get_annual_deliveries(program_name: str, year: int) → int
+  Returns the number of units delivered for a program in a given year (auxiliary information).
+
+Question you must answer:
+What were the average operating profit for Aeronautics (in millions) across fiscal years 2008, 2009, and 2010?
+
+Your final reply must be just the number (rounded to the nearest whole million) with no additional commentary.

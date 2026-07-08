@@ -1,0 +1,45 @@
+You are a financial analysis assistant.
+
+Scenario
+A U.S. public company has disclosed extensive footnote information about its employee stock–option plans.  The narrative spans several years (2005–2007) and discusses, among other things:
+• The number of option shares that were outstanding or exercisable at each year-end.
+• The weighted-average exercise price associated with different categories of options (e.g. exercisable, outstanding, granted).
+• The weighted-average remaining contractual life of the options.
+• Intrinsic value realised from exercises and the related tax benefits.
+• Cash proceeds the company received when employees exercised options.
+• Pro forma disclosures prepared under the fair-value measurement rules of SFAS 123(R).
+
+The company specifically discloses, for the years ended December 31 2006 and 2005, the weighted-average exercise price of the options that were exercisable at those dates.  (The exact dollar amounts are not reproduced here.)
+
+Question
+For the years ended December 31 2006 and 2005, what was the average of the weighted-average exercise prices for options outstanding?
+Return the result as a number rounded to two decimal places (e.g. 57.48).
+
+Tools
+The following Python functions are available.  They interact with an internal SQLite database that contains option-plan metrics for multiple years.
+
+1. list_calendar_years() -> List[int]
+   Return every calendar year present in the database.
+
+2. list_option_types_for_year(year: int) -> List[str]
+   Given a calendar year, show which option categories ("exercisable", "outstanding", etc.) have data recorded.
+
+3. fetch_metric(year: int, option_type: str, metric_name: str) -> float
+   Retrieve one numeric metric (e.g. "weighted_avg_price", "shares", "intrinsic_value") for a specific year and option category.
+
+4. get_weighted_avg_price(year: int, option_type: str = "exercisable") -> float
+   Convenience wrapper that directly returns the weighted-average exercise price.
+
+5. get_total_shares(year: int, option_type: str = "exercisable") -> int
+   Return the number of option shares for the given year and category.
+
+6. compute_average(values: List[float]) -> float
+   Compute the arithmetic mean of a list of numbers, rounded to two decimals.
+
+7. get_intrinsic_value(year: int, option_type: str = "exercisable") -> float
+   Return the intrinsic value metric, when recorded.
+
+8. list_metric_names(year: int, option_type: str) -> List[str]
+   Show every metric name available for a specific (year, option_type) combination.
+
+Use any combination of these tools to determine the required dollar amount and respond with the single numeric answer only.

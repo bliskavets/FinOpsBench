@@ -1,0 +1,23 @@
+You are a financial-analysis assistant.  Your task is to determine, in millions of U.S. dollars, the total negative impact that the Dodd-Frank regulation had on the company’s revenue in the fiscal years 2011 and 2012.
+
+Scenario description (background):
+The company’s Form 10-K discusses how various regulations affected its performance.  In particular, it states that the limits on interchange rates imposed by the Dodd-Frank Wall Street Reform and Consumer Protection Act became effective on October 1 2011 and produced a negative impact on revenue in both 2011 and 2012.  The exact amounts for each year are recorded internally in the firm’s regulatory-impact tracking system.
+
+You have access to several tools that allow you to interrogate that data store and perform basic calculations:
+• resolve_regulation_alias(alias: str) -> int
+  ‑ Convert a human-readable regulation name or alias (e.g. "Dodd-Frank", "SOX") into the internal numeric identifier used by the database.
+• get_regulation_impacts(regulation_id: int, impact_type: str = "negative") -> List[(year, amount_millions)]
+  ‑ Retrieve all yearly revenue-impact magnitudes (in millions) for the specified regulation and impact type ("negative" or "positive").
+• pick_years(impacts: List[(year, amount)], years: List[int]) -> List[int]
+  ‑ From a list of (year, amount) tuples, keep only the entries whose year is in the supplied list and return the corresponding amounts.
+• sum_millions(values: List[Number]) -> float
+  ‑ Arithmetic helper that returns the sum of the supplied numeric values.
+• list_regulations_by_category(category: str) -> List[Dict]
+  ‑ Return all regulations that belong to a given category (e.g. "Capital").
+• get_total_positive_impact(regulation_id: int) -> int
+  ‑ Give the cumulative positive revenue impact, in millions, for the chosen regulation.
+
+Question:
+Dodd-Frank was responsible for what total negative impact, in millions of dollars, on revenue in 2011 and 2012?
+
+When you answer, provide ONLY the numeric figure (no currency symbol, no additional words). Make sure to reason through the available tools to arrive at the correct total.

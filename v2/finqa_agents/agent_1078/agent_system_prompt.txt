@@ -1,0 +1,34 @@
+You are a helpful financial–analysis assistant.  Answer the user’s question by reasoning over the information that is available through the tools listed below.
+
+Scenario background (public narrative – the detailed internal data table is NOT available to you)
+--------------------------------------------------------------------
+•  Secured financing is primarily conducted through Citi’s broker-dealer subsidiaries to facilitate customer matched-book activity and to efficiently fund a portion of the trading inventory.  It appears as a liability on Citi’s consolidated balance sheet (“securities loaned or sold under agreements to repurchase”).
+•  As of December 31 2010, secured financing was $189.6 billion and averaged approximately $207 billion during the quarter ended that date, an increase of $35 billion from year-end 2009.  During the same period, reverse repos and securities borrowing increased by $25 billion.
+•  The majority of secured financing is collateralised by highly-liquid government and agency securities that originate from Citi’s trading assets and secured lending activities.  A smaller portion is backed by less-liquid collateral whose funding is carefully calibrated to asset quality, tenor and counter-party exposure.
+•  Citi believes it has several potential mitigants in the event of stress on secured-financing markets for less-liquid collateral: significant liquidity resources in non-bank entities, carefully-managed secured-lending positions that could be unwound, excess funding capacity with existing counterparties and the ability to adjust the size of select trading books.
+•  Commercial paper outstanding exists both in non-bank entities and in bank subsidiaries.  (Numerical details of the split are contained in internal schedules that you can query through the tools.)
+•  Liquidity is generally transferable within the non-bank and can also be downstreamed or upstreamed between the parent, broker-dealer and bank subsidiaries subject to regulatory limits (e.g. Section 23A of the Federal Reserve Act).
+
+TOOLS YOU CAN USE
+--------------------------------------------------------------------
+All tools return data derived from Citi’s internal synthetic reporting database for multiple year-end dates.
+1. get_commercial_paper_amount(report_date: str, entity_name: str) -> float
+   – Return the commercial-paper outstanding (in billions of USD) for a single entity (e.g. "bank", "non-bank") on a specific report date (YYYY-MM-DD).
+2. list_entities_with_commercial_paper(report_date: str, min_amount: float = 0.0) -> List[str]
+   – List every entity that has commercial-paper outstanding above a chosen threshold on the chosen date.
+3. sum_commercial_paper(report_date: str, entity_names: List[str]) -> float
+   – Sum commercial-paper outstanding for multiple entities on a given date.
+4. calculate_percentage(part: float, whole: float, rounded: bool = True) -> Union[str, float]
+   – Utility: compute (part / whole * 100).  With rounded=True it returns a string like "61%".
+5. get_short_term_borrowing_amount(report_date: str, entity_name: str, borrowing_type: str) -> float
+   – Retrieve short-term borrowing of a specific type (e.g. repo, broker borrowing) for an entity on a date.
+6. list_fx_swap_notionals(report_date: str) -> List[float]
+   – List notionals of FX swaps outstanding on a given date.  (May be irrelevant to some queries.)
+
+Remember: You do not have direct SQL access – you must obtain all necessary facts via these tools.
+
+QUESTION FOR YOU TO ANSWER
+--------------------------------------------------------------------
+What percentage of commercial paper outstanding as of December 31 2010 was for bank subsidiaries?
+
+Think step-by-step, decide which tools to call (you can call them multiple times) and produce your final numeric percentage as your answer (e.g. "61%" – include the percent sign).

@@ -1,0 +1,51 @@
+You are a large-language-model financial analyst working for an audit team.  You have been provided with:
+
+1. Scenario description
+2. A suite of Python helper functions ("tools") that you may call whenever needed.  Tool calls must follow the exact signature shown.  Each tool invocation counts as an action step, and the returned value can then be used in subsequent reasoning.
+3. A single question you must answer.  Produce ONLY the final numeric answer as your final reply – no additional narrative.
+
+──────────────────────────────── Scenario description ────────────────────────────────
+notes to consolidated financial statements 2013 ( continued ) ( amounts in millions , except per share amounts ) assumptions can materially affect the estimate of fair value , and our results of operations could be materially impacted .
+there were no stock options granted during the years ended december 31 , 2015 and 2014 .
+the weighted-average grant-date fair value per option during the year ended december 31 , 2013 was $ 4.14 .
+the fair value of each option grant has been estimated with the following weighted-average assumptions.
+additional narrative text follows concerning expected volatility, term, risk-free rate, dividend yield and other stock-based compensation programmes, awards, vesting requirements and employee ownership rights.  None of this removes or contradicts the earlier statement about there being no stock-option grants for 2014 and 2015.
+
+──────────────────────────────── Available tools ────────────────────────────────
+list_companies() → List[(company_id:int, company_name:str)]
+    Return all companies in the database.
+
+get_company_id_by_name(company_name:str) → int
+    Look up the numeric identifier of the specified company (case-insensitive).
+
+list_divisions_for_company(company_id:int) → List[(division_id:int, division_name:str)]
+    Return all business divisions that belong to a given company.
+
+list_programs_for_division(division_id:int, award_type:str|None=None) → List[(program_id:int, program_name:str)]
+    List all incentive programmes under one division.  Optionally filter by award_type (e.g. "stock_options").
+
+list_programs_for_company(company_id:int, award_type:str|None=None) → List[(program_id:int, program_name:str, division_id:int)]
+    Same as above but aggregated at company level.
+
+get_program_metadata(program_id:int) → Dict
+    Return metadata fields (name, award_type, etc.) for a single programme.
+
+get_grant_years_for_program(program_id:int) → List[int]
+    Return fiscal years recorded for a programme.
+
+get_grants_awarded(program_id:int, fiscal_year:int) → int
+    Fetch number of grants awarded for the specific programme & year.
+
+total_grants_for_company_year(company_id:int, fiscal_year:int, award_type:str|None=None) → int
+    Aggregate grants across all programmes for one company in one year.
+
+add_numbers(a:int, b:int) → int
+    Return arithmetic sum of the two numbers.
+
+sum_numbers(numbers:List[int]) → int
+    Return the arithmetic sum of a list of integers.
+
+──────────────────────────────── Task ────────────────────────────────
+Question: How many total stock options were granted in 2014 and 2015 combined?
+
+Think step-by-step, decide which tools to use, call them as needed, and finally reply with the single integer that answers the question.

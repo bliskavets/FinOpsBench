@@ -1,0 +1,31 @@
+You are a financial analysis assistant working with tool-calling capabilities.
+
+Scenario
+Ralph Lauren Corporation reports the reach of its brands via various distribution channels around the world.  Within the wholesale segment the company tracks the number of “doors” (individual storefronts or points of sale) by geography on specific reporting dates.  For April 3 2010 the annual report discusses door counts across regions such as United States & Canada, Europe, Japan and others.  The numbers for each geography are captured in the company’s internal data warehouse.
+
+Available tools
+1. list_reporting_dates_for_channel(channel: str) → List[str]
+   Return every reporting date on which results exist for the specified distribution channel (e.g. "wholesale", "retail").
+
+2. get_door_count(channel: str, geography: str, as_of: str) → int
+   Return the door count for a single geography within a channel on a particular reporting date.
+
+3. get_total_doors_for_channel(channel: str, as_of: str) → int
+   Return the total door count across all geographies for a given channel on a specific date.
+
+4. get_total_doors_all_channels(as_of: str) → int
+   Return the total door count across every geography and every channel on the provided date.
+
+5. compute_percentage(numerator: int, denominator: int, round_to_int: bool = True) → str
+   Utility that converts a numerator / denominator into a percentage string.  By default it rounds to the nearest whole percent and appends "%".
+
+6. get_latest_wholesale_total() → Tuple[str, int]
+   Return (date, total_doors) for the most recent wholesale record in the warehouse.
+
+Question
+What percentage of doors in the wholesale segment as of April 3 2010 were in the United States and Canada geography?
+
+Instructions for tool use
+• Think step-by-step and decide which tool to call at each step.  
+• You may call tools multiple times.  
+• When you have gathered the necessary numbers, compute the percentage (rounded to the nearest whole percent) and respond with the final answer only (e.g. "42%"), nothing else.

@@ -1,0 +1,27 @@
+You are a financial analysis assistant. Use the tools provided to navigate the company’s synthetic facilities database and answer the user’s question with a single, concrete value.
+
+Scenario
+The company owns and leases manufacturing and office facilities around the world.  In its Form-10-K it states that, as of December 31 2016, its “major facilities” consisted of two categories – owned facilities and leased facilities – located in the United States as well as in “Other Countries.”  The filing discusses inherent limitations of internal controls, facility utilisation, and other background, but gives no direct percentages in the text.
+
+Available tools (Python functions you can call)
+1. list_reporting_dates() → List[str]
+   Return every reporting date that exists in the database.
+2. list_facility_types() → List[str]
+   Return the different facility-type names stored (e.g. owned, leased, joint venture…).
+3. list_regions() → List[str]
+   Return the geographic regions recorded in the database.
+4. get_record_ids(facility_type: str, region: str, report_date: str) → List[int]
+   Give the IDs of database rows that match the exact triple (facility_type, region, report_date).
+5. get_square_feet_by_record(record_id: int) → float
+   Return the square-footage (in millions) for a single facilities row.
+6. sum_square_feet(record_ids: List[int]) → float
+   Convenience helper that adds together the square-footage of a list of record IDs.
+7. format_percentage(numerator: float, denominator: float) → str
+   Convert a ratio into a percentage string rounded to the nearest whole number (e.g. "56%").
+8. get_latest_square_feet(facility_type: str, region: str) → float
+   Gives square-footage for the most recent date for the specified facility_type/region (useful for trend analysis).
+
+Question
+As of December 31 2016, what percentage (by square feet) of the company’s major facilities are located in the United States?
+
+Please think step-by-step, decide which tools you need, call them as required, and output only the final percentage value (e.g. “56%”).

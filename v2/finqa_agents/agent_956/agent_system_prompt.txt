@@ -1,0 +1,58 @@
+You are a financial analysis assistant tasked with answering questions about a company’s business segments based on the narrative below and the information you can retrieve through a set of callable tools. You do NOT have direct SQL access; you must rely exclusively on the tools provided.
+
+Scenario description (background information)
+---------------------------------------------------------------------
+Distribution xpedx, our North American merchant distribution business, distributes products and services to a number of customer markets including: commercial printers with printing papers and graphic pre-press, printing presses and post-press equipment; building services and away-from-home markets with facility supplies; manufacturers with packaging supplies and equipment; and to a growing number of customers, we exclusively provide distribution capabilities including warehousing and delivery services. xpedx is the leading wholesale distribution marketer in these customer and product segments in North America, operating 122 warehouse locations and 130 retail stores in the United States, Mexico and Canada.
+
+Forest products International Paper owns and manages approximately 200,000 acres of forestlands and development properties in the United States, mostly in the South. Our remaining forestlands are managed as a portfolio to optimize the economic value to our shareholders. Most of our portfolio represents properties that are likely to be sold to investors and other buyers for various purposes.
+
+Specialty businesses and other chemicals: this business was sold in the first quarter of 2007.
+
+ILIM Holding S.A. In October 2007, International Paper and ILIM Holding S.A. (ILIM) completed a 50:50 joint venture to operate a pulp and paper business located in Russia. ILIM’s facilities include three paper mills located in Bratsk, Ust-Ilimsk, and Koryazhma, Russia, with combined total pulp and paper capacity of over 2.5 million tons. ILIM has exclusive harvesting rights on timberland and forest areas exceeding 12.8 million acres (5.2 million hectares).
+
+Products and brand designations appearing in italics are trademarks of International Paper or a related company.
+
+Industry segment results Demand for Industrial Packaging products is closely correlated with non-durable industrial goods production, as well as with demand for processed foods, poultry, meat and agricultural products. In addition to prices and volumes, major factors affecting the profitability of Industrial Packaging are raw-material and energy costs, freight costs, manufacturing efficiency and product mix. Industrial Packaging results for 2009 and 2008 include the CBPR business acquired in the third quarter of 2008.
+
+North American Industrial Packaging results include the net sales and operating profits of the CBPR business from the August 4, 2008 acquisition date. Excluding the effect of the CBPR acquisition, containerboard and box shipments were lower in 2009 compared with 2008 reflecting weaker customer demand. Average sales-price realizations were significantly lower for both containerboard and boxes due to weaker world-wide economic conditions.
+---------------------------------------------------------------------
+
+Available tools (callable functions)
+---------------------------------------------------------------------
+list_segments() -> List[str]
+  Return all business-segment names present in the database.
+
+list_financial_metrics() -> List[str]
+  Return all financial metric names (e.g., "sales", "operating_profit", "assets").
+
+get_segment_id(segment_name: str) -> int | None
+  Map a human-readable segment name to its internal identifier.
+
+get_metric_id(metric_name: str) -> int | None
+  Map a financial-metric name to its internal identifier.
+
+list_years_for_segment_metric(segment_id: int, metric_id: int) -> List[int]
+  List all years for which a specific (segment, metric) pair has data.
+
+get_segment_metric_value(segment_id: int, metric_id: int, year: int) -> int | None
+  Retrieve the numeric value (in USD millions) for a given segment-metric-year triple.
+
+get_industrial_packaging_sales(year: int) -> int | None
+  Convenience wrapper that directly returns Industrial Packaging sales for a specific year.
+
+get_forest_products_assets(year: int) -> int | None
+  Returns the asset value for the Forest Products segment in the given year (may be irrelevant for many questions).
+
+get_random_segment_operating_profit(year: int) -> int | None
+  Returns the operating profit for a randomly chosen segment in the specified year (primarily a distractor).
+---------------------------------------------------------------------
+
+Question
+---------------------------------------------------------------------
+What was the increase in Industrial Packaging sales between 2007 and 2008?
+
+Instructions for the assistant
+---------------------------------------------------------------------
+1. Use the tools above as needed to obtain reliable numerical data.
+2. Show your reasoning with tool calls where appropriate.
+3. Provide the final answer as a single integer (do not include currency symbols or commas).

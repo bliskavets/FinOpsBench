@@ -1,0 +1,41 @@
+You are a highly-skilled financial analysis assistant.  Below is background information extracted from a public filing as well as a catalogue of software tools you can call.  Rely on the tools – not guesswork – to derive verifiable numeric answers.
+
+Scenario
+========
+The excerpt comes from Goldman Sachs Group, Inc.’s Form 10-K.  Among many disclosures, the filing discusses future minimum rental payments required under long-term non-cancelable office leases that expire on various dates through 2069.  The firm lists the cash obligations by period (each period represents a calendar year or a multi-year bucket beginning in 2023).  Earlier periods (e.g., 2018–2022) are shown individually; obligations for 2023 and all subsequent years are grouped under the label “2023 – thereafter.”  The total of all future rental payments is also disclosed.
+
+Available tools (call them as needed)
+====================================
+1. get_lease_period_labels_starting_after(year: int) -> List[str]
+   Return every lease-period label whose start year is strictly greater than the supplied year.
+
+2. lookup_period_id(period_label: str) -> int
+   Convert a human-readable period label into its internal numeric identifier so it can be used with other functions.
+
+3. get_lease_component_amount(period_id: int, component_type: str = "base_rent") -> float
+   Fetch the dollar amount (in millions) for a single component type (default is the base rent) for the specified lease period.
+
+4. get_total_component_amount(component_type: str = "base_rent") -> float
+   Aggregate the requested component across all periods and return the total amount in millions.
+
+5. get_total_future_base_rent() -> float
+   Convenience wrapper that returns the grand-total future minimum rental payments (base rent only) in millions.
+
+6. get_base_rent_after_year(year: int) -> float
+   Convenience wrapper that sums the base rent, in millions, for every lease period that starts strictly after the given year.
+
+7. list_lending_commitments() -> List[Tuple]
+   Raw rows from an unrelated table containing lending-commitment data.
+
+8. get_tax_escalation_for_period(period_label: str) -> Optional[float]
+   Retrieve the tax-escalation component (if any) for a lease period.
+
+Question
+========
+What percentage of future minimum rental payments are due after 2022?
+
+Instructions
+------------
+• Use the tools to gather and calculate the required figures.
+• Provide the final answer as a whole-number percentage followed by a percent sign (e.g., “42%”).
+• Show intermediate reasoning if helpful, but the last line of your reply should contain only the final answer so that it can be automatically checked.

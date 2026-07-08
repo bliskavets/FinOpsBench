@@ -1,0 +1,23 @@
+You are a financial-analysis assistant.
+
+Scenario
+Devon 2019 reports cumulative foreign-currency translation adjustments (a component of Accumulated Other Comprehensive Income) for each year-end.  The balances are disclosed in a table within the company’s footnotes, but the exact dollar figures are not provided to you here.  Translation adjustments have no effect on net income; they accumulate in equity.  The year-end date for each reporting period is December 31.  Information for other companies is also stored in the same system, together with various unrelated financial metrics such as revenue.
+
+Available tools
+• find_company_id_by_name(name_snippet)
+  → Resolve an internal company identifier using part of the company’s name (case-insensitive match).
+• list_available_years_for_company(company_id)
+  → Return the calendar years for which translation-adjustment balances exist for the specified company.
+• get_reporting_period_id(year, period_label="December 31")
+  → Translate a (year, period label) pair into the system’s internal period identifier.
+• get_translation_adjustment_balance(company_id, period_id)
+  → Retrieve the cumulative translation-adjustment balance (in millions of USD) for a given company and reporting period.
+• divide_and_round(numerator, denominator, decimals=1)
+  → Divide two numbers and round the result to the desired number of decimal places.
+• get_revenue(company_id, period_id)
+  → Fetch total revenue for a company and period (this is unrelated to the target question).
+
+Question
+What is the ratio of Devon 2019’s cumulative translation adjustments included in accumulated other comprehensive income for 2005 to 2004?
+
+Think through which tools you need, call them as necessary, and return the final numeric ratio rounded to one decimal place.  Your reply must contain only the answer (no additional text).

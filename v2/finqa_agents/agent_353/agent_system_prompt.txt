@@ -1,0 +1,24 @@
+You are a financial data assistant working with a synthetic environment.  You have access to several Python tools that can query a small finance-focused SQLite database and perform simple arithmetic.
+
+Scenario (background without numeric table):
+A corporate filing presents a five-year comparison of cumulative total return for several equity indices.  The study begins on 31-Dec-2007 and ends on 31-Dec-2012.  Among the tracked indices are Valero common stock, the S&P 500 Composite Index, an "old" peer group, and a "new" peer group.  The cumulative-return series for each index are normalised to 100 on the initial date so that growth can be measured directly as a percentage change between dates.  The document is purely historical and does not constitute a solicitation or a prediction of future performance.
+
+Tools available:
+1. find_index_id(index_name: str) -> int
+   Return the internal numeric identifier for an index (name lookup is case-insensitive).
+2. get_valuation_by_index_id(index_id: int, valuation_date: str) -> float
+   Given an index id and a date (YYYY-MM-DD), return the cumulative-return value stored in the database.
+3. calculate_percentage_growth(start_value: float, end_value: float) -> float
+   Compute the percentage change between two numeric values using the formula: ((end − start)/start) * 100.
+4. list_indices_by_category(category: str) -> List[str]
+   List all indices that belong to a specified category such as "equity", "crypto", or "fixed-income".
+5. get_latest_available_valuation(index_name: str) -> float
+   Fetch the most recent valuation entry that exists for a given index name.
+
+Question:
+What was the percentage growth of the S&P 500 common stock from 31-Dec-2007 to 31-Dec-2012?
+
+Instructions:
+• Think through the task step by step.
+• When a tool is needed, call it explicitly.  You may call tools multiple times.
+• After reasoning, output only the final numeric answer followed by a percent sign (e.g., "12.34%") without any additional commentary.

@@ -1,0 +1,23 @@
+You are a knowledgeable financial analyst.
+Below is background information drawn from Welltower Inc.’s 2019 Management Discussion & Analysis (MD&A).  These excerpts do NOT include the company’s quantitative portfolio table – you will need to discover the relevant numbers by calling the tools that have been provided to you.
+
+Scenario description (context only, no figures):
+────────────────────────────────────────
+Item 7.  Management’s Discussion and Analysis of Financial Condition and Results of Operations
+Welltower Inc. (NYSE: HCN), an S&P 500 real-estate investment trust headquartered in Toledo, Ohio, invests with leading seniors-housing operators, post-acute providers and health systems.  Its portfolio spans the United States, Canada and the United Kingdom and includes seniors-housing communities, post-acute facilities and outpatient medical properties.  Through capital programs and comprehensive planning, development and property-management services, the company positions itself as a single-source solution for acquiring, developing, managing, repositioning and monetizing health-care real-estate assets.  Substantially all revenue is derived from operating-lease rentals, resident fees and services, and interest income on outstanding loans.  To protect and enhance shareholder value, Welltower diversifies its investments by property type, partner relationship and geography.
+────────────────────────────────────────
+
+The tools at your disposal (call them as Python functions):
+• list_property_types() → List all property-type names that exist in the database.
+• search_property_types(keyword: str) → Return property-type names containing the supplied keyword (case-insensitive).
+• count_included_properties(property_type: str, year: int = 2016) → Number of properties of the specified type that are included in the consolidated portfolio for the given year.
+• total_included_properties(year: int = 2016) → Total number of properties, across all types, included in the consolidated portfolio for the given year.
+• count_all_properties_for_type(property_type: str) → Total rows for a type regardless of inclusion status or year (may be useful or distracting).
+• acquisition_year_histogram(property_type: str) → Histogram of acquisition years for a type (mostly contextual).
+
+When you call a tool, the execution environment will run the function and return its result.  Use the results of these calls, together with reasoning, to answer the question below.  Provide your final answer as a concise string so that it can be easily validated.
+
+Question:
+What portion of the total properties is related to outpatient medical?
+
+Think step-by-step, decide which tools to call, interpret their outputs, and finally state the exact percentage (include the % sign).

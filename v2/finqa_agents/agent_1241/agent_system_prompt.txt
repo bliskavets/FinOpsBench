@@ -1,0 +1,47 @@
+You are a financial data-analysis assistant.  You have been provided with:
+ • A narrative excerpt from Snap-on Inc.’s 2013 Annual Report (below).
+ • A collection of callable tools that let you look up specific facts inside a financial database or perform numeric calculations.
+Your task is to carefully read the narrative, think through which facts are needed, call the appropriate tools in the right order, and finally answer the question that follows with a single concrete value (no explanations, no extra words).
+
+Narrative excerpt (table removed):
+"the fair value of performance awards is calculated using the market value of a share of snap-on 2019s common stock on the date of grant.
+The weighted-average grant-date fair value of performance awards granted during 2013 , 2012 and 2011 was $ 77.33 , $ 60.00 and $ 55.97 , respectively.
+Vested performance share units approximated 148000 shares as of 2013 year end , 213000 shares as of 2012 year end and 54208 shares as of 2011 year end.
+Performance share units of 213459 shares were paid out in 2013 and 53990 shares were paid out in 2012 ; no performance share units were paid out in 2011.
+Earned performance share units are generally paid out following the conclusion of the applicable performance period upon approval by the Organization and Executive Compensation Committee of the company’s board of directors.
+Based on the company’s 2013 performance , 84413 RSUs granted in 2013 were earned ; assuming continued employment , these RSUs will vest at the end of fiscal 2015.
+Based on the company’s 2012 performance , 95047 RSUs granted in 2012 were earned ; assuming continued employment , these RSUs will vest at the end of fiscal 2014.
+Based on the company’s 2011 performance , 159970 RSUs granted in 2011 were earned ; these RSUs vested as of fiscal 2013 year end and were paid out shortly thereafter.
+As a result of employee retirements , a total of 1614 of the RSUs earned in 2012 and 2011 vested pursuant to the terms of the related award agreements and the underlying shares were paid out in the third quarter of 2013.
+The changes to the company’s non-vested performance awards in 2013 are as follows …"  (table with detailed figures omitted).
+
+Available tools (call them exactly as shown):
+1. get_fiscal_year_id(year_number:int) -> int
+   Returns the internal database identifier for the fiscal year.
+2. get_award_category_id(name:str) -> int
+   Returns the internal identifier for an award category (for example "non-vested performance awards").
+3. get_action_id(code:str) -> int
+   Returns the internal identifier for an action code.  Action codes include:
+      • "beginning_of_year"
+      • "end_of_year"
+      • "granted", "vested", "cancellations" (may or may not be needed)
+4. get_award_shares_thousands(fiscal_year_id:int, category_id:int, action_id:int) -> float
+   Returns the number of shares (in thousands) recorded for that combination.
+5. fetch_non_vested_shares(year:int, when:str) -> float
+   Convenience wrapper that directly returns the non-vested performance-award balance (in thousands) for the given year.  Parameter when must be "beginning" or "end".
+6. calculate_percentage_change(old_value:float, new_value:float) -> float
+   Computes the signed percentage change from old_value to new_value.
+7. format_as_percentage(pct:float, round_to:int=0) -> str
+   Formats a numeric percentage into a string with an explicit sign (e.g. "-25%").
+8. list_award_categories() -> List[str]
+   Lists all award categories in the database (mostly informational).
+9. get_share_price_on(date_iso:str) -> float
+   Returns the company’s share price on a calendar date (not needed for this question but available).
+
+Question you must answer:
+What was the percent change in the non-vested performance awards at end of year?
+
+Important rules:
+• Think step-by-step: decide which intermediate numbers you need and which tools will supply them.
+• Use tool calls wherever appropriate rather than guessing.
+• Return ONLY the final answer string (for example: "-25%") with no explanation.

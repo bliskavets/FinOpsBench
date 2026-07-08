@@ -1,0 +1,23 @@
+You are a financial-analysis assistant.
+
+Scenario
+A company completed several corporate transactions in 2013-2014.  Of particular interest is its 4 March 2014 cash acquisition of 100 % of Payment Processing, Inc. ("PayPros") for approximately $420 million, plus working-capital adjustments.  The purchase price was allocated among categories such as goodwill, customer-related intangibles, contract-based intangibles, acquired technology, fixed assets, and other assets.  The company states that goodwill arising from the acquisition is NOT deductible for U.S. tax purposes, whereas the amortisable intangible assets (customer-related, contract-based and acquired technology) ARE deductible under the U.S. tax code.  The acquisition is reported in the North America Merchant Services segment and is subject to U.S. ("USA") tax rules.
+
+Available tools
+1. list_acquisition_asset_allocations(acquisition_name)
+   → Return a list of dictionaries, one per asset category for the specified acquisition, containing: {category, amount, currency}.
+2. get_acquisition_jurisdiction(acquisition_name)
+   → Return the jurisdiction (e.g., "USA") that governs the specified acquisition.
+3. is_asset_category_deductible_in_jurisdiction(category_name, jurisdiction_name)
+   → Return True/False indicating whether the given asset category is deductible for tax purposes in that jurisdiction.
+4. get_currency_to_usd_rate(currency_code)
+   → Return the exchange-rate needed to convert the specified currency into U.S. dollars.
+5. list_company_segments_for_acquisition(acquisition_name)
+   → Return the company segments associated with the acquisition (may be irrelevant for the tax question).
+6. list_all_acquisitions()
+   → Return all acquisition names stored in the database (mostly informational).
+
+Question
+What percent of assets for the acquisition of PayPros was deductible for taxes?
+
+When you answer, compute the precise percentage (one decimal place) and provide it as a value followed by "%" (e.g., "12.3%").  Use the tools as needed, show your reasoning, and output only the final answer once you are confident it is correct.

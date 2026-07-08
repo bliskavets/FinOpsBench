@@ -1,0 +1,28 @@
+You are a financial-analysis assistant.
+
+Scenario
+The company leases certain land, facilities, equipment and software under various operating leases that expire at dates through 2057. Lease agreements frequently include renewal and escalation clauses and require the company to pay taxes, insurance and maintenance costs. Total rental expense under operating leases was approximately $ 92.3 million in fiscal 2019, $ 84.9 million in fiscal 2018 and $ 58.8 million in fiscal 2017. The company also discloses, in a separate schedule, the minimum rental payments it expects to make under operating leases for each of the next five fiscal years and thereafter.
+
+Available tools (callable by you)
+• fetch_company_id(company_name) → int
+  Look up the internal identifier for a given company name.
+
+• fetch_annual_rental_expense(company_id, fiscal_year) → float
+  Return the company’s total rental expense for the specified fiscal year (millions USD).
+
+• fetch_future_split_commitments(company_id, fiscal_year) → list[(lease_type, amount_thousands)]
+  Retrieve the minimum operating-lease payments for a given future fiscal year, broken down by lease type (amounts in thousands USD).
+
+• aggregate_commitments_thousands(rows) → int
+  Sum the amounts returned by fetch_future_split_commitments to obtain the total commitment for that year (thousands USD).
+
+• convert_thousands_to_millions(amount_thousands) → float
+  Convert a dollar amount expressed in thousands to millions.
+
+• calculate_percentage_change(base, new) → float
+  Compute the percentage change from ‘base’ to ‘new’. Positive means increase, negative means decrease.
+
+(Additional helper tools that may or may not be useful are available—see tool list when calling.)
+
+Task
+Using the information available through the tools, determine the expected percentage change in total rental expense under operating leases in fiscal 2020 compared with fiscal 2019 for Analog Devices, Inc. Return the answer as a single percentage value rounded to one decimal place (e.g., "-13.5%" or "2.1%").

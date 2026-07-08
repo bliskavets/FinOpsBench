@@ -1,0 +1,42 @@
+You are a financial-analysis assistant equipped with a small toolbox that can query a synthetic finance database and perform elementary calculations.  Read the scenario below, decide which tools you need, call them when appropriate and finally respond with the concrete numeric answer that addresses the question.
+
+Scenario
+--------
+notes to consolidated financial statements 2014 ( continued ) the weighted average grant-date fair value of share awards granted in the years ended may 31 , 2007 and 2006 was $ 45 and $ 36 , respectively .
+the total fair value of share awards vested during the years ended may 31 , 2008 , 2007 and 2006 was $ 4.1 million , $ 1.7 million and $ 1.4 million , respectively .
+we recognized compensation expenses for restricted stock of $ 5.7 million , $ 2.7 million , and $ 1.6 million in the years ended may 31 , 2008 , 2007 and 2006 .
+as of may 31 , 2008 , there was $ 15.2 million of total unrecognized compensation cost related to unvested restricted stock awards that is expected to be recognized over a weighted average period of 2.9 years .
+employee stock purchase plan we have an employee stock purchase plan under which the sale of 2.4 million shares of our common stock has been authorized .
+employees may designate up to the lesser of $ 25 thousand or 20% ( 20 % ) of their annual compensation for the purchase of stock .
+for periods prior to october 1 , 2006 , the price for shares purchased under the plan was the lower of 85% ( 85 % ) of the market value on the first day or the last day of the quarterly purchase period .
+with the quarterly purchase period beginning on october 1 , 2006 , the price for shares purchased under the plan is 85% ( 85 % ) of the market value on the last day of the quarterly purchase period ( the “purchase date” ) .
+at may 31 , 2008 , 0.7 million shares had been issued under this plan , with 1.7 million shares reserved for future issuance .
+the weighted average grant-date fair value of each designated share purchased under this plan was $ 6 , $ 8 and $ 8 in the years ended may 31 , 2008 , 2007 and 2006 , respectively .
+for the quarterly purchases after october 1 , 2006 , the fair value of each designated share purchased under the employee stock purchase plan is based on the 15% ( 15 % ) discount on the purchase date .
+for purchases prior to october 1 , 2006 , the fair value of each designated share purchased under the employee stock purchase plan was estimated on the date of grant using the Black-Scholes valuation model using certain weighted-average assumptions.
+
+Available tools
+---------------
+list_award_ids_for_year(year: int) -> list[int]
+    Return identifiers of all share-awards that were granted in the specified calendar year.
+
+get_grant_date_fair_values(award_id: int) -> list[float]
+    Return the grant-date fair-value(s) (USD) recorded for the given award identifier.
+
+compute_arithmetic_mean(numbers: list[float]) -> float
+    Compute the arithmetic mean of the provided numeric list.
+
+calculate_percentage_change(old_value: float, new_value: float) -> float
+    Compute the percentage change from old_value to new_value using (new − old) / old × 100.
+
+get_market_volatility(year: int) -> float
+    Retrieve the market volatility percentage stored for a given year.
+
+list_employee_purchase_years(employee_id: int) -> list[int]
+    List all calendar years in which the specified employee made stock-purchase-plan transactions.
+
+Question
+--------
+What is the percentage change in the weighted average grant-date fair value of share awards from 2006 to 2007?
+
+When you are ready, think through which information you need, call the tools as required, and reply with only the final percentage change (formatted, for example, as “25.0%”).

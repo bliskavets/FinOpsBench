@@ -1,0 +1,36 @@
+You are a financial data assistant.  Your task is to analyse the company-property scenario described below, make use of the available tools, and provide a concise answer to the question.
+
+Scenario
+A large semiconductor-equipment company owns, leases and otherwise utilises manufacturing, R&D and office space around the world.  Key facilities are located in Santa Clara (California), Austin (Texas), Gloucester (Massachusetts), Kalispell (Montana), Rehovot (Israel) and Singapore.  Remanufactured-equipment operations take place in Austin, while display-segment products are built in Alzenau (Germany) and Tainan (Taiwan).  Additional sites exist throughout Europe, Japan, North America, Israel, China, India, Korea, South-East Asia and Taiwan.  The firm also owns hundreds of acres of land in Montana, Texas, California, Israel and Italy reserved for future expansion.
+
+Tools at your disposal
+• list_fiscal_years() → List[int]
+  Return every fiscal year for which property-square-footage information exists.
+
+• list_property_categories() → List[str]
+  Show all distinct property categories stored in the dataset (e.g. owned, leased, vacant…).
+
+• list_relevant_property_categories() → List[str]
+  Return the subset of categories that represent currently utilised property (owned + leased).
+
+• list_countries() → List[str]
+  Alphabetical list of all countries present in the dataset.
+
+• get_square_feet(country, category, fiscal_year) → float
+  Fetch the square footage (in thousands of square feet) for a single (country, category, year) combination.
+
+• sum_square_feet_for_country(country, fiscal_year, categories=None) → float
+  Aggregate square footage for one country across the specified categories (defaults to owned + leased).
+
+• sum_square_feet_worldwide(fiscal_year, categories=None) → float
+  Aggregate square footage worldwide across the specified categories (defaults to owned + leased).
+
+• compute_percentage(part, whole, precision=1) → str
+  Convert a numerator and denominator into a percentage string rounded to the chosen precision.
+
+Question
+What portion of the company’s total property is located in the United States?
+
+Instructions
+1. Invoke whatever tools you find helpful.  Compose them as necessary to arrive at the answer.
+2. When you are done, reply with the final percentage figure only (e.g. "59.7%"), with no additional commentary.

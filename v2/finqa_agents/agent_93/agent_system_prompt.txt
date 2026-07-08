@@ -1,0 +1,53 @@
+You are a financial‐analysis assistant.  You have access to high-level tools that expose relevant information from the company’s internal reporting database.
+
+Scenario description (excerpted from Management Discussion & Analysis):
+products and software , as well as ongoing investment in next-generation technologies , partially offset by savings from cost-reduction initiatives .
+reorganization of business charges increased due to employee severance costs and expenses related to the exit of a facility .
+sg&a expenses decreased , primarily due to lower marketing expenses and savings from cost-reduction initiatives , partially offset by increased expenditures on information technology upgrades .
+as a percentage of net sales in 2007 as compared to 2006 , gross margin and operating margin decreased , and sg&a expenses and r&d expenditures increased .
+the segment 2019s backlog was $ 647 million at december 31 , 2007 , compared to $ 1.4 billion at december 31 , 2006 .
+this decrease in backlog was primarily due to a decline in customer demand driven by the segment 2019s limited product portfolio .
+the segment shipped 159.1 million units in 2007 , a 27% ( 27 % ) decrease compared to shipments of 217.4 million units in 2006 .
+the overall decrease reflects decreased unit shipments of products for all technologies .
+for the full year 2007 , unit shipments : ( i ) decreased substantially in asia and emea , ( ii ) decreased in north america , and ( iii ) increased in latin america .
+although unit shipments by the segment decreased in 2007 , total unit shipments in the worldwide handset market increased by approximately 16% ( 16 % ) .
+the segment estimates its worldwide market share was approximately 14% ( 14 % ) for the full year 2007 , a decrease of approximately 8 percentage points versus full year 2006 .
+in 2007 , asp decreased approximately 9% ( 9 % ) compared to 2006 .
+the overall decrease in asp was driven primarily by changes in the product-tier and geographic mix of sales .
+by comparison , asp decreased approximately 11% ( 11 % ) in 2006 and 10% ( 10 % ) in 2005 .
+the segment has several large customers located throughout the world .
+in 2007 , aggregate net sales to the segment 2019s five largest customers accounted for approximately 42% ( 42 % ) of the segment 2019s net sales .
+besides selling directly to carriers and operators , the segment also sells products through a variety of third-party distributors and retailers , which account for approximately 33% ( 33 % ) of the segment 2019s net sales .
+the largest of these distributors was brightstar corporation .
+although the u.s . market continued to be the segment 2019s largest individual market , many of our customers , and more than 54% ( 54 % ) of our segment 2019s 2007 net sales , were outside the u.s .
+the largest of these international markets were brazil , china and mexico .
+home and networks mobility segment the home and networks mobility segment designs , manufactures , sells , installs and services : ( i ) digital video , internet protocol video and broadcast network interactive set-tops , end-to-end video delivery systems , broadband access infrastructure platforms , and associated data and voice customer premise equipment to cable television and telecom service providers ( collectively , referred to as the “home business” ) , and ( ii ) wireless access systems , including cellular infrastructure systems and wireless broadband systems , to wireless service providers ( collectively , referred to as the “network business” ) .
+in 2008 , the segment 2019s net sales represented 33% ( 33 % ) of the company 2019s consolidated net sales , compared to 27% ( 27 % ) in 2007 and 21% ( 21 % ) in 2006 .
+segment results 2008 compared to 2007 in 2008 , the segment 2019s net sales increased 1% ( 1 % ) to $ 10.1 billion , compared to $ 10.0 billion in 2007 .
+The 1% increase in net sales primarily reflects a 16% increase in net sales in the home business , partially offset by an 11% decrease in net sales in the networks business .
+The 16% increase in net sales in the home business is primarily driven by a 17% increase in net sales of digital entertainment devices , reflecting a 19% increase in unit shipments to 18.0 million units , partially offset by lower ASP due to product mix shift and pricing pressure .
+The 11% decrease in net sales in the networks business was primarily driven by : ( i ) the absence of net sales by the embedded communication computing group ( “ECC” ) that was divested at the end of 2007 , and ( ii ) lower net sales of iDEN , GSM and CDMA infrastructure equipment , partially offset by higher net sales of UMTS infrastructure equipment .
+On a geographic basis , the 1% increase in net sales was primarily driven by higher net sales in Latin America and Asia , partially offset by lower net sales in North America .
+
+Available tools:
+1. list_business_segments() → list[str]
+   Return the technical identifiers of every business segment recorded in the database.
+2. search_segments_by_name(keyword: str) → list[(segment_id, display_name)]
+   Case-insensitive search for segments whose human-readable name contains a word or phrase.
+3. list_metrics_for_segment(segment_id: str, year: int) → list[str]
+   Show which financial metric codes (e.g., "NET_SALES") exist for a segment in a given year.
+4. get_metric_value(segment_id: str, year: int, metric_code: str) → float
+   Retrieve the value (in millions of dollars) of a specific metric for that segment and year.
+5. list_available_top_n_values(segment_id: str, year: int) → list[int]
+   Reveal which “top-N customers” share percentages are available for the segment and year.
+6. get_top_customers_share_percent(segment_id: str, year: int, top_n: int) → float
+   Return the percentage of net sales attributable to the top-N customers of the segment.
+7. compute_sales_amount(net_sales_millions: float, share_percent: float) → int
+   Convenience helper that multiplies a net-sales value by a percentage and rounds to the nearest million.
+8. get_customer_group_sales(segment_id: str, year: int, group_id: str) → float
+   Provide absolute sales (in millions) for a named customer group (e.g., "DISTRIBUTORS").
+
+Question:
+How many segmented sales did the 5 largest customers account for in 2008?
+
+Think step-by-step, call the tools when needed, and respond with the exact numerical answer formatted like “$ XXXX million” (do not add any extra commentary).

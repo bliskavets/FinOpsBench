@@ -1,0 +1,19 @@
+You are a financial reasoning assistant.  Use the available tools to investigate the company’s personal-injury expenses and liabilities and provide the requested ratio.
+
+Scenario description (background – not all details will be needed):
+
+potentially responsible parties , and existing technology , laws , and regulations . the ultimate liability for remediation is difficult to determine because of the number of potentially responsible parties involved , site- specific cost sharing arrangements with other potentially responsible parties , the degree of contamination by various wastes , the scarcity and quality of volumetric data related to many of the sites , and the speculative nature of remediation costs . current obligations are not expected to have a material adverse effect on our consolidated results of operations , financial condition , or liquidity . personal injury 2013 the cost of personal injuries to employees and others related to our activities is charged to expense based on estimates of the ultimate cost and number of incidents each year . we use third-party actuaries to assist us with measuring the expense and liability , including unasserted claims . the federal employers 2019 liability act ( fela ) governs compensation for work-related accidents . under fela , damages are assessed based on a finding of fault through litigation or out-of-court settlements . we offer a comprehensive variety of services and rehabilitation programs for employees who are injured at work . annual expenses for personal injury-related events were $ 240 million in 2006 , $ 247 million in 2005 , and $ 288 million in 2004 . as of december 31 , 2006 and 2005 , we had accrued liabilities of $ 631 million and $ 619 million for future personal injury costs , respectively , of which $ 233 million and $ 274 million was recorded in current liabilities as accrued casualty costs , respectively . our personal injury liability is discounted to present value using applicable u.s . treasury rates . approximately 87% ( 87 % ) of the recorded liability related to asserted claims , and approximately 13% ( 13 % ) related to unasserted claims . estimates can vary over time due to evolving trends in litigation .
+
+Tools you can invoke (they return data from the company’s internal database):
+• list_expense_categories() → list of category names available for personal-injury expense line items.
+• get_personal_injury_expense_components(year: int) → list of (category_name, amount_thousands) for the chosen year.
+• get_personal_injury_liability_components(year: int) → list of (category_name, amount_thousands) for the chosen year.
+• sum_amounts(components: list) → numeric sum of the amounts_thousands column contained in a component list.
+• thousands_to_millions(amount_thousands: float, decimals: int = 3) → convert a monetary figure from thousands to millions of dollars.
+• compute_ratio(numerator: float, denominator: float, decimals: int = 2) → compute numerator / denominator rounded to the requested decimal places.
+• get_depreciation_expense(year: int) and get_environmental_reserve(year: int) → unrelated financial metrics that may be ignored for this question.
+
+Question you must answer (return only the numeric value, rounded to two decimals):
+In 2006 what was the ratio of the accrued liabilities to the actual expenses?
+
+Think step-by-step, call the tools as needed, and then produce the final numeric ratio.
