@@ -1,8 +1,8 @@
 # FinOpsBench: A Benchmark for Agentic LLMs on Financial Analysis Tasks
 
-[![Paper](https://img.shields.io/badge/paper-A42C25?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/ARXIV_ID) [![HuggingFace](https://img.shields.io/badge/dataset-fcd022?style=for-the-badge&logo=huggingface&logoColor=000)](https://huggingface.co/datasets/bliskavets/FinOpsBench) [![Website](https://img.shields.io/badge/leaderboard-2a78d6?style=for-the-badge&logo=githubpages&logoColor=white)](https://bliskavets.github.io/FinOpsBench/) [![Github](https://img.shields.io/badge/FinOpsBench-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bliskavets/FinOpsBench)
+![Paper](https://img.shields.io/badge/paper-coming_soon-A42C25?style=for-the-badge&logo=arxiv&logoColor=white) ![HuggingFace](https://img.shields.io/badge/dataset-coming_soon-fcd022?style=for-the-badge&logo=huggingface&logoColor=000) [![Website](https://img.shields.io/badge/leaderboard-2a78d6?style=for-the-badge&logo=githubpages&logoColor=white)](https://bliskavets.github.io/FinOpsBench/) [![Github](https://img.shields.io/badge/FinOpsBench-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bliskavets/FinOpsBench)
 
-This repository contains the official code for the paper [FinOpsBench: A Benchmark for Evaluating Agentic LLMs on Financial Analysis Tasks with Tool Use](https://arxiv.org/abs/ARXIV_ID).
+This repository contains the official code for the paper "FinOpsBench: A Benchmark for Evaluating Agentic LLMs on Financial Analysis Tasks with Tool Use" (coming soon).
 
 
 ## 🔔 News
@@ -79,7 +79,7 @@ Follow the steps below to set up your environment:
 
 ## 💬 Evaluation
 
-The data is downloaded from [Hugging Face](https://huggingface.co/datasets/bliskavets/FinOpsBench) on the first run. See `data/sample.json` for one task of each part.
+The dataset will be available on Hugging Face soon. Until then, pass a local copy with `--data`. See `data/sample.json` for one task of each part.
 
 1. **Ledger**
 
@@ -137,7 +137,6 @@ Answers, traces, and verdicts are written to `logs/`. An interrupted run continu
       author={Barys Liskavets and Maxim Ushakov and Shuvendu Roy and Alireza Sepas-Moghaddam and Mark Klibanov and Shane K. Luke and Ali Etemad},
       booktitle={Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)},
       year={2027},
-      url={https://arxiv.org/abs/ARXIV_ID},
 }
 ```
 

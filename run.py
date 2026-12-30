@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT / "ledger"), str(ROOT / "filings")]
 
-HF_DATASET = "bliskavets/FinOpsBench"
+HF_DATASET = ""  # set by scripts/set_links.py
 OPENROUTER = "https://openrouter.ai/api/v1"
 
 
@@ -26,7 +26,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--api_base", help="any OpenAI-compatible endpoint, e.g. http://localhost:8000/v1 for vLLM")
     p.add_argument("--judge_model", default="o4-mini", help="Ledger only: model that compares the answers")
     p.add_argument("--judge_api_base", help="Ledger only: OpenAI-compatible endpoint for the judge")
-    p.add_argument("--data", default=HF_DATASET, help="Hugging Face dataset or a local copy of it")
+    p.add_argument("--data", default=HF_DATASET, required=not HF_DATASET, help="Hugging Face dataset or a local copy of it")
     p.add_argument("--limit", type=int, default=0, help="run only the first N tasks (0 = all)")
     p.add_argument("--num_workers", type=int, default=8)
     p.add_argument("--output_dir", type=Path, default=ROOT / "logs")

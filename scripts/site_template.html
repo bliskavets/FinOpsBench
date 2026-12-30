@@ -20,9 +20,7 @@
 <meta name="citation_author" content="Barys Liskavets"><meta name="citation_author" content="Maxim Ushakov"><meta name="citation_author" content="Shuvendu Roy"><meta name="citation_author" content="Alireza Sepas-Moghaddam"><meta name="citation_author" content="Mark Klibanov"><meta name="citation_author" content="Shane K. Luke"><meta name="citation_author" content="Ali Etemad">
 <meta name="citation_publication_date" content="2027">
 <meta name="citation_conference_title" content="International Conference on Autonomous Agents and Multiagent Systems (AAMAS)">
-<meta name="citation_arxiv_id" content="ARXIV_ID">
-<meta name="citation_pdf_url" content="https://arxiv.org/pdf/ARXIV_ID">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+{{CITATION_LINKS}}<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
 <script type="application/ld+json">{{JSONLD}}</script>
@@ -38,9 +36,9 @@
   <h1>Can LLM agents do financial analysis?</h1>
   <p class="lead">FinOpsBench gives an agent a question and a set of tools, but not the data. The agent has to plan, call the tools, and work out the answer from what they return.</p>
   <div class="links">
-    <a class="btn main" href="https://arxiv.org/abs/ARXIV_ID">Paper</a>
+    {{PAPER_BUTTON}}
     <a class="btn" href="https://github.com/bliskavets/FinOpsBench">Code</a>
-    <a class="btn" href="https://huggingface.co/datasets/bliskavets/FinOpsBench">Dataset</a>
+    {{DATASET_BUTTON}}
   </div>
   <p class="authors">Barys Liskavets<sup>1,2</sup>, Maxim Ushakov<sup>1</sup>, Shuvendu Roy<sup>2</sup>, Alireza Sepas-Moghaddam<sup>3</sup>, Mark Klibanov<sup>3</sup>, Shane K. Luke<sup>3</sup>, Ali Etemad<sup>2</sup><br><sup>1</sup>Alterra AI, <sup>2</sup>Queen’s University, <sup>3</sup>Workday, Inc. Accepted to AAMAS 2027.</p>
 </div>
@@ -94,7 +92,7 @@
 
 <section id="start"><div class="wrap">
   <h2>Get started</h2>
-  <p class="sub">Run any model with an OpenAI-compatible API. The data is downloaded on the first run.</p>
+  <p class="sub">Run any model with an OpenAI-compatible API. {{DATA_NOTE}}</p>
   <div class="two">
     <div><h3 style="margin-bottom:10px">Evaluate a model</h3><div class="block"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/bliskavets/FinOpsBench.git
 cd FinOpsBench
@@ -104,7 +102,7 @@ python run.py --part ledger --model gpt-4.1
 python run.py --part filings --model gpt-4.1</pre></div></div>
     <div><h3 style="margin-bottom:10px">Load the data</h3><div class="block"><button class="copy" type="button">Copy</button><pre>from datasets import load_dataset
 
-name = "bliskavets/FinOpsBench"
+name = "{{DATASET_NAME}}"
 ledger = load_dataset(name, "ledger", split="test")
 filings = load_dataset(name, "filings", split="test")</pre></div></div>
   </div>
@@ -115,8 +113,7 @@ filings = load_dataset(name, "filings", split="test")</pre></div></div>
   title={FinOpsBench: A Benchmark for Evaluating Agentic LLMs on Financial Analysis Tasks with Tool Use},
   author={Barys Liskavets and Maxim Ushakov and Shuvendu Roy and Alireza Sepas-Moghaddam and Mark Klibanov and Shane K. Luke and Ali Etemad},
   booktitle={Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)},
-  year={2027},
-  url={https://arxiv.org/abs/ARXIV_ID}
+  year={2027}{{BIBTEX_URL}}
 }</pre></div>
 </div></section>
 </main>
