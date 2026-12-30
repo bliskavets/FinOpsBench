@@ -1,0 +1,28 @@
+{
+  "ledger": {
+    "id": "ledger-05152",
+    "category": "Accounts payable",
+    "user_role": "Tax Auditor",
+    "query": "Identify any paid invoices that do not have corresponding tax payment records attached.",
+    "schema_sql": "CREATE TABLE invoices (\n    invoice_id INTEGER PRIMARY KEY,\n    is_paid BOOLEAN NOT NULL\n);\n\nCREATE TABLE tax_payments (\n    tax_payment_id INTEGER PRIMARY KEY,\n    invoice_id INTEGER NOT NULL,\n    FOREIGN KEY (invoice_id) REFERENCES invoices(invoice_id)\n);",
+    "data_sql": "INSERT INTO invoices (invoice_id, is_paid) VALUES\n(1, TRUE),\n(2, TRUE),\n(3, FALSE),\n(4, TRUE),\n(5, TRUE),\n(6, FALSE);\n\nINSERT INTO tax_payments (tax_payment_id, invoice_id) VALUES\n(100, 1),\n(101, 4),\n(102, 6);",
+    "reference_answer": "The paid invoices that do not have corresponding tax payment records attached are invoice IDs 2 and 5."
+  },
+  "filings": {
+    "id": "agent_52",
+    "finqa_id": "LMT/2013/page_89.pdf-1",
+    "question": "what was the percentage change in the number of rsus outstanding from 2012 to 2013?",
+    "answer": "-20%",
+    "tool_names": [
+      "list_snapshot_dates_tool",
+      "get_year_end_snapshot_date_tool",
+      "get_snapshot_count_tool",
+      "calculate_percentage_change_tool",
+      "list_employees_tool",
+      "get_employee_name_tool",
+      "get_total_granted_for_employee_tool",
+      "get_total_vested_for_employee_tool"
+    ],
+    "system_prompt": "You are a financial-analysis assistant working with restricted stock unit (RSU) disclosures made by a large public company.  Your task is to determine the requested metric using the information that is stored inside a structured data system you can query only through the tools listed below.\n\nScenario background (for context – the raw table of figures is NOT provided to you):\nThe company’s note on stock-based compensation discusses the amounts of expense, remaining unrecognised cost, option exercises, tax benefits and the key terms of the equity-compensation plans.  It also explains that under shareholder-approved plans the company grants stock options and restricted stock units (RSUs).  RSUs generally vest three years from the grant date and are valued at the fair value of the common stock on the grant date.  The disclosure states that the company had millions of non-vested RSUs outstanding at each year-end and that the number changes each year due to grants, vesting and forfeitures.  Management presented a reconciliation of non-vested RSUs showing opening balance at 31 December 2012, the number granted, vested, forfeited during 2013, and the closing balance at 31 December 2013.\n\nAvailable tools (you may call them as needed; arguments are shown in parentheses):\n• list_snapshot_dates() → list of date strings\n  ‑ Return every date for which a company-wide snapshot of non-vested RSUs exists.\n\n• get_year_end_snapshot_date(year:int) → \"YYYY-12-31\" string\n  ‑ Convenience helper that confirms the presence of a 31 December snapshot for the given year and returns that exact date.\n\n• get_snapshot_count(snapshot_date:str) → int\n  ‑ Given a specific snapshot date, return the number of non-vested RSUs outstanding on that date (expressed in thousands).\n\n• calculate_percentage_change(old_value:float, new_value:float) → float\n  ‑ Compute the percentage change between two values (positive for increase, negative for decrease).\n\nAdditional exploratory (but not obviously useful) tools:\n• list_employees() → list of employee IDs\n• get_employee_name(employee_id:int) → name string\n• get_total_granted_for_employee(employee_id:int) → int\n• get_total_vested_for_employee(employee_id:int) → int\n\nQuestion:\nWhat was the percentage change in the number of RSUs outstanding from 2012 to 2013?\n\nInstructions to the assistant:\n1. Decide which tools you need and call them step-by-step to retrieve the necessary data.\n2. Show your reasoning briefly, citing any tool outputs you rely on.\n3. Provide the final answer as a single percentage value (include the % sign)."
+  }
+}

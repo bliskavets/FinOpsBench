@@ -1,0 +1,373 @@
+{
+ "ledger": [
+  {
+   "model": "GPT-5",
+   "org": "OpenAI",
+   "weights": "closed",
+   "score": 68.9,
+   "react": 64.6
+  },
+  {
+   "model": "o4-mini",
+   "org": "OpenAI",
+   "weights": "closed",
+   "score": 67.1,
+   "react": 64.3
+  },
+  {
+   "model": "GPT-5-mini",
+   "org": "OpenAI",
+   "weights": "closed",
+   "score": 65.8,
+   "react": null
+  },
+  {
+   "model": "GPT-4.1",
+   "org": "OpenAI",
+   "weights": "closed",
+   "score": 62.4,
+   "react": 63.8
+  },
+  {
+   "model": "GPT-4.1-mini",
+   "org": "OpenAI",
+   "weights": "closed",
+   "score": 61.5,
+   "react": 63.5
+  },
+  {
+   "model": "Qwen3-30B-A3B",
+   "org": "Alibaba",
+   "weights": "open",
+   "score": 50.5,
+   "react": 46.2
+  },
+  {
+   "model": "Qwen3-8B",
+   "org": "Alibaba",
+   "weights": "open",
+   "score": 47.6,
+   "react": 44.3
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "org": "Meta",
+   "weights": "open",
+   "score": 21.9,
+   "react": 28.3
+  }
+ ],
+ "filings": [
+  {
+   "title": "Examples masked in the prompts",
+   "tasks": 1108,
+   "ranked": true,
+   "rows": [
+    {
+     "model": "Claude Opus 4.5",
+     "org": "Anthropic",
+     "weights": "closed",
+     "score": 73.1
+    },
+    {
+     "model": "Claude Sonnet 4.5",
+     "org": "Anthropic",
+     "weights": "closed",
+     "score": 72.5
+    },
+    {
+     "model": "Qwen3-235B-A22B",
+     "org": "Alibaba",
+     "weights": "open",
+     "score": 71.1
+    },
+    {
+     "model": "Claude Haiku 4.5",
+     "org": "Anthropic",
+     "weights": "closed",
+     "score": 70.7
+    },
+    {
+     "model": "gpt-oss-120b",
+     "org": "OpenAI",
+     "weights": "open",
+     "score": 69.7
+    }
+   ]
+  },
+  {
+   "title": "Original prompts",
+   "tasks": 1108,
+   "ranked": true,
+   "rows": [
+    {
+     "model": "GPT-5",
+     "org": "OpenAI",
+     "weights": "closed",
+     "score": 69.6
+    },
+    {
+     "model": "GPT-5-mini",
+     "org": "OpenAI",
+     "weights": "closed",
+     "score": 67.5
+    },
+    {
+     "model": "o4-mini",
+     "org": "OpenAI",
+     "weights": "closed",
+     "score": 67.3
+    },
+    {
+     "model": "GPT-4.1",
+     "org": "OpenAI",
+     "weights": "closed",
+     "score": 60.6
+    },
+    {
+     "model": "GPT-4.1-mini",
+     "org": "OpenAI",
+     "weights": "closed",
+     "score": 56.9
+    },
+    {
+     "model": "Qwen3-30B-A3B",
+     "org": "Alibaba",
+     "weights": "open",
+     "score": 53.0
+    },
+    {
+     "model": "Qwen3-8B",
+     "org": "Alibaba",
+     "weights": "open",
+     "score": 44.1
+    },
+    {
+     "model": "Llama-3.1-8B-Instruct",
+     "org": "Meta",
+     "weights": "open",
+     "score": 16.3
+    }
+   ]
+  },
+  {
+   "title": "Partial runs, not ranked",
+   "tasks": null,
+   "ranked": false,
+   "rows": [
+    {
+     "model": "DeepSeek-V4-Flash",
+     "org": "DeepSeek",
+     "weights": "open",
+     "score": 54.3,
+     "tasks": 162
+    },
+    {
+     "model": "DeepSeek-V3.2",
+     "org": "DeepSeek",
+     "weights": "open",
+     "score": 38.6,
+     "tasks": 158
+    },
+    {
+     "model": "Llama-3.3-70B",
+     "org": "Meta",
+     "weights": "open",
+     "score": 19.8,
+     "tasks": 106
+    }
+   ]
+  }
+ ],
+ "categories": {
+  "names": [
+   "Accounts payable",
+   "Revenue recognition",
+   "Variance analysis",
+   "Data integrity",
+   "Financial reporting"
+  ],
+  "sizes": [
+   395,
+   67,
+   103,
+   103,
+   61
+  ],
+  "rows": {
+   "GPT-5": [
+    69.9,
+    79.1,
+    53.4,
+    74.8,
+    67.2
+   ],
+   "o4-mini": [
+    70.1,
+    56.7,
+    49.5,
+    77.7,
+    70.5
+   ],
+   "GPT-5-mini": [
+    68.9,
+    64.2,
+    44.7,
+    76.7,
+    65.6
+   ],
+   "GPT-4.1": [
+    64.8,
+    64.2,
+    42.7,
+    73.8,
+    59.0
+   ],
+   "GPT-4.1-mini": [
+    62.5,
+    71.6,
+    44.7,
+    68.0,
+    60.7
+   ],
+   "Qwen3-30B-A3B": [
+    53.9,
+    44.8,
+    28.2,
+    61.2,
+    54.1
+   ],
+   "Qwen3-8B": [
+    50.6,
+    44.8,
+    26.2,
+    61.2,
+    44.3
+   ],
+   "Llama-3.1-8B-Instruct": [
+    24.8,
+    16.4,
+    10.7,
+    28.2,
+    18.0
+   ]
+  }
+ },
+ "closed_book": [
+  {
+   "model": "GPT-5-mini",
+   "without": 14.7,
+   "with": 67.5
+  },
+  {
+   "model": "GPT-4.1",
+   "without": 13.3,
+   "with": 60.6
+  },
+  {
+   "model": "Qwen3-30B-A3B",
+   "without": 13.8,
+   "with": 53.0
+  }
+ ],
+ "failures": {
+  "names": [
+   "Wrong arguments",
+   "Missing data",
+   "Wrong tool",
+   "Calculation",
+   "Step limit",
+   "Other"
+  ],
+  "rows": [
+   {
+    "model": "GPT-4.1",
+    "part": "Ledger",
+    "values": [
+     42,
+     33,
+     4,
+     5,
+     3,
+     13
+    ]
+   },
+   {
+    "model": "GPT-4.1-mini",
+    "part": "Ledger",
+    "values": [
+     36,
+     37,
+     10,
+     5,
+     0,
+     12
+    ]
+   },
+   {
+    "model": "Claude Sonnet 4.5",
+    "part": "Filings",
+    "values": [
+     12,
+     15,
+     20,
+     17,
+     7,
+     29
+    ]
+   },
+   {
+    "model": "DeepSeek-V3",
+    "part": "Filings",
+    "values": [
+     7,
+     16,
+     23,
+     14,
+     25,
+     15
+    ]
+   }
+  ]
+ },
+ "funnel": [
+  [
+   "Generated questions",
+   10000
+  ],
+  [
+   "With a working database",
+   10000
+  ],
+  [
+   "With an agent trace",
+   9557
+  ],
+  [
+   "Passed three LLM judges",
+   8233
+  ],
+  [
+   "Final filtering",
+   5979
+  ]
+ ],
+ "depth": [
+  [
+   "1–3",
+   61.6
+  ],
+  [
+   "4–5",
+   61.1
+  ],
+  [
+   "6–7",
+   57.0
+  ],
+  [
+   "8+",
+   45.8
+  ]
+ ]
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinOpsBench: Leaderboard of LLM Agents on Financial Analysis Tasks</title>
+<meta name="description" content="FinOpsBench is a benchmark for LLM agents on financial analysis tasks with tool use. See the leaderboard for GPT-5, Claude, Qwen3, and Llama, plus the dataset, code, and paper (AAMAS 2027).">
+<link rel="canonical" href="https://bliskavets.github.io/FinOpsBench/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<!-- Google Search Console: paste the verification tag here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinOpsBench">
+<meta property="og:title" content="FinOpsBench: LLM agents on financial analysis tasks">
+<meta property="og:description" content="Benchmark and leaderboard. The agent must find the data with tools before it can answer.">
+<meta property="og:url" content="https://bliskavets.github.io/FinOpsBench/">
+<meta property="og:image" content="https://bliskavets.github.io/FinOpsBench/assets/social.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="FinOpsBench: A Benchmark for Evaluating Agentic LLMs on Financial Analysis Tasks with Tool Use">
+<meta name="citation_author" content="Barys Liskavets"><meta name="citation_author" content="Maxim Ushakov"><meta name="citation_author" content="Shuvendu Roy"><meta name="citation_author" content="Alireza Sepas-Moghaddam"><meta name="citation_author" content="Mark Klibanov"><meta name="citation_author" content="Shane K. Luke"><meta name="citation_author" content="Ali Etemad">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_conference_title" content="International Conference on Autonomous Agents and Multiagent Systems (AAMAS)">
+<meta name="citation_arxiv_id" content="ARXIV_ID">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/ARXIV_ID">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 6.5 12 12 1 6.5z" fill="currentColor"/><path d="M1 8.6 11 13.6V23L1 18z" fill="var(--ledger)"/><path d="M23 8.6 13 13.6V23l10-5z" fill="var(--filings)"/></svg>FinOpsBench</a>
+  <nav aria-label="Sections"><a class="keep" href="#leaderboard">Leaderboard</a><a href="#results">Results</a><a href="#examples">Examples</a><a href="#start">Get started</a></nav>
+  <button class="icon" id="theme" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="top">
+<div class="wrap hero">
+  <h1>Can LLM agents do financial analysis?</h1>
+  <p class="lead">FinOpsBench gives an agent a question and a set of tools, but not the data. The agent has to plan, call the tools, and work out the answer from what they return.</p>
+  <div class="links">
+    <a class="btn main" href="https://arxiv.org/abs/ARXIV_ID">Paper</a>
+    <a class="btn" href="https://github.com/bliskavets/FinOpsBench">Code</a>
+    <a class="btn" href="https://huggingface.co/datasets/bliskavets/FinOpsBench">Dataset</a>
+  </div>
+  <p class="authors">Barys Liskavets<sup>1,2</sup>, Maxim Ushakov<sup>1</sup>, Shuvendu Roy<sup>2</sup>, Alireza Sepas-Moghaddam<sup>3</sup>, Mark Klibanov<sup>3</sup>, Shane K. Luke<sup>3</sup>, Ali Etemad<sup>2</sup><br><sup>1</sup>Alterra AI, <sup>2</sup>Queen’s University, <sup>3</sup>Workday, Inc. Accepted to AAMAS 2027.</p>
+</div>
+
+<section style="padding-top:0"><div class="wrap">
+  <figure class="card figure"><img src="assets/overview.png" width="2480" height="813" alt="Ledger: the agent queries a database, finds an invoice of 500 paid three times, and reports an overpayment of 1,000, checked by an LLM judge. Filings: Python tools return expenses of 43.1 and 46.4 million dollars, and the 7.7 percent growth is checked by a numeric match."></figure>
+  <div class="parts">
+    <div class="card part" style="--c:var(--ledger)"><h2>Ledger</h2><p>Questions about synthetic business records.</p>
+      <dl><dt>Tasks</dt><dd>5,979, with 729 in the test set</dd><dt>Tools</dt><dd>One SQL tool and a new database for every task</dd><dt>Quality</dt><dd>Checked by three LLM judges</dd><dt>Scoring</dt><dd>LLM judge, 84.9% agreement with a human</dd></dl></div>
+    <div class="card part" style="--c:var(--filings)"><h2>Filings</h2><p>Questions from FinQA, based on real company filings.</p>
+      <dl><dt>Tasks</dt><dd>1,108</dd><dt>Tools</dt><dd>About seven Python tools, some of them distractors</dd><dt>Quality</dt><dd>A reference plan is executed for every task</dd><dt>Scoring</dt><dd>Numeric match, no LLM</dd></dl></div>
+  </div>
+</div></section>
+
+<section id="leaderboard"><div class="wrap">
+  <h2>Leaderboard</h2>
+  <p class="sub">Accuracy of each model as an agent with native tool calls. A task without an answer counts as wrong.</p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Benchmark part"><button type="button" data-part="ledger" aria-pressed="true">Ledger</button><button type="button" data-part="filings" aria-pressed="false">Filings</button></div>
+    <div class="seg" role="group" aria-label="Model weights"><button type="button" data-weights="all" aria-pressed="true">All models</button><button type="button" data-weights="open" aria-pressed="false">Open</button><button type="button" data-weights="closed" aria-pressed="false">Closed</button></div>
+  </div>
+  <div class="card scroll"><table id="board">{{BOARD}}</table></div>
+  <p class="note" id="note-ledger">All 729 test tasks. ReAct is a second protocol, where the model writes its tool calls as text.</p>
+  <p class="note" id="note-filings">Compare models only within one group. These runs used the experimental prompts, and some prompts and tool descriptions showed the correct answer as a format example. The first group ran with these examples masked in the prompts, the second with the original prompts. The released dataset masks them everywhere and takes all reference answers from FinQA, so new runs can give different scores.</p>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <h2>Results</h2>
+  <p class="sub">Point at a chart, or move through it with the Tab key, to see the exact values.</p>
+  <div class="grid">
+    <div class="card chart"><h3>Both parts rank models almost the same way</h3><p>Each dot is one model.</p>
+      <div class="legend"><span><i class="dot" style="--t:var(--closed)"></i>Closed weights</span><span><i class="dot" style="--t:var(--open)"></i>Open weights</span></div><div id="c-scatter"></div><details><summary>Show the numbers</summary><div id="t-scatter"></div></details></div>
+    <div class="card chart"><h3>ReAct helps models that do not reason first</h3><p>Ledger accuracy with two protocols, %. GPT-4.1, GPT-4.1-mini, and Llama gain; the reasoning models lose.</p>
+      <div class="legend"><span><i class="dot" style="--t:var(--s1)"></i>Native tool calls</span><span><i class="dot" style="--t:var(--s2)"></i>ReAct</span></div><div id="c-react"></div><details><summary>Show the numbers</summary><div id="t-react"></div></details></div>
+    <div class="card chart wide"><h3>Variance analysis is the hardest topic for every model</h3><p>Ledger accuracy by topic, %. Click a topic to sort.</p><div id="c-heat"></div><details><summary>Show the numbers</summary><div id="t-heat"></div></details></div>
+    <div class="card chart"><h3>Without tools, models fail</h3><p>Filings accuracy, %. The prompt is the same in both cases. Without tools, a model must answer from the prompt and its memory.</p>
+      <div class="legend"><span><i class="dot" style="--t:var(--ink-3)"></i>Without tools</span><span><i class="dot" style="--t:var(--filings)"></i>With tools</span></div><div id="c-closed"></div><details><summary>Show the numbers</summary><div id="t-closed"></div></details></div>
+    <div class="card chart"><h3>Long plans are harder</h3><p>Filings accuracy over all evaluated models, %, by the number of tool calls in the reference plan.</p><div id="c-depth" style="margin-top:auto"></div><details style="margin-top:0"><summary>Show the numbers</summary><div id="t-depth"></div></details></div>
+    <div class="card chart wide"><h3>Agents fail on data selection more than on arithmetic</h3><p>Share of failed runs by the type of error, %.</p><div class="legend" id="l-failures"></div><div id="c-failures"></div><details><summary>Show the numbers</summary><div id="t-failures"></div></details></div>
+    <div class="card chart wide"><h3>40% of the generated Ledger tasks were removed</h3><p>Tasks left after each stage.</p><div id="c-funnel"></div><details><summary>Show the numbers</summary><div id="t-funnel"></div></details></div>
+  </div>
+</div></section>
+
+<section id="examples"><div class="wrap">
+  <h2>Watch an agent work</h2>
+  <p class="sub">Four tasks with two real runs each, taken from the released traces. In each task one model is right and the other is wrong.</p>
+  <div class="card play" id="play"><div class="tasks" id="tasks"></div>
+    <div class="stage"><div class="bar"><div class="seg" id="runs" role="group" aria-label="Model"></div></div><ol class="steps" id="steps" aria-live="polite"></ol>
+      <div class="ctrl"><button class="btn main" id="next" type="button">Next step</button><button class="btn" id="all" type="button">Show all</button><button class="btn" id="again" type="button" hidden>Start again</button></div></div></div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2>Get started</h2>
+  <p class="sub">Run any model with an OpenAI-compatible API. The data is downloaded on the first run.</p>
+  <div class="two">
+    <div><h3 style="margin-bottom:10px">Evaluate a model</h3><div class="block"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/bliskavets/FinOpsBench.git
+cd FinOpsBench
+pip install -r requirements.txt
+
+python run.py --part ledger --model gpt-4.1
+python run.py --part filings --model gpt-4.1</pre></div></div>
+    <div><h3 style="margin-bottom:10px">Load the data</h3><div class="block"><button class="copy" type="button">Copy</button><pre>from datasets import load_dataset
+
+name = "bliskavets/FinOpsBench"
+ledger = load_dataset(name, "ledger", split="test")
+filings = load_dataset(name, "filings", split="test")</pre></div></div>
+  </div>
+  <h3 style="margin:32px 0 10px">Add a model</h3>
+  <p class="sub">Open an <a href="https://github.com/bliskavets/FinOpsBench/issues">issue on GitHub</a> with the model name, the command, and the files from <code>logs/</code>.</p>
+  <h3 style="margin:32px 0 10px">Cite the paper</h3>
+  <div class="block"><button class="copy" type="button">Copy</button><pre style="white-space:pre-wrap">@inproceedings{liskavets2027finopsbench,
+  title={FinOpsBench: A Benchmark for Evaluating Agentic LLMs on Financial Analysis Tasks with Tool Use},
+  author={Barys Liskavets and Maxim Ushakov and Shuvendu Roy and Alireza Sepas-Moghaddam and Mark Klibanov and Shane K. Luke and Ali Etemad},
+  booktitle={Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)},
+  year={2027},
+  url={https://arxiv.org/abs/ARXIV_ID}
+}</pre></div>
+</div></section>
+</main>
+<footer><div class="wrap">FinOpsBench is released under the MIT License. Filings builds on <a href="https://github.com/czyssrs/FinQA">FinQA</a> (MIT).</div></footer>
+<div id="tip" aria-hidden="true"></div>
+<script type="application/json" id="results-data">{{RESULTS}}</script>
+<script type="application/json" id="examples-data">{{EXAMPLES}}</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use FinOpsBench, please cite the paper."
+title: "FinOpsBench: A Benchmark for Evaluating Agentic LLMs on Financial Analysis Tasks with Tool Use"
+type: dataset
+license: MIT
+url: "https://bliskavets.github.io/FinOpsBench/"
+repository-code: "https://github.com/bliskavets/FinOpsBench"
+authors:
+  - {given-names: Barys, family-names: Liskavets}
+  - {given-names: Maxim, family-names: Ushakov}
+  - {given-names: Shuvendu, family-names: Roy}
+  - {given-names: Alireza, family-names: Sepas-Moghaddam}
+  - {given-names: Mark, family-names: Klibanov}
+  - {given-names: Shane K., family-names: Luke}
+  - {given-names: Ali, family-names: Etemad}
