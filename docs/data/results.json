@@ -156,6 +156,13 @@
    "ranked": false,
    "rows": [
     {
+     "model": "Qwen3-235B-A22B",
+     "org": "Alibaba",
+     "weights": "open",
+     "score": 75.9,
+     "tasks": 1035
+    },
+    {
      "model": "DeepSeek-V4-Flash",
      "org": "DeepSeek",
      "weights": "open",

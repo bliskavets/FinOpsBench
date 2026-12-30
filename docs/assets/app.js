@@ -75,7 +75,7 @@ function board() {
       el("td", { className: "model" }, r.model),
       el("td", { className: "extra" }, r.org),
       el("td", { className: "extra" }, el("span", { className: "tag" }, el("i", { style: `--t:var(--${r.weights})` }), r.weights === "open" ? "Open" : "Closed")),
-      el("td", {}, el("div", { className: "score" }, el("b", {}, f1(r.score)), el("span", { className: "track" }, el("span", { className: "fill", style: `width:${r.score}%` })), r.tasks ? el("small", {}, `${r.tasks} tasks`) : null)),
+      el("td", {}, el("div", { className: "score" }, el("b", {}, f1(r.score)), el("span", { className: "track" }, el("span", { className: "fill", style: `width:${r.score}%` })), r.tasks ? el("small", {}, `${r.tasks.toLocaleString("en")} tasks`) : null)),
       ledger ? el("td", { className: "num" }, r.react == null ? "–" : f1(r.react)) : null));
   }
   $("#board").style.setProperty("--c", color);
