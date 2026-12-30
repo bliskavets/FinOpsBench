@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT / "ledger"), str(ROOT / "filings")]
 
-HF_DATASET = ""  # set by scripts/set_links.py
+HF_DATASET = "deadcode99/FinOpsBench"
 OPENROUTER = "https://openrouter.ai/api/v1"
 
 

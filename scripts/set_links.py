@@ -34,11 +34,11 @@ def badge(name: str, label: str, color: str, style: str) -> tuple:
 
 
 links_path = ROOT / "scripts/links.json"
+url_arxiv = f"https://arxiv.org/abs/{args.arxiv}"
 links = json.loads(links_path.read_text())
 if args.arxiv:
-    url = f"https://arxiv.org/abs/{args.arxiv}"
     old, new = badge("Paper", "paper", "A42C25", "style=for-the-badge&logo=arxiv&logoColor=white")
-    replace(ROOT / "README.md", [(old, f"{new}({url})"), (f'paper "{TITLE}" (coming soon).', f"paper [{TITLE}]({url})."), ("      year={2027}", f"      url={{{url}}},\n      year={{2027}}")])
+    replace(ROOT / "README.md", [(old, f"{new}({url_arxiv})"), (f'paper "{TITLE}" (coming soon).', f"paper [{TITLE}]({url_arxiv})."), ("      year={2027}", f"      url={{{url_arxiv}}},\n      year={{2027}}")])
     links["arxiv_id"] = args.arxiv
 if args.hf:
     url = f"https://huggingface.co/datasets/{args.hf}"
@@ -46,9 +46,7 @@ if args.hf:
     replace(ROOT / "README.md", [(old, f"{new}({url})"), ("The dataset will be available on Hugging Face soon. Until then, pass a local copy with `--data`.", f"The data is downloaded from [Hugging Face]({url}) on the first run.")])
     replace(ROOT / "run.py", [('HF_DATASET = ""  # set by scripts/set_links.py', f'HF_DATASET = "{args.hf}"')])
     links["hf_dataset"] = args.hf
-if args.card:
-    text = args.card.read_text()
-    text = text.replace("ARXIV_ID", args.arxiv or "ARXIV_ID").replace('"bliskavets/FinOpsBench"', f'"{args.hf or "bliskavets/FinOpsBench"}"')
-    args.card.write_text(text)
+if args.card and args.arxiv:
+    replace(args.card, [("**Paper (coming soon) ·", f"**[Paper]({url_arxiv}) ·"), ("      year={2027}", f"      url={{{url_arxiv}}},\n      year={{2027}}")])
 links_path.write_text(json.dumps(links, indent=2) + "\n")
 subprocess.run([sys.executable, str(ROOT / "scripts/build_site.py")], check=True)

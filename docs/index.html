@@ -23,7 +23,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"FinOpsBench","url":"https://bliskavets.github.io/FinOpsBench/","license":"https://opensource.org/license/mit","creator":[{"@type":"Person","name":"Barys Liskavets"},{"@type":"Person","name":"Maxim Ushakov"},{"@type":"Person","name":"Shuvendu Roy"},{"@type":"Person","name":"Alireza Sepas-Moghaddam"},{"@type":"Person","name":"Mark Klibanov"},{"@type":"Person","name":"Shane K. Luke"},{"@type":"Person","name":"Ali Etemad"}],"inLanguage":"en","isAccessibleForFree":true,"description":"Benchmark for LLM agents on financial analysis tasks with tool use: 5,979 synthetic Ledger tasks and 1,108 Filings tasks based on FinQA.","keywords":["LLM agents","tool use","financial analysis","benchmark","leaderboard","text-to-SQL"]},{"@type":"ScholarlyArticle","headline":"FinOpsBench: A Benchmark for Evaluating Agentic LLMs on Financial Analysis Tasks with Tool Use","author":[{"@type":"Person","name":"Barys Liskavets"},{"@type":"Person","name":"Maxim Ushakov"},{"@type":"Person","name":"Shuvendu Roy"},{"@type":"Person","name":"Alireza Sepas-Moghaddam"},{"@type":"Person","name":"Mark Klibanov"},{"@type":"Person","name":"Shane K. Luke"},{"@type":"Person","name":"Ali Etemad"}],"url":"https://bliskavets.github.io/FinOpsBench/","datePublished":"2027","image":"https://bliskavets.github.io/FinOpsBench/assets/social.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"FinOpsBench","url":"https://bliskavets.github.io/FinOpsBench/","license":"https://opensource.org/license/mit","creator":[{"@type":"Person","name":"Barys Liskavets"},{"@type":"Person","name":"Maxim Ushakov"},{"@type":"Person","name":"Shuvendu Roy"},{"@type":"Person","name":"Alireza Sepas-Moghaddam"},{"@type":"Person","name":"Mark Klibanov"},{"@type":"Person","name":"Shane K. Luke"},{"@type":"Person","name":"Ali Etemad"}],"inLanguage":"en","isAccessibleForFree":true,"description":"Benchmark for LLM agents on financial analysis tasks with tool use: 5,979 synthetic Ledger tasks and 1,108 Filings tasks based on FinQA.","keywords":["LLM agents","tool use","financial analysis","benchmark","leaderboard","text-to-SQL"],"sameAs":"https://huggingface.co/datasets/deadcode99/FinOpsBench","distribution":[{"@type":"DataDownload","encodingFormat":"application/vnd.apache.parquet","contentUrl":"https://huggingface.co/datasets/deadcode99/FinOpsBench"}]},{"@type":"ScholarlyArticle","headline":"FinOpsBench: A Benchmark for Evaluating Agentic LLMs on Financial Analysis Tasks with Tool Use","author":[{"@type":"Person","name":"Barys Liskavets"},{"@type":"Person","name":"Maxim Ushakov"},{"@type":"Person","name":"Shuvendu Roy"},{"@type":"Person","name":"Alireza Sepas-Moghaddam"},{"@type":"Person","name":"Mark Klibanov"},{"@type":"Person","name":"Shane K. Luke"},{"@type":"Person","name":"Ali Etemad"}],"url":"https://bliskavets.github.io/FinOpsBench/","datePublished":"2027","image":"https://bliskavets.github.io/FinOpsBench/assets/social.png"}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -38,7 +38,7 @@
   <div class="links">
     <span class="btn soon">Paper (coming soon)</span>
     <a class="btn" href="https://github.com/bliskavets/FinOpsBench">Code</a>
-    <span class="btn soon">Dataset (coming soon)</span>
+    <a class="btn" href="https://huggingface.co/datasets/deadcode99/FinOpsBench">Dataset</a>
   </div>
   <p class="authors">Barys Liskavets<sup>1,2</sup>, Maxim Ushakov<sup>1</sup>, Shuvendu Roy<sup>2</sup>, Alireza Sepas-Moghaddam<sup>3</sup>, Mark Klibanov<sup>3</sup>, Shane K. Luke<sup>3</sup>, Ali Etemad<sup>2</sup><br><sup>1</sup>Alterra AI, <sup>2</sup>Queen’s University, <sup>3</sup>Workday, Inc. Accepted to AAMAS 2027.</p>
 </div>
@@ -92,7 +92,7 @@
 
 <section id="start"><div class="wrap">
   <h2>Get started</h2>
-  <p class="sub">Run any model with an OpenAI-compatible API. The dataset will be available soon.</p>
+  <p class="sub">Run any model with an OpenAI-compatible API. The data is downloaded on the first run.</p>
   <div class="two">
     <div><h3 style="margin-bottom:10px">Evaluate a model</h3><div class="block"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/bliskavets/FinOpsBench.git
 cd FinOpsBench
@@ -102,7 +102,7 @@ python run.py --part ledger --model gpt-4.1
 python run.py --part filings --model gpt-4.1</pre></div></div>
     <div><h3 style="margin-bottom:10px">Load the data</h3><div class="block"><button class="copy" type="button">Copy</button><pre>from datasets import load_dataset
 
-name = "coming-soon"
+name = "deadcode99/FinOpsBench"
 ledger = load_dataset(name, "ledger", split="test")
 filings = load_dataset(name, "filings", split="test")</pre></div></div>
   </div>
