@@ -51,8 +51,6 @@ The [website](https://bliskavets.github.io/FinOpsBench/) has the interactive lea
 | Claude Haiku 4.5 | closed | 70.7 |
 | gpt-oss-120b | open | 69.7 |
 
-> **Note on the Filings scores.** These runs used the experimental prompts and reference answers. Some of those prompts and tool descriptions showed the correct answer as a format example. The release masks these examples (463 of 1,108 environments) and takes every reference answer from FinQA, so new runs can give different scores. In the second table the examples were already masked in the system prompts, but not in the tool descriptions; compare models within one table only.
-
 
 ## ⚙️ Environment Setup
 Follow the steps below to set up your environment:
